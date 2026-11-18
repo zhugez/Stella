@@ -6,7 +6,7 @@
 
 Ứng dụng học và luyện từ vựng IELTS bằng tranh minh hoạ. Mỗi từ có một bức tranh riêng, audio bản ngữ UK/US, và lịch ôn tập FSRS.
 
-[**Bản chạy thử**](https://stella.zhugez.workers.dev) · [**Bộ dữ liệu**](data/) · [**Brandkit**](BRANDKIT.md) · [**Lộ trình**](#lộ-trình)
+[**Bản chạy thử**](https://stella.lyngocvu.tech/) · [**Bộ dữ liệu**](data/) · [**Brandkit**](BRANDKIT.md) · [**Lộ trình**](#lộ-trình)
 
 [![Code: GPL-3.0](https://img.shields.io/badge/code-GPL--3.0-17283B?style=flat-square)](LICENSE)
 [![Dataset: CC BY 4.0](https://img.shields.io/badge/dataset-CC%20BY%204.0-AD5038?style=flat-square)](CONTENT_LICENSE.md)

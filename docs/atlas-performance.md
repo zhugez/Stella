@@ -39,7 +39,7 @@ The compact Atlas index remains preloaded. Startup already meets the TBT target,
 
 ## Live verification
 
-Requested target: `https://stella.zhugez.workers.dev/#/atlas?level=B2`. In this environment, navigation resolves to `https://stella.zhugez.workers.dev/#/atlas?level=B2`.
+Requested target: `https://stella.lyngocvu.tech/#/atlas?level=B2`. In this environment, navigation resolves to `https://stella.lyngocvu.tech/#/atlas?level=B2`.
 
 Three consecutive Lighthouse 13.5.0 desktop runs used simulated throttling, CPU multiplier 1, viewport 1365×768, screen emulation disabled, existing-user settings, and the service-worker script blocked. No extension/security script appeared among the page's loaded scripts, and Lighthouse reported no run warnings.
 
@@ -64,7 +64,7 @@ npm run preview -- --port 5190
 # In another terminal, with agent-browser installed:
 node scripts/check-atlas-ui.mjs
 # Live behavior checks in an isolated browser session:
-node scripts/check-atlas-ui.mjs 'https://stella.zhugez.workers.dev/#/atlas?level=B2'
+node scripts/check-atlas-ui.mjs 'https://stella.lyngocvu.tech/#/atlas?level=B2'
 npm run oxlint
 npm run check:atlas
 npm test

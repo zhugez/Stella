@@ -6,7 +6,7 @@
 
 An illustrated IELTS vocabulary and practice app. Every word gets its own painting, native UK/US audio, and FSRS scheduling.
 
-[**Live app**](https://stella.zhugez.workers.dev) · [**Dataset**](data/) · [**Brandkit**](BRANDKIT.md) · [**Roadmap**](#roadmap)
+[**Live app**](https://stella.lyngocvu.tech/) · [**Dataset**](data/) · [**Brandkit**](BRANDKIT.md) · [**Roadmap**](#roadmap)
 
 [![Code: GPL-3.0](https://img.shields.io/badge/code-GPL--3.0-17283B?style=flat-square)](LICENSE)
 [![Dataset: CC BY 4.0](https://img.shields.io/badge/dataset-CC%20BY%204.0-AD5038?style=flat-square)](CONTENT_LICENSE.md)
