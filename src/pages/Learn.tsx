@@ -143,6 +143,7 @@ type QuizStep = Step & { kind: QuizKind };
 const hasCjk = (s: string) => /[\u4e00-\u9fff]/.test(s);
 /** Vietnamese text of a sense or example; Chinese-only data is not shown. */
 const viText = (x: { vi?: string; zh: string }) => x.vi || (!hasCjk(x.zh) ? x.zh : "");
+const senseText = (entry: Entry, sense: Entry["senses"][number]) => viText(sense) || (isNoteId(entry.id) ? sense.en : "");
 /** Index gloss for datasets that store a Vietnamese one; empty otherwise. */
 const shortGloss = (ref: WordRef) => (hasCjk(ref.zh) ? "" : ref.zh);
 /** Sense lines under the short gloss, without one that only repeats it ("n. thứ Năm" twice). */
@@ -150,8 +151,8 @@ const senseLine = (entry: Entry, ref: WordRef) => {
   const gloss = normalize(glossParts(shortGloss(ref)).text);
   return entry.senses
     .slice(0, 2)
-    .filter((s) => normalize(viText(s)) !== gloss)
-    .map((s) => `${s.pos} ${viText(s)}`)
+    .filter((s) => normalize(senseText(entry, s)) !== gloss)
+    .map((s) => `${s.pos} ${senseText(entry, s)}`)
     .join("　");
 };
 
@@ -256,7 +257,7 @@ function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
                   {sentence.after}
                 </>
               ) : (
-                viText(entry.senses[0])
+                senseText(entry, entry.senses[0])
               )}
             </p>
             {sentence && pending && viText(example!) && <p className="cloze-zh">{viText(example!)}</p>}
@@ -314,15 +315,15 @@ function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
 function SpellPrompt({ entry, refw, sentence, plain }: { entry: Entry; refw: WordRef; sentence: ReturnType<typeof gap>; plain: boolean }) {
   const atlas = useAtlas();
   const { pos, text } = glossParts(shortGloss(refw));
-  const vi = viText(entry.senses[0]);
+  const definition = senseText(entry, entry.senses[0]);
   return (
     <div className={`prompt-spell ${plain ? "is-plain" : ""}`}>
       {!plain && <Illustration src={atlas.img(entry)} word={entry.w} topic={refw.topic} eager className="spell-art" />}
       <div>
         <p className="spell-zh">
-          <span className="pos">{pos || entry.senses[0].pos}</span> {text || vi}
+          <span className="pos">{pos || entry.senses[0].pos}</span> {text || definition}
         </p>
-        {text && vi && vi !== text && <p className="spell-sub">{vi}</p>}
+        {text && definition && definition !== text && <p className="spell-sub">{definition}</p>}
         {sentence && (
           <p className="cloze cloze-sm" lang="en">
             {sentence.before}

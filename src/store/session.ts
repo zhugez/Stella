@@ -88,7 +88,8 @@ function noteKind(id: string, p: Progress, s: Settings, roll: number): QuizKind 
   const kinds: QuizKind[] = ["recall"];
   if ((p.cards[id]?.s ?? 0) >= 2) {
     if (s.spell) kinds.push("spell");
-    if (note?.ctx && gap(note.ctx, note.w)) kinds.push("picture");
+    const example = note?.example || note?.ctx;
+    if (note && example && gap(example, note.w)) kinds.push("picture");
   }
   return kinds[roll % kinds.length];
 }

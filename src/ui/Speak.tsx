@@ -2,6 +2,7 @@ import { Volume2 } from "lucide-react";
 import { useState } from "react";
 import { useT } from "../i18n";
 import { play } from "../lib/audio";
+import { toast } from "./Toast";
 
 export function Speak({
   url,
@@ -12,6 +13,7 @@ export function Speak({
   rate = 1,
   className = "",
   kbd,
+  recordedOnly = false,
 }: {
   url: string | null;
   text: string;
@@ -21,6 +23,7 @@ export function Speak({
   rate?: number;
   className?: string;
   kbd?: string;
+  recordedOnly?: boolean;
 }) {
   const t = useT();
   const [on, setOn] = useState(false);
@@ -28,7 +31,9 @@ export function Speak({
     e.stopPropagation();
     setOn(true);
     try {
-      await play(url, text, accent, rate);
+      if (await play(url, text, accent, rate, !recordedOnly) === "unavailable") {
+        toast(t("play_recording_failed"), "warn");
+      }
     } finally {
       setOn(false);
     }

@@ -13,6 +13,7 @@ export function Sheet({
   children,
   wide = false,
   className = "",
+  returnFocus,
 }: {
   open: boolean;
   onClose: () => void;
@@ -20,12 +21,13 @@ export function Sheet({
   children: React.ReactNode;
   wide?: boolean;
   className?: string;
+  returnFocus?: HTMLElement;
 }) {
   const t = useT();
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
-    const prev = document.activeElement as HTMLElement | null;
+    const prev = returnFocus ?? (document.activeElement as HTMLElement | null);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -53,7 +55,7 @@ export function Sheet({
       document.documentElement.classList.remove("is-locked");
       prev?.focus?.({ preventScroll: true });
     };
-  }, [open, onClose]);
+  }, [open, onClose, returnFocus]);
   if (!open) return null;
   return (
     <div className="sheet-root" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>

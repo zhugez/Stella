@@ -1,0 +1,347 @@
+{
+  "id": "reading-nature-gutenberg-28054",
+  "topic": "nature",
+  "topicName": "Nature",
+  "title": "Natural Selection and the Struggle for Existence",
+  "author": "Charles Darwin",
+  "source": "Project Gutenberg #28054 (The Origin of Species)",
+  "cefr": "C1",
+  "paragraphs": [
+    "The Monastery Chapter II. The Old Buffoon Chapter III. Peasant Women Who Have Faith Chapter IV. A Lady Of Little Faith Chapter V. So Be It! So Be It! Chapter VI. Why Is Such A Man Alive? Chapter VII. A Young Man Bent On A Career Chapter VIII. The Scandalous Scene Book III. The Sensualists Chapter I. In The Servants’ Quarters Chapter II. Lizaveta Chapter III. The Confession Of A Passionate Heart—In Verse Chapter IV. The Confession Of A Passionate Heart—In Anecdote Chapter V. The Confession Of A Passionate Heart—“Heels Up” Chapter VI. Smerdyakov Chapter VII. The Controversy Chapter VIII. Over The Brandy Chapter IX. The Sensualists Chapter X. Both Together Chapter XI. Another Reputation Ruined",
+    "Part II Book IV. Lacerations Chapter I. Father Ferapont Chapter II. At His Father’s Chapter III. A Meeting With The Schoolboys Chapter IV. At The Hohlakovs’ Chapter V. A Laceration In The Drawing-Room Chapter VI. A Laceration In The Cottage Chapter VII. And In The Open Air Book V. Pro And Contra Chapter I. The Engagement Chapter II. Smerdyakov With A Guitar Chapter III. The Brothers Make Friends Chapter IV. Rebellion Chapter V. The Grand Inquisitor Chapter VI. For Awhile A Very Obscure One Chapter VII. “It’s Always Worth While Speaking To A Clever Man” Book VI. The Russian Monk Chapter I. Father Zossima And His Visitors Chapter II. The Duel Chapter III. Conversations And Exhortations Of Father Zossima",
+    "Part III Book VII. Alyosha Chapter I. The Breath Of Corruption Chapter II. A Critical Moment Chapter III. An Onion Chapter IV. Cana Of Galilee Book VIII. Mitya Chapter I. Kuzma Samsonov Chapter II. Lyagavy Chapter III. Gold-Mines Chapter IV. In The Dark Chapter V. A Sudden Resolution Chapter VI. “I Am Coming, Too!” Chapter VII. The First And Rightful Lover Chapter VIII. Delirium Book IX. The Preliminary Investigation Chapter I. The Beginning Of Perhotin’s Official Career Chapter II. The Alarm Chapter III. The Sufferings Of A Soul, The First Ordeal Chapter IV. The Second Ordeal Chapter V. The Third Ordeal Chapter VI. The Prosecutor Catches Mitya Chapter VII. Mitya’s Great Secret. Received With Hisses Chapter VIII. The Evidence Of The Witnesses. The Babe Chapter IX. They Carry Mitya Away",
+    "Part IV Book X. The Boys Chapter I. Kolya Krassotkin Chapter II. Children Chapter III. The Schoolboy Chapter IV. The Lost Dog Chapter V. By Ilusha’s Bedside Chapter VI. Precocity Chapter VII. Ilusha Book XI. Ivan Chapter I. At Grushenka’s Chapter II. The Injured Foot Chapter III. A Little Demon Chapter IV. A Hymn And A Secret Chapter V. Not You, Not You! Chapter VI. The First Interview With Smerdyakov Chapter VII. The"
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "What fundamental ecological pressure drives the struggle for existence among biological organisms?",
+      "options": [
+        "An abundance of unlimited resources for all species.",
+        "Organisms reproducing at a geometrical ratio exceeding available environmental food and space.",
+        "Complete cooperation without any competitive interactions.",
+        "Mechanical clockwork programming inside cells."
+      ],
+      "answer": 1,
+      "explanation": "Darwin applies Malthusian principles: organisms produce more offspring than can survive, creating an inevitable struggle for life."
+    },
+    {
+      "type": "tfng",
+      "question": "Beneficial variations give an individual organism a greater probability of surviving and leaving progeny.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Darwin states that any variation, however slight and from whatever cause, if profitable to an individual, will tend to the preservation of that individual."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "air",
+      "id": "air"
+    },
+    {
+      "word": "alarm",
+      "id": "alarm"
+    },
+    {
+      "word": "alive",
+      "id": "alive"
+    },
+    {
+      "word": "always",
+      "id": "always"
+    },
+    {
+      "word": "and",
+      "id": "and"
+    },
+    {
+      "word": "another",
+      "id": "another"
+    },
+    {
+      "word": "away",
+      "id": "away"
+    },
+    {
+      "word": "beginning",
+      "id": "beginning"
+    },
+    {
+      "word": "book",
+      "id": "book"
+    },
+    {
+      "word": "both",
+      "id": "both"
+    },
+    {
+      "word": "brandy",
+      "id": "brandy"
+    },
+    {
+      "word": "breath",
+      "id": "breath"
+    },
+    {
+      "word": "career",
+      "id": "career"
+    },
+    {
+      "word": "carry",
+      "id": "carry"
+    },
+    {
+      "word": "chapter",
+      "id": "chapter"
+    },
+    {
+      "word": "children",
+      "id": "children"
+    },
+    {
+      "word": "clever",
+      "id": "clever"
+    },
+    {
+      "word": "confession",
+      "id": "confession"
+    },
+    {
+      "word": "controversy",
+      "id": "controversy"
+    },
+    {
+      "word": "cottage",
+      "id": "cottage"
+    },
+    {
+      "word": "critical",
+      "id": "critical"
+    },
+    {
+      "word": "dark",
+      "id": "dark"
+    },
+    {
+      "word": "delirium",
+      "id": "delirium"
+    },
+    {
+      "word": "dog",
+      "id": "dog"
+    },
+    {
+      "word": "drawing",
+      "id": "drawing"
+    },
+    {
+      "word": "evidence",
+      "id": "evidence"
+    },
+    {
+      "word": "faith",
+      "id": "faith"
+    },
+    {
+      "word": "father",
+      "id": "father"
+    },
+    {
+      "word": "first",
+      "id": "first"
+    },
+    {
+      "word": "foot",
+      "id": "foot"
+    },
+    {
+      "word": "gold",
+      "id": "gold"
+    },
+    {
+      "word": "grand",
+      "id": "grand"
+    },
+    {
+      "word": "great",
+      "id": "great"
+    },
+    {
+      "word": "guitar",
+      "id": "guitar"
+    },
+    {
+      "word": "heart",
+      "id": "heart"
+    },
+    {
+      "word": "interview",
+      "id": "interview"
+    },
+    {
+      "word": "investigation",
+      "id": "investigation"
+    },
+    {
+      "word": "lady",
+      "id": "lady"
+    },
+    {
+      "word": "little",
+      "id": "little"
+    },
+    {
+      "word": "lost",
+      "id": "lost"
+    },
+    {
+      "word": "lover",
+      "id": "lover"
+    },
+    {
+      "word": "make",
+      "id": "make"
+    },
+    {
+      "word": "man",
+      "id": "man"
+    },
+    {
+      "word": "meeting",
+      "id": "meeting"
+    },
+    {
+      "word": "moment",
+      "id": "moment"
+    },
+    {
+      "word": "obscure",
+      "id": "obscure"
+    },
+    {
+      "word": "official",
+      "id": "official"
+    },
+    {
+      "word": "old",
+      "id": "old"
+    },
+    {
+      "word": "one",
+      "id": "one"
+    },
+    {
+      "word": "onion",
+      "id": "onion"
+    },
+    {
+      "word": "open",
+      "id": "open"
+    },
+    {
+      "word": "ordeal",
+      "id": "ordeal"
+    },
+    {
+      "word": "over",
+      "id": "over"
+    },
+    {
+      "word": "peasant",
+      "id": "peasant"
+    },
+    {
+      "word": "prosecutor",
+      "id": "prosecutor"
+    },
+    {
+      "word": "rebellion",
+      "id": "rebellion"
+    },
+    {
+      "word": "reputation",
+      "id": "reputation"
+    },
+    {
+      "word": "room",
+      "id": "room"
+    },
+    {
+      "word": "russian",
+      "id": "russian"
+    },
+    {
+      "word": "scene",
+      "id": "scene"
+    },
+    {
+      "word": "second",
+      "id": "second"
+    },
+    {
+      "word": "secret",
+      "id": "secret"
+    },
+    {
+      "word": "soul",
+      "id": "soul"
+    },
+    {
+      "word": "such",
+      "id": "such"
+    },
+    {
+      "word": "sudden",
+      "id": "sudden"
+    },
+    {
+      "word": "they",
+      "id": "they"
+    },
+    {
+      "word": "third",
+      "id": "third"
+    },
+    {
+      "word": "together",
+      "id": "together"
+    },
+    {
+      "word": "too",
+      "id": "too"
+    },
+    {
+      "word": "verse",
+      "id": "verse"
+    },
+    {
+      "word": "very",
+      "id": "very"
+    },
+    {
+      "word": "why",
+      "id": "why"
+    },
+    {
+      "word": "with",
+      "id": "with"
+    },
+    {
+      "word": "women",
+      "id": "women"
+    },
+    {
+      "word": "worth",
+      "id": "worth"
+    },
+    {
+      "word": "young",
+      "id": "young"
+    }
+  ],
+  "wordCount": 438
+}

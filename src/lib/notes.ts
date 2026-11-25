@@ -2,16 +2,18 @@ import type { Atlas, Entry, WordRef } from "../atlas/types";
 import type { ActiveSession, Note, Step } from "../store/store";
 import { headwordPattern, IRREGULAR, normalize } from "./text";
 
-export const NOTE_LIMITS = { w: 40, vi: 120, pos: 8, ctx: 400, src: 80 } as const;
+export const NOTE_LIMITS = { w: 40, vi: 120, en: 400, example: 400, pos: 40, ctx: 400, src: 80 } as const;
 export const NOTE_MAX = 2000;
 
 export const isNoteId = (id: string) => id.startsWith("u:");
 export const noteId = (word: string) => `u:${normalize(word).replace(/ /g, "-")}`;
 
-export function makeNote(word: string, vi: string, ctx?: string, src?: string, pos?: string): Note {
+export function makeNote(word: string, vi: string, ctx?: string, src?: string, pos?: string, details?: Pick<Note, "en" | "example">): Note {
   const w = word.trim().slice(0, NOTE_LIMITS.w);
   const note: Note = { id: noteId(w), w, vi: vi.trim().slice(0, NOTE_LIMITS.vi), added: Date.now() };
-  if (pos) note.pos = pos.slice(0, NOTE_LIMITS.pos);
+  if (details?.en?.trim()) note.en = details.en.trim().slice(0, NOTE_LIMITS.en);
+  if (details?.example?.trim()) note.example = details.example.trim().slice(0, NOTE_LIMITS.example);
+  if (pos?.trim()) note.pos = pos.trim().slice(0, NOTE_LIMITS.pos);
   if (ctx?.trim()) note.ctx = ctx.trim().slice(0, NOTE_LIMITS.ctx);
   if (src?.trim()) note.src = src.trim().slice(0, NOTE_LIMITS.src);
   return note;
@@ -19,13 +21,14 @@ export function makeNote(word: string, vi: string, ctx?: string, src?: string, p
 
 /** The learner's own data in the shape of an atlas entry; no audio, image, IPA or translation of the example. */
 export function noteEntry(n: Note): Entry {
+  const example = n.example || n.ctx;
   return {
     id: n.id,
     w: n.w,
     uk: "",
     us: "",
-    senses: [{ pos: n.pos ?? "", zh: "", vi: n.vi, en: "" }],
-    ex: n.ctx ? [{ en: n.ctx, zh: "", vi: "" }] : [],
+    senses: [{ pos: n.pos ?? "", zh: "", vi: n.vi, en: n.en ?? "" }],
+    ex: example ? [{ en: example, zh: "", vi: "" }] : [],
     col: [],
     fam: [],
     syn: [],
@@ -40,7 +43,7 @@ export function noteEntry(n: Note): Entry {
 
 /** `order` is past the end of the learning path, so notes never collide with atlas positions. */
 export function noteRef(n: Note, order: number): WordRef {
-  return { id: n.id, word: n.w, zh: `${n.pos ?? ""} ${n.vi}`.trim(), ipa: "", cefr: 0, topic: 0, media: 0, order };
+  return { id: n.id, word: n.w, zh: `${n.pos ?? ""} ${n.vi || n.en || ""}`.trim(), ipa: "", cefr: 0, topic: 0, media: 0, order };
 }
 
 interface HeadwordIndex {

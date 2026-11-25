@@ -1,0 +1,446 @@
+{
+  "id": "reading-city-gutenberg-1023",
+  "topic": "city",
+  "topicName": "City Life",
+  "title": "Urban Fog, Mud, and Institutional Inertia in Victorian London",
+  "author": "Charles Dickens",
+  "source": "Project Gutenberg #1023 (Bleak House)",
+  "cefr": "B2",
+  "paragraphs": [
+    "XIV. Deportment XV. Bell Yard XVI. Tom-all-Alone’s XVII. Esther’s Narrative XVIII. Lady Dedlock XIX. Moving On XX. A New Lodger XXI. The Smallweed Family XXII. Mr. Bucket XXIII. Esther’s Narrative XXIV. An Appeal Case XXV. Mrs. Snagsby Sees It All XXVI. Sharpshooters XXVII. More Old Soldiers Than One XXVIII. The Ironmaster XXIX. The Young Man XXX. Esther’s Narrative XXXI. Nurse and Patient XXXII. The Appointed Time XXXIII. Interlopers XXXIV. A Turn of the Screw XXXV. Esther’s Narrative XXXVI. Chesney Wold XXXVII. Jarndyce and Jarndyce XXXVIII. A Struggle XXXIX. Attorney and Client XL. National and Domestic XLI. In Mr. Tulkinghorn’s Room XLII. In Mr. Tulkinghorn’s Chambers XLIII. Esther’s Narrative XLIV. The Letter and the Answer XLV. In Trust XLVI. Stop Him! XLVII. Jo’s Will XLVIII. Closing In XLIX. Dutiful Friendship L. Esther’s Narrative LI. Enlightened LII. Obstinacy LIII. The Track LIV. Springing a Mine LV. Flight LVI. Pursuit LVII. Esther’s Narrative LVIII. A Wintry Day and Night LIX. Esther’s Narrative LX. Perspective LXI. A Discovery LXII. Another Discovery LXIII. Steel and Iron LXIV. Esther’s Narrative LXV. Beginning the World LXVI. Down in Lincolnshire LXVII. The Close of Esther’s Narrative",
+    "A Chancery judge once had the kindness to inform me, as one of a company of some hundred and fifty men and women not labouring under any suspicions of lunacy, that the Court of Chancery, though the shining subject of much popular prejudice (at which point I thought the judge’s eye had a cast in my direction), was almost immaculate. There had been, he admitted, a trivial blemish or so in its rate of progress, but this was exaggerated and had been entirely owing to the “parsimony of the public,” which guilty public, it appeared, had been until lately bent in the most determined manner on by no means enlarging the number of Chancery judges appointed—I believe by Richard the Second, but any other king will do as well.",
+    "This seemed to me too profound a joke to be inserted in the body of this book or I should have restored it to Conversation Kenge or to Mr. Vholes, with one or other of whom I think it must have originated. In such mouths I might have coupled it with an apt quotation from one of Shakespeare’s sonnets:"
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "What pervasive atmospheric element serves as the central metaphor for London and the legal system?",
+      "options": [
+        "Tropical monsoons",
+        "Dense, impenetrable fog hanging over river, bridges, and courts",
+        "Scorching arid heatwaves",
+        "Sub-zero blizzard snowdrifts"
+      ],
+      "answer": 1,
+      "explanation": "Dickens famously describes fog everywhere: fog up the river, fog down the river, and fog at the very heart of the High Court of Chancery."
+    },
+    {
+      "type": "tfng",
+      "question": "The High Court of Chancery is depicted as swift, efficient, and inexpensive for ordinary citizens.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Dickens severely criticizes the court for dragging lawsuits out across generations, exhausting estates in legal costs."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "all",
+      "id": "all"
+    },
+    {
+      "word": "almost",
+      "id": "almost"
+    },
+    {
+      "word": "alone",
+      "id": "alone"
+    },
+    {
+      "word": "and",
+      "id": "and"
+    },
+    {
+      "word": "another",
+      "id": "another"
+    },
+    {
+      "word": "answer",
+      "id": "answer"
+    },
+    {
+      "word": "any",
+      "id": "any"
+    },
+    {
+      "word": "beginning",
+      "id": "beginning"
+    },
+    {
+      "word": "believe",
+      "id": "believe"
+    },
+    {
+      "word": "bell",
+      "id": "bell"
+    },
+    {
+      "word": "body",
+      "id": "body"
+    },
+    {
+      "word": "book",
+      "id": "book"
+    },
+    {
+      "word": "bucket",
+      "id": "bucket"
+    },
+    {
+      "word": "but",
+      "id": "but"
+    },
+    {
+      "word": "case",
+      "id": "case"
+    },
+    {
+      "word": "cast",
+      "id": "cast"
+    },
+    {
+      "word": "client",
+      "id": "client"
+    },
+    {
+      "word": "close",
+      "id": "close"
+    },
+    {
+      "word": "company",
+      "id": "company"
+    },
+    {
+      "word": "conversation",
+      "id": "conversation"
+    },
+    {
+      "word": "court",
+      "id": "court"
+    },
+    {
+      "word": "day",
+      "id": "day"
+    },
+    {
+      "word": "direction",
+      "id": "direction"
+    },
+    {
+      "word": "discovery",
+      "id": "discovery"
+    },
+    {
+      "word": "domestic",
+      "id": "domestic"
+    },
+    {
+      "word": "down",
+      "id": "down"
+    },
+    {
+      "word": "entirely",
+      "id": "entirely"
+    },
+    {
+      "word": "exaggerated",
+      "id": "exaggerated"
+    },
+    {
+      "word": "eye",
+      "id": "eye"
+    },
+    {
+      "word": "family",
+      "id": "family"
+    },
+    {
+      "word": "flight",
+      "id": "flight"
+    },
+    {
+      "word": "friendship",
+      "id": "friendship"
+    },
+    {
+      "word": "from",
+      "id": "from"
+    },
+    {
+      "word": "guilty",
+      "id": "guilty"
+    },
+    {
+      "word": "him",
+      "id": "him"
+    },
+    {
+      "word": "hundred",
+      "id": "hundred"
+    },
+    {
+      "word": "inform",
+      "id": "inform"
+    },
+    {
+      "word": "iron",
+      "id": "iron"
+    },
+    {
+      "word": "joke",
+      "id": "joke"
+    },
+    {
+      "word": "judge",
+      "id": "judge"
+    },
+    {
+      "word": "kindness",
+      "id": "kindness"
+    },
+    {
+      "word": "king",
+      "id": "king"
+    },
+    {
+      "word": "lady",
+      "id": "lady"
+    },
+    {
+      "word": "lately",
+      "id": "lately"
+    },
+    {
+      "word": "letter",
+      "id": "letter"
+    },
+    {
+      "word": "man",
+      "id": "man"
+    },
+    {
+      "word": "manner",
+      "id": "manner"
+    },
+    {
+      "word": "more",
+      "id": "more"
+    },
+    {
+      "word": "most",
+      "id": "most"
+    },
+    {
+      "word": "much",
+      "id": "much"
+    },
+    {
+      "word": "must",
+      "id": "must"
+    },
+    {
+      "word": "narrative",
+      "id": "narrative"
+    },
+    {
+      "word": "national",
+      "id": "national"
+    },
+    {
+      "word": "new",
+      "id": "new"
+    },
+    {
+      "word": "night",
+      "id": "night"
+    },
+    {
+      "word": "number",
+      "id": "number"
+    },
+    {
+      "word": "nurse",
+      "id": "nurse"
+    },
+    {
+      "word": "old",
+      "id": "old"
+    },
+    {
+      "word": "once",
+      "id": "once"
+    },
+    {
+      "word": "one",
+      "id": "one"
+    },
+    {
+      "word": "other",
+      "id": "other"
+    },
+    {
+      "word": "patient",
+      "id": "patient"
+    },
+    {
+      "word": "perspective",
+      "id": "perspective"
+    },
+    {
+      "word": "point",
+      "id": "point"
+    },
+    {
+      "word": "popular",
+      "id": "popular"
+    },
+    {
+      "word": "prejudice",
+      "id": "prejudice"
+    },
+    {
+      "word": "profound",
+      "id": "profound"
+    },
+    {
+      "word": "progress",
+      "id": "progress"
+    },
+    {
+      "word": "public",
+      "id": "public"
+    },
+    {
+      "word": "pursuit",
+      "id": "pursuit"
+    },
+    {
+      "word": "quotation",
+      "id": "quotation"
+    },
+    {
+      "word": "rate",
+      "id": "rate"
+    },
+    {
+      "word": "room",
+      "id": "room"
+    },
+    {
+      "word": "second",
+      "id": "second"
+    },
+    {
+      "word": "should",
+      "id": "should"
+    },
+    {
+      "word": "some",
+      "id": "some"
+    },
+    {
+      "word": "steel",
+      "id": "steel"
+    },
+    {
+      "word": "stop",
+      "id": "stop"
+    },
+    {
+      "word": "struggle",
+      "id": "struggle"
+    },
+    {
+      "word": "subject",
+      "id": "subject"
+    },
+    {
+      "word": "such",
+      "id": "such"
+    },
+    {
+      "word": "than",
+      "id": "than"
+    },
+    {
+      "word": "that",
+      "id": "that"
+    },
+    {
+      "word": "there",
+      "id": "there"
+    },
+    {
+      "word": "think",
+      "id": "think"
+    },
+    {
+      "word": "though",
+      "id": "though"
+    },
+    {
+      "word": "thought",
+      "id": "thought"
+    },
+    {
+      "word": "time",
+      "id": "time"
+    },
+    {
+      "word": "too",
+      "id": "too"
+    },
+    {
+      "word": "track",
+      "id": "track"
+    },
+    {
+      "word": "trivial",
+      "id": "trivial"
+    },
+    {
+      "word": "trust",
+      "id": "trust"
+    },
+    {
+      "word": "turn",
+      "id": "turn"
+    },
+    {
+      "word": "under",
+      "id": "under"
+    },
+    {
+      "word": "until",
+      "id": "until"
+    },
+    {
+      "word": "which",
+      "id": "which"
+    },
+    {
+      "word": "with",
+      "id": "with"
+    },
+    {
+      "word": "women",
+      "id": "women"
+    },
+    {
+      "word": "world",
+      "id": "world"
+    },
+    {
+      "word": "yard",
+      "id": "yard"
+    },
+    {
+      "word": "young",
+      "id": "young"
+    }
+  ],
+  "wordCount": 376
+}

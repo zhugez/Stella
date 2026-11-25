@@ -1,0 +1,558 @@
+{
+  "id": "reading-education-gutenberg-23",
+  "topic": "education",
+  "topicName": "Education",
+  "title": "Learning to Read and Write Against Adversity",
+  "author": "Frederick Douglass",
+  "source": "Project Gutenberg #23 (Narrative of the Life of Frederick Douglass)",
+  "cefr": "B2",
+  "paragraphs": [
+    "The plan which I adopted, and the one by which I was most successful, was that of making friends of all the little white boys whom I met in the street. As many of these as I could, I converted into teachers. With their kindly aid, obtained at different times and in different places, I finally succeeded in learning to read. When I was sent of errands, I always took my book with me, and by going one part of my errand quickly, I found time to get a lesson before my return. I used also to carry bread with me, enough of which was always in the house, and to which I was always welcome; for I was much better off in this regard than many of the poor white children in our neighborhood. This bread I used to bestow upon the hungry little urchins, who, in return, would give me that more valuable bread of knowledge. I am strongly tempted to give the names of two or three of those little boys, as a testimonial of the gratitude and affection I bear them; but prudence forbids;—not that it would injure me, but it might embarrass them; for it is almost an unpardonable offence to teach slaves to read in this Christian country. It is enough to say of the dear little fellows, that they lived on Philpot Street, very near Durgin and Bailey’s ship-yard. I used to talk this matter of slavery over with them. I would sometimes say to them, I wished I could be as free as they would be when they got to be men. “You will be free as soon as you are twenty-one, but I am a slave for life! Have not I as good a right to be free as you have?” These words used to trouble them; they would express for me the liveliest sympathy, and console me with the hope that something would occur by which I might be free.",
+    "I was now about twelve years old, and the thought of being a slave for life began to bear heavily upon my heart. Just about this time, I got hold of a book entitled “The Columbian Orator.” Every opportunity I got, I used to read this book. Among much of other interesting matter, I found in it a dialogue between a master and his slave. The slave was represented as having run away from his master three times. The dialogue represented the conversation which took place between them, when the slave was retaken the third time. In this dialogue, the whole argument in behalf of slavery was brought forward by the master, all of which was disposed of by the slave. The slave was made to say some very smart as well as impressive things in reply to his master—things which had the desired though unexpected effect; for the conversation resulted in the voluntary emancipation of the slave on the part of the master.",
+    "In the same book, I met with one of Sheridan’s mighty speeches on and in behalf of Catholic emancipation. These were choice documents to me."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "How did the author initially learn to improve his reading and writing skills?",
+      "options": [
+        "By attending a public university.",
+        "By converting neighborhood boys into teachers and using bread as compensation.",
+        "By purchasing an expensive encyclopedia.",
+        "By using an automated printing press."
+      ],
+      "answer": 1,
+      "explanation": "Douglass describes making friends of little white boys in the street and converting them into teachers, compensating them with bread."
+    },
+    {
+      "type": "tfng",
+      "question": "The author encountered no legal or social obstacles during his pursuit of literacy.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "The text clearly illustrates that learning to read was forbidden and fraught with severe danger under enslavement."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "about",
+      "id": "about"
+    },
+    {
+      "word": "affection",
+      "id": "affection"
+    },
+    {
+      "word": "aid",
+      "id": "aid"
+    },
+    {
+      "word": "all",
+      "id": "all"
+    },
+    {
+      "word": "almost",
+      "id": "almost"
+    },
+    {
+      "word": "also",
+      "id": "also"
+    },
+    {
+      "word": "always",
+      "id": "always"
+    },
+    {
+      "word": "among",
+      "id": "among"
+    },
+    {
+      "word": "and",
+      "id": "and"
+    },
+    {
+      "word": "argument",
+      "id": "argument"
+    },
+    {
+      "word": "away",
+      "id": "away"
+    },
+    {
+      "word": "bear",
+      "id": "bear"
+    },
+    {
+      "word": "before",
+      "id": "before"
+    },
+    {
+      "word": "behalf",
+      "id": "behalf"
+    },
+    {
+      "word": "being",
+      "id": "being"
+    },
+    {
+      "word": "bestow",
+      "id": "bestow"
+    },
+    {
+      "word": "better",
+      "id": "better"
+    },
+    {
+      "word": "between",
+      "id": "between"
+    },
+    {
+      "word": "book",
+      "id": "book"
+    },
+    {
+      "word": "bread",
+      "id": "bread"
+    },
+    {
+      "word": "but",
+      "id": "but"
+    },
+    {
+      "word": "carry",
+      "id": "carry"
+    },
+    {
+      "word": "catholic",
+      "id": "catholic"
+    },
+    {
+      "word": "children",
+      "id": "children"
+    },
+    {
+      "word": "choice",
+      "id": "choice"
+    },
+    {
+      "word": "christian",
+      "id": "christian"
+    },
+    {
+      "word": "console",
+      "id": "console"
+    },
+    {
+      "word": "conversation",
+      "id": "conversation"
+    },
+    {
+      "word": "country",
+      "id": "country"
+    },
+    {
+      "word": "dear",
+      "id": "dear"
+    },
+    {
+      "word": "dialogue",
+      "id": "dialogue"
+    },
+    {
+      "word": "different",
+      "id": "different"
+    },
+    {
+      "word": "effect",
+      "id": "effect"
+    },
+    {
+      "word": "embarrass",
+      "id": "embarrass"
+    },
+    {
+      "word": "enough",
+      "id": "enough"
+    },
+    {
+      "word": "errand",
+      "id": "errand"
+    },
+    {
+      "word": "every",
+      "id": "every"
+    },
+    {
+      "word": "express",
+      "id": "express"
+    },
+    {
+      "word": "finally",
+      "id": "finally"
+    },
+    {
+      "word": "forward",
+      "id": "forward"
+    },
+    {
+      "word": "found",
+      "id": "found"
+    },
+    {
+      "word": "free",
+      "id": "free"
+    },
+    {
+      "word": "from",
+      "id": "from"
+    },
+    {
+      "word": "get",
+      "id": "get"
+    },
+    {
+      "word": "give",
+      "id": "give"
+    },
+    {
+      "word": "good",
+      "id": "good"
+    },
+    {
+      "word": "gratitude",
+      "id": "gratitude"
+    },
+    {
+      "word": "heart",
+      "id": "heart"
+    },
+    {
+      "word": "heavily",
+      "id": "heavily"
+    },
+    {
+      "word": "hold",
+      "id": "hold"
+    },
+    {
+      "word": "hope",
+      "id": "hope"
+    },
+    {
+      "word": "house",
+      "id": "house"
+    },
+    {
+      "word": "hungry",
+      "id": "hungry"
+    },
+    {
+      "word": "impressive",
+      "id": "impressive"
+    },
+    {
+      "word": "injure",
+      "id": "injure"
+    },
+    {
+      "word": "interesting",
+      "id": "interesting"
+    },
+    {
+      "word": "into",
+      "id": "into"
+    },
+    {
+      "word": "just",
+      "id": "just"
+    },
+    {
+      "word": "knowledge",
+      "id": "knowledge"
+    },
+    {
+      "word": "learning",
+      "id": "learning"
+    },
+    {
+      "word": "lesson",
+      "id": "lesson"
+    },
+    {
+      "word": "life",
+      "id": "life"
+    },
+    {
+      "word": "little",
+      "id": "little"
+    },
+    {
+      "word": "making",
+      "id": "making"
+    },
+    {
+      "word": "many",
+      "id": "many"
+    },
+    {
+      "word": "master",
+      "id": "master"
+    },
+    {
+      "word": "matter",
+      "id": "matter"
+    },
+    {
+      "word": "mighty",
+      "id": "mighty"
+    },
+    {
+      "word": "more",
+      "id": "more"
+    },
+    {
+      "word": "most",
+      "id": "most"
+    },
+    {
+      "word": "much",
+      "id": "much"
+    },
+    {
+      "word": "near",
+      "id": "near"
+    },
+    {
+      "word": "now",
+      "id": "now"
+    },
+    {
+      "word": "occur",
+      "id": "occur"
+    },
+    {
+      "word": "off",
+      "id": "off"
+    },
+    {
+      "word": "offence",
+      "id": "offence"
+    },
+    {
+      "word": "old",
+      "id": "old"
+    },
+    {
+      "word": "one",
+      "id": "one"
+    },
+    {
+      "word": "opportunity",
+      "id": "opportunity"
+    },
+    {
+      "word": "other",
+      "id": "other"
+    },
+    {
+      "word": "our",
+      "id": "our"
+    },
+    {
+      "word": "over",
+      "id": "over"
+    },
+    {
+      "word": "place",
+      "id": "place"
+    },
+    {
+      "word": "plan",
+      "id": "plan"
+    },
+    {
+      "word": "poor",
+      "id": "poor"
+    },
+    {
+      "word": "quickly",
+      "id": "quickly"
+    },
+    {
+      "word": "read",
+      "id": "read"
+    },
+    {
+      "word": "regard",
+      "id": "regard"
+    },
+    {
+      "word": "reply",
+      "id": "reply"
+    },
+    {
+      "word": "return",
+      "id": "return"
+    },
+    {
+      "word": "right",
+      "id": "right"
+    },
+    {
+      "word": "run",
+      "id": "run"
+    },
+    {
+      "word": "same",
+      "id": "same"
+    },
+    {
+      "word": "say",
+      "id": "say"
+    },
+    {
+      "word": "ship",
+      "id": "ship"
+    },
+    {
+      "word": "slave",
+      "id": "slave"
+    },
+    {
+      "word": "slavery",
+      "id": "slavery"
+    },
+    {
+      "word": "smart",
+      "id": "smart"
+    },
+    {
+      "word": "some",
+      "id": "some"
+    },
+    {
+      "word": "something",
+      "id": "something"
+    },
+    {
+      "word": "sometimes",
+      "id": "sometimes"
+    },
+    {
+      "word": "soon",
+      "id": "soon"
+    },
+    {
+      "word": "street",
+      "id": "street"
+    },
+    {
+      "word": "strongly",
+      "id": "strongly"
+    },
+    {
+      "word": "successful",
+      "id": "successful"
+    },
+    {
+      "word": "talk",
+      "id": "talk"
+    },
+    {
+      "word": "teach",
+      "id": "teach"
+    },
+    {
+      "word": "than",
+      "id": "than"
+    },
+    {
+      "word": "that",
+      "id": "that"
+    },
+    {
+      "word": "these",
+      "id": "these"
+    },
+    {
+      "word": "they",
+      "id": "they"
+    },
+    {
+      "word": "third",
+      "id": "third"
+    },
+    {
+      "word": "though",
+      "id": "though"
+    },
+    {
+      "word": "thought",
+      "id": "thought"
+    },
+    {
+      "word": "time",
+      "id": "time"
+    },
+    {
+      "word": "trouble",
+      "id": "trouble"
+    },
+    {
+      "word": "twelve",
+      "id": "twelve"
+    },
+    {
+      "word": "unexpected",
+      "id": "unexpected"
+    },
+    {
+      "word": "upon",
+      "id": "upon"
+    },
+    {
+      "word": "valuable",
+      "id": "valuable"
+    },
+    {
+      "word": "very",
+      "id": "very"
+    },
+    {
+      "word": "voluntary",
+      "id": "voluntary"
+    },
+    {
+      "word": "welcome",
+      "id": "welcome"
+    },
+    {
+      "word": "when",
+      "id": "when"
+    },
+    {
+      "word": "which",
+      "id": "which"
+    },
+    {
+      "word": "white",
+      "id": "white"
+    },
+    {
+      "word": "whole",
+      "id": "whole"
+    },
+    {
+      "word": "with",
+      "id": "with"
+    },
+    {
+      "word": "yard",
+      "id": "yard"
+    }
+  ],
+  "wordCount": 519
+}

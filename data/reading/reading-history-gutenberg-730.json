@@ -1,0 +1,610 @@
+{
+  "id": "reading-history-gutenberg-730",
+  "topic": "history",
+  "topicName": "History",
+  "title": "The Workhouse System and the Poor Laws in Industrial Britain",
+  "author": "Charles Dickens",
+  "source": "Project Gutenberg #730 (Oliver Twist)",
+  "cefr": "B2",
+  "paragraphs": [
+    "Among other public buildings in a certain town, which for many reasons it will be prudent to refrain from mentioning, and to which I will assign no fictitious name, there is one anciently common to most towns, great or small: to wit, a workhouse; and in this workhouse was born; on a day and date which I need not trouble myself to repeat, inasmuch as it can be of no possible consequence to the reader, in this stage of the business at all events; the item of mortality whose name is prefixed to the head of this chapter.",
+    "For a long time after it was ushered into this world of sorrow and trouble, by the parish surgeon, it remained a matter of considerable doubt whether the child would survive to bear any name at all; in which case it is somewhat more than probable that these memoirs would never have appeared; or, if they had, that being comprised within a couple of pages, they would have possessed the inestimable merit of being the most concise and faithful specimen of biography, extant in the literature of any age or country.",
+    "Although I am not disposed to maintain that being born in a workhouse, is in itself the most fortunate and enviable circumstance that can possibly befall a human being, I do mean to say that in this particular instance, it was the best thing for Oliver Twist that could by possibility have occurred. The fact is, that there was considerable difficulty in inducing Oliver to take upon himself the office of respiration,—a troublesome practice, but one which custom has rendered necessary to our easy existence; and for some time he lay gasping on a little flock mattress, rather unequally poised between this world and the next: the balance being decidedly in favour of the latter. Now, if, during this brief period, Oliver had been surrounded by careful grandmothers, anxious aunts, experienced nurses, and doctors of profound wisdom, he would most inevitably and indubitably have been killed in no time. There being nobody by, however, but a pauper old woman, who was rendered rather misty by an unwonted allowance of beer; and a parish surgeon who did such matters by contract; Oliver and Nature fought out the point between them. The result was, that, after a few struggles, Oliver breathed, sneezed, and proceeded to advertise to the inmates of the workhouse the fact of a new burden having been imposed upon the parish, by setting up as loud a cry as could reasonably have been expected from a male infant who had not been possessed of that very useful appendage, a voice, for a much longer space of time than three"
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "In what historical setting does the protagonist's life begin?",
+      "options": [
+        "A royal palace in Edinburgh",
+        "A parish workhouse established under the historical Poor Laws",
+        "A commercial sailing vessel at sea",
+        "A military academy in Oxford"
+      ],
+      "answer": 1,
+      "explanation": "The opening chapter records Oliver's birth in a parish workhouse presided over by the parish surgeon and pauper nurse."
+    },
+    {
+      "type": "tfng",
+      "question": "Pauper children in nineteenth-century workhouses were provided with luxurious banquets every afternoon.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Dickens vividly exposes the extreme starvation and meager gruel rationed to the children."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "advertise",
+      "id": "advertise"
+    },
+    {
+      "word": "after",
+      "id": "after"
+    },
+    {
+      "word": "age",
+      "id": "age"
+    },
+    {
+      "word": "all",
+      "id": "all"
+    },
+    {
+      "word": "allowance",
+      "id": "allowance"
+    },
+    {
+      "word": "although",
+      "id": "although"
+    },
+    {
+      "word": "among",
+      "id": "among"
+    },
+    {
+      "word": "and",
+      "id": "and"
+    },
+    {
+      "word": "anxious",
+      "id": "anxious"
+    },
+    {
+      "word": "any",
+      "id": "any"
+    },
+    {
+      "word": "assign",
+      "id": "assign"
+    },
+    {
+      "word": "balance",
+      "id": "balance"
+    },
+    {
+      "word": "bear",
+      "id": "bear"
+    },
+    {
+      "word": "being",
+      "id": "being"
+    },
+    {
+      "word": "best",
+      "id": "best"
+    },
+    {
+      "word": "between",
+      "id": "between"
+    },
+    {
+      "word": "biography",
+      "id": "biography"
+    },
+    {
+      "word": "born",
+      "id": "born"
+    },
+    {
+      "word": "brief",
+      "id": "brief"
+    },
+    {
+      "word": "burden",
+      "id": "burden"
+    },
+    {
+      "word": "business",
+      "id": "business"
+    },
+    {
+      "word": "but",
+      "id": "but"
+    },
+    {
+      "word": "can",
+      "id": "can"
+    },
+    {
+      "word": "careful",
+      "id": "careful"
+    },
+    {
+      "word": "case",
+      "id": "case"
+    },
+    {
+      "word": "certain",
+      "id": "certain"
+    },
+    {
+      "word": "chapter",
+      "id": "chapter"
+    },
+    {
+      "word": "child",
+      "id": "child"
+    },
+    {
+      "word": "circumstance",
+      "id": "circumstance"
+    },
+    {
+      "word": "common",
+      "id": "common"
+    },
+    {
+      "word": "concise",
+      "id": "concise"
+    },
+    {
+      "word": "consequence",
+      "id": "consequence"
+    },
+    {
+      "word": "considerable",
+      "id": "considerable"
+    },
+    {
+      "word": "contract",
+      "id": "contract"
+    },
+    {
+      "word": "country",
+      "id": "country"
+    },
+    {
+      "word": "couple",
+      "id": "couple"
+    },
+    {
+      "word": "cry",
+      "id": "cry"
+    },
+    {
+      "word": "custom",
+      "id": "custom"
+    },
+    {
+      "word": "date",
+      "id": "date"
+    },
+    {
+      "word": "day",
+      "id": "day"
+    },
+    {
+      "word": "difficulty",
+      "id": "difficulty"
+    },
+    {
+      "word": "doubt",
+      "id": "doubt"
+    },
+    {
+      "word": "during",
+      "id": "during"
+    },
+    {
+      "word": "easy",
+      "id": "easy"
+    },
+    {
+      "word": "existence",
+      "id": "existence"
+    },
+    {
+      "word": "fact",
+      "id": "fact"
+    },
+    {
+      "word": "favour",
+      "id": "favour"
+    },
+    {
+      "word": "few",
+      "id": "few"
+    },
+    {
+      "word": "flock",
+      "id": "flock"
+    },
+    {
+      "word": "fortunate",
+      "id": "fortunate"
+    },
+    {
+      "word": "from",
+      "id": "from"
+    },
+    {
+      "word": "great",
+      "id": "great"
+    },
+    {
+      "word": "head",
+      "id": "head"
+    },
+    {
+      "word": "however",
+      "id": "however"
+    },
+    {
+      "word": "human",
+      "id": "human"
+    },
+    {
+      "word": "inevitably",
+      "id": "inevitably"
+    },
+    {
+      "word": "infant",
+      "id": "infant"
+    },
+    {
+      "word": "instance",
+      "id": "instance"
+    },
+    {
+      "word": "into",
+      "id": "into"
+    },
+    {
+      "word": "item",
+      "id": "item"
+    },
+    {
+      "word": "latter",
+      "id": "latter"
+    },
+    {
+      "word": "lay",
+      "id": "lay"
+    },
+    {
+      "word": "literature",
+      "id": "literature"
+    },
+    {
+      "word": "little",
+      "id": "little"
+    },
+    {
+      "word": "long",
+      "id": "long"
+    },
+    {
+      "word": "loud",
+      "id": "loud"
+    },
+    {
+      "word": "maintain",
+      "id": "maintain"
+    },
+    {
+      "word": "male",
+      "id": "male"
+    },
+    {
+      "word": "many",
+      "id": "many"
+    },
+    {
+      "word": "matter",
+      "id": "matter"
+    },
+    {
+      "word": "mean",
+      "id": "mean"
+    },
+    {
+      "word": "more",
+      "id": "more"
+    },
+    {
+      "word": "most",
+      "id": "most"
+    },
+    {
+      "word": "much",
+      "id": "much"
+    },
+    {
+      "word": "myself",
+      "id": "myself"
+    },
+    {
+      "word": "name",
+      "id": "name"
+    },
+    {
+      "word": "nature",
+      "id": "nature"
+    },
+    {
+      "word": "necessary",
+      "id": "necessary"
+    },
+    {
+      "word": "need",
+      "id": "need"
+    },
+    {
+      "word": "never",
+      "id": "never"
+    },
+    {
+      "word": "new",
+      "id": "new"
+    },
+    {
+      "word": "next",
+      "id": "next"
+    },
+    {
+      "word": "nobody",
+      "id": "nobody"
+    },
+    {
+      "word": "now",
+      "id": "now"
+    },
+    {
+      "word": "office",
+      "id": "office"
+    },
+    {
+      "word": "old",
+      "id": "old"
+    },
+    {
+      "word": "one",
+      "id": "one"
+    },
+    {
+      "word": "other",
+      "id": "other"
+    },
+    {
+      "word": "our",
+      "id": "our"
+    },
+    {
+      "word": "out",
+      "id": "out"
+    },
+    {
+      "word": "parish",
+      "id": "parish"
+    },
+    {
+      "word": "particular",
+      "id": "particular"
+    },
+    {
+      "word": "period",
+      "id": "period"
+    },
+    {
+      "word": "point",
+      "id": "point"
+    },
+    {
+      "word": "possibility",
+      "id": "possibility"
+    },
+    {
+      "word": "possible",
+      "id": "possible"
+    },
+    {
+      "word": "possibly",
+      "id": "possibly"
+    },
+    {
+      "word": "practice",
+      "id": "practice"
+    },
+    {
+      "word": "probable",
+      "id": "probable"
+    },
+    {
+      "word": "profound",
+      "id": "profound"
+    },
+    {
+      "word": "prudent",
+      "id": "prudent"
+    },
+    {
+      "word": "public",
+      "id": "public"
+    },
+    {
+      "word": "rather",
+      "id": "rather"
+    },
+    {
+      "word": "reader",
+      "id": "reader"
+    },
+    {
+      "word": "reasonably",
+      "id": "reasonably"
+    },
+    {
+      "word": "refrain",
+      "id": "refrain"
+    },
+    {
+      "word": "repeat",
+      "id": "repeat"
+    },
+    {
+      "word": "result",
+      "id": "result"
+    },
+    {
+      "word": "say",
+      "id": "say"
+    },
+    {
+      "word": "setting",
+      "id": "setting"
+    },
+    {
+      "word": "small",
+      "id": "small"
+    },
+    {
+      "word": "some",
+      "id": "some"
+    },
+    {
+      "word": "somewhat",
+      "id": "somewhat"
+    },
+    {
+      "word": "sorrow",
+      "id": "sorrow"
+    },
+    {
+      "word": "space",
+      "id": "space"
+    },
+    {
+      "word": "specimen",
+      "id": "specimen"
+    },
+    {
+      "word": "stage",
+      "id": "stage"
+    },
+    {
+      "word": "such",
+      "id": "such"
+    },
+    {
+      "word": "surgeon",
+      "id": "surgeon"
+    },
+    {
+      "word": "survive",
+      "id": "survive"
+    },
+    {
+      "word": "take",
+      "id": "take"
+    },
+    {
+      "word": "than",
+      "id": "than"
+    },
+    {
+      "word": "that",
+      "id": "that"
+    },
+    {
+      "word": "there",
+      "id": "there"
+    },
+    {
+      "word": "these",
+      "id": "these"
+    },
+    {
+      "word": "they",
+      "id": "they"
+    },
+    {
+      "word": "thing",
+      "id": "thing"
+    },
+    {
+      "word": "time",
+      "id": "time"
+    },
+    {
+      "word": "town",
+      "id": "town"
+    },
+    {
+      "word": "trouble",
+      "id": "trouble"
+    },
+    {
+      "word": "troublesome",
+      "id": "troublesome"
+    },
+    {
+      "word": "twist",
+      "id": "twist"
+    },
+    {
+      "word": "upon",
+      "id": "upon"
+    },
+    {
+      "word": "useful",
+      "id": "useful"
+    },
+    {
+      "word": "very",
+      "id": "very"
+    },
+    {
+      "word": "voice",
+      "id": "voice"
+    },
+    {
+      "word": "which",
+      "id": "which"
+    },
+    {
+      "word": "whose",
+      "id": "whose"
+    },
+    {
+      "word": "wisdom",
+      "id": "wisdom"
+    },
+    {
+      "word": "within",
+      "id": "within"
+    },
+    {
+      "word": "woman",
+      "id": "woman"
+    },
+    {
+      "word": "world",
+      "id": "world"
+    }
+  ],
+  "wordCount": 449
+}

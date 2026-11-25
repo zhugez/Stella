@@ -1,0 +1,220 @@
+{
+  "id": "reading-emotion-gutenberg-1952",
+  "topic": "emotion",
+  "topicName": "Emotions",
+  "title": "Isolation, Confinement, and the Subjective Mind",
+  "author": "Charlotte Perkins Gilman",
+  "source": "Project Gutenberg #1952 (The Yellow Wallpaper)",
+  "cefr": "B2",
+  "paragraphs": [
+    "John laughs at me, of course, but one expects that in marriage.",
+    "John is practical in the extreme. He has no patience with faith, an intense horror of superstition, and he scoffs openly at any talk of things not to be felt and seen and put down in figures.",
+    "John is a physician, and perhaps—(I would not say it to a living soul, of course, but this is dead paper and a great relief to my mind)—perhaps that is one reason I do not get well faster.",
+    "If a physician of high standing, and one’s own husband, assures friends and relatives that there is really nothing the matter with one but temporary nervous depression—a slight hysterical tendency—what is one to do?",
+    "My brother is also a physician, and also of high standing, and he says the same thing."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "What medical treatment is imposed upon the narrator for her nervous depression?",
+      "options": [
+        "Active physical outdoor labor and musical study.",
+        "The 'rest cure' enforcing absolute inactivity, seclusion, and prohibition of writing.",
+        "Immediate release to travel across the continent.",
+        "Electrochemical neurostimulation therapy."
+      ],
+      "answer": 1,
+      "explanation": "Her physician husband enforces complete bed rest and strictly forbids her from engaging in intellectual work or writing."
+    },
+    {
+      "type": "tfng",
+      "question": "The narrator finds the yellow wallpaper in her bedroom calming, pleasant, and uplifting.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "She describes the wallpaper as repellent, unclean, irritating, and emotionally oppressive."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "also",
+      "id": "also"
+    },
+    {
+      "word": "and",
+      "id": "and"
+    },
+    {
+      "word": "any",
+      "id": "any"
+    },
+    {
+      "word": "brother",
+      "id": "brother"
+    },
+    {
+      "word": "but",
+      "id": "but"
+    },
+    {
+      "word": "course",
+      "id": "course"
+    },
+    {
+      "word": "dead",
+      "id": "dead"
+    },
+    {
+      "word": "depression",
+      "id": "depression"
+    },
+    {
+      "word": "down",
+      "id": "down"
+    },
+    {
+      "word": "extreme",
+      "id": "extreme"
+    },
+    {
+      "word": "faith",
+      "id": "faith"
+    },
+    {
+      "word": "get",
+      "id": "get"
+    },
+    {
+      "word": "great",
+      "id": "great"
+    },
+    {
+      "word": "high",
+      "id": "high"
+    },
+    {
+      "word": "horror",
+      "id": "horror"
+    },
+    {
+      "word": "husband",
+      "id": "husband"
+    },
+    {
+      "word": "intense",
+      "id": "intense"
+    },
+    {
+      "word": "living",
+      "id": "living"
+    },
+    {
+      "word": "marriage",
+      "id": "marriage"
+    },
+    {
+      "word": "matter",
+      "id": "matter"
+    },
+    {
+      "word": "mind",
+      "id": "mind"
+    },
+    {
+      "word": "nervous",
+      "id": "nervous"
+    },
+    {
+      "word": "nothing",
+      "id": "nothing"
+    },
+    {
+      "word": "one",
+      "id": "one"
+    },
+    {
+      "word": "own",
+      "id": "own"
+    },
+    {
+      "word": "paper",
+      "id": "paper"
+    },
+    {
+      "word": "perhaps",
+      "id": "perhaps"
+    },
+    {
+      "word": "physician",
+      "id": "physician"
+    },
+    {
+      "word": "practical",
+      "id": "practical"
+    },
+    {
+      "word": "put",
+      "id": "put"
+    },
+    {
+      "word": "really",
+      "id": "really"
+    },
+    {
+      "word": "reason",
+      "id": "reason"
+    },
+    {
+      "word": "relief",
+      "id": "relief"
+    },
+    {
+      "word": "same",
+      "id": "same"
+    },
+    {
+      "word": "say",
+      "id": "say"
+    },
+    {
+      "word": "slight",
+      "id": "slight"
+    },
+    {
+      "word": "soul",
+      "id": "soul"
+    },
+    {
+      "word": "superstition",
+      "id": "superstition"
+    },
+    {
+      "word": "talk",
+      "id": "talk"
+    },
+    {
+      "word": "temporary",
+      "id": "temporary"
+    },
+    {
+      "word": "that",
+      "id": "that"
+    },
+    {
+      "word": "there",
+      "id": "there"
+    },
+    {
+      "word": "thing",
+      "id": "thing"
+    },
+    {
+      "word": "with",
+      "id": "with"
+    }
+  ],
+  "wordCount": 138
+}

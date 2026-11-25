@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import fs from "node:fs";
+import { execFile } from "node:child_process";
 import path from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
 // Local-only content is never copied into dist or the public archive.
@@ -84,6 +85,38 @@ function localMedia(
     res.end();
   }
 }
+let oxfordBusy = false;
+function localOxford(req: IncomingMessage, res: ServerResponse, next: () => void) {
+  const url = new URL(req.url ?? "/", "http://localhost");
+  if (url.pathname !== "/local/oxford") return next();
+  const send = (status: number, body: unknown) => {
+    res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(JSON.stringify(body));
+  };
+  const host = req.headers.host ?? "";
+  if (!/^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/.test(host) ||
+      !["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress ?? "") ||
+      req.headers.origin !== `http://${host}`) return send(403, { error: "local_only" });
+  if (req.method !== "POST") return send(405, { error: "method" });
+  if (req.headers["transfer-encoding"] || Number(req.headers["content-length"] ?? 0) !== 0) return send(400, { error: "unexpected_body" });
+  const word = url.searchParams.get("word")?.trim() ?? "";
+  if (!/^[\p{L}][\p{L} '’\-]{0,39}$/u.test(word)) return send(400, { error: "word" });
+  if (oxfordBusy) return send(429, { error: "busy" });
+  oxfordBusy = true;
+  execFile("python3", [path.resolve("tools/translate_word.py"), "--", word], { timeout: 35_000, maxBuffer: 65_536 }, (error, stdout) => {
+    oxfordBusy = false;
+    if (error) return send(502, { error: "lookup" });
+    try {
+      const result = JSON.parse(stdout);
+      if (result.oxford?.status === "no_exact_entry") return send(404, { error: "no_entry" });
+      if (result.oxford?.status !== "ok") return send(502, { error: "lookup" });
+      send(200, result);
+    } catch {
+      send(502, { error: "lookup" });
+    }
+  });
+}
+
 let outDir = "";
 let publicDir = "";
 export default defineConfig({
@@ -94,6 +127,7 @@ export default defineConfig({
     {
       name: "private-local-library",
       configureServer(server) {
+        server.middlewares.use(localOxford);
         server.middlewares.use(localMedia);
       },
       configurePreviewServer(server) {

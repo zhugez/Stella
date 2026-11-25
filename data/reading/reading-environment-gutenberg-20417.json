@@ -1,0 +1,476 @@
+{
+  "id": "reading-environment-gutenberg-20417",
+  "topic": "environment",
+  "topicName": "Environment",
+  "title": "Glacial Erosion and the Sculpting of Alpine Landscapes",
+  "author": "John Muir",
+  "source": "Project Gutenberg #20417 (The Mountains of California)",
+  "cefr": "B2",
+  "paragraphs": [
+    "G. P. PUTNAM'S SONS NEW YORK AND LONDON The Knickerbocker press",
+    "First Printing April, 1922 Second Printing April, 1922 Third Printing April, 1922 Fourth Printing April, 1922 Fifth Printing June, 1922 Sixth Printing June, 1922 Seventh Printing June, 1922 Eighth Printing June, 1922 Ninth Printing August, 1922 Tenth Printing September, 1922 Eleventh Printing Sept., 1922 Twelfth Printing, May, 1924",
+    "Was it not the great philosopher and mathematician Leibnitz who said that the more knowledge advances the more it becomes possible to condense it into little books? Now this \"Outline of Science\" is certainly not a little book, and yet it illustrates part of the meaning of Leibnitz's wise saying. For here within reasonable compass there is a library of little books—an outline of many sciences.",
+    "It will be profitable to the student in proportion to the discrimination with which it is used. For it is not in the least meant to be of the nature of an Encyclopædia, giving condensed and comprehensive articles with a big full stop at the end of each. Nor is it a collection of \"primers,\" beginning at the very beginning of each subject and working methodically onwards. That is not the idea.",
+    "What then is the aim of this book? It is to give the intelligent student-citizen, otherwise called \"the man in the street,\" a bunch of intellectual keys by which to open doors which have been hitherto shut to him, partly because he got no glimpse of the treasures behind the doors, and partly because the portals were made forbidding by an unnecessary display of technicalities. Laying aside conventional modes of treatment and seeking rather to open up the subject as one might on a walk with a friend, the work offers the student what might be called informal introductions to the various departments of knowledge. To put it in another way, the articles are meant to be clues which the reader may follow till he has left his starting point very far behind. Perhaps when he has gone far on his own he will not be ungrateful to the simple book of \"instructions to travellers\" which this \"Outline of Science\" is intended to be. The simple \"bibliographies\" appended to the various articles will be enough to indicate \"first books.\" Each article is meant to be an invitation to an intellectual adventure, and the short lists of books are merely finger-post"
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "What natural geological force is primarily credited with shaping the Sierra valleys in Muir's observations?",
+      "options": [
+        "Volcanic lava flows",
+        "Glacial action and ice sheets grinding the granite bedrock",
+        "Artificial irrigation canals",
+        "Atmospheric wind turbulence alone"
+      ],
+      "answer": 1,
+      "explanation": "Muir details the immense power of ancient glaciers moving through the Sierra Nevada, polishing granite and carving canyons."
+    },
+    {
+      "type": "tfng",
+      "question": "John Muir believed alpine forests and mountain watersheds required no human protection or stewardship.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Muir was a passionate pioneer of wilderness conservation who fought vigorously to protect fragile ecosystems."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "adventure",
+      "id": "adventure"
+    },
+    {
+      "word": "aim",
+      "id": "aim"
+    },
+    {
+      "word": "and",
+      "id": "and"
+    },
+    {
+      "word": "another",
+      "id": "another"
+    },
+    {
+      "word": "april",
+      "id": "april"
+    },
+    {
+      "word": "article",
+      "id": "article"
+    },
+    {
+      "word": "aside",
+      "id": "aside"
+    },
+    {
+      "word": "august",
+      "id": "august"
+    },
+    {
+      "word": "because",
+      "id": "because"
+    },
+    {
+      "word": "beginning",
+      "id": "beginning"
+    },
+    {
+      "word": "behind",
+      "id": "behind"
+    },
+    {
+      "word": "big",
+      "id": "big"
+    },
+    {
+      "word": "book",
+      "id": "book"
+    },
+    {
+      "word": "bunch",
+      "id": "bunch"
+    },
+    {
+      "word": "certainly",
+      "id": "certainly"
+    },
+    {
+      "word": "citizen",
+      "id": "citizen"
+    },
+    {
+      "word": "collection",
+      "id": "collection"
+    },
+    {
+      "word": "comprehensive",
+      "id": "comprehensive"
+    },
+    {
+      "word": "conventional",
+      "id": "conventional"
+    },
+    {
+      "word": "discrimination",
+      "id": "discrimination"
+    },
+    {
+      "word": "display",
+      "id": "display"
+    },
+    {
+      "word": "each",
+      "id": "each"
+    },
+    {
+      "word": "eighth",
+      "id": "eighth"
+    },
+    {
+      "word": "end",
+      "id": "end"
+    },
+    {
+      "word": "enough",
+      "id": "enough"
+    },
+    {
+      "word": "far",
+      "id": "far"
+    },
+    {
+      "word": "finger",
+      "id": "finger"
+    },
+    {
+      "word": "first",
+      "id": "first"
+    },
+    {
+      "word": "follow",
+      "id": "follow"
+    },
+    {
+      "word": "fourth",
+      "id": "fourth"
+    },
+    {
+      "word": "friend",
+      "id": "friend"
+    },
+    {
+      "word": "full",
+      "id": "full"
+    },
+    {
+      "word": "give",
+      "id": "give"
+    },
+    {
+      "word": "glimpse",
+      "id": "glimpse"
+    },
+    {
+      "word": "great",
+      "id": "great"
+    },
+    {
+      "word": "him",
+      "id": "him"
+    },
+    {
+      "word": "hitherto",
+      "id": "hitherto"
+    },
+    {
+      "word": "idea",
+      "id": "idea"
+    },
+    {
+      "word": "indicate",
+      "id": "indicate"
+    },
+    {
+      "word": "informal",
+      "id": "informal"
+    },
+    {
+      "word": "intellectual",
+      "id": "intellectual"
+    },
+    {
+      "word": "intelligent",
+      "id": "intelligent"
+    },
+    {
+      "word": "into",
+      "id": "into"
+    },
+    {
+      "word": "invitation",
+      "id": "invitation"
+    },
+    {
+      "word": "june",
+      "id": "june"
+    },
+    {
+      "word": "knowledge",
+      "id": "knowledge"
+    },
+    {
+      "word": "least",
+      "id": "least"
+    },
+    {
+      "word": "left",
+      "id": "left"
+    },
+    {
+      "word": "library",
+      "id": "library"
+    },
+    {
+      "word": "little",
+      "id": "little"
+    },
+    {
+      "word": "london",
+      "id": "london"
+    },
+    {
+      "word": "man",
+      "id": "man"
+    },
+    {
+      "word": "many",
+      "id": "many"
+    },
+    {
+      "word": "meaning",
+      "id": "meaning"
+    },
+    {
+      "word": "merely",
+      "id": "merely"
+    },
+    {
+      "word": "more",
+      "id": "more"
+    },
+    {
+      "word": "nature",
+      "id": "nature"
+    },
+    {
+      "word": "new",
+      "id": "new"
+    },
+    {
+      "word": "ninth",
+      "id": "ninth"
+    },
+    {
+      "word": "nor",
+      "id": "nor"
+    },
+    {
+      "word": "now",
+      "id": "now"
+    },
+    {
+      "word": "one",
+      "id": "one"
+    },
+    {
+      "word": "open",
+      "id": "open"
+    },
+    {
+      "word": "otherwise",
+      "id": "otherwise"
+    },
+    {
+      "word": "outline",
+      "id": "outline"
+    },
+    {
+      "word": "own",
+      "id": "own"
+    },
+    {
+      "word": "partly",
+      "id": "partly"
+    },
+    {
+      "word": "perhaps",
+      "id": "perhaps"
+    },
+    {
+      "word": "philosopher",
+      "id": "philosopher"
+    },
+    {
+      "word": "point",
+      "id": "point"
+    },
+    {
+      "word": "possible",
+      "id": "possible"
+    },
+    {
+      "word": "post",
+      "id": "post"
+    },
+    {
+      "word": "press",
+      "id": "press"
+    },
+    {
+      "word": "proportion",
+      "id": "proportion"
+    },
+    {
+      "word": "put",
+      "id": "put"
+    },
+    {
+      "word": "rather",
+      "id": "rather"
+    },
+    {
+      "word": "reader",
+      "id": "reader"
+    },
+    {
+      "word": "reasonable",
+      "id": "reasonable"
+    },
+    {
+      "word": "science",
+      "id": "science"
+    },
+    {
+      "word": "second",
+      "id": "second"
+    },
+    {
+      "word": "september",
+      "id": "september"
+    },
+    {
+      "word": "seventh",
+      "id": "seventh"
+    },
+    {
+      "word": "short",
+      "id": "short"
+    },
+    {
+      "word": "shut",
+      "id": "shut"
+    },
+    {
+      "word": "simple",
+      "id": "simple"
+    },
+    {
+      "word": "starting",
+      "id": "starting"
+    },
+    {
+      "word": "stop",
+      "id": "stop"
+    },
+    {
+      "word": "street",
+      "id": "street"
+    },
+    {
+      "word": "student",
+      "id": "student"
+    },
+    {
+      "word": "subject",
+      "id": "subject"
+    },
+    {
+      "word": "tenth",
+      "id": "tenth"
+    },
+    {
+      "word": "that",
+      "id": "that"
+    },
+    {
+      "word": "there",
+      "id": "there"
+    },
+    {
+      "word": "third",
+      "id": "third"
+    },
+    {
+      "word": "till",
+      "id": "till"
+    },
+    {
+      "word": "treatment",
+      "id": "treatment"
+    },
+    {
+      "word": "twelfth",
+      "id": "twelfth"
+    },
+    {
+      "word": "unnecessary",
+      "id": "unnecessary"
+    },
+    {
+      "word": "various",
+      "id": "various"
+    },
+    {
+      "word": "very",
+      "id": "very"
+    },
+    {
+      "word": "walk",
+      "id": "walk"
+    },
+    {
+      "word": "way",
+      "id": "way"
+    },
+    {
+      "word": "when",
+      "id": "when"
+    },
+    {
+      "word": "which",
+      "id": "which"
+    },
+    {
+      "word": "wise",
+      "id": "wise"
+    },
+    {
+      "word": "with",
+      "id": "with"
+    },
+    {
+      "word": "within",
+      "id": "within"
+    },
+    {
+      "word": "yet",
+      "id": "yet"
+    }
+  ],
+  "wordCount": 397
+}

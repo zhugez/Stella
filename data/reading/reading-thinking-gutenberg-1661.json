@@ -1,0 +1,574 @@
+{
+  "id": "reading-thinking-gutenberg-1661",
+  "topic": "thinking",
+  "topicName": "Mind & Logic",
+  "title": "Observation vs Inference in Deductive Reasoning",
+  "author": "Arthur Conan Doyle",
+  "source": "Project Gutenberg #1661 (The Adventures of Sherlock Holmes)",
+  "cefr": "B2",
+  "paragraphs": [
+    "e of the Noble Bachelor XI. The Adventure of the Beryl Coronet XII. The Adventure of the Copper Beeches",
+    "To Sherlock Holmes she is always the woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex. It was not that he felt any emotion akin to love for Irene Adler. All emotions, and that one particularly, were abhorrent to his cold, precise but admirably balanced mind. He was, I take it, the most perfect reasoning and observing machine that the world has seen, but as a lover he would have placed himself in a false position. He never spoke of the softer passions, save with a gibe and a sneer. They were admirable things for the observer—excellent for drawing the veil from men’s motives and actions. But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results. Grit in a sensitive instrument, or a crack in one of his own high-power lenses, would not be more disturbing than a strong emotion in a nature such as his. And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory.",
+    "I had seen little of Holmes lately. My marriage had drifted us away from each other. My own complete happiness, and the home-centred interests which rise up around the man who first finds himself master of his own establishment, were sufficient to absorb all my attention, while Holmes, who loathed every form of society with his whole Bohemian soul, remained in our lodgings in Baker Street, buried among his old books, and alternating from week to week between cocaine and ambition, the drowsiness of the drug, and the fierce energy of his own keen nature. He was still, as ever, deeply attracted by the study of crime, and occupied his immense faculties and extraordinary powers of observation in following out those clues, and clearing up those mysteries which had been abandoned as hopeless by the official police. From time to time I heard some vague account of his doings: of his summons to Odessa in the case of the Trepoff murder, of his clearing up of the singular tragedy of the Atkinson brothers at Trincomalee, and finally of the mission which he had accomplished so delicately and successfully for the reigning family of Holland. Beyond these signs of his activity, however, which I merely shared with all the readers of the daily press, I knew little of my former friend and companion."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "What distinction does Holmes emphasize when reprimanding Watson's analytical habits?",
+      "options": [
+        "The difference between buying books and writing them.",
+        "The distinction between merely seeing and actually observing details.",
+        "The contrast between chemistry and astrology.",
+        "The speed of travel by horse carriage versus train."
+      ],
+      "answer": 1,
+      "explanation": "Holmes famously tells Watson: 'You see, but you do not observe. The distinction is clear.'"
+    },
+    {
+      "type": "tfng",
+      "question": "Sherlock Holmes allows emotional sentiments to interfere with his scientific deductions.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Watson notes that for Holmes, strong emotions were abhorrent to his cold, precise, and admirably balanced mind."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "account",
+      "id": "account"
+    },
+    {
+      "word": "activity",
+      "id": "activity"
+    },
+    {
+      "word": "admit",
+      "id": "admit"
+    },
+    {
+      "word": "adventure",
+      "id": "adventure"
+    },
+    {
+      "word": "all",
+      "id": "all"
+    },
+    {
+      "word": "always",
+      "id": "always"
+    },
+    {
+      "word": "ambition",
+      "id": "ambition"
+    },
+    {
+      "word": "among",
+      "id": "among"
+    },
+    {
+      "word": "and",
+      "id": "and"
+    },
+    {
+      "word": "any",
+      "id": "any"
+    },
+    {
+      "word": "around",
+      "id": "around"
+    },
+    {
+      "word": "attention",
+      "id": "attention"
+    },
+    {
+      "word": "away",
+      "id": "away"
+    },
+    {
+      "word": "bachelor",
+      "id": "bachelor"
+    },
+    {
+      "word": "between",
+      "id": "between"
+    },
+    {
+      "word": "beyond",
+      "id": "beyond"
+    },
+    {
+      "word": "but",
+      "id": "but"
+    },
+    {
+      "word": "case",
+      "id": "case"
+    },
+    {
+      "word": "cocaine",
+      "id": "cocaine"
+    },
+    {
+      "word": "cold",
+      "id": "cold"
+    },
+    {
+      "word": "companion",
+      "id": "companion"
+    },
+    {
+      "word": "complete",
+      "id": "complete"
+    },
+    {
+      "word": "copper",
+      "id": "copper"
+    },
+    {
+      "word": "crack",
+      "id": "crack"
+    },
+    {
+      "word": "crime",
+      "id": "crime"
+    },
+    {
+      "word": "deeply",
+      "id": "deeply"
+    },
+    {
+      "word": "delicate",
+      "id": "delicate"
+    },
+    {
+      "word": "disturbing",
+      "id": "disturbing"
+    },
+    {
+      "word": "doubt",
+      "id": "doubt"
+    },
+    {
+      "word": "drawing",
+      "id": "drawing"
+    },
+    {
+      "word": "drug",
+      "id": "drug"
+    },
+    {
+      "word": "dubious",
+      "id": "dubious"
+    },
+    {
+      "word": "each",
+      "id": "each"
+    },
+    {
+      "word": "emotion",
+      "id": "emotion"
+    },
+    {
+      "word": "energy",
+      "id": "energy"
+    },
+    {
+      "word": "establishment",
+      "id": "establishment"
+    },
+    {
+      "word": "ever",
+      "id": "ever"
+    },
+    {
+      "word": "every",
+      "id": "every"
+    },
+    {
+      "word": "excellent",
+      "id": "excellent"
+    },
+    {
+      "word": "extraordinary",
+      "id": "extraordinary"
+    },
+    {
+      "word": "factor",
+      "id": "factor"
+    },
+    {
+      "word": "false",
+      "id": "false"
+    },
+    {
+      "word": "family",
+      "id": "family"
+    },
+    {
+      "word": "finally",
+      "id": "finally"
+    },
+    {
+      "word": "first",
+      "id": "first"
+    },
+    {
+      "word": "form",
+      "id": "form"
+    },
+    {
+      "word": "former",
+      "id": "former"
+    },
+    {
+      "word": "friend",
+      "id": "friend"
+    },
+    {
+      "word": "from",
+      "id": "from"
+    },
+    {
+      "word": "grit",
+      "id": "grit"
+    },
+    {
+      "word": "happiness",
+      "id": "happiness"
+    },
+    {
+      "word": "her",
+      "id": "her"
+    },
+    {
+      "word": "high",
+      "id": "high"
+    },
+    {
+      "word": "him",
+      "id": "him"
+    },
+    {
+      "word": "home",
+      "id": "home"
+    },
+    {
+      "word": "hopeless",
+      "id": "hopeless"
+    },
+    {
+      "word": "however",
+      "id": "however"
+    },
+    {
+      "word": "immense",
+      "id": "immense"
+    },
+    {
+      "word": "instrument",
+      "id": "instrument"
+    },
+    {
+      "word": "into",
+      "id": "into"
+    },
+    {
+      "word": "introduce",
+      "id": "introduce"
+    },
+    {
+      "word": "keen",
+      "id": "keen"
+    },
+    {
+      "word": "late",
+      "id": "late"
+    },
+    {
+      "word": "lately",
+      "id": "lately"
+    },
+    {
+      "word": "little",
+      "id": "little"
+    },
+    {
+      "word": "love",
+      "id": "love"
+    },
+    {
+      "word": "lover",
+      "id": "lover"
+    },
+    {
+      "word": "machine",
+      "id": "machine"
+    },
+    {
+      "word": "man",
+      "id": "man"
+    },
+    {
+      "word": "marriage",
+      "id": "marriage"
+    },
+    {
+      "word": "master",
+      "id": "master"
+    },
+    {
+      "word": "memory",
+      "id": "memory"
+    },
+    {
+      "word": "mental",
+      "id": "mental"
+    },
+    {
+      "word": "mention",
+      "id": "mention"
+    },
+    {
+      "word": "merely",
+      "id": "merely"
+    },
+    {
+      "word": "mind",
+      "id": "mind"
+    },
+    {
+      "word": "more",
+      "id": "more"
+    },
+    {
+      "word": "most",
+      "id": "most"
+    },
+    {
+      "word": "murder",
+      "id": "murder"
+    },
+    {
+      "word": "name",
+      "id": "name"
+    },
+    {
+      "word": "nature",
+      "id": "nature"
+    },
+    {
+      "word": "never",
+      "id": "never"
+    },
+    {
+      "word": "noble",
+      "id": "noble"
+    },
+    {
+      "word": "observation",
+      "id": "observation"
+    },
+    {
+      "word": "official",
+      "id": "official"
+    },
+    {
+      "word": "old",
+      "id": "old"
+    },
+    {
+      "word": "one",
+      "id": "one"
+    },
+    {
+      "word": "other",
+      "id": "other"
+    },
+    {
+      "word": "our",
+      "id": "our"
+    },
+    {
+      "word": "out",
+      "id": "out"
+    },
+    {
+      "word": "own",
+      "id": "own"
+    },
+    {
+      "word": "perfect",
+      "id": "perfect"
+    },
+    {
+      "word": "police",
+      "id": "police"
+    },
+    {
+      "word": "position",
+      "id": "position"
+    },
+    {
+      "word": "power",
+      "id": "power"
+    },
+    {
+      "word": "press",
+      "id": "press"
+    },
+    {
+      "word": "rise",
+      "id": "rise"
+    },
+    {
+      "word": "save",
+      "id": "save"
+    },
+    {
+      "word": "seldom",
+      "id": "seldom"
+    },
+    {
+      "word": "sensitive",
+      "id": "sensitive"
+    },
+    {
+      "word": "sex",
+      "id": "sex"
+    },
+    {
+      "word": "shared",
+      "id": "shared"
+    },
+    {
+      "word": "sneer",
+      "id": "sneer"
+    },
+    {
+      "word": "society",
+      "id": "society"
+    },
+    {
+      "word": "some",
+      "id": "some"
+    },
+    {
+      "word": "soul",
+      "id": "soul"
+    },
+    {
+      "word": "still",
+      "id": "still"
+    },
+    {
+      "word": "street",
+      "id": "street"
+    },
+    {
+      "word": "strong",
+      "id": "strong"
+    },
+    {
+      "word": "study",
+      "id": "study"
+    },
+    {
+      "word": "such",
+      "id": "such"
+    },
+    {
+      "word": "sufficient",
+      "id": "sufficient"
+    },
+    {
+      "word": "take",
+      "id": "take"
+    },
+    {
+      "word": "temperament",
+      "id": "temperament"
+    },
+    {
+      "word": "than",
+      "id": "than"
+    },
+    {
+      "word": "that",
+      "id": "that"
+    },
+    {
+      "word": "there",
+      "id": "there"
+    },
+    {
+      "word": "these",
+      "id": "these"
+    },
+    {
+      "word": "they",
+      "id": "they"
+    },
+    {
+      "word": "throw",
+      "id": "throw"
+    },
+    {
+      "word": "time",
+      "id": "time"
+    },
+    {
+      "word": "tragedy",
+      "id": "tragedy"
+    },
+    {
+      "word": "under",
+      "id": "under"
+    },
+    {
+      "word": "upon",
+      "id": "upon"
+    },
+    {
+      "word": "vague",
+      "id": "vague"
+    },
+    {
+      "word": "veil",
+      "id": "veil"
+    },
+    {
+      "word": "week",
+      "id": "week"
+    },
+    {
+      "word": "which",
+      "id": "which"
+    },
+    {
+      "word": "whole",
+      "id": "whole"
+    },
+    {
+      "word": "with",
+      "id": "with"
+    },
+    {
+      "word": "woman",
+      "id": "woman"
+    },
+    {
+      "word": "world",
+      "id": "world"
+    },
+    {
+      "word": "yet",
+      "id": "yet"
+    }
+  ],
+  "wordCount": 447
+}

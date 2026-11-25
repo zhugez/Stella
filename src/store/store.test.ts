@@ -95,9 +95,18 @@ test("keeps valid notes, drops bad ones, caps strings and removes duplicates", (
   );
   assert.deepEqual(p.notes.map((n) => n.id), ["u:salt", "u:long"]);
   assert.equal(p.notes[0].vi, "muối");
-  assert.deepEqual([p.notes[1].vi.length, p.notes[1].ctx!.length, p.notes[1].src!.length, p.notes[1].pos!.length], [120, 400, 80, 8]);
+  assert.deepEqual([p.notes[1].vi.length, p.notes[1].ctx!.length, p.notes[1].src!.length, p.notes[1].pos!.length], [120, 400, 80, 40]);
   const many = Array.from({ length: 2100 }, (_, i) => ({ ...note, id: `u:w${i}`, w: `w${i}` }));
   assert.equal(sanitizeProgress({ version: 2, notes: many }, "x").notes.length, 2000);
+});
+
+test("notes preserve English definitions and examples when loading saved progress", () => {
+  const note = {
+    id: "u:quasar", w: "quasar", vi: "", en: " An active galactic nucleus. ",
+    example: " Astronomers observed the quasar. ", ctx: "The essay mentioned a distant quasar.", pos: "countable noun", added: 1,
+  };
+  const p = sanitizeProgress({ version: 2, notes: [note] }, "x");
+  assert.deepEqual(p.notes, [{ ...note, en: note.en.trim(), example: note.example.trim() }]);
 });
 
 test("progress without notes, as in older backups, loads with an empty list", () => {

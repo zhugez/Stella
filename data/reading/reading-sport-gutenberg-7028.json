@@ -1,0 +1,584 @@
+{
+  "id": "reading-sport-gutenberg-7028",
+  "topic": "sport",
+  "topicName": "Sports",
+  "title": "The Sporting Spirit and the Psychology of the Links",
+  "author": "P.G. Wodehouse",
+  "source": "Project Gutenberg #7028 (The Clicking of Cuthbert)",
+  "cefr": "B2",
+  "paragraphs": [
+    "This book marks an epoch in my literary career. It is written in blood. It is the outpouring of a soul as deeply seared by Fate's unkindness as the fairway on the dog-leg hole of the second nine was ever seared by my iron. It is the work of a very nearly desperate man, an eighteen-handicap man who has got to look extremely slippy if he doesn't want to find himself in the twenties again.",
+    "As a writer of light fiction, I have always till now been handicapped by the fact that my disposition was cheerful, my heart intact, and my life unsoured. Handicapped, I say, because the public likes to feel that a writer of farcical stories is piquantly miserable in his private life, and that, if he turns out anything amusing, he does it simply in order to obtain relief from the almost insupportable weight of an existence which he has long since realized to be a wash-out. Well, today I am just like that.",
+    "Two years ago, I admit, I was a shallow farceur. My work lacked depth. I wrote flippantly simply because I was having a thoroughly good time. Then I took up golf, and now I can smile through the tears and laugh, like Figaro, that I may not weep, and generally hold my head up and feel that I am entitled to respect.",
+    "If you find anything in this volume that amuses you, kindly bear in mind that it was probably written on my return home after losing three balls in the gorse or breaking the head off a favourite driver: and, with a murmured \"Brave fellow! Brave fellow!\" recall the story of the clown jesting while his child lay dying at home. That is all. Thank you for your sympathy. It means more to me than I can say. Do you think that if I tried the square stance for a bit.... But, after all, this cannot interest you. Leave me to my misery.",
+    "POSTSCRIPT.—In the second chapter I allude to Stout Cortez staring at the Pacific. Shortly after the appearance of this narrative in serial form in America, I received an anonymous letter containing the words, \"You big stiff, it wasn't Cortez, it was Balboa.\" This, I believe, is historically accurate. On the other hand, if Cortez was good enough for Keats, he is good enough for me. Besides, even if it was Balboa, the Pacific was open for being stared at about that time, and I see no reason why Cortez should not have had a look at it as well."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Who serves as the philosophical narrator reflecting on sportsmanship in the story?",
+      "options": [
+        "A professional tennis referee",
+        "The Oldest Member sitting on the golf clubhouse terrace",
+        "An international marathon champion",
+        "A football club manager"
+      ],
+      "answer": 1,
+      "explanation": "The story centers around the sagacious Oldest Member observing the moral triumphs and trials of golfers on the links."
+    },
+    {
+      "type": "tfng",
+      "question": "Golf in the story is treated purely as physical exercise without any mental or emotional discipline.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Wodehouse humorously portrays golf as a profound crucible testing human patience, character, and mental fortitude."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "about",
+      "id": "about"
+    },
+    {
+      "word": "accurate",
+      "id": "accurate"
+    },
+    {
+      "word": "admit",
+      "id": "admit"
+    },
+    {
+      "word": "after",
+      "id": "after"
+    },
+    {
+      "word": "again",
+      "id": "again"
+    },
+    {
+      "word": "ago",
+      "id": "ago"
+    },
+    {
+      "word": "all",
+      "id": "all"
+    },
+    {
+      "word": "allude",
+      "id": "allude"
+    },
+    {
+      "word": "almost",
+      "id": "almost"
+    },
+    {
+      "word": "always",
+      "id": "always"
+    },
+    {
+      "word": "america",
+      "id": "america"
+    },
+    {
+      "word": "amusing",
+      "id": "amusing"
+    },
+    {
+      "word": "and",
+      "id": "and"
+    },
+    {
+      "word": "anonymous",
+      "id": "anonymous"
+    },
+    {
+      "word": "anything",
+      "id": "anything"
+    },
+    {
+      "word": "appearance",
+      "id": "appearance"
+    },
+    {
+      "word": "bear",
+      "id": "bear"
+    },
+    {
+      "word": "because",
+      "id": "because"
+    },
+    {
+      "word": "being",
+      "id": "being"
+    },
+    {
+      "word": "believe",
+      "id": "believe"
+    },
+    {
+      "word": "besides",
+      "id": "besides"
+    },
+    {
+      "word": "big",
+      "id": "big"
+    },
+    {
+      "word": "bit",
+      "id": "bit"
+    },
+    {
+      "word": "blood",
+      "id": "blood"
+    },
+    {
+      "word": "book",
+      "id": "book"
+    },
+    {
+      "word": "brave",
+      "id": "brave"
+    },
+    {
+      "word": "but",
+      "id": "but"
+    },
+    {
+      "word": "can",
+      "id": "can"
+    },
+    {
+      "word": "career",
+      "id": "career"
+    },
+    {
+      "word": "chapter",
+      "id": "chapter"
+    },
+    {
+      "word": "cheerful",
+      "id": "cheerful"
+    },
+    {
+      "word": "child",
+      "id": "child"
+    },
+    {
+      "word": "clown",
+      "id": "clown"
+    },
+    {
+      "word": "deeply",
+      "id": "deeply"
+    },
+    {
+      "word": "depth",
+      "id": "depth"
+    },
+    {
+      "word": "desperate",
+      "id": "desperate"
+    },
+    {
+      "word": "disposition",
+      "id": "disposition"
+    },
+    {
+      "word": "dog",
+      "id": "dog"
+    },
+    {
+      "word": "driver",
+      "id": "driver"
+    },
+    {
+      "word": "eighteen",
+      "id": "eighteen"
+    },
+    {
+      "word": "enough",
+      "id": "enough"
+    },
+    {
+      "word": "epoch",
+      "id": "epoch"
+    },
+    {
+      "word": "even",
+      "id": "even"
+    },
+    {
+      "word": "ever",
+      "id": "ever"
+    },
+    {
+      "word": "existence",
+      "id": "existence"
+    },
+    {
+      "word": "extremely",
+      "id": "extremely"
+    },
+    {
+      "word": "fact",
+      "id": "fact"
+    },
+    {
+      "word": "fate",
+      "id": "fate"
+    },
+    {
+      "word": "favourite",
+      "id": "favourite"
+    },
+    {
+      "word": "feel",
+      "id": "feel"
+    },
+    {
+      "word": "fellow",
+      "id": "fellow"
+    },
+    {
+      "word": "fiction",
+      "id": "fiction"
+    },
+    {
+      "word": "find",
+      "id": "find"
+    },
+    {
+      "word": "form",
+      "id": "form"
+    },
+    {
+      "word": "from",
+      "id": "from"
+    },
+    {
+      "word": "generally",
+      "id": "generally"
+    },
+    {
+      "word": "golf",
+      "id": "golf"
+    },
+    {
+      "word": "good",
+      "id": "good"
+    },
+    {
+      "word": "hand",
+      "id": "hand"
+    },
+    {
+      "word": "handicap",
+      "id": "handicap"
+    },
+    {
+      "word": "head",
+      "id": "head"
+    },
+    {
+      "word": "heart",
+      "id": "heart"
+    },
+    {
+      "word": "hold",
+      "id": "hold"
+    },
+    {
+      "word": "hole",
+      "id": "hole"
+    },
+    {
+      "word": "home",
+      "id": "home"
+    },
+    {
+      "word": "intact",
+      "id": "intact"
+    },
+    {
+      "word": "interest",
+      "id": "interest"
+    },
+    {
+      "word": "iron",
+      "id": "iron"
+    },
+    {
+      "word": "just",
+      "id": "just"
+    },
+    {
+      "word": "laugh",
+      "id": "laugh"
+    },
+    {
+      "word": "lay",
+      "id": "lay"
+    },
+    {
+      "word": "leave",
+      "id": "leave"
+    },
+    {
+      "word": "leg",
+      "id": "leg"
+    },
+    {
+      "word": "letter",
+      "id": "letter"
+    },
+    {
+      "word": "life",
+      "id": "life"
+    },
+    {
+      "word": "light",
+      "id": "light"
+    },
+    {
+      "word": "like",
+      "id": "like"
+    },
+    {
+      "word": "literary",
+      "id": "literary"
+    },
+    {
+      "word": "long",
+      "id": "long"
+    },
+    {
+      "word": "look",
+      "id": "look"
+    },
+    {
+      "word": "man",
+      "id": "man"
+    },
+    {
+      "word": "mind",
+      "id": "mind"
+    },
+    {
+      "word": "miserable",
+      "id": "miserable"
+    },
+    {
+      "word": "misery",
+      "id": "misery"
+    },
+    {
+      "word": "more",
+      "id": "more"
+    },
+    {
+      "word": "narrative",
+      "id": "narrative"
+    },
+    {
+      "word": "nearly",
+      "id": "nearly"
+    },
+    {
+      "word": "nine",
+      "id": "nine"
+    },
+    {
+      "word": "now",
+      "id": "now"
+    },
+    {
+      "word": "obtain",
+      "id": "obtain"
+    },
+    {
+      "word": "off",
+      "id": "off"
+    },
+    {
+      "word": "open",
+      "id": "open"
+    },
+    {
+      "word": "order",
+      "id": "order"
+    },
+    {
+      "word": "other",
+      "id": "other"
+    },
+    {
+      "word": "out",
+      "id": "out"
+    },
+    {
+      "word": "pacific",
+      "id": "pacific"
+    },
+    {
+      "word": "private",
+      "id": "private"
+    },
+    {
+      "word": "probably",
+      "id": "probably"
+    },
+    {
+      "word": "public",
+      "id": "public"
+    },
+    {
+      "word": "reason",
+      "id": "reason"
+    },
+    {
+      "word": "recall",
+      "id": "recall"
+    },
+    {
+      "word": "relief",
+      "id": "relief"
+    },
+    {
+      "word": "respect",
+      "id": "respect"
+    },
+    {
+      "word": "return",
+      "id": "return"
+    },
+    {
+      "word": "say",
+      "id": "say"
+    },
+    {
+      "word": "second",
+      "id": "second"
+    },
+    {
+      "word": "see",
+      "id": "see"
+    },
+    {
+      "word": "shallow",
+      "id": "shallow"
+    },
+    {
+      "word": "shortly",
+      "id": "shortly"
+    },
+    {
+      "word": "should",
+      "id": "should"
+    },
+    {
+      "word": "simply",
+      "id": "simply"
+    },
+    {
+      "word": "since",
+      "id": "since"
+    },
+    {
+      "word": "smile",
+      "id": "smile"
+    },
+    {
+      "word": "soul",
+      "id": "soul"
+    },
+    {
+      "word": "square",
+      "id": "square"
+    },
+    {
+      "word": "story",
+      "id": "story"
+    },
+    {
+      "word": "than",
+      "id": "than"
+    },
+    {
+      "word": "that",
+      "id": "that"
+    },
+    {
+      "word": "think",
+      "id": "think"
+    },
+    {
+      "word": "through",
+      "id": "through"
+    },
+    {
+      "word": "till",
+      "id": "till"
+    },
+    {
+      "word": "time",
+      "id": "time"
+    },
+    {
+      "word": "today",
+      "id": "today"
+    },
+    {
+      "word": "very",
+      "id": "very"
+    },
+    {
+      "word": "volume",
+      "id": "volume"
+    },
+    {
+      "word": "want",
+      "id": "want"
+    },
+    {
+      "word": "wash",
+      "id": "wash"
+    },
+    {
+      "word": "weep",
+      "id": "weep"
+    },
+    {
+      "word": "weight",
+      "id": "weight"
+    },
+    {
+      "word": "which",
+      "id": "which"
+    },
+    {
+      "word": "why",
+      "id": "why"
+    },
+    {
+      "word": "with",
+      "id": "with"
+    },
+    {
+      "word": "writer",
+      "id": "writer"
+    },
+    {
+      "word": "written",
+      "id": "written"
+    },
+    {
+      "word": "your",
+      "id": "your"
+    }
+  ],
+  "wordCount": 430
+}

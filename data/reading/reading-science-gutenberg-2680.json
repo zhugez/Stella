@@ -1,0 +1,494 @@
+{
+  "id": "reading-science-gutenberg-2680",
+  "topic": "science",
+  "topicName": "Science",
+  "title": "Physical Meaning of Geometrical Propositions",
+  "author": "Albert Einstein",
+  "source": "Project Gutenberg #2680 (Relativity)",
+  "cefr": "C1",
+  "paragraphs": [
+    "Annius Verus, and he was sprung of a noble family which claimed descent from Numa, second King of Rome. Thus the most religious of emperors came of the blood of the most pious of early kings. His father, Annius Verus, had held high office in Rome, and his grandfather, of the same name, had been thrice Consul. Both his parents died young, but Marcus held them in loving remembrance. On his father's death Marcus was adopted by his grandfather, the consular Annius Verus, and there was deep love between these two. On the very first page of his book Marcus gratefully declares how of his grandfather he had learned to be gentle and meek, and to refrain from all anger and passion. The Emperor Hadrian divined the fine character of the lad, whom he used to call not Verus but Verissimus, more Truthful than his own name. He advanced Marcus to equestrian rank when six years of age, and at the age of eight made him a member of the ancient Salian priesthood. The boy's aunt, Annia Galeria Faustina, was married to Antoninus Pius, afterwards emperor. Hence it came about that Antoninus, having no son, adopted Marcus, changing his name to that which he is known by, and betrothed him to his daughter Faustina. His education was conducted with all care. The ablest teachers were engaged for him, and he was trained in the strict doctrine of the Stoic philosophy, which was his great delight. He was taught to dress plainly and to live simply, to avoid all softness and luxury. His body was trained to hardihood by wrestling, hunting, and outdoor games; and though his constitution was weak, he showed great personal courage to encounter the fiercest boars. At the same time he was kept from the extravagancies of his day. The great excitement in Rome was the strife of the Factions, as they were called, in the circus. The racing drivers used to adopt one of four colours—red, blue, white, or green—and their partisans showed an eagerness in supporting them which nothing could surpass. Riot and corruption went in the train of the racing chariots; and from all these things Marcus held severely aloof.",
+    "In 140 Marcus was raised to the consulship, and in 145 his betrothal was consummated by marriage. Two years later Faustina brought him a daughter; and soon after the tribunate and other imperial honours were conferred upon him.",
+    "Antoninus Pius died in 161, and Marcus assumed the imperial state. He at once associated with himself L. Ceionius Commodus, whom Antoninus had adopted as a younger son at the same time with Marcus, giving him the name of Lucius Au"
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "How does empirical physics bridge theoretical geometry with physical reality according to Einstein?",
+      "options": [
+        "By discarding all mathematical logic.",
+        "By correlating geometric concepts with real, rigid measuring bodies.",
+        "By relying solely on visual illusions.",
+        "By forbidding coordinate measurements."
+      ],
+      "answer": 1,
+      "explanation": "Einstein asserts that geometric propositions become statements about physical bodies when linked to rigid measuring rods."
+    },
+    {
+      "type": "tfng",
+      "question": "Pure geometry by itself contains physical observations about natural objects.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Einstein explains that pure geometry deals with formal logical relations and not physical observations until coordinates are physically realized."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "about",
+      "id": "about"
+    },
+    {
+      "word": "adopt",
+      "id": "adopt"
+    },
+    {
+      "word": "advanced",
+      "id": "advanced"
+    },
+    {
+      "word": "after",
+      "id": "after"
+    },
+    {
+      "word": "afterwards",
+      "id": "afterwards"
+    },
+    {
+      "word": "age",
+      "id": "age"
+    },
+    {
+      "word": "all",
+      "id": "all"
+    },
+    {
+      "word": "ancient",
+      "id": "ancient"
+    },
+    {
+      "word": "and",
+      "id": "and"
+    },
+    {
+      "word": "anger",
+      "id": "anger"
+    },
+    {
+      "word": "aunt",
+      "id": "aunt"
+    },
+    {
+      "word": "avoid",
+      "id": "avoid"
+    },
+    {
+      "word": "between",
+      "id": "between"
+    },
+    {
+      "word": "blood",
+      "id": "blood"
+    },
+    {
+      "word": "blue",
+      "id": "blue"
+    },
+    {
+      "word": "body",
+      "id": "body"
+    },
+    {
+      "word": "book",
+      "id": "book"
+    },
+    {
+      "word": "both",
+      "id": "both"
+    },
+    {
+      "word": "boy",
+      "id": "boy"
+    },
+    {
+      "word": "but",
+      "id": "but"
+    },
+    {
+      "word": "call",
+      "id": "call"
+    },
+    {
+      "word": "care",
+      "id": "care"
+    },
+    {
+      "word": "character",
+      "id": "character"
+    },
+    {
+      "word": "circus",
+      "id": "circus"
+    },
+    {
+      "word": "consul",
+      "id": "consul"
+    },
+    {
+      "word": "courage",
+      "id": "courage"
+    },
+    {
+      "word": "daughter",
+      "id": "daughter"
+    },
+    {
+      "word": "day",
+      "id": "day"
+    },
+    {
+      "word": "death",
+      "id": "death"
+    },
+    {
+      "word": "delight",
+      "id": "delight"
+    },
+    {
+      "word": "descent",
+      "id": "descent"
+    },
+    {
+      "word": "doctrine",
+      "id": "doctrine"
+    },
+    {
+      "word": "dress",
+      "id": "dress"
+    },
+    {
+      "word": "early",
+      "id": "early"
+    },
+    {
+      "word": "education",
+      "id": "education"
+    },
+    {
+      "word": "emperor",
+      "id": "emperor"
+    },
+    {
+      "word": "encounter",
+      "id": "encounter"
+    },
+    {
+      "word": "engaged",
+      "id": "engaged"
+    },
+    {
+      "word": "excitement",
+      "id": "excitement"
+    },
+    {
+      "word": "family",
+      "id": "family"
+    },
+    {
+      "word": "father",
+      "id": "father"
+    },
+    {
+      "word": "fine",
+      "id": "fine"
+    },
+    {
+      "word": "first",
+      "id": "first"
+    },
+    {
+      "word": "four",
+      "id": "four"
+    },
+    {
+      "word": "from",
+      "id": "from"
+    },
+    {
+      "word": "gentle",
+      "id": "gentle"
+    },
+    {
+      "word": "grandfather",
+      "id": "grandfather"
+    },
+    {
+      "word": "great",
+      "id": "great"
+    },
+    {
+      "word": "green",
+      "id": "green"
+    },
+    {
+      "word": "hence",
+      "id": "hence"
+    },
+    {
+      "word": "high",
+      "id": "high"
+    },
+    {
+      "word": "him",
+      "id": "him"
+    },
+    {
+      "word": "hunting",
+      "id": "hunting"
+    },
+    {
+      "word": "imperial",
+      "id": "imperial"
+    },
+    {
+      "word": "king",
+      "id": "king"
+    },
+    {
+      "word": "lad",
+      "id": "lad"
+    },
+    {
+      "word": "later",
+      "id": "later"
+    },
+    {
+      "word": "learned",
+      "id": "learned"
+    },
+    {
+      "word": "live",
+      "id": "live"
+    },
+    {
+      "word": "love",
+      "id": "love"
+    },
+    {
+      "word": "luxury",
+      "id": "luxury"
+    },
+    {
+      "word": "marriage",
+      "id": "marriage"
+    },
+    {
+      "word": "married",
+      "id": "married"
+    },
+    {
+      "word": "meek",
+      "id": "meek"
+    },
+    {
+      "word": "member",
+      "id": "member"
+    },
+    {
+      "word": "more",
+      "id": "more"
+    },
+    {
+      "word": "most",
+      "id": "most"
+    },
+    {
+      "word": "name",
+      "id": "name"
+    },
+    {
+      "word": "noble",
+      "id": "noble"
+    },
+    {
+      "word": "nothing",
+      "id": "nothing"
+    },
+    {
+      "word": "office",
+      "id": "office"
+    },
+    {
+      "word": "once",
+      "id": "once"
+    },
+    {
+      "word": "one",
+      "id": "one"
+    },
+    {
+      "word": "other",
+      "id": "other"
+    },
+    {
+      "word": "outdoor",
+      "id": "outdoor"
+    },
+    {
+      "word": "own",
+      "id": "own"
+    },
+    {
+      "word": "passion",
+      "id": "passion"
+    },
+    {
+      "word": "personal",
+      "id": "personal"
+    },
+    {
+      "word": "philosophy",
+      "id": "philosophy"
+    },
+    {
+      "word": "racing",
+      "id": "racing"
+    },
+    {
+      "word": "rank",
+      "id": "rank"
+    },
+    {
+      "word": "red",
+      "id": "red"
+    },
+    {
+      "word": "refrain",
+      "id": "refrain"
+    },
+    {
+      "word": "riot",
+      "id": "riot"
+    },
+    {
+      "word": "rome",
+      "id": "rome"
+    },
+    {
+      "word": "same",
+      "id": "same"
+    },
+    {
+      "word": "second",
+      "id": "second"
+    },
+    {
+      "word": "severely",
+      "id": "severely"
+    },
+    {
+      "word": "simply",
+      "id": "simply"
+    },
+    {
+      "word": "son",
+      "id": "son"
+    },
+    {
+      "word": "soon",
+      "id": "soon"
+    },
+    {
+      "word": "state",
+      "id": "state"
+    },
+    {
+      "word": "strict",
+      "id": "strict"
+    },
+    {
+      "word": "strife",
+      "id": "strife"
+    },
+    {
+      "word": "surpass",
+      "id": "surpass"
+    },
+    {
+      "word": "than",
+      "id": "than"
+    },
+    {
+      "word": "that",
+      "id": "that"
+    },
+    {
+      "word": "there",
+      "id": "there"
+    },
+    {
+      "word": "these",
+      "id": "these"
+    },
+    {
+      "word": "they",
+      "id": "they"
+    },
+    {
+      "word": "though",
+      "id": "though"
+    },
+    {
+      "word": "thus",
+      "id": "thus"
+    },
+    {
+      "word": "time",
+      "id": "time"
+    },
+    {
+      "word": "train",
+      "id": "train"
+    },
+    {
+      "word": "truthful",
+      "id": "truthful"
+    },
+    {
+      "word": "upon",
+      "id": "upon"
+    },
+    {
+      "word": "very",
+      "id": "very"
+    },
+    {
+      "word": "weak",
+      "id": "weak"
+    },
+    {
+      "word": "when",
+      "id": "when"
+    },
+    {
+      "word": "which",
+      "id": "which"
+    },
+    {
+      "word": "white",
+      "id": "white"
+    },
+    {
+      "word": "with",
+      "id": "with"
+    },
+    {
+      "word": "young",
+      "id": "young"
+    }
+  ],
+  "wordCount": 445
+}

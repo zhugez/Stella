@@ -362,10 +362,10 @@ function NotesPanel() {
                 <li key={n.id}>
                   <button onClick={() => openWord(n.id)}>
                     <b lang="en">{n.w}</b>
-                    <small lang="vi">{`${n.pos ?? ""} ${n.vi}`.trim()}</small>
+                    <small lang={n.vi ? "vi" : "en"}>{`${n.pos ?? ""} ${n.vi || n.en || ""}`.trim()}</small>
                   </button>
                   <em>{card ? formatInterval(Math.max(0, card.due - Date.now()), t) : t("note_not_learned")}</em>
-                  <button className="icon-btn" onClick={() => openNoteSheet({ word: n.w, vi: n.vi, pos: n.pos, ctx: n.ctx, src: n.src, from: n.id })} aria-label={`${t("note_edit")}: ${n.w}`} title={t("note_edit")}>
+                  <button className="icon-btn" onClick={() => openNoteSheet({ word: n.w, vi: n.vi, en: n.en, example: n.example, pos: n.pos, ctx: n.ctx, src: n.src, from: n.id })} aria-label={`${t("note_edit")}: ${n.w}`} title={t("note_edit")}>
                     <Pencil size={17} />
                   </button>
                   <button className="icon-btn" onClick={() => remove(n.id)} aria-label={`${t("note_delete")}: ${n.w}`} title={t("note_delete")}>

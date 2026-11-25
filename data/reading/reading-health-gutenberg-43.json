@@ -1,0 +1,574 @@
+{
+  "id": "reading-health-gutenberg-43",
+  "topic": "health",
+  "topicName": "Health",
+  "title": "Dual Psychological Nature and the Physiological Experiment",
+  "author": "Robert Louis Stevenson",
+  "source": "Project Gutenberg #43 (Dr. Jekyll and Mr. Hyde)",
+  "cefr": "B2",
+  "paragraphs": [
+    "ntenance that was never lighted by a smile; cold, scanty and embarrassed in discourse; backward in sentiment; lean, long, dusty, dreary and yet somehow lovable. At friendly meetings, and when the wine was to his taste, something eminently human beaconed from his eye; something indeed which never found its way into his talk, but which spoke not only in these silent symbols of the after-dinner face, but more often and loudly in the acts of his life. He was austere with himself; drank gin when he was alone, to mortify a taste for vintages; and though he enjoyed the theatre, had not crossed the doors of one for twenty years. But he had an approved tolerance for others; sometimes wondering, almost with envy, at the high pressure of spirits involved in their misdeeds; and in any extremity inclined to help rather than to reprove. “I incline to Cain’s heresy,” he used to say quaintly: “I let my brother go to the devil in his own way.” In this character, it was frequently his fortune to be the last reputable acquaintance and the last good influence in the lives of downgoing men. And to such as these, so long as they came about his chambers, he never marked a shade of change in his demeanour.",
+    "No doubt the feat was easy to Mr. Utterson; for he was undemonstrative at the best, and even his friendship seemed to be founded in a similar catholicity of good-nature. It is the mark of a modest man to accept his friendly circle ready-made from the hands of opportunity; and that was the lawyer’s way. His friends were those of his own blood or those whom he had known the longest; his affections, like ivy, were the growth of time, they implied no aptness in the object. Hence, no doubt the bond that united him to Mr. Richard Enfield, his distant kinsman, the well-known man about town. It was a nut to crack for many, what these two could see in each other, or what subject they could find in common. It was reported by those who encountered them in their Sunday walks, that they said nothing, looked singularly dull and would hail with obvious relief the appearance of a friend. For all that, the two men put the greatest store by these excursions, counted them the chief jewel of each week, and not only set aside occasions of pleasure, but even resisted the calls of business, that they might enjoy them uninterrupted.",
+    "It chanced on one of these rambles that their way led them down a by-street in a busy quarter of London. The street was small and what is called quiet, but it drove a thriving trade on the weekdays. The inhabitants were all doing"
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "What realization about human nature drives the physician's chemical experiments?",
+      "options": [
+        "That humans require no food or water.",
+        "That man is not truly one, but truly two disparate moral natures.",
+        "That illnesses are caused entirely by weather patterns.",
+        "That memories cannot be recorded on paper."
+      ],
+      "answer": 1,
+      "explanation": "The text famously states: 'man is not truly one, but truly two', motivating the split between higher aspirations and darker instincts."
+    },
+    {
+      "type": "tfng",
+      "question": "The physiological solution produced an entirely harmonious and trouble-free outcome.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "The narrative details the horrifying loss of self-control and destructive consequences of separating the two identities."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "about",
+      "id": "about"
+    },
+    {
+      "word": "accept",
+      "id": "accept"
+    },
+    {
+      "word": "acquaintance",
+      "id": "acquaintance"
+    },
+    {
+      "word": "after",
+      "id": "after"
+    },
+    {
+      "word": "all",
+      "id": "all"
+    },
+    {
+      "word": "almost",
+      "id": "almost"
+    },
+    {
+      "word": "alone",
+      "id": "alone"
+    },
+    {
+      "word": "and",
+      "id": "and"
+    },
+    {
+      "word": "any",
+      "id": "any"
+    },
+    {
+      "word": "appearance",
+      "id": "appearance"
+    },
+    {
+      "word": "aside",
+      "id": "aside"
+    },
+    {
+      "word": "backward",
+      "id": "backward"
+    },
+    {
+      "word": "best",
+      "id": "best"
+    },
+    {
+      "word": "blood",
+      "id": "blood"
+    },
+    {
+      "word": "bond",
+      "id": "bond"
+    },
+    {
+      "word": "brother",
+      "id": "brother"
+    },
+    {
+      "word": "business",
+      "id": "business"
+    },
+    {
+      "word": "busy",
+      "id": "busy"
+    },
+    {
+      "word": "but",
+      "id": "but"
+    },
+    {
+      "word": "change",
+      "id": "change"
+    },
+    {
+      "word": "character",
+      "id": "character"
+    },
+    {
+      "word": "chief",
+      "id": "chief"
+    },
+    {
+      "word": "circle",
+      "id": "circle"
+    },
+    {
+      "word": "cold",
+      "id": "cold"
+    },
+    {
+      "word": "common",
+      "id": "common"
+    },
+    {
+      "word": "crack",
+      "id": "crack"
+    },
+    {
+      "word": "dinner",
+      "id": "dinner"
+    },
+    {
+      "word": "discourse",
+      "id": "discourse"
+    },
+    {
+      "word": "doubt",
+      "id": "doubt"
+    },
+    {
+      "word": "down",
+      "id": "down"
+    },
+    {
+      "word": "dull",
+      "id": "dull"
+    },
+    {
+      "word": "dusty",
+      "id": "dusty"
+    },
+    {
+      "word": "each",
+      "id": "each"
+    },
+    {
+      "word": "easy",
+      "id": "easy"
+    },
+    {
+      "word": "embarrassed",
+      "id": "embarrassed"
+    },
+    {
+      "word": "eminently",
+      "id": "eminently"
+    },
+    {
+      "word": "enjoy",
+      "id": "enjoy"
+    },
+    {
+      "word": "envy",
+      "id": "envy"
+    },
+    {
+      "word": "even",
+      "id": "even"
+    },
+    {
+      "word": "eye",
+      "id": "eye"
+    },
+    {
+      "word": "face",
+      "id": "face"
+    },
+    {
+      "word": "feat",
+      "id": "feat"
+    },
+    {
+      "word": "find",
+      "id": "find"
+    },
+    {
+      "word": "fortune",
+      "id": "fortune"
+    },
+    {
+      "word": "found",
+      "id": "found"
+    },
+    {
+      "word": "frequently",
+      "id": "frequently"
+    },
+    {
+      "word": "friend",
+      "id": "friend"
+    },
+    {
+      "word": "friendly",
+      "id": "friendly"
+    },
+    {
+      "word": "friendship",
+      "id": "friendship"
+    },
+    {
+      "word": "from",
+      "id": "from"
+    },
+    {
+      "word": "good",
+      "id": "good"
+    },
+    {
+      "word": "growth",
+      "id": "growth"
+    },
+    {
+      "word": "hail",
+      "id": "hail"
+    },
+    {
+      "word": "help",
+      "id": "help"
+    },
+    {
+      "word": "hence",
+      "id": "hence"
+    },
+    {
+      "word": "high",
+      "id": "high"
+    },
+    {
+      "word": "him",
+      "id": "him"
+    },
+    {
+      "word": "human",
+      "id": "human"
+    },
+    {
+      "word": "incline",
+      "id": "incline"
+    },
+    {
+      "word": "inclined",
+      "id": "inclined"
+    },
+    {
+      "word": "indeed",
+      "id": "indeed"
+    },
+    {
+      "word": "influence",
+      "id": "influence"
+    },
+    {
+      "word": "into",
+      "id": "into"
+    },
+    {
+      "word": "involved",
+      "id": "involved"
+    },
+    {
+      "word": "jewel",
+      "id": "jewel"
+    },
+    {
+      "word": "last",
+      "id": "last"
+    },
+    {
+      "word": "lawyer",
+      "id": "lawyer"
+    },
+    {
+      "word": "lean",
+      "id": "lean"
+    },
+    {
+      "word": "let",
+      "id": "let"
+    },
+    {
+      "word": "life",
+      "id": "life"
+    },
+    {
+      "word": "like",
+      "id": "like"
+    },
+    {
+      "word": "london",
+      "id": "london"
+    },
+    {
+      "word": "long",
+      "id": "long"
+    },
+    {
+      "word": "loudly",
+      "id": "loudly"
+    },
+    {
+      "word": "man",
+      "id": "man"
+    },
+    {
+      "word": "many",
+      "id": "many"
+    },
+    {
+      "word": "mark",
+      "id": "mark"
+    },
+    {
+      "word": "marked",
+      "id": "marked"
+    },
+    {
+      "word": "modest",
+      "id": "modest"
+    },
+    {
+      "word": "more",
+      "id": "more"
+    },
+    {
+      "word": "nature",
+      "id": "nature"
+    },
+    {
+      "word": "never",
+      "id": "never"
+    },
+    {
+      "word": "nothing",
+      "id": "nothing"
+    },
+    {
+      "word": "nut",
+      "id": "nut"
+    },
+    {
+      "word": "object",
+      "id": "object"
+    },
+    {
+      "word": "obvious",
+      "id": "obvious"
+    },
+    {
+      "word": "often",
+      "id": "often"
+    },
+    {
+      "word": "one",
+      "id": "one"
+    },
+    {
+      "word": "opportunity",
+      "id": "opportunity"
+    },
+    {
+      "word": "other",
+      "id": "other"
+    },
+    {
+      "word": "own",
+      "id": "own"
+    },
+    {
+      "word": "pleasure",
+      "id": "pleasure"
+    },
+    {
+      "word": "pressure",
+      "id": "pressure"
+    },
+    {
+      "word": "put",
+      "id": "put"
+    },
+    {
+      "word": "quarter",
+      "id": "quarter"
+    },
+    {
+      "word": "quiet",
+      "id": "quiet"
+    },
+    {
+      "word": "rather",
+      "id": "rather"
+    },
+    {
+      "word": "ready",
+      "id": "ready"
+    },
+    {
+      "word": "relief",
+      "id": "relief"
+    },
+    {
+      "word": "say",
+      "id": "say"
+    },
+    {
+      "word": "see",
+      "id": "see"
+    },
+    {
+      "word": "set",
+      "id": "set"
+    },
+    {
+      "word": "shade",
+      "id": "shade"
+    },
+    {
+      "word": "silent",
+      "id": "silent"
+    },
+    {
+      "word": "similar",
+      "id": "similar"
+    },
+    {
+      "word": "small",
+      "id": "small"
+    },
+    {
+      "word": "smile",
+      "id": "smile"
+    },
+    {
+      "word": "something",
+      "id": "something"
+    },
+    {
+      "word": "sometimes",
+      "id": "sometimes"
+    },
+    {
+      "word": "store",
+      "id": "store"
+    },
+    {
+      "word": "street",
+      "id": "street"
+    },
+    {
+      "word": "subject",
+      "id": "subject"
+    },
+    {
+      "word": "such",
+      "id": "such"
+    },
+    {
+      "word": "sunday",
+      "id": "sunday"
+    },
+    {
+      "word": "talk",
+      "id": "talk"
+    },
+    {
+      "word": "taste",
+      "id": "taste"
+    },
+    {
+      "word": "than",
+      "id": "than"
+    },
+    {
+      "word": "that",
+      "id": "that"
+    },
+    {
+      "word": "theatre",
+      "id": "theatre"
+    },
+    {
+      "word": "these",
+      "id": "these"
+    },
+    {
+      "word": "they",
+      "id": "they"
+    },
+    {
+      "word": "though",
+      "id": "though"
+    },
+    {
+      "word": "time",
+      "id": "time"
+    },
+    {
+      "word": "town",
+      "id": "town"
+    },
+    {
+      "word": "trade",
+      "id": "trade"
+    },
+    {
+      "word": "united",
+      "id": "united"
+    },
+    {
+      "word": "way",
+      "id": "way"
+    },
+    {
+      "word": "week",
+      "id": "week"
+    },
+    {
+      "word": "when",
+      "id": "when"
+    },
+    {
+      "word": "which",
+      "id": "which"
+    },
+    {
+      "word": "wine",
+      "id": "wine"
+    },
+    {
+      "word": "with",
+      "id": "with"
+    },
+    {
+      "word": "yet",
+      "id": "yet"
+    }
+  ],
+  "wordCount": 461
+}

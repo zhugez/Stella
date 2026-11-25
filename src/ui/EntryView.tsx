@@ -1,4 +1,4 @@
-import { Bookmark, BookmarkCheck, Lightbulb, Pencil, Share2, Trash2 } from "lucide-react";
+import { Bookmark, BookmarkCheck, Lightbulb, NotebookPen, Pencil, Share2, Trash2 } from "lucide-react";
 import type { Entry, WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
 import { topicLabel, useT } from "../i18n";
@@ -74,7 +74,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
   const editNote = () => {
     if (!note) return;
     closeWord();
-    openNoteSheet({ word: note.w, vi: note.vi, pos: note.pos, ctx: note.ctx, src: note.src, from: note.id });
+    openNoteSheet({ word: note.w, vi: note.vi, en: note.en, example: note.example, pos: note.pos, ctx: note.ctx, src: note.src, from: note.id });
   };
   const removeNote = () => {
     if (!confirm(t("note_delete_confirm"))) return;
@@ -86,6 +86,64 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
   const langPair = useStore((s) => s.settings.langPair || "en-vi");
   const isZh = langPair === "zh-vi" || langPair === "vi-zh";
   const isFr = langPair === "fr-vi" || langPair === "vi-fr";
+  const memory = mode === "detail" && card && (
+    <p className="memory-note">
+      {card.due <= Date.now() ? t("memory_ready") : t("memory_next").replace("{interval}", formatInterval(card.due - Date.now(), t))} · {t("memory_stability").replace("{n}", card.s < 1 ? "<1" : String(Math.round(card.s)))} · {t("memory_reviewed").replace("{n}", String(card.reps))}
+    </p>
+  );
+
+  if (note && mode === "detail") {
+    return (
+      <article className="note-page">
+        <header className="note-page-head">
+          <div className="note-page-label">
+            <span className="book-ribbon" aria-hidden="true"><NotebookPen size={19} strokeWidth={1.7} /></span>
+            <span>{t("notebook")}</span>
+          </div>
+          <h2 lang="en">{note.w}</h2>
+          <div className="note-page-controls">
+            <Speak url={null} text={note.w} accent={accent} size="sm" label={<span>{t("note_listen")}</span>} />
+            {status && <span className={`chip chip-status ${status === "mastered" ? "is-done" : ""}`}>{t(status === "mastered" ? "status_mastered" : "status_learning")}</span>}
+          </div>
+        </header>
+        {note.en && (
+          <section className="note-page-meaning">
+            <h3>{t("note_definition")}</h3>
+            <p lang="en">{!note.vi && note.pos && <i>{note.pos} </i>}{note.en}</p>
+          </section>
+        )}
+        {note.vi && (
+          <section className="note-page-meaning">
+            <h3>{t("note_meaning")}</h3>
+            <p lang="vi">{note.pos && <i>{note.pos} </i>}{note.vi}</p>
+          </section>
+        )}
+        {note.example && (
+          <figure className="note-page-context">
+            <figcaption>{t("note_example")}</figcaption>
+            <blockquote lang="en"><Highlight text={note.example} word={note.w} /></blockquote>
+          </figure>
+        )}
+        {(note.ctx || note.src) && (
+          <figure className="note-page-context">
+            <figcaption>{t("note_source")}{note.src && <> · <cite>{note.src}</cite></>}</figcaption>
+            {note.ctx && <blockquote lang="en"><Highlight text={note.ctx} word={note.w} /></blockquote>}
+          </figure>
+        )}
+        <footer className="note-page-foot">
+          {memory}
+          <div className="entry-actions">
+            <button type="button" className="icon-btn" onClick={editNote} aria-label={t("note_edit")} title={t("note_edit")}>
+              <Pencil size={19} />
+            </button>
+            <button type="button" className="icon-btn" onClick={removeNote} aria-label={t("note_delete")} title={t("note_delete")}>
+              <Trash2 size={19} />
+            </button>
+          </div>
+        </footer>
+      </article>
+    );
+  }
 
   return (
     <article className={`entry entry-${mode}`}>
@@ -99,17 +157,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
             {topic && <span className="chip">{topicLabel(t, topic[1])}</span>}
             {status && <span className={`chip chip-status ${status === "mastered" ? "is-done" : ""}`}>{t(status === "mastered" ? "status_mastered" : "status_learning")}</span>}
           </div>
-          {mode === "detail" && note && (
-            <div className="entry-actions">
-              <button className="icon-btn" onClick={editNote} aria-label={t("note_edit")} title={t("note_edit")}>
-                <Pencil size={19} />
-              </button>
-              <button className="icon-btn" onClick={removeNote} aria-label={t("note_delete")} title={t("note_delete")}>
-                <Trash2 size={19} />
-              </button>
-            </div>
-          )}
-          {mode === "detail" && !note && (
+          {mode === "detail" && (
             <div className="entry-actions">
               <button className={`icon-btn ${saved ? "is-on" : ""}`} onClick={() => toggleBookmark(entry.id)} aria-pressed={saved} aria-label={saved ? t("remove_bookmark") : t("save_word")} title={saved ? t("remove_bookmark") : t("save_word")}>
                 {saved ? <BookmarkCheck size={19} /> : <Bookmark size={19} />}
@@ -274,11 +322,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
 
         {entry.note && <p className="usage-note">{t("usage_note")}: {entry.note}</p>}
 
-        {mode === "detail" && card && (
-          <p className="memory-note">
-            {card.due <= Date.now() ? t("memory_ready") : t("memory_next").replace("{interval}", formatInterval(card.due - Date.now(), t))} · {t("memory_stability").replace("{n}", card.s < 1 ? "<1" : String(Math.round(card.s)))} · {t("memory_reviewed").replace("{n}", String(card.reps))}
-          </p>
-        )}
+        {memory}
       </div>
     </article>
   );

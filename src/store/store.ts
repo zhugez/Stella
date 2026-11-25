@@ -69,6 +69,8 @@ export interface Note {
   id: string;
   w: string;
   vi: string;
+  en?: string;
+  example?: string;
   pos?: string;
   /** The sentence where the learner met the word. */
   ctx?: string;
@@ -197,7 +199,9 @@ function validCard(v: unknown): v is CardState {
 function validNote(v: unknown): Note | null {
   if (!isObj(v) || typeof v.w !== "string" || typeof v.vi !== "string" || typeof v.id !== "string" || !num(v.added, 0)) return null;
   const note: Note = { id: v.id, w: v.w.slice(0, NOTE_LIMITS.w), vi: v.vi.slice(0, NOTE_LIMITS.vi), added: v.added as number };
-  if (!note.w.trim() || !note.vi.trim() || note.id !== noteId(note.w)) return null;
+  if (typeof v.en === "string") note.en = v.en.trim().slice(0, NOTE_LIMITS.en);
+  if (!note.w.trim() || !(note.vi.trim() || note.en) || note.id !== noteId(note.w)) return null;
+  if (typeof v.example === "string") note.example = v.example.trim().slice(0, NOTE_LIMITS.example);
   if (typeof v.pos === "string") note.pos = v.pos.slice(0, NOTE_LIMITS.pos);
   if (typeof v.ctx === "string") note.ctx = v.ctx.slice(0, NOTE_LIMITS.ctx);
   if (typeof v.src === "string") note.src = v.src.slice(0, NOTE_LIMITS.src);

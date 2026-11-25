@@ -1,0 +1,364 @@
+{
+  "id": "reading-technology-gutenberg-35",
+  "topic": "technology",
+  "topicName": "Technology",
+  "title": "The Fourth Dimension and Chronological Navigation",
+  "author": "H.G. Wells",
+  "source": "Project Gutenberg #35 (The Time Machine)",
+  "cefr": "B2",
+  "paragraphs": [
+    "The Time Traveller (for so it will be convenient to speak of him) was expounding a recondite matter to us. His grey eyes shone and twinkled, and his usually pale face was flushed and animated. The fire burnt brightly, and the soft radiance of the incandescent lights in the lilies of silver caught the bubbles that flashed and passed in our glasses. Our chairs, being his patents, embraced and caressed us rather than submitted to be sat upon, and there was that luxurious after-dinner atmosphere, when thought runs gracefully free of the trammels of precision. And he put it to us in this way—marking the points with a lean forefinger—as we sat and lazily admired his earnestness over this new paradox (as we thought it) and his fecundity.",
+    "“You must follow me carefully. I shall have to controvert one or two ideas that are almost universally accepted. The geometry, for instance, they taught you at school is founded on a misconception.”",
+    "“Is not that rather a large thing to expect us to begin upon?” said Filby, an argumentative person with red hair.",
+    "“I do not mean to ask you to accept anything without reasonable ground for it. You will soon admit as much as I need from you. You know of course that a mathematical line, a line of thickness nil, has no real existence. They taught you that? Neither has a mathematical plane. These things are mere abstractions.”",
+    "“Nor, having only length, breadth, and thickness, can a cube have a real existence.”"
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "According to the Time Traveller, what constitutes the fourth dimension of space-time?",
+      "options": [
+        "Electric voltage",
+        "Time or Duration",
+        "Magnetic attraction",
+        "Gravitational density"
+      ],
+      "answer": 1,
+      "explanation": "The speaker argues that there is no difference between Time and any of the three dimensions of Space except that our consciousness moves along it."
+    },
+    {
+      "type": "tfng",
+      "question": "The Time Traveller asserts that a solid body can exist in physical reality without duration in time.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "The text explicitly states that any real body must have extension in four directions: Length, Breadth, Thickness, and Duration."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "accept",
+      "id": "accept"
+    },
+    {
+      "word": "admit",
+      "id": "admit"
+    },
+    {
+      "word": "after",
+      "id": "after"
+    },
+    {
+      "word": "almost",
+      "id": "almost"
+    },
+    {
+      "word": "and",
+      "id": "and"
+    },
+    {
+      "word": "anything",
+      "id": "anything"
+    },
+    {
+      "word": "ask",
+      "id": "ask"
+    },
+    {
+      "word": "atmosphere",
+      "id": "atmosphere"
+    },
+    {
+      "word": "begin",
+      "id": "begin"
+    },
+    {
+      "word": "being",
+      "id": "being"
+    },
+    {
+      "word": "breadth",
+      "id": "breadth"
+    },
+    {
+      "word": "can",
+      "id": "can"
+    },
+    {
+      "word": "convenient",
+      "id": "convenient"
+    },
+    {
+      "word": "course",
+      "id": "course"
+    },
+    {
+      "word": "dinner",
+      "id": "dinner"
+    },
+    {
+      "word": "existence",
+      "id": "existence"
+    },
+    {
+      "word": "expect",
+      "id": "expect"
+    },
+    {
+      "word": "face",
+      "id": "face"
+    },
+    {
+      "word": "fire",
+      "id": "fire"
+    },
+    {
+      "word": "follow",
+      "id": "follow"
+    },
+    {
+      "word": "forefinger",
+      "id": "forefinger"
+    },
+    {
+      "word": "free",
+      "id": "free"
+    },
+    {
+      "word": "from",
+      "id": "from"
+    },
+    {
+      "word": "geometry",
+      "id": "geometry"
+    },
+    {
+      "word": "glasses",
+      "id": "glasses"
+    },
+    {
+      "word": "grey",
+      "id": "grey"
+    },
+    {
+      "word": "ground",
+      "id": "ground"
+    },
+    {
+      "word": "hair",
+      "id": "hair"
+    },
+    {
+      "word": "him",
+      "id": "him"
+    },
+    {
+      "word": "instance",
+      "id": "instance"
+    },
+    {
+      "word": "know",
+      "id": "know"
+    },
+    {
+      "word": "large",
+      "id": "large"
+    },
+    {
+      "word": "lean",
+      "id": "lean"
+    },
+    {
+      "word": "length",
+      "id": "length"
+    },
+    {
+      "word": "line",
+      "id": "line"
+    },
+    {
+      "word": "luxurious",
+      "id": "luxurious"
+    },
+    {
+      "word": "marking",
+      "id": "marking"
+    },
+    {
+      "word": "mathematical",
+      "id": "mathematical"
+    },
+    {
+      "word": "matter",
+      "id": "matter"
+    },
+    {
+      "word": "mean",
+      "id": "mean"
+    },
+    {
+      "word": "much",
+      "id": "much"
+    },
+    {
+      "word": "must",
+      "id": "must"
+    },
+    {
+      "word": "need",
+      "id": "need"
+    },
+    {
+      "word": "neither",
+      "id": "neither"
+    },
+    {
+      "word": "new",
+      "id": "new"
+    },
+    {
+      "word": "nor",
+      "id": "nor"
+    },
+    {
+      "word": "one",
+      "id": "one"
+    },
+    {
+      "word": "our",
+      "id": "our"
+    },
+    {
+      "word": "over",
+      "id": "over"
+    },
+    {
+      "word": "pale",
+      "id": "pale"
+    },
+    {
+      "word": "paradox",
+      "id": "paradox"
+    },
+    {
+      "word": "person",
+      "id": "person"
+    },
+    {
+      "word": "plane",
+      "id": "plane"
+    },
+    {
+      "word": "put",
+      "id": "put"
+    },
+    {
+      "word": "rather",
+      "id": "rather"
+    },
+    {
+      "word": "real",
+      "id": "real"
+    },
+    {
+      "word": "reasonable",
+      "id": "reasonable"
+    },
+    {
+      "word": "red",
+      "id": "red"
+    },
+    {
+      "word": "school",
+      "id": "school"
+    },
+    {
+      "word": "shall",
+      "id": "shall"
+    },
+    {
+      "word": "silver",
+      "id": "silver"
+    },
+    {
+      "word": "soft",
+      "id": "soft"
+    },
+    {
+      "word": "soon",
+      "id": "soon"
+    },
+    {
+      "word": "speak",
+      "id": "speak"
+    },
+    {
+      "word": "than",
+      "id": "than"
+    },
+    {
+      "word": "that",
+      "id": "that"
+    },
+    {
+      "word": "there",
+      "id": "there"
+    },
+    {
+      "word": "these",
+      "id": "these"
+    },
+    {
+      "word": "they",
+      "id": "they"
+    },
+    {
+      "word": "thickness",
+      "id": "thickness"
+    },
+    {
+      "word": "thing",
+      "id": "thing"
+    },
+    {
+      "word": "thought",
+      "id": "thought"
+    },
+    {
+      "word": "time",
+      "id": "time"
+    },
+    {
+      "word": "universally",
+      "id": "universally"
+    },
+    {
+      "word": "upon",
+      "id": "upon"
+    },
+    {
+      "word": "usually",
+      "id": "usually"
+    },
+    {
+      "word": "way",
+      "id": "way"
+    },
+    {
+      "word": "when",
+      "id": "when"
+    },
+    {
+      "word": "with",
+      "id": "with"
+    },
+    {
+      "word": "without",
+      "id": "without"
+    }
+  ],
+  "wordCount": 253
+}

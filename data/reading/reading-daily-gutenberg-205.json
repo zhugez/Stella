@@ -1,0 +1,539 @@
+{
+  "id": "reading-daily-gutenberg-205",
+  "topic": "daily",
+  "topicName": "Daily Life",
+  "title": "Simplicity, Deliberate Living, and Everyday Economics",
+  "author": "Henry David Thoreau",
+  "source": "Project Gutenberg #205 (Walden)",
+  "cefr": "B2",
+  "paragraphs": [
+    "\"I do not propose to write an ode to dejection, but to brag as lustily as chanticleer in the morning, standing on his roost, if only to wake my neighbors up.\"",
+    "When I wrote the following pages, or rather the bulk of them, I lived alone, in the woods, a mile from any neighbor, in a house which I had built myself, on the shore of Walden Pond, in Concord, Massachusetts, and earned my living by the labor of my hands only. I lived there two years and two months. At present I am a sojourner in civilized life again.",
+    "I should not obtrude my affairs so much on the notice of my readers if very particular inquiries had not been made by my townsmen concerning my mode of life, which some would call impertinent, though they do not appear to me at all impertinent, but, considering the circumstances, very natural and pertinent. Some have asked what I got to eat; if I did not feel lonesome; if I was not afraid; and the like. Others have been curious to learn what portion of my income I devoted to charitable purposes; and some, who have large families, how many poor children I maintained. I will therefore ask those of my readers who feel no particular interest in me to pardon me if I undertake to answer some of these questions in this book. In most books, the I, or first person, is omitted; in this it will be retained; that, in respect to egotism, is the main difference. We commonly do not remember that it is, after all, always the first person that is speaking. I should not talk so much about myself if there were anybody else whom I knew as well. Unfortunately, I am confined to this theme by the narrowness of my experience. Moreover, I, on my side, require of every writer, first or last, a simple and sincere account of his own life, and not merely what he has heard of other men’s lives; some such account as he would send to his kindred from a distant land; for if he has lived sincerely, it must have been in a distant land to me. Perhaps these pages are more particularly addressed to poor students. As for the rest of my readers, they will accept such portions as apply to them. I trust that none will stretch the seams in putting on the coat, for it may do good service to him whom it fits.",
+    "I would fain say something, not so much concerning the Chinese and Sandwich Islanders as you who read these pages, who are said to live in New England; something about your condition, especially your outward condition or circumstances in this world, in this town, what it is, whether it is necessary that it be as bad as it is, whether it cannot be improved as well as not. I have travel"
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Why did Thoreau decide to build a cabin and live by Walden Pond?",
+      "options": [
+        "To launch an industrial timber corporation.",
+        "To live deliberately, front only the essential facts of life, and practice simplicity.",
+        "To hide from criminal prosecutors.",
+        "To operate a tourist resort for city travellers."
+      ],
+      "answer": 1,
+      "explanation": "Thoreau declares: 'I went to the woods because I wished to live deliberately, to front only the essential facts of life'."
+    },
+    {
+      "type": "tfng",
+      "question": "Thoreau believed that accumulating complex material luxuries was essential for true spiritual freedom.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Thoreau continually preaches: 'Simplify, simplify' and warns that material possessions weigh down the human soul."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "about",
+      "id": "about"
+    },
+    {
+      "word": "accept",
+      "id": "accept"
+    },
+    {
+      "word": "account",
+      "id": "account"
+    },
+    {
+      "word": "afraid",
+      "id": "afraid"
+    },
+    {
+      "word": "after",
+      "id": "after"
+    },
+    {
+      "word": "again",
+      "id": "again"
+    },
+    {
+      "word": "all",
+      "id": "all"
+    },
+    {
+      "word": "alone",
+      "id": "alone"
+    },
+    {
+      "word": "always",
+      "id": "always"
+    },
+    {
+      "word": "and",
+      "id": "and"
+    },
+    {
+      "word": "answer",
+      "id": "answer"
+    },
+    {
+      "word": "any",
+      "id": "any"
+    },
+    {
+      "word": "anybody",
+      "id": "anybody"
+    },
+    {
+      "word": "appear",
+      "id": "appear"
+    },
+    {
+      "word": "apply",
+      "id": "apply"
+    },
+    {
+      "word": "ask",
+      "id": "ask"
+    },
+    {
+      "word": "bad",
+      "id": "bad"
+    },
+    {
+      "word": "book",
+      "id": "book"
+    },
+    {
+      "word": "brag",
+      "id": "brag"
+    },
+    {
+      "word": "built",
+      "id": "built"
+    },
+    {
+      "word": "bulk",
+      "id": "bulk"
+    },
+    {
+      "word": "but",
+      "id": "but"
+    },
+    {
+      "word": "call",
+      "id": "call"
+    },
+    {
+      "word": "children",
+      "id": "children"
+    },
+    {
+      "word": "chinese",
+      "id": "chinese"
+    },
+    {
+      "word": "coat",
+      "id": "coat"
+    },
+    {
+      "word": "commonly",
+      "id": "commonly"
+    },
+    {
+      "word": "condition",
+      "id": "condition"
+    },
+    {
+      "word": "curious",
+      "id": "curious"
+    },
+    {
+      "word": "difference",
+      "id": "difference"
+    },
+    {
+      "word": "eat",
+      "id": "eat"
+    },
+    {
+      "word": "else",
+      "id": "else"
+    },
+    {
+      "word": "england",
+      "id": "england"
+    },
+    {
+      "word": "especially",
+      "id": "especially"
+    },
+    {
+      "word": "every",
+      "id": "every"
+    },
+    {
+      "word": "experience",
+      "id": "experience"
+    },
+    {
+      "word": "feel",
+      "id": "feel"
+    },
+    {
+      "word": "first",
+      "id": "first"
+    },
+    {
+      "word": "from",
+      "id": "from"
+    },
+    {
+      "word": "good",
+      "id": "good"
+    },
+    {
+      "word": "him",
+      "id": "him"
+    },
+    {
+      "word": "house",
+      "id": "house"
+    },
+    {
+      "word": "income",
+      "id": "income"
+    },
+    {
+      "word": "interest",
+      "id": "interest"
+    },
+    {
+      "word": "labor",
+      "id": "labor"
+    },
+    {
+      "word": "land",
+      "id": "land"
+    },
+    {
+      "word": "large",
+      "id": "large"
+    },
+    {
+      "word": "last",
+      "id": "last"
+    },
+    {
+      "word": "learn",
+      "id": "learn"
+    },
+    {
+      "word": "life",
+      "id": "life"
+    },
+    {
+      "word": "like",
+      "id": "like"
+    },
+    {
+      "word": "live",
+      "id": "live"
+    },
+    {
+      "word": "living",
+      "id": "living"
+    },
+    {
+      "word": "lonesome",
+      "id": "lonesome"
+    },
+    {
+      "word": "main",
+      "id": "main"
+    },
+    {
+      "word": "many",
+      "id": "many"
+    },
+    {
+      "word": "merely",
+      "id": "merely"
+    },
+    {
+      "word": "mile",
+      "id": "mile"
+    },
+    {
+      "word": "mode",
+      "id": "mode"
+    },
+    {
+      "word": "more",
+      "id": "more"
+    },
+    {
+      "word": "moreover",
+      "id": "moreover"
+    },
+    {
+      "word": "morning",
+      "id": "morning"
+    },
+    {
+      "word": "most",
+      "id": "most"
+    },
+    {
+      "word": "much",
+      "id": "much"
+    },
+    {
+      "word": "must",
+      "id": "must"
+    },
+    {
+      "word": "myself",
+      "id": "myself"
+    },
+    {
+      "word": "natural",
+      "id": "natural"
+    },
+    {
+      "word": "necessary",
+      "id": "necessary"
+    },
+    {
+      "word": "new",
+      "id": "new"
+    },
+    {
+      "word": "none",
+      "id": "none"
+    },
+    {
+      "word": "notice",
+      "id": "notice"
+    },
+    {
+      "word": "other",
+      "id": "other"
+    },
+    {
+      "word": "outward",
+      "id": "outward"
+    },
+    {
+      "word": "own",
+      "id": "own"
+    },
+    {
+      "word": "pardon",
+      "id": "pardon"
+    },
+    {
+      "word": "particular",
+      "id": "particular"
+    },
+    {
+      "word": "perhaps",
+      "id": "perhaps"
+    },
+    {
+      "word": "person",
+      "id": "person"
+    },
+    {
+      "word": "pertinent",
+      "id": "pertinent"
+    },
+    {
+      "word": "pond",
+      "id": "pond"
+    },
+    {
+      "word": "poor",
+      "id": "poor"
+    },
+    {
+      "word": "portion",
+      "id": "portion"
+    },
+    {
+      "word": "present",
+      "id": "present"
+    },
+    {
+      "word": "propose",
+      "id": "propose"
+    },
+    {
+      "word": "rather",
+      "id": "rather"
+    },
+    {
+      "word": "read",
+      "id": "read"
+    },
+    {
+      "word": "remember",
+      "id": "remember"
+    },
+    {
+      "word": "require",
+      "id": "require"
+    },
+    {
+      "word": "respect",
+      "id": "respect"
+    },
+    {
+      "word": "rest",
+      "id": "rest"
+    },
+    {
+      "word": "sandwich",
+      "id": "sandwich"
+    },
+    {
+      "word": "say",
+      "id": "say"
+    },
+    {
+      "word": "send",
+      "id": "send"
+    },
+    {
+      "word": "service",
+      "id": "service"
+    },
+    {
+      "word": "shore",
+      "id": "shore"
+    },
+    {
+      "word": "should",
+      "id": "should"
+    },
+    {
+      "word": "side",
+      "id": "side"
+    },
+    {
+      "word": "simple",
+      "id": "simple"
+    },
+    {
+      "word": "sincere",
+      "id": "sincere"
+    },
+    {
+      "word": "sincerely",
+      "id": "sincerely"
+    },
+    {
+      "word": "some",
+      "id": "some"
+    },
+    {
+      "word": "something",
+      "id": "something"
+    },
+    {
+      "word": "such",
+      "id": "such"
+    },
+    {
+      "word": "talk",
+      "id": "talk"
+    },
+    {
+      "word": "that",
+      "id": "that"
+    },
+    {
+      "word": "theme",
+      "id": "theme"
+    },
+    {
+      "word": "there",
+      "id": "there"
+    },
+    {
+      "word": "therefore",
+      "id": "therefore"
+    },
+    {
+      "word": "these",
+      "id": "these"
+    },
+    {
+      "word": "they",
+      "id": "they"
+    },
+    {
+      "word": "though",
+      "id": "though"
+    },
+    {
+      "word": "town",
+      "id": "town"
+    },
+    {
+      "word": "travel",
+      "id": "travel"
+    },
+    {
+      "word": "trust",
+      "id": "trust"
+    },
+    {
+      "word": "undertake",
+      "id": "undertake"
+    },
+    {
+      "word": "unfortunately",
+      "id": "unfortunately"
+    },
+    {
+      "word": "very",
+      "id": "very"
+    },
+    {
+      "word": "wake",
+      "id": "wake"
+    },
+    {
+      "word": "when",
+      "id": "when"
+    },
+    {
+      "word": "which",
+      "id": "which"
+    },
+    {
+      "word": "world",
+      "id": "world"
+    },
+    {
+      "word": "write",
+      "id": "write"
+    },
+    {
+      "word": "writer",
+      "id": "writer"
+    },
+    {
+      "word": "your",
+      "id": "your"
+    }
+  ],
+  "wordCount": 489
+}

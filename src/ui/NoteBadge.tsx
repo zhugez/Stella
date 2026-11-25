@@ -37,7 +37,7 @@ function readSelection(): Picked | null {
   return { word, ctx: selectionSentence(block.textContent ?? "", before.toString().length), title: title || undefined, at: Date.now() };
 }
 
-/** Round button on every page: opens the note sheet, prefilled from the text selected on the page. `page` names where the learner is.
+/** Opens the notebook or, when text is selected, the prefilled note form. `page` names where the learner is.
  * `compact` is the header button used inside a learning session; `disabled` keeps its slot but hides it and its shortcut. */
 export function NoteBadge({ page, compact = false, disabled = false }: { page: string; compact?: boolean; disabled?: boolean }) {
   const t = useT();
@@ -69,9 +69,12 @@ export function NoteBadge({ page, compact = false, disabled = false }: { page: s
     remembered.current = null;
     // A word card and the note sheet never stack, as when a note is edited from its card.
     if (loc.word) closeWord();
-    if (!picked) return openNoteSheet({ word: "" });
+    if (!picked) {
+      if (button.current) openNoteSheet({ opener: button.current });
+      return;
+    }
     const old = store.get().progress.notes.find((n) => n.id === noteId(picked.word));
-    openNoteSheet({ word: picked.word, vi: old?.vi, pos: old?.pos, ctx: picked.ctx, src: picked.title ?? page, from: old?.id });
+    openNoteSheet({ word: picked.word, vi: old?.vi, en: old?.en, example: old?.example, pos: old?.pos, ctx: picked.ctx, src: picked.title ?? page, from: old?.id });
   };
 
   useEffect(() => {

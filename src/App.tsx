@@ -268,7 +268,7 @@ function WordSheet({ id }: { id: string | null }) {
     return () => window.removeEventListener("keydown", on);
   }, [id, neighbor]);
   return (
-    <Sheet open={!!id} onClose={closeWord} label={ref ? t("word_entry").replace("{word}", ref.word) : t("entry")} wide>
+    <Sheet open={!!id} onClose={closeWord} label={ref ? t("word_entry").replace("{word}", ref.word) : t("entry")} className={id && isNoteId(id) ? "note-paper note-detail-sheet" : undefined} wide>
       {entry ? (
         <EntryView key={entry.id} entry={entry} />
       ) : error ? (

@@ -1,0 +1,367 @@
+{
+  "id": "reading-society-gutenberg-1342",
+  "topic": "society",
+  "topicName": "Society",
+  "title": "Courtship, Propriety, and Social Stratification in Rural England",
+  "author": "Jane Austen",
+  "source": "Project Gutenberg #1342 (Pride and Prejudice)",
+  "cefr": "B2",
+  "paragraphs": [
+    "with a Preface by George Saintsbury and Illustrations by Hugh Thomson",
+    "CHISWICK PRESS:—CHARLES WHITTINGHAM AND CO. TOOKS COURT, CHANCERY LANE, LONDON.",
+    "To J. Comyns Carr in acknowledgment of all I owe to his friendship and advice, these illustrations are gratefully inscribed",
+    "Walt Whitman has somewhere a fine and just distinction between “loving by allowance” and “loving with personal love.” This distinction applies to books as well as to men and women; and in the case of the not very numerous authors who are the objects of the personal affection, it brings a curious consequence with it. There is much more difference as to their best work than in the case of those others who are loved “by allowance” by convention, and because it is felt to be the right and proper thing to love them. And in the sect—fairly large and yet unusually choice—of Austenians or Janites, there would probably be found partisans of the claim to primacy of almost every one of the novels. To some the delightful freshness and humour of Northanger Abbey, its completeness, finish, and entrain, obscure the undoubted critical facts that its scale is small, and its scheme, after all, that of burlesque or parody, a kind in which the first rank is reached with difficulty. Persuasion, relatively faint in tone, and not enthralling in interest, has devotees who exalt above all the others its exquisite delicacy and keeping. The catastrophe of Mansfield Park is admittedly theatrical, the hero and heroine are insipid, and the author has almost wickedly destroyed all romantic interest by expressly admitting that Edmund only took Fanny because Mary shocked him,"
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "What social obsession is satirized in the opening dialogue between the characters?",
+      "options": [
+        "Military naval expansion",
+        "Securing financially advantageous marriages for daughters within polite society",
+        "Inventing mechanical spinning machinery",
+        "Agricultural crop rotation schedules"
+      ],
+      "answer": 1,
+      "explanation": "The opening chapters revolve around Mrs. Bennet's fixation on marrying her daughters to wealthy newcomers like Mr. Bingley."
+    },
+    {
+      "type": "tfng",
+      "question": "Social standing and family wealth played no role in 19th-century provincial relationships.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "The novel highlights how economic fortunes and class status dictate social interaction and courtship opportunities."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "above",
+      "id": "above"
+    },
+    {
+      "word": "acknowledgment",
+      "id": "acknowledgment"
+    },
+    {
+      "word": "advice",
+      "id": "advice"
+    },
+    {
+      "word": "affection",
+      "id": "affection"
+    },
+    {
+      "word": "after",
+      "id": "after"
+    },
+    {
+      "word": "all",
+      "id": "all"
+    },
+    {
+      "word": "allowance",
+      "id": "allowance"
+    },
+    {
+      "word": "almost",
+      "id": "almost"
+    },
+    {
+      "word": "and",
+      "id": "and"
+    },
+    {
+      "word": "author",
+      "id": "author"
+    },
+    {
+      "word": "because",
+      "id": "because"
+    },
+    {
+      "word": "best",
+      "id": "best"
+    },
+    {
+      "word": "between",
+      "id": "between"
+    },
+    {
+      "word": "case",
+      "id": "case"
+    },
+    {
+      "word": "catastrophe",
+      "id": "catastrophe"
+    },
+    {
+      "word": "choice",
+      "id": "choice"
+    },
+    {
+      "word": "claim",
+      "id": "claim"
+    },
+    {
+      "word": "consequence",
+      "id": "consequence"
+    },
+    {
+      "word": "convention",
+      "id": "convention"
+    },
+    {
+      "word": "court",
+      "id": "court"
+    },
+    {
+      "word": "critical",
+      "id": "critical"
+    },
+    {
+      "word": "curious",
+      "id": "curious"
+    },
+    {
+      "word": "delightful",
+      "id": "delightful"
+    },
+    {
+      "word": "difference",
+      "id": "difference"
+    },
+    {
+      "word": "difficulty",
+      "id": "difficulty"
+    },
+    {
+      "word": "distinction",
+      "id": "distinction"
+    },
+    {
+      "word": "every",
+      "id": "every"
+    },
+    {
+      "word": "exalt",
+      "id": "exalt"
+    },
+    {
+      "word": "expressly",
+      "id": "expressly"
+    },
+    {
+      "word": "exquisite",
+      "id": "exquisite"
+    },
+    {
+      "word": "faint",
+      "id": "faint"
+    },
+    {
+      "word": "fairly",
+      "id": "fairly"
+    },
+    {
+      "word": "fine",
+      "id": "fine"
+    },
+    {
+      "word": "finish",
+      "id": "finish"
+    },
+    {
+      "word": "first",
+      "id": "first"
+    },
+    {
+      "word": "found",
+      "id": "found"
+    },
+    {
+      "word": "friendship",
+      "id": "friendship"
+    },
+    {
+      "word": "hero",
+      "id": "hero"
+    },
+    {
+      "word": "heroine",
+      "id": "heroine"
+    },
+    {
+      "word": "him",
+      "id": "him"
+    },
+    {
+      "word": "humour",
+      "id": "humour"
+    },
+    {
+      "word": "interest",
+      "id": "interest"
+    },
+    {
+      "word": "just",
+      "id": "just"
+    },
+    {
+      "word": "kind",
+      "id": "kind"
+    },
+    {
+      "word": "lane",
+      "id": "lane"
+    },
+    {
+      "word": "large",
+      "id": "large"
+    },
+    {
+      "word": "london",
+      "id": "london"
+    },
+    {
+      "word": "love",
+      "id": "love"
+    },
+    {
+      "word": "more",
+      "id": "more"
+    },
+    {
+      "word": "much",
+      "id": "much"
+    },
+    {
+      "word": "numerous",
+      "id": "numerous"
+    },
+    {
+      "word": "obscure",
+      "id": "obscure"
+    },
+    {
+      "word": "one",
+      "id": "one"
+    },
+    {
+      "word": "owe",
+      "id": "owe"
+    },
+    {
+      "word": "park",
+      "id": "park"
+    },
+    {
+      "word": "personal",
+      "id": "personal"
+    },
+    {
+      "word": "persuasion",
+      "id": "persuasion"
+    },
+    {
+      "word": "preface",
+      "id": "preface"
+    },
+    {
+      "word": "press",
+      "id": "press"
+    },
+    {
+      "word": "probably",
+      "id": "probably"
+    },
+    {
+      "word": "proper",
+      "id": "proper"
+    },
+    {
+      "word": "rank",
+      "id": "rank"
+    },
+    {
+      "word": "relatively",
+      "id": "relatively"
+    },
+    {
+      "word": "right",
+      "id": "right"
+    },
+    {
+      "word": "romantic",
+      "id": "romantic"
+    },
+    {
+      "word": "scale",
+      "id": "scale"
+    },
+    {
+      "word": "shocked",
+      "id": "shocked"
+    },
+    {
+      "word": "small",
+      "id": "small"
+    },
+    {
+      "word": "some",
+      "id": "some"
+    },
+    {
+      "word": "somewhere",
+      "id": "somewhere"
+    },
+    {
+      "word": "than",
+      "id": "than"
+    },
+    {
+      "word": "that",
+      "id": "that"
+    },
+    {
+      "word": "theatrical",
+      "id": "theatrical"
+    },
+    {
+      "word": "there",
+      "id": "there"
+    },
+    {
+      "word": "these",
+      "id": "these"
+    },
+    {
+      "word": "thing",
+      "id": "thing"
+    },
+    {
+      "word": "very",
+      "id": "very"
+    },
+    {
+      "word": "which",
+      "id": "which"
+    },
+    {
+      "word": "with",
+      "id": "with"
+    },
+    {
+      "word": "women",
+      "id": "women"
+    },
+    {
+      "word": "yet",
+      "id": "yet"
+    }
+  ],
+  "wordCount": 270
+}

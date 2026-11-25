@@ -4421,6 +4421,12 @@ a:hover .mark-needle,
   font: 400 clamp(17px, 2.1vw, 20px) / 1.6 var(--serif);
   font-variation-settings: "opsz" 30;
   color: var(--ink-2);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.passage-line.is-speaking {
+  color: var(--ink-1);
+  background: var(--mark);
+  border-radius: 4px;
 }
 .passage-word {
   font: inherit;
@@ -4630,15 +4636,280 @@ a:hover .mark-needle,
 }
 
 /* ---- Notes: learner-added words ---- */
-.note-form {
+.sheet.note-paper {
+  --book-pad: clamp(24px, 5vw, 44px);
+  --book-rule: color-mix(in oklab, var(--line-strong) 76%, var(--ochre) 24%);
+  --book-gold: #e8b65a;
+  max-width: 640px;
+  padding: 0 0 env(safe-area-inset-bottom);
+  background: linear-gradient(90deg, var(--paper-3), var(--line) 7px, transparent 14px), var(--card);
+}
+.sheet.notebook-sheet {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.notebook {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.notebook-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 18px;
+  min-height: clamp(124px, 19vw, 188px);
+  padding: 36px 54px 24px var(--book-pad);
+  color: #f2ebdd;
+  background: linear-gradient(90deg, #0d1120, #151b2d 10px, transparent 18px), #1a2035;
+}
+.notebook-head::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-radial-gradient(ellipse 42% 130% at 95% 106%, transparent 0 18px, #e8b65a40 19px 20px, transparent 21px 32px);
+  mask-image: linear-gradient(90deg, transparent 35%, black);
+}
+.notebook-head .book-ribbon {
+  position: absolute;
+  top: 0;
+  left: var(--book-pad);
+}
+.book-ribbon {
+  display: inline-grid;
+  width: 42px;
+  height: 50px;
+  flex: none;
+  place-items: center;
+  padding-bottom: 6px;
+  background: var(--book-gold);
+  color: #1a2035;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+}
+.notebook-title {
+  min-width: 0;
+  padding-top: 22px;
+}
+.notebook-head h2,
+.note-page h2 {
+  margin: 0;
+  font: 600 clamp(2rem, 1.45rem + 3vw, 3.625rem) / 1.03 var(--serif);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.notebook-head p {
+  margin: 8px 0 0;
+  color: #e8d9bd;
+  font-size: 0.875rem;
+}
+.notebook-sheet .sheet-grip {
+  z-index: 1;
+  background: #e8b65a55;
+}
+.notebook-sheet .sheet-close {
+  background: #1a2035;
+  color: #f2ebdd;
+  border: 1px solid #e8b65a40;
+}
+.notebook-sheet .sheet-close:focus-visible {
+  outline-color: var(--book-gold);
+}
+.notebook-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--book-pad);
+}
+.notebook-list li + li {
+  border-top: 1px solid var(--book-rule);
+}
+.notebook-list button {
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 4px;
+  text-align: start;
+}
+.notebook-list button:hover,
+.notebook-list button:focus-visible {
+  background: color-mix(in oklab, var(--ochre) 9%, transparent);
+}
+.notebook-list button:focus-visible {
+  outline-offset: -3px;
+}
+.notebook-list button > svg {
+  flex: none;
+  color: var(--ink-3);
+}
+.notebook-word {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.notebook-word b {
+  font: 600 1.25rem / 1.16 var(--serif);
+}
+.notebook-word small,
+.notebook-empty {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.notebook-word i,
+.note-page-meaning i {
+  margin-inline-end: 0.4em;
+  color: var(--ink-2);
+}
+.notebook-empty {
+  margin: 0;
+  padding: 32px var(--book-pad);
+}
+.notebook-foot,
+.note-page-foot {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 14px var(--book-pad);
+  border-top: 1px solid var(--book-rule);
+  background: color-mix(in oklab, var(--card-2) 82%, transparent);
+}
+.notebook-foot .btn {
+  width: 100%;
+}
+.note-page {
+  overflow-wrap: anywhere;
+}
+.note-page-head,
+.note-page-meaning,
+.note-page-context {
+  padding-inline: var(--book-pad);
+}
+.note-page-head {
+  padding-bottom: 22px;
+}
+.note-page-label {
+  display: flex;
+  align-items: center;
+  padding-inline-end: 36px;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.note-page-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.note-page-meaning {
+  border-block: 1px solid var(--book-rule);
+  padding-block: 20px;
+  background: color-mix(in oklab, var(--ochre) 8%, transparent);
+}
+.note-page-meaning h3,
+.note-page-context figcaption {
+  margin: 0 0 8px;
+  color: var(--ink-2);
+  font: 600 0.8125rem / 1.4 var(--sans);
+}
+.note-page-meaning p {
+  margin: 0;
+  font: 500 clamp(1.25rem, 1.1rem + 1vw, 1.625rem) / 1.35 var(--serif);
+}
+.note-page-context {
+  margin: 0;
+  padding-block: 20px;
+}
+.note-page-context blockquote {
+  margin: 0;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--book-rule);
+  color: var(--ink-2);
+  font: 400 1rem / 1.55 var(--serif);
+}
+.note-page-context mark {
+  padding-inline: 0.12em;
+  border-radius: 3px;
+  background: var(--mark);
+  color: var(--ink);
+  font-weight: 600;
+}
+.note-page-meaning + .note-page-foot {
+  border-top: 0;
+}
+.note-page-foot .entry-actions {
+  margin: 0;
+  flex: none;
+}
+.note-page-foot .memory-note {
+  margin: 0 auto 0 0;
+  padding: 0;
+  border: 0;
+}
+@media (min-width: 760px) {
+  .notebook-foot .btn {
+    width: auto;
+  }
+}
+.note-editor-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 60px 0 var(--book-pad);
+  min-height: 76px;
+  border-bottom: 1px solid var(--book-rule);
+  background: color-mix(in oklab, var(--card-2) 82%, transparent);
+}
+.note-editor-head .book-ribbon {
+  align-self: flex-start;
+}
+.note-editor-head h2 {
+  margin: 0;
+  padding-block: 14px;
+  overflow-wrap: anywhere;
+  font: 600 clamp(1.55rem, 1.32rem + 1.2vw, 2.25rem) / 1.15 var(--serif);
+  letter-spacing: -0.025em;
+}
+.note-editor-body {
   display: grid;
   gap: 16px;
+  padding: 20px var(--book-pad);
+}
+.note-word-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 10px;
+}
+.note-word-row .note-field {
+  flex: 1 1 10rem;
+}
+.note-word-row .btn {
+  min-height: 44px;
+}
+.note-editor-pos {
+  max-width: 14rem;
 }
 .note-field {
   display: grid;
   gap: 6px;
 }
-.note-field > span {
+.note-field > span,
+.note-field > label {
   font: 600 12px var(--sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -4660,6 +4931,44 @@ a:hover .mark-needle,
   color: var(--ink-3);
   font-size: 12.5px;
 }
+.note-lookup-status {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.note-lookup-status:empty,
+.note-lookup-status.is-quiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.note-lookup-preview {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-block: 1px solid var(--book-rule);
+  background: color-mix(in oklab, var(--ochre) 8%, transparent);
+  overflow-wrap: anywhere;
+}
+.note-lookup-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.875rem;
+}
+.note-lookup-audio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-2);
+}
+.note-lookup-audio .speak {
+  min-height: 40px;
+}
 .note-source {
   margin: 0;
   padding: 10px 12px;
@@ -4673,15 +4982,23 @@ a:hover .mark-needle,
   font-size: 13.5px;
   color: var(--ink-2);
 }
-.note-actions {
+.note-form .note-actions {
+  position: sticky;
+  bottom: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 10px;
+  padding: 12px var(--book-pad) calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--book-rule);
+  background: var(--card-2);
 }
-.note-actions .muted {
-  flex: 1;
-  min-width: 8ch;
+.note-form .note-actions .speak {
+  margin-inline-end: auto;
+}
+.sheet.note-editor-sheet {
+  padding-bottom: 0;
 }
 .notes-panel ul {
   list-style: none;
@@ -4839,4 +5156,7 @@ a:hover .mark-needle,
 }
 .app:has(.sheet-root .sheet:not(.sheet-wide)) .note-badge {
   display: none;
+}
+.app:has(.note-detail-sheet) .note-badge {
+  z-index: 59;
 }

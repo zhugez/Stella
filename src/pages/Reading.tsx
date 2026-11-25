@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, RefreshCw } from "lucide-react";
+import { ArrowRight, BookOpen, Pause, Play, RefreshCw, Square } from "lucide-react";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { prefetch, useAtlas } from "../atlas/context";
 import type { Entry } from "../atlas/types";
@@ -25,6 +25,35 @@ export function Reading() {
   const [selected, setSelected] = useState<string | null>(null);
   const [loadError, setLoadError] = useState("");
   const [reload, setReload] = useState(0);
+  const [speaking, setSpeaking] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [spokenParagraph, setSpokenParagraph] = useState(-1);
+  const utterances = useRef<SpeechSynthesisUtterance[]>([]);
+  const cancelSpeech = () => {
+    window.speechSynthesis?.cancel();
+    utterances.current = [];
+    setSpeaking(false);
+    setPaused(false);
+    setSpokenParagraph(-1);
+  };
+
+  const readPassage = () => {
+    if (!current || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    cancelSpeech();
+    utterances.current = current.paragraphs.map((text, index) => {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-GB";
+      utterance.onstart = () => {
+        setSpokenParagraph(index);
+        document.getElementById(`reading-p${index + 1}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      if (index === current.paragraphs.length - 1) utterance.onend = () => { setSpeaking(false); setPaused(false); setSpokenParagraph(-1); };
+      return utterance;
+    });
+    setSpeaking(true);
+    window.speechSynthesis.speak(utterances.current[0]);
+    for (const utterance of utterances.current.slice(1)) window.speechSynthesis.speak(utterance);
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -48,6 +77,7 @@ export function Reading() {
 
   const topicPassages = useMemo(() => passages?.filter((p) => p.topic === topic) ?? [], [passages, topic]);
   const current = topicPassages.find((p) => p.id === selected) ?? topicPassages[0];
+  useEffect(() => () => window.speechSynthesis?.cancel(), []);
 
   return <div className="page reading">
     <header className="page-head">
@@ -55,14 +85,14 @@ export function Reading() {
       <p className="lede">{t("reading_lede")}</p>
     </header>
     <div className="chips reading-topics">
-      <button className={`chip-btn ${mode === "passage" ? "is-on" : ""}`} aria-pressed={mode === "passage"} onClick={() => setMode("passage")}><BookOpen size={15} /> {t("reading_full_passages")}</button>
-      <button className={`chip-btn ${mode === "sentences" ? "is-on" : ""}`} aria-pressed={mode === "sentences"} onClick={() => setMode("sentences")}>{t("reading_topic_sentences")}</button>
+      <button className={`chip-btn ${mode === "passage" ? "is-on" : ""}`} aria-pressed={mode === "passage"} onClick={() => { cancelSpeech(); setMode("passage"); }}><BookOpen size={15} /> {t("reading_full_passages")}</button>
+      <button className={`chip-btn ${mode === "sentences" ? "is-on" : ""}`} aria-pressed={mode === "sentences"} onClick={() => { cancelSpeech(); setMode("sentences"); }}>{t("reading_topic_sentences")}</button>
     </div>
-    <div className="chips chips-scroll reading-topics" role="group" aria-label={t("topic_group")}>{atlas.topics.map(([key, name]) => <button key={key} className={`chip-btn ${topic === key ? "is-on" : ""}`} aria-pressed={topic === key} onClick={() => { setTopic(key); setSelected(null); }}>{topicLabel(t, name)}</button>)}</div>
+    <div className="chips chips-scroll reading-topics" role="group" aria-label={t("topic_group")}>{atlas.topics.map(([key, name]) => <button key={key} className={`chip-btn ${topic === key ? "is-on" : ""}`} aria-pressed={topic === key} onClick={() => { cancelSpeech(); setTopic(key); setSelected(null); }}>{topicLabel(t, name)}</button>)}</div>
     {mode === "passage" ? <>
       {loadError ? <section className="panel" role="alert"><p>{loadError} {t("reading_no_grading")}</p><button className="btn btn-primary" onClick={() => setReload((n) => n + 1)}>{t("reading_retry")}</button></section> : passages === null ? <p role="status">{t("reading_loading")}</p> : !current ? <p>{t("reading_no_passages")}</p> : <>
-        <div className="chips reading-topics">{topicPassages.map((p, i) => <button key={p.id} className={`chip-btn ${current.id === p.id ? "is-on" : ""}`} aria-pressed={current.id === p.id} onClick={() => setSelected(p.id)}>{t("reading_article").replace("{n}", String(i + 1)).replace("{name}", p.author ?? t("reading_academic_overview"))}</button>)}</div>
-        <Reader key={readingKey(current)} passage={current} />
+        <div className="chips reading-topics">{topicPassages.map((p, i) => <button key={p.id} className={`chip-btn ${current.id === p.id ? "is-on" : ""}`} aria-pressed={current.id === p.id} onClick={() => { cancelSpeech(); setSelected(p.id); }}>{t("reading_article").replace("{n}", String(i + 1)).replace("{name}", p.author ?? t("reading_academic_overview"))}</button>)}</div>
+        <Reader key={readingKey(current)} passage={current} speaking={spokenParagraph} onRead={readPassage} onPause={() => { window.speechSynthesis?.pause(); setPaused(true); }} onResume={() => { window.speechSynthesis?.resume(); setPaused(false); }} onStop={cancelSpeech} isSpeaking={speaking} isPaused={paused} />
       </>}
     </> : <section className="panel passage">
       <p className="muted">{t("reading_sentences_note")}</p>
@@ -85,7 +115,7 @@ function Words({ text, vocab, source }: { text: string; vocab?: Map<string, stri
     const old = notes.find((n) => n.id === noteId(lower));
     // Opening the sheet is a lookup like any other, so the attempt counts as assisted.
     window.dispatchEvent(new Event("stella:dictionary"));
-    openNoteSheet({ word: lower, vi: old?.vi, pos: old?.pos, ctx: sentenceAt(text, at).trim(), src: source, from: old?.id });
+    openNoteSheet({ word: lower, vi: old?.vi, en: old?.en, example: old?.example, pos: old?.pos, ctx: sentenceAt(text, at).trim(), src: source, from: old?.id });
   };
   let at = 0;
   return <>{text.split(/([a-zA-Z]{3,})/g).map((part, j) => {
@@ -97,7 +127,7 @@ function Words({ text, vocab, source }: { text: string; vocab?: Map<string, stri
   })}</>;
 }
 
-function Reader({ passage: p }: { passage: ReadingPassage }) {
+function Reader({ passage: p, speaking, onRead, onPause, onResume, onStop, isSpeaking, isPaused }: { passage: ReadingPassage; speaking: number; onRead: () => void; onPause: () => void; onResume: () => void; onStop: () => void; isSpeaking: boolean; isPaused: boolean }) {
   const t = useT();
   const atlas = useAtlas();
   const { progress, error } = useReadingProgress();
@@ -126,7 +156,13 @@ function Reader({ passage: p }: { passage: ReadingPassage }) {
     {p.source && <p className="muted">{t("reading_source").replace("{source}", p.source)}</p>}
     <p className="muted">{t("reading_draft")} {supported ? t("reading_submit_note") : t("reading_explore_only")}</p>
     {error && <p role="alert">{error}</p>}
-    <div className="passage-body">{p.paragraphs.map((text, i) => <p className="passage-line" lang="en" id={`reading-p${i + 1}`} key={i}><span className="muted">[{i + 1}] </span><Words text={text} vocab={vocab} source={p.title} /></p>)}</div>
+    <div className="passage-actions reading-audio">
+      {!isSpeaking ? <button className="btn btn-ghost" onClick={onRead} disabled={typeof window.speechSynthesis === "undefined"}>{<Play size={17} />} {t("reading_listen")}</button> : <>
+        <button className="btn btn-ghost" onClick={isPaused ? onResume : onPause}>{isPaused ? <Play size={17} /> : <Pause size={17} />} {t(isPaused ? "reading_resume" : "reading_pause")}</button>
+        <button className="btn btn-ghost" onClick={onStop}><Square size={16} /> {t("reading_stop")}</button>
+      </>}
+    </div>
+    <div className="passage-body">{p.paragraphs.map((text, i) => <p className={`passage-line ${speaking === i ? "is-speaking" : ""}`} lang="en" id={`reading-p${i + 1}`} key={i}><span className="muted">[{i + 1}] </span><Words text={text} vocab={vocab} source={p.title} /></p>)}</div>
     <div className="passage-actions">{p.vocabulary.filter((v) => atlas.byId.has(v.id)).slice(0, 30).map((v) => <button className="chip-btn" key={v.id} onClick={() => lookup(v.id)}>{v.word}</button>)}</div>
     {supported && <div className="reading-questions">
       <h3>{t("reading_questions_title")}</h3>
