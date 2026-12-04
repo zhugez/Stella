@@ -64,11 +64,11 @@ Không có tài khoản, không có dữ liệu trên server. Toàn bộ tiến 
 
 ## Công nghệ
 
-React 19 · TypeScript 5.9 · Vite 6 · pnpm · `ts-fsrs` · WebGL2 · Cloudflare Workers
+React 19 · TypeScript 5.9 · vinext (Next.js App Router on Vite 8) · pnpm · `ts-fsrs` · WebGL2 · Cloudflare Workers
 
 Lint chạy bằng [Oxc](https://oxc.rs/).
 
-Cloudflare nhận tối đa 20.000 file mỗi lần deploy, trong khi bộ audio có 22.905 clip, nên audio không nằm trong bản build. `src/worker.ts` chặn `/atlas/audio/*`, lấy file từ repository qua endpoint raw của GitHub rồi cache ở edge. Bước build cũng xoá `dist/atlas/audio` trước khi upload.
+Cloudflare nhận tối đa 20.000 file mỗi lần deploy, trong khi bộ audio có 22.905 clip, nên audio không nằm trong bản build. `worker/index.ts` chặn `/atlas/audio/*`, lấy file từ repository qua endpoint raw của GitHub rồi cache ở edge. Bước build cũng xoá `atlas/audio` khỏi bản build client trước khi upload.
 
 ## Chạy thử
 
@@ -91,7 +91,7 @@ pnpm oxlint       # lint
 pnpm check:atlas  # kiểm tra tính toàn vẹn của bộ dữ liệu
 ```
 
-Deploy cần tài khoản Cloudflare và `pnpm dlx wrangler login`:
+Deploy cần tài khoản Cloudflare và `pnpm exec cf auth login`:
 
 ```bash
 pnpm deploy

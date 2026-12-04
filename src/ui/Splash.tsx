@@ -14,8 +14,7 @@ const PALETTE: [string, number][] = [
 
 export function shouldShowSplash() {
   if (!store.get().settings.splash) return false;
-  const h = location.hash.replace(/^#\/?/, "");
-  if (h && !h.startsWith("?")) return false; // deep links go straight to content
+  if (location.pathname !== "/") return false; // deep links go straight to content
   try {
     return localStorage.getItem(SEEN_KEY) !== dayKey();
   } catch {

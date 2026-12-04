@@ -1,3 +1,4 @@
+"use client";
 import { ArrowRight, Blocks, Check, Ear, GitBranch, Headphones, Keyboard, PenLine, Repeat, RotateCcw, Type, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { prefetch, useAtlas } from "../atlas/context";

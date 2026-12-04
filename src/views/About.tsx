@@ -1,3 +1,4 @@
+"use client";
 import { ArrowUpRight, Coffee, Database, Github, Sparkles } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { useAtlas } from "../atlas/context";

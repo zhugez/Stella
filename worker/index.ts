@@ -1,17 +1,15 @@
-export interface Env {
-  ASSETS: {
-    fetch: (request: Request | string) => Promise<Response>;
-  };
-}
+import handler from "vinext/server/fetch-handler";
 
 // Audio has too many files to upload as static assets (20,000-file limit), so the Worker proxies it
 // from GitHub. The `cf` options cache successful upstream responses at Cloudflare's edge.
 const AUDIO_CACHE = { cacheEverything: true, cacheTtlByStatus: { "200-299": 31536000, "300-599": -1 } };
 
-export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
+type Fetch = (request: Request, ...rest: never[]) => Promise<Response>;
+const next = (handler as unknown as { fetch: Fetch }).fetch.bind(handler);
 
+export default {
+  async fetch(request: Request, ...rest: unknown[]): Promise<Response> {
+    const url = new URL(request.url);
     if (url.pathname.startsWith("/atlas/audio/")) {
       const upstream = `https://raw.githubusercontent.com/zhugez/stella/main/public${url.pathname}`;
       const init: RequestInit & { cf: typeof AUDIO_CACHE } = { cf: AUDIO_CACHE };
@@ -32,13 +30,6 @@ export default {
       headers.set("X-Upstream-Cache", res.headers.get("cf-cache-status") ?? "none");
       return new Response(res.body, { status: 200, headers });
     }
-
-    // Only missing files reach the Worker under these prefixes (existing assets are served first).
-    // Answer 404 instead of the SPA index.html, which _headers would cache under the file's URL.
-    if (/^\/(assets|brand|atlas)\//.test(url.pathname)) {
-      return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
-    }
-
-    return env.ASSETS.fetch(request);
+    return (next as (r: Request, ...a: unknown[]) => Promise<Response>)(request, ...rest);
   },
 };

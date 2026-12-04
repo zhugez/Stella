@@ -1,21 +1,16 @@
+"use client";
+
 import { BookOpen, ChevronLeft, ChevronRight, Compass, Github, Keyboard, Moon, Newspaper, Search, Sun, User } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, lazy, Suspense } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AtlasContext, useAtlas, useEntry } from "./atlas/context";
 import { loadOpenAtlas, loadPrivateAtlas } from "./atlas/data";
 import type { Atlas } from "./atlas/types";
 import { REPO_URL, SUPPORT_URL } from "./config";
 import { isNoteId, withNotes } from "./lib/notes";
-import { closeWord, currentLocation, go, openWord, useLocation, type Route } from "./lib/router";
-import { AtlasPage } from "./pages/Atlas";
+import { closeWord, currentLocation, go, openWord, useLocation, useRouterBridge, type Route } from "./lib/router";
 
-// Secondary routes stay out of the boot bundle (Atlas/Today are the entry points).
-const About = lazy(() => import("./pages/About").then((m) => ({ default: m.About })));
-const Learn = lazy(() => import("./pages/Learn").then((m) => ({ default: m.Learn })));
-const Me = lazy(() => import("./pages/Me").then((m) => ({ default: m.Me })));
-const Practice = lazy(() => import("./pages/Practice").then((m) => ({ default: m.Practice })));
-const Reading = lazy(() => import("./pages/Reading").then((m) => ({ default: m.Reading })));
-import { Onboarding } from "./pages/Onboarding";
-import { Today } from "./pages/Today";
+import { Onboarding } from "./views/Onboarding";
 import { cue } from "./lib/sound";
 import { store, useStore } from "./store/store";
 import { EntryView } from "./ui/EntryView";
@@ -52,7 +47,7 @@ function useTheme() {
   return theme;
 }
 
-export default function App() {
+export default function App({ children }: { children: ReactNode }) {
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [open, setOpen] = useState<Atlas | null>(null);
   const [priv, setPriv] = useState<Atlas | null>(null);
@@ -67,6 +62,10 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
+  useEffect(() => {
+    if (import.meta.env.PROD && "serviceWorker" in navigator) navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => null);
+  }, []);
 
   useEffect(() => {
     loadOpenAtlas().then(
@@ -105,12 +104,13 @@ export default function App() {
     );
   return (
     <AtlasContext.Provider value={noted}>
-      <Shell privateAvailable={!!priv} />
+      <Shell>{children}</Shell>
     </AtlasContext.Provider>
   );
 }
 
-function Shell({ privateAvailable }: { privateAvailable: boolean }) {
+function Shell({ children }: { children: ReactNode }) {
+  useRouterBridge();
   const { route, word } = useLocation();
   const onboarded = useStore((s) => s.settings.onboarded);
   const theme = useStore((s) => s.settings.theme);
@@ -149,14 +149,14 @@ function Shell({ privateAvailable }: { privateAvailable: boolean }) {
     <div className={`app ${focus ? "is-focus" : ""}`}>
       {!focus && (
         <header className="topbar">
-          <a className="topbar-logo" href="#/">
+          <Link className="topbar-logo" href="/">
             <Logo />
-          </a>
+          </Link>
           <nav className="topnav" aria-label={t("main_navigation")}>
             {NAV_ITEMS.map(({ page, key }) => (
-              <a key={page} href={page === "today" ? "#/" : `#/${page}`} className={route.page === page ? "is-on" : ""} aria-current={route.page === page ? "page" : undefined}>
+              <Link key={page} href={page === "today" ? "/" : `/${page}`} className={route.page === page ? "is-on" : ""} aria-current={route.page === page ? "page" : undefined}>
                 {t(key)}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="topbar-tools">
@@ -179,23 +179,15 @@ function Shell({ privateAvailable }: { privateAvailable: boolean }) {
             <button className="icon-btn hide-sm" onClick={() => store.settings({ theme: dark ? "light" : "dark" })} aria-label={dark ? t("toggle_theme_light") : t("toggle_theme_dark")}>
               {dark ? <Sun size={19} /> : <Moon size={19} />}
             </button>
-            <a className="icon-btn hide-sm" href="#/about" aria-label={t("about_open_source")} title={t("about_open_source")}>
+            <Link className="icon-btn hide-sm" href="/about" aria-label={t("about_open_source")} title={t("about_open_source")}>
               <Github size={19} />
-            </a>
+            </Link>
           </div>
         </header>
       )}
 
       <main className="main" id="main">
-        <Suspense fallback={null}>
-          {route.page === "today" && <Today />}
-          {route.page === "atlas" && <AtlasPage route={route} />}
-          {route.page === "learn" && <Learn />}
-          {route.page === "practice" && <Practice />}
-          {route.page === "reading" && <Reading />}
-          {route.page === "me" && <Me privateAvailable={privateAvailable} />}
-          {route.page === "about" && <About />}
-        </Suspense>
+        {children}
       </main>
 
       {!focus && (
@@ -206,7 +198,7 @@ function Shell({ privateAvailable }: { privateAvailable: boolean }) {
             <a href={REPO_URL} target="_blank" rel="noreferrer">
               GitHub
             </a>{" "}
-            · <a href="#/about">{t("about")}</a>{" "}
+            · <Link href="/about">{t("about")}</Link>{" "}
             ·{" "}
             <a href={SUPPORT_URL} target="_blank" rel="noreferrer">
               {t("support")}
@@ -220,10 +212,10 @@ function Shell({ privateAvailable }: { privateAvailable: boolean }) {
       {!focus && (
         <nav className="tabbar" aria-label={t("main_navigation")}>
           {NAV_ITEMS.map(({ page, key, icon: Icon }) => (
-            <a key={page} href={page === "today" ? "#/" : `#/${page}`} className={route.page === page ? "is-on" : ""} aria-current={route.page === page ? "page" : undefined}>
+            <Link key={page} href={page === "today" ? "/" : `/${page}`} className={route.page === page ? "is-on" : ""} aria-current={route.page === page ? "page" : undefined}>
               <Icon size={22} strokeWidth={route.page === page ? 2.1 : 1.7} />
               <span>{t(key)}</span>
-            </a>
+            </Link>
           ))}
         </nav>
       )}

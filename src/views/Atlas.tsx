@@ -1,3 +1,4 @@
+"use client";
 import { Grid3x3, List, Search, Sparkles, X } from "lucide-react";
 import { Galaxy } from "../galaxy/Galaxy";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -5,7 +6,7 @@ import { useAtlas } from "../atlas/context";
 import type { WordRef } from "../atlas/types";
 import { topicLabel, useT, type TranslationKey } from "../i18n";
 import { morphFrom } from "../lib/motion";
-import { go, openWord, type Route } from "../lib/router";
+import { go, openWord, useLocation, type Route } from "../lib/router";
 import { isMastered } from "../store/srs";
 import { useStore } from "../store/store";
 import { Illustration } from "../ui/Illustration";
@@ -31,11 +32,9 @@ function readView(): View {
   }
 }
 
-export function AtlasPage({
-  route,
-}: {
-  route: Extract<Route, { page: "atlas" }>;
-}) {
+export function AtlasPage() {
+  const { route: loc } = useLocation();
+  const route = loc as Extract<Route, { page: "atlas" }>;
   const t = useT();
   const atlas = useAtlas();
   const cards = useStore((s) => s.progress.cards);

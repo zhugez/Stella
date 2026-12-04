@@ -1,3 +1,4 @@
+"use client";
 import { ArrowRight, BookOpen, Pause, Play, RefreshCw, Square } from "lucide-react";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { prefetch, useAtlas } from "../atlas/context";
@@ -140,7 +141,7 @@ function Reader({ passage: p, speaking, onRead, onPause, onResume, onStop, isSpe
   useEffect(() => {
     const assist = () => { if (supported) readingStore.assist(p); };
     window.addEventListener("stella:dictionary", assist);
-    if (new URLSearchParams(location.hash.split("?")[1]).has("w")) assist();
+    if (new URLSearchParams(location.search).has("w")) assist();
     return () => window.removeEventListener("stella:dictionary", assist);
   }, [p, supported]);
   const lookup = (id: string) => openWord(id);

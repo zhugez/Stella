@@ -64,11 +64,11 @@ There is no account and no server-side state. Progress lives in the browser and 
 
 ## Stack
 
-React 19 · TypeScript 5.9 · Vite 6 · pnpm · `ts-fsrs` · WebGL2 · Cloudflare Workers
+React 19 · TypeScript 5.9 · vinext (Next.js App Router on Vite 8) · pnpm · `ts-fsrs` · WebGL2 · Cloudflare Workers
 
 Linting runs on [Oxc](https://oxc.rs/).
 
-Cloudflare accepts at most 20,000 files per deployment and the audio set is 22,905 clips, so the audio is not bundled with the build. Instead `src/worker.ts` intercepts `/atlas/audio/*`, serves it from the repository over GitHub's raw endpoint, and caches it at the edge. The build also strips `dist/atlas/audio` before upload.
+Cloudflare accepts at most 20,000 files per deployment and the audio set is 22,905 clips, so the audio is not bundled with the build. Instead `worker/index.ts` intercepts `/atlas/audio/*`, serves it from the repository over GitHub's raw endpoint, and caches it at the edge. The build also strips `atlas/audio` from the client build before upload.
 
 ## Getting started
 
@@ -91,7 +91,7 @@ pnpm oxlint       # lint
 pnpm check:atlas  # validate the word dataset
 ```
 
-Deploying needs a Cloudflare account and `pnpm dlx wrangler login`:
+Deploying needs a Cloudflare account and `pnpm exec cf auth login`:
 
 ```bash
 pnpm deploy
