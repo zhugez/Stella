@@ -17,8 +17,8 @@ const PAGES = ["atlas", "learn", "practice", "reading", "me", "about"] as const;
 
 export function parse(pathname: string, search: string): Location {
   const params = new URLSearchParams(search);
-  const word = params.get("w");
-  const [first] = pathname.split("/").filter(Boolean);
+  const [first, second] = pathname.split("/").filter(Boolean);
+  const word = first === "atlas" && second ? decodeURIComponent(second) : params.get("w");
   let route: Route = { page: "today" };
   if (first === "atlas")
     route = { page: "atlas", topic: params.get("topic") || undefined, level: params.get("level") || undefined, q: params.get("q") || undefined, view: params.get("view") || undefined };
@@ -34,8 +34,10 @@ export function href(route: Route, word?: string | null) {
     if (route.q) params.set("q", route.q);
     if (route.view) params.set("view", route.view);
   }
-  if (word) params.set("w", word);
+  // On the Atlas a word is a path segment (/atlas/library); elsewhere it stays a ?w= overlay.
+  const inPath = route.page === "atlas" && word;
+  if (word && !inPath) params.set("w", word);
   const q = params.toString();
-  return `/${route.page === "today" ? "" : route.page}${q ? `?${q}` : ""}`;
+  return `/${route.page === "today" ? "" : route.page}${inPath ? `/${encodeURIComponent(word)}` : ""}${q ? `?${q}` : ""}`;
 }
 
