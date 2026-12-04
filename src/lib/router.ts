@@ -1,90 +1,62 @@
-import { useSyncExternalStore } from "react";
-import { transition } from "./motion";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo } from "react";
+import { parse, href, type Route, type Location } from "./route";
 
-export type Route =
-  | { page: "today" }
-  | { page: "atlas"; topic?: string; level?: string; q?: string; view?: string }
-  | { page: "learn" }
-  | { page: "practice" }
-  | { page: "reading" }
-  | { page: "me" }
-  | { page: "about" };
+export { href, parse, type Route, type Location };
 
-export interface Location {
-  route: Route;
-  /** Word sheet open on top of the route. */
-  word: string | null;
+type Nav = { push(h: string): void; replace(h: string): void };
+let nav: Nav | null = null;
+let settle: (() => void) | null = null;
+
+/** The current location, read from the address bar (Next updates it before effects run). */
+export const currentLocation = (): Location => parse(location.pathname, location.search);
+
+export function useLocation(): Location {
+  const pathname = usePathname();
+  const search = useSearchParams().toString();
+  return useMemo(() => parse(pathname, search), [pathname, search]);
 }
 
-function parse(hash: string): Location {
-  const [path, query = ""] = hash.replace(/^#/, "").split("?");
-  const params = new URLSearchParams(query);
-  const word = params.get("w");
-  const seg = path.split("/").filter(Boolean);
-  let route: Route = { page: "today" };
-  if (seg[0] === "atlas")
-    route = { page: "atlas", topic: params.get("topic") || undefined, level: params.get("level") || undefined, q: params.get("q") || undefined, view: params.get("view") || undefined };
-  else if (seg[0] === "learn") route = { page: "learn" };
-  else if (seg[0] === "practice") route = { page: "practice" };
-  else if (seg[0] === "reading") route = { page: "reading" };
-  else if (seg[0] === "me") route = { page: "me" };
-  else if (seg[0] === "about") route = { page: "about" };
-  else if (seg[0] === "w" && seg[1]) return { route: { page: "atlas" }, word: decodeURIComponent(seg[1]) };
-  return { route, word };
+/** Mount once inside the shell: wires imperative `go` to the Next router and announces word opens. */
+export function useRouterBridge() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const { word } = useLocation();
+  useEffect(() => {
+    nav = router;
+    return () => {
+      nav = null;
+    };
+  }, [router]);
+  useEffect(() => {
+    settle?.();
+    settle = null;
+  }, [pathname]);
+  useEffect(() => {
+    if (word) window.dispatchEvent(new Event("stella:dictionary"));
+  }, [word]);
 }
 
-export function href(route: Route, word?: string | null) {
-  const params = new URLSearchParams();
-  if (route.page === "atlas") {
-    if (route.topic) params.set("topic", route.topic);
-    if (route.level) params.set("level", route.level);
-    if (route.q) params.set("q", route.q);
-    if (route.view) params.set("view", route.view);
-  }
-  if (word) params.set("w", word);
-  const q = params.toString();
-  return `#/${route.page === "today" ? "" : route.page}${q ? `?${q}` : ""}`;
-}
-
-let loc = parse(location.hash);
-const subs = new Set<() => void>();
-window.addEventListener("hashchange", () => {
-  const next = parse(location.hash);
-  const pageChange = next.route.page !== loc.route.page;
-  const update = () => {
-    loc = next;
-    if (next.word) window.dispatchEvent(new Event("stella:dictionary"));
-    subs.forEach((f) => f());
-  };
-  // Crossfade between pages; the word sheet animates on its own.
-  if (pageChange && !next.word) transition(update);
-  else update();
-});
-
-export const useLocation = () =>
-  useSyncExternalStore(
-    (f) => {
-      subs.add(f);
-      return () => subs.delete(f);
-    },
-    () => loc,
-  );
+type VTDocument = Document & { startViewTransition?: (cb: () => Promise<void>) => unknown };
 
 export function go(route: Route, word?: string | null, replace = false) {
   const h = href(route, word);
-  if (replace) history.replaceState(null, "", h);
-  else history.pushState(null, "", h);
-  const next = parse(h);
-  const pageChange = next.route.page !== loc.route.page;
-  const update = () => {
-    loc = next;
-    if (next.word) window.dispatchEvent(new Event("stella:dictionary"));
-    subs.forEach((f) => f());
-  };
-  if (pageChange && !replace) transition(update);
-  else update();
+  if (!nav) return;
+  if (replace) return nav.replace(h);
+  const d = document as VTDocument;
+  const pageChange = route.page !== currentLocation().route.page;
+  if (!pageChange || word || !d.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return nav.push(h);
+  // Crossfade between pages: the transition ends once the new route has committed.
+  const n = nav;
+  d.startViewTransition(
+    () =>
+      new Promise<void>((done) => {
+        settle = done;
+        setTimeout(done, 600);
+        n.push(h);
+      }),
+  );
 }
 
-export const openWord = (id: string) => go(loc.route, id);
-export const closeWord = () => go(loc.route, null);
-export const currentLocation = () => loc;
+export const openWord = (id: string) => go(currentLocation().route, id);
+export const closeWord = () => go(currentLocation().route, null);

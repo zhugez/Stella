@@ -1,9 +1,10 @@
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
 import fs from "node:fs";
 import { execFile } from "node:child_process";
 import path from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import vinext from "vinext";
+import { cloudflare } from "@cloudflare/vite-plugin";
 // Local-only content is never copied into dist or the public archive.
 function localMedia(
   req: IncomingMessage,
@@ -117,13 +118,8 @@ function localOxford(req: IncomingMessage, res: ServerResponse, next: () => void
   });
 }
 
-let outDir = "";
-let publicDir = "";
 export default defineConfig({
-  // Deploy under a sub-path with ATLAS_BASE=/words/ npm run build
-  base: process.env.ATLAS_BASE || "/",
   plugins: [
-    react(),
     {
       name: "private-local-library",
       configureServer(server) {
@@ -135,41 +131,18 @@ export default defineConfig({
       },
     },
     {
-      // Audio is proxied by src/worker.ts (too many files for static assets), so copy public/ without it.
-      name: "copy-public-without-audio",
+      // Audio is proxied by worker/index.ts (too many files for static assets), so keep it out of the client build.
+      name: "drop-audio-from-assets",
       apply: "build",
-      configResolved(c) {
-        outDir = path.resolve(c.root, c.build.outDir);
-        publicDir = c.publicDir;
-      },
-      closeBundle() {
-        const skip = path.join(publicDir, "atlas", "audio");
-        fs.cpSync(publicDir, outDir, { recursive: true, filter: (src) => src !== skip && !src.startsWith(skip + path.sep) });
+      enforce: "post",
+      applyToEnvironment: (env) => env.name === "client",
+      writeBundle() {
+        fs.rmSync(path.join(this.environment.config.build.outDir, "atlas", "audio"), { recursive: true, force: true });
       },
     },
+    vinext(),
+    cloudflare({ viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] } }),
   ],
   server: { port: 5188, strictPort: true },
   preview: { port: 5188, strictPort: true },
-  build: {
-    copyPublicDir: false,
-    chunkSizeWarningLimit: 600,
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes("node_modules/react") || id.includes("node_modules/react-dom")) {
-            return "vendor";
-          }
-          if (id.includes("node_modules/lucide-react")) {
-            return "icons";
-          }
-          if (id.includes("node_modules/ts-fsrs")) {
-            return "fsrs";
-          }
-          if (id.includes("/src/galaxy/")) {
-            return "galaxy";
-          }
-        },
-      },
-    },
-  },
 });

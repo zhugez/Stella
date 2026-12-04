@@ -1,22 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { href, parse } from "./route";
 
-test("dictionary assistance fires for direct navigation and browser Back hash navigation", async () => {
-  const target = new EventTarget();
-  Object.assign(globalThis, {
-    window: target,
-    location: { hash: "#/reading" },
-    history: { pushState() {}, replaceState() {} },
-  });
-  const router = await import("./router");
-  let lookups = 0;
-  target.addEventListener("stella:dictionary", () => lookups++);
-  router.openWord("library");
-  assert.equal(lookups, 1);
-  router.closeWord();
-  assert.equal(lookups, 1);
-  location.hash = "#/reading?w=library";
-  target.dispatchEvent(new Event("hashchange"));
-  assert.equal(lookups, 2);
-  assert.equal(router.currentLocation().word, "library");
+test("parse and href round-trip routes and the word sheet", () => {
+  assert.deepEqual(parse("/", ""), { route: { page: "today" }, word: null });
+  assert.deepEqual(parse("/reading", "w=library"), { route: { page: "reading" }, word: "library" });
+  const atlas = parse("/atlas", "topic=travel&level=B1&w=map");
+  assert.deepEqual(atlas, { route: { page: "atlas", topic: "travel", level: "B1", q: undefined, view: undefined }, word: "map" });
+  assert.equal(href(atlas.route, atlas.word), "/atlas?topic=travel&level=B1&w=map");
+  assert.equal(href({ page: "today" }), "/");
 });

@@ -13,3 +13,7 @@ output/
 graphify-out/
 src/graphify-out/
 .wrangler/
+.vinext/
+.cloudflare/
+.next/
+next-env.d.ts

@@ -1,3 +1,4 @@
+"use client";
 import { Download, Pencil, Plus, RotateCcw, Sparkles, Trash2, Upload } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useAtlas } from "../atlas/context";
@@ -11,7 +12,7 @@ import { Illustration } from "../ui/Illustration";
 import { openNoteSheet } from "../ui/NoteSheet";
 import { toast } from "../ui/Toast";
 
-export function Me({ privateAvailable: _privateAvailable }: { privateAvailable: boolean }) {
+export function Me() {
   const t = useT();
   const atlas = useAtlas();
   const progress = useStore((s) => s.progress);
