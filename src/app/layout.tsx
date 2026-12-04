@@ -4,12 +4,14 @@ import "@fontsource-variable/fraunces/opsz.css";
 import "@fontsource-variable/fraunces/opsz-italic.css";
 import "../styles/app.css";
 import App from "../App";
+import { SITE } from "../atlas/server";
 
 const TITLE = "Stella · Illustrated IELTS Vocabulary & Skills";
 const DESCRIPTION =
   "7,298 illustrated IELTS vocabulary words with native audio, FSRS spaced repetition, and human-crafted Vietnamese guidance. Free and open-source.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: TITLE,
   description: DESCRIPTION,
   verification: { google: "A6aqukF9YCr_COezLPQ6uNhAkX47u_EqM-Qprkokyv8" },

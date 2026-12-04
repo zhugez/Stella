@@ -4,7 +4,8 @@ import { parse, href, type Route, type Location } from "./route";
 
 export { href, parse, type Route, type Location };
 
-type Nav = { push(h: string): void; replace(h: string): void };
+type Nav = { push(h: string, o?: { scroll?: boolean }): void; replace(h: string, o?: { scroll?: boolean }): void };
+const KEEP = { scroll: false }; // the shell scrolls to top itself on page changes
 let nav: Nav | null = null;
 let settle: (() => void) | null = null;
 
@@ -42,10 +43,10 @@ type VTDocument = Document & { startViewTransition?: (cb: () => Promise<void>) =
 export function go(route: Route, word?: string | null, replace = false) {
   const h = href(route, word);
   if (!nav) return;
-  if (replace) return nav.replace(h);
+  if (replace) return nav.replace(h, KEEP);
   const d = document as VTDocument;
   const pageChange = route.page !== currentLocation().route.page;
-  if (!pageChange || word || !d.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return nav.push(h);
+  if (!pageChange || word || !d.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return nav.push(h, KEEP);
   // Crossfade between pages: the transition ends once the new route has committed.
   const n = nav;
   d.startViewTransition(
@@ -53,7 +54,7 @@ export function go(route: Route, word?: string | null, replace = false) {
       new Promise<void>((done) => {
         settle = done;
         setTimeout(done, 600);
-        n.push(h);
+        n.push(h, KEEP);
       }),
   );
 }
