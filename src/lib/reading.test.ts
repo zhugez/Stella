@@ -22,6 +22,17 @@ test("corpus is structurally complete; evidence references stay within passages"
   assert.throws(() => parsePassages([p, p]));
 });
 
+test("long passages keep the IELTS shape and every gap answer is in its evidence paragraph", () => {
+  for (const p of corpus.filter((p) => p.id.endsWith("-02"))) {
+    assert.ok(p.wordCount >= 650 && p.wordCount <= 950, `${p.id}: ${p.wordCount} words`);
+    assert.deepEqual(["mcq", "tfng", "gap"].map((type) => p.questions.filter((q) => q.type === type).length), [4, 5, 4], p.id);
+    for (const q of p.questions) {
+      assert.ok(q.evidence, `${p.id}: ${q.question}`);
+      if (q.type === "gap") assert.ok(q.accept.some((a) => p.paragraphs[q.evidence! - 1].toLowerCase().includes(a.toLowerCase())), `${p.id}: ${q.accept[0]}`);
+    }
+  }
+});
+
 test("closed-form scoring blocks partial answers and unverified extracts", () => {
   assert.throws(() => gradeReading(p, { 0: 1 }));
   const [a0, a1] = p.questions.map((q) => choice(q).answer);

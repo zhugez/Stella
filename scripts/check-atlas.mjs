@@ -10,6 +10,17 @@ const index = JSON.parse(fs.readFileSync(path.join(pub, "index.json"), "utf8"));
 const errors = [];
 const warn = { headwordNotInExample: 0, missingIpa: 0, oneExample: 0, missingViWord: 0, tipViLostTerms: 0 };
 const fail = (msg) => errors.length < 50 && errors.push(msg);
+/** Width and height of a lossy, lossless or extended WebP. */
+const webpSize = (file) => {
+  const b = Buffer.alloc(30);
+  const fd = fs.openSync(file, "r");
+  fs.readSync(fd, b, 0, 30, 0);
+  fs.closeSync(fd);
+  const kind = b.toString("latin1", 12, 16);
+  if (kind === "VP8 ") return `${b.readUInt16LE(26) & 0x3fff}x${b.readUInt16LE(28) & 0x3fff}`;
+  if (kind === "VP8L") return `${(b.readUInt32LE(21) & 0x3fff) + 1}x${((b.readUInt32LE(21) >> 14) & 0x3fff) + 1}`;
+  return `${b.readUIntLE(24, 3) + 1}x${b.readUIntLE(27, 3) + 1}`;
+};
 
 if (index.words.length !== index.count) fail(`count ${index.count} != rows ${index.words.length}`);
 const ids = new Set();
@@ -29,7 +40,33 @@ index.words.forEach((r, i) => {
     [16, `audio/ex2/${id}.mp3`],
   ];
   for (const [bit, file] of need) if (media & bit && !fs.existsSync(path.join(pub, file))) fail(`missing ${file}`);
+  for (const [dir, size] of [["img", "512x512"], ["thumb", "200x200"]]) {
+    const file = path.join(pub, dir, `${id}.webp`);
+    if (media & 1 && fs.existsSync(file) && webpSize(file) !== size) fail(`${dir}/${id}.webp is ${webpSize(file)}, expected ${size}`);
+  }
 });
+
+// data/ is the published download: same words, same order, same source text as the app's entries.
+const download = JSON.parse(fs.readFileSync(path.join(root, "data/word-atlas.json"), "utf8"));
+if (download.length !== index.count) fail(`data/word-atlas.json has ${download.length} words, expected ${index.count}`);
+const english = (col) => col.map((c) => c.split("｜")[0]);
+const shared = (e) => [
+  e.id, e.w, e.uk, e.us, e.cefr, e.topic, e.tip, e.note, e.fam, e.syn, e.ant, english(e.col),
+  e.senses.map((s) => [s.pos, s.zh, s.en]), e.ex.map((x) => [x.en, x.zh]),
+];
+const SHARED = ["id", "w", "uk", "us", "cefr", "topic", "tip", "note", "fam", "syn", "ant", "col", "senses", "ex"];
+const cell = (s) => (/[",\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s);
+const csv = [
+  "id,word,ipa_uk,ipa_us,cefr,topic,meanings_zh,definition_en,example1_en,example1_zh,example2_en,example2_zh,collocations,word_family,synonyms,antonyms,tip_zh",
+  ...download.map((e) =>
+    [
+      e.id, e.w, e.uk, e.us, e.cefr, e.topic, e.senses.map((s) => `${s.pos} ${s.zh}`).join(" | "), e.senses.map((s) => s.en).join(" | "),
+      e.ex[0]?.en ?? "", e.ex[0]?.zh ?? "", e.ex[1]?.en ?? "", e.ex[1]?.zh ?? "", e.col.join(" ; "), e.fam.join(" ; "), e.syn.join(", "), e.ant.join(", "), e.tip,
+    ].map(cell).join(","),
+  ),
+];
+const csvRows = fs.readFileSync(path.join(root, "data/word-atlas.csv"), "utf8").replace(/\r\n$/, "").split("\r\n");
+csv.forEach((row, i) => row !== csvRows[i] && fail(`data/word-atlas.csv row ${i + 1} differs from data/word-atlas.json: ${row.split(",")[0]}`));
 
 let entries = 0;
 let examples = 0;
@@ -39,6 +76,14 @@ for (let n = 0; n * index.chunk < index.count; n++) {
     const row = index.words[n * index.chunk + k];
     if (!row || row[0] !== e.id) return fail(`chunk ${n} out of order at ${e.id}`);
     entries++;
+    const gloss = `${e.senses[0]?.pos} ${e.vi_word}`;
+    if (row[1] !== e.w || row[2] !== gloss || index.cefr[row[4]] !== e.cefr || index.topics[row[5]][0] !== e.topic || row[6] !== e.m) fail(`index.json row differs from entry: ${e.id}`);
+    const other = download[n * index.chunk + k];
+    if (other) {
+      const [a, b] = [shared(e), shared(other)];
+      SHARED.forEach((name, i) => JSON.stringify(a[i]) !== JSON.stringify(b[i]) && fail(`data/word-atlas.json differs from entries: ${e.id}.${name}`));
+    }
+    if ([...e.syn, ...e.ant].some((s) => /[^\p{Script=Latin}\d '’.,/-]/u.test(s))) fail(`syn/ant must be English: ${e.id}`);
     if (!Array.isArray(e.senses) || !e.senses.length || e.senses.some((s) => !s.zh)) fail(`no senses: ${e.id}`);
     if (!Array.isArray(e.ex) || !e.ex.length || e.ex.some((x) => !x.en || !x.zh)) fail(`bad examples: ${e.id}`);
     examples += e.ex.length;

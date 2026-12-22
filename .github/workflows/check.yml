@@ -1,0 +1,28 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
+      - name: Published readings match data/reading
+        run: git diff --exit-code
+      - run: python3 -m unittest test_translate_word
+        working-directory: tools
+      - name: Public export has no credentials or home paths
+        run: python3 scripts/package_public.py --out "$RUNNER_TEMP/export"
