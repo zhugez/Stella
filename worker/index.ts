@@ -1,4 +1,5 @@
 import handler from "vinext/server/fetch-handler";
+import { isMissingWord } from "../src/atlas/server";
 
 // Audio has too many files to upload as static assets (20,000-file limit), so the Worker proxies it
 // from GitHub. The `cf` options cache successful upstream responses at Cloudflare's edge.
@@ -30,6 +31,12 @@ export default {
       headers.set("X-Upstream-Cache", res.headers.get("cf-cache-status") ?? "none");
       return new Response(res.body, { status: 200, headers });
     }
-    return (next as (r: Request, ...a: unknown[]) => Promise<Response>)(request, ...rest);
+    // Pages stream, so by the time one runs its status is already 200: redirects and 404s are decided here.
+    const shared = /^\/w\/([^/]+)\/?$/.exec(url.pathname);
+    if (shared) return Response.redirect(`${url.origin}/atlas/${shared[1]}`, 301);
+    const res = await (next as (r: Request, ...a: unknown[]) => Promise<Response>)(request, ...rest);
+    if (res.status === 200 && isMissingWord(url.pathname) && res.headers.get("Content-Type")?.startsWith("text/html"))
+      return new Response(res.body, { status: 404, headers: res.headers });
+    return res;
   },
 };

@@ -13,6 +13,9 @@ export interface Location {
   word: string | null;
 }
 
+/** Inline script for <head>: links from the hash-router days ("/#/atlas?w=library") go to the same page without the hash. The origin prefix keeps "#//host" on this site. */
+export const OLD_LINKS = `if(location.hash.startsWith("#/"))location.replace(location.origin+location.hash.slice(1))`;
+
 const PAGES = ["atlas", "learn", "practice", "reading", "me", "about"] as const;
 
 export function parse(pathname: string, search: string): Location {
