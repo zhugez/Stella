@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOP = {
-    "README.md", "README.vi.md", "LICENSE", "CONTENT_LICENSE.md", "CONTRIBUTING.md", "SECURITY.md",
+    "README.md", "README.vi.md", "LICENSE", "CONTENT_LICENSE.md", "SECURITY.md",
     ".gitignore", "package.json", "package-lock.json", "tsconfig.json", "vite.config.ts", "index.html",
 }
 SCRIPTS = {"check-atlas.mjs", "render-cards.mjs", "record-demo.mjs", "package_public.py"}
@@ -50,7 +50,7 @@ def allowed(rel: Path) -> bool:
     if p[0] == "docs":
         return (len(p) == 2 and rel.suffix == ".md") or (len(p) == 3 and p[1] == "assets" and rel.suffix in {".jpg", ".png", ".gif", ".webp", ".mp4"})
     if p[0] == "data":
-        return len(p) == 2 and p[1] in {"word-atlas.json", "word-atlas.csv", "README.md"}
+        return len(p) == 2 and p[1] in {"word-atlas.json", "word-atlas.csv"}
     if name in {".github/workflows/check.yml", ".github/workflows/pages.yml"}:
         return True
     if p[0] == "public":
