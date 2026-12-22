@@ -4,9 +4,9 @@ import { test } from "node:test";
 import { atlasSample, bindAssets, relatedWords, wordIds, wordJsonLd, wordPage } from "./server";
 
 const fromDisk = (reads: string[] = []) => ({
-  fetch: async (url: string) => {
-    reads.push(url);
-    return new Response(readFileSync(`public${new URL(url).pathname}`));
+  fetch: async (path: string) => {
+    reads.push(path);
+    return new Response(readFileSync(`public${path}`));
   },
 });
 
@@ -31,7 +31,7 @@ test("chunks are read once while cached, and the cache is bounded", async () => 
   const ids = wordIds();
   await wordPage(ids[1000]);
   await wordPage(ids[1099]);
-  assert.deepEqual(reads.map((u) => new URL(u).pathname), ["/atlas/entries/10.json"]);
+  assert.deepEqual(reads, ["/atlas/entries/10.json"]);
   for (let n = 11; n < 19; n++) await wordPage(ids[n * 100]);
   await wordPage(ids[1000]);
   assert.equal(reads.length, 10, "eight newer chunks push the oldest one out");

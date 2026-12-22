@@ -34,7 +34,9 @@ export default {
     // Pages stream, so by the time one runs its status is already 200: redirects and 404s are decided here.
     const shared = /^\/w\/([^/]+)\/?$/.exec(url.pathname);
     if (shared) return Response.redirect(`${url.origin}/atlas/${shared[1]}`, 301);
-    bindAssets((rest[0] as { ASSETS: Parameters<typeof bindAssets>[0] }).ASSETS);
+    // Same origin as the request: `pnpm dev` answers 403 to a Host it does not serve.
+    const { ASSETS } = rest[0] as { ASSETS: { fetch(url: string): Promise<Response> } };
+    bindAssets({ fetch: (path) => ASSETS.fetch(new URL(path, url).href) });
     const res = await (next as (r: Request, ...a: unknown[]) => Promise<Response>)(request, ...rest);
     if (res.status === 200 && isMissingWord(url.pathname) && res.headers.get("Content-Type")?.startsWith("text/html"))
       return new Response(res.body, { status: 404, headers: res.headers });
