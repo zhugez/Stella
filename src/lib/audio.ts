@@ -34,8 +34,10 @@ async function speak(url: string | null | undefined, text: string, accent: "uk" 
         a.onpause = () => r();
       });
       return "recorded" as const;
-    } catch {
-      if (mine !== token) return "stopped" as const;
+    } catch (e) {
+      // Autoplay was blocked: the recording exists, the learner only has to press play.
+      const blocked = !deviceFallback && (e as Error).name === "NotAllowedError";
+      if (mine !== token || blocked) return "stopped" as const;
       current = null;
     }
   }

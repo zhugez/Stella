@@ -369,6 +369,8 @@ export const vi: Record<keyof typeof en, string> = {
   listening_help: "Enter: sang ô tiếp theo. Ctrl + Space: nghe lại. Một ô có thể có nhiều hơn một từ.",
   listening_silent: "Không phát được câu này. Không có bản thu, và thiết bị không có giọng đọc tiếng Anh dùng được. Hãy bấm nghe lại hoặc sang câu tiếp theo.",
   listening_score: "Đúng {n}/{m} chỗ trống",
+  listening_right: "Đúng",
+  listening_wrong: "Sai",
   listening_done: "Số chỗ trống bạn nghe và điền đúng.",
   listening_none_checked: "Lượt này chưa có câu nào được kiểm tra.",
 

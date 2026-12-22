@@ -899,7 +899,7 @@ function ListeningItem({ entry, gaps, rate, onRate, onCheck, onNext, last, place
                   <>
                     {!results[k] && values[k].trim() && <><del>{values[k].trim()}</del> </>}
                     <mark className={results[k] ? "is-right" : "is-wrong"}>
-                      {results[k] ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}
+                      {results[k] ? <Check size={18} role="img" aria-label={t("listening_right")} /> : <X size={18} role="img" aria-label={t("listening_wrong")} />}
                       {gaps.answers[k]}
                     </mark>
                   </>
