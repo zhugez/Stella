@@ -143,4 +143,20 @@ export const zh: Partial<Record<keyof typeof en, string>> = {
   interval_months: "{n}个月",
   interval_years: "{n}年",
   week_day_answered: "{day}：{n} 题",
+
+  // Profile: what the learner misses most
+  missed_title: "最常答错",
+  missed_sub: "过去 90 天",
+  missed_kinds: "题型",
+  missed_topics: "主题",
+  missed_words: "单词",
+  missed_count: "错 {m}/{n}",
+  missed_need: "过去 90 天内，同一题型或同一主题至少要有 {n} 次作答。",
+  missed_none: "目前没有明显的弱项。答错的单词会出现在这里。",
+  missed_kind_meaning: "选择词义",
+  missed_kind_picture: "补全句子",
+  missed_kind_listen: "听单词，选词义",
+  missed_kind_spell: "拼写单词",
+  missed_kind_recall: "回忆词义",
+  missed_kind_dictation: "听句子，写单词",
 };

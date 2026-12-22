@@ -4466,6 +4466,7 @@ a:hover .mark-needle,
   margin: 14px 0 18px;
   padding: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
 }
 .weak-words li button {
@@ -4506,6 +4507,26 @@ a:hover .mark-needle,
 .weak-words .btn {
   width: 100%;
   justify-content: center;
+}
+
+/* ---- Profile: what the learner misses most; words reuse .weak-words ---- */
+.missed h4 {
+  margin: 0;
+  font: 600 13px var(--sans);
+  color: var(--ink-2);
+}
+.missed ul {
+  margin: 8px 0 16px;
+}
+.missed-rates li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.missed li em {
+  color: var(--terra-ink);
+  white-space: nowrap;
 }
 
 /* ---- Practice: collocation round ---- */

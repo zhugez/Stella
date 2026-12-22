@@ -302,3 +302,37 @@ export function retentionStats(log: Progress["log"], now = Date.now(), days = 30
     choice: { n: choice.length, ok: choice.filter((x) => x.ok).length },
   };
 }
+
+/** Below 10 attempts a single answer moves the rate by more than 10 points, so a kind or topic is not shown yet. */
+export const MISSED_MIN = 10;
+
+type Missed<K> = { key: K; n: number; miss: number };
+
+/** First attempts graded Again, worst first: per kind, per topic index and per word. Ids no longer in the atlas count for their kind only; notes have no topic, and a private word list may lack its words' topics. */
+export function missedStats(atlas: Atlas, log: Progress["log"], now = Date.now(), days = 90) {
+  const since = now - days * 86400000;
+  const kinds = new Map<QuizKind, Missed<QuizKind>>();
+  const topics = new Map<number, Missed<number>>();
+  const words = new Map<string, Missed<string>>();
+  const add = <K>(map: Map<K, Missed<K>>, key: K, miss: number) => {
+    const x = map.get(key);
+    map.set(key, { key, n: (x?.n ?? 0) + 1, miss: (x?.miss ?? 0) + miss });
+  };
+  for (const { id, t, k, g } of log) {
+    if (t < since) continue;
+    const miss = g === Rating.Again ? 1 : 0;
+    add(kinds, k, miss);
+    const ref = atlas.byId.get(id);
+    if (!ref) continue;
+    add(words, id, miss);
+    if (!isNoteId(id) && atlas.topics[ref.topic]) add(topics, ref.topic, miss);
+  }
+  // Five imaginary correct answers each, so a short record cannot lead: 1 of 1 scores 0.17, 6 of 10 scores 0.4.
+  const score = (x: Missed<unknown>) => x.miss / (x.n + 5);
+  const rank = <K>(map: Map<K, Missed<K>>) => [...map.values()].sort((a, b) => score(b) - score(a));
+  return {
+    kinds: rank(kinds).filter((x) => x.n >= MISSED_MIN),
+    topics: rank(topics).filter((x) => x.n >= MISSED_MIN),
+    words: rank(words).filter((x) => x.miss > 0),
+  };
+}
