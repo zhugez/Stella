@@ -10,6 +10,7 @@
     "deploy": "npm run build && vinext-cloudflare deploy --skip-build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "check": "pnpm test && pnpm oxlint && pnpm check:atlas && tsc -b",
     "check:atlas": "node scripts/check-atlas.mjs",
     "build:atlas": "python3 scripts/atlas/build_atlas.py",
     "render:cards": "node scripts/render-cards.mjs",

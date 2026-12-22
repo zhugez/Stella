@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "overrides": [
+    {
+      "files": ["src/views/Practice.tsx", "src/views/Reading.tsx", "src/lib/drills.ts", "src/lib/reading.ts", "src/store/reading.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              { "group": ["**/session", "**/srs"], "message": "Practice and Reading never change the FSRS schedule." },
+              { "group": ["**/store"], "importNames": ["bumpDay"], "message": "Practice and Reading never change daily stats." }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

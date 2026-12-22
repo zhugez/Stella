@@ -206,7 +206,7 @@ export const vi: Record<keyof typeof en, string> = {
   // Footer & support
   footer_text: "Stella",
   support_title: "Giữ Stella luôn miễn phí",
-  support_body: "Stella luôn miễn phí, ưu tiên lưu dữ liệu trên thiết bị và không có quảng cáo. Nếu Stella giúp ích cho việc luyện thi IELTS của bạn, bạn có thể mời mình một ly cà phê trên Ko-fi. Hoàn toàn tùy chọn — mọi tính năng đều được mở khóa dù bạn có ủng hộ hay không.",
+  support_body: "Stella luôn miễn phí, ưu tiên lưu dữ liệu trên thiết bị và không có quảng cáo. Nếu Stella giúp ích cho việc luyện thi IELTS của bạn, bạn có thể mời mình một ly cà phê trên Ko-fi. Hoàn toàn tùy chọn — mọi tính năng đều dùng được dù bạn có ủng hộ hay không.",
   support_cta: "Ủng hộ trên Ko-fi",
   support_later: "Để sau",
 
