@@ -4703,6 +4703,10 @@ a:hover .mark-needle,
 .listening-sentence del {
   color: var(--ink-3);
 }
+/* The result icon must not wrap away from its word. */
+.listening-sentence mark {
+  white-space: nowrap;
+}
 .listening-sentence mark svg {
   display: inline;
   vertical-align: -2px;
