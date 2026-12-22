@@ -39,7 +39,7 @@ index.words.forEach((r, i) => {
     [8, `audio/ex/${id}.mp3`],
     [16, `audio/ex2/${id}.mp3`],
   ];
-  for (const [bit, file] of need) if (media & bit && !fs.existsSync(path.join(pub, file))) fail(`missing ${file}`);
+  for (const [bit, file] of need) if (!!(media & bit) !== fs.existsSync(path.join(pub, file))) fail(media & bit ? `missing ${file}` : `unused ${file}: delete it or set its media flag`);
   for (const [dir, size] of [["img", "512x512"], ["thumb", "200x200"]]) {
     const file = path.join(pub, dir, `${id}.webp`);
     if (media & 1 && fs.existsSync(file) && webpSize(file) !== size) fail(`${dir}/${id}.webp is ${webpSize(file)}, expected ${size}`);

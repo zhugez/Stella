@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { Entry } from "../atlas/types";
 import type { Progress } from "../store/store";
 import { headwordPattern } from "./text";
+import * as drills from "./drills";
 import { clozeTarget, collocationQuestion, familyQuestion, paraphraseQuestion, parseFamily, passage, sentenceCheck, weakWords } from "./drills";
+import { accepts, twinOf } from "./spelling";
 import { same } from "./typing";
 
 const card = (lapses: number, d = 5) => ({ due: 0, s: 1, d, el: 0, sd: 0, ls: 0, reps: 1, lapses, st: 2 as const, seen: 0 });
@@ -189,4 +192,21 @@ test("sentence check rejects short, missing and copied sentences", () => {
   assert.deepEqual(sentenceCheck("The team played very well today.", target), { ok: false, reason: "missing" });
   assert.deepEqual(sentenceCheck("a strong economy attracts   INVESTMENT.", target), { ok: false, reason: "copied" });
   assert.deepEqual(sentenceCheck("The team grew stronger after the long winter break.", target), { ok: true, reason: "ok" });
+});
+
+// Every exported *Question builder is covered, including ones added later.
+test("no choice question offers two spellings of one word", () => {
+  const all: Entry[] = readdirSync("public/atlas/entries").flatMap((f) => JSON.parse(readFileSync(`public/atlas/entries/${f}`, "utf8")));
+  const byWord = new Map(all.map((e) => [e.w.toLowerCase(), e]));
+  const builders = Object.entries(drills).filter(([name]) => name.endsWith("Question")) as [string, (target: Entry, pool: Entry[], seed: number) => { options: string[] } | null][];
+  assert.ok(builders.length >= 3);
+  all.forEach((target, i) => {
+    const twin = byWord.get(twinOf(target.w) ?? "");
+    const pool = [target, ...(twin ? [twin] : []), ...all.slice(i + 1, i + 9)];
+    for (const [name, build] of builders)
+      for (const seed of twin ? [1, 2, 3, 4, 5, 6, 7, 8] : [i]) {
+        const options = build(target, pool, seed)?.options ?? [];
+        options.forEach((a, k) => options.slice(k + 1).forEach((b) => assert.ok(!accepts(a, b), `${name} ${target.id}: ${a} / ${b}`)));
+      }
+  });
 });
