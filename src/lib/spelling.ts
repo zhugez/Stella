@@ -53,7 +53,7 @@ function canonWord(w: string) {
   return w;
 }
 
-const canon = (s: string) => normalize(s).replace(/[a-z]+/g, canonWord);
+export const canon = (s: string) => normalize(s).replace(/[a-z]+/g, canonWord);
 
 /** True when the typed text matches the target, any "/" alternative, or the UK/US spelling of either. */
 export const accepts = (input: string, target: string) => target.split("/").some((part) => canon(part) === canon(input));

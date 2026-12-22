@@ -1,5 +1,6 @@
 import type { Entry } from "../atlas/types";
 import type { Progress } from "../store/store";
+import { canon } from "./spelling";
 import { gap, headwordPattern, normalize, shuffle, splitHighlight, splitPair } from "./text";
 
 /** Words the scheduler keeps forgetting, hardest first. Only lapsed cards qualify. */
@@ -104,8 +105,9 @@ export function collocationQuestion(
   };
 }
 
-const lower = (s: string) => s.trim().toLowerCase();
-const related = (e: Entry) => [...e.syn, ...e.ant].map(lower);
+/** Comparison key for words: ignores case and UK/US spelling. */
+const key = canon;
+const related = (e: Entry) => [...e.syn, ...e.ant].map(key);
 
 /** One paraphrase question: pick a synonym (or, with no synonyms, an antonym) of the word highlighted in its sentence. */
 export function paraphraseQuestion(
@@ -123,10 +125,10 @@ export function paraphraseQuestion(
   if (!all.length) return null;
   const answer = shuffle(all, seed)[0];
 
-  const targetW = lower(target.w);
+  const targetW = key(target.w);
   const blocked = new Set([targetW, ...related(target)]);
   const targetPos = target.senses[0]?.pos;
-  const byHeadword = new Map(pool.map((e) => [lower(e.w), e]));
+  const byHeadword = new Map(pool.map((e) => [key(e.w), e]));
 
   const samePos: string[] = [];
   const otherPos: string[] = [];
@@ -134,7 +136,7 @@ export function paraphraseQuestion(
     if (entry.id === target.id || related(entry).includes(targetW)) continue;
     const bucket = !!targetPos && entry.senses[0]?.pos === targetPos ? samePos : otherPos;
     for (const word of [entry.w, ...entry.syn, ...entry.ant]) {
-      const w = lower(word);
+      const w = key(word);
       // A candidate that is itself a pool headword is judged by its own lists too.
       if (blocked.has(w) || (byHeadword.get(w) && related(byHeadword.get(w)!).includes(targetW))) continue;
       bucket.push(word.trim());
@@ -145,8 +147,8 @@ export function paraphraseQuestion(
   const distractors: string[] = [];
   for (const word of [...shuffle(samePos, seed + 7), ...shuffle(otherPos, seed + 11)]) {
     if (distractors.length === 3) break;
-    if (seen.has(lower(word))) continue;
-    seen.add(lower(word));
+    if (seen.has(key(word))) continue;
+    seen.add(key(word));
     distractors.push(word);
   }
   if (distractors.length < 3) return null;
@@ -180,13 +182,13 @@ export function familyQuestion(
   )[0];
   if (!chosen) return null;
 
-  const seen = new Set([lower(chosen.word)]);
+  const seen = new Set([key(chosen.word)]);
   const distractors: string[] = [];
   const add = (words: string[]) => {
     for (const word of words) {
       if (distractors.length === 3) break;
-      if (seen.has(lower(word))) continue;
-      seen.add(lower(word));
+      if (seen.has(key(word))) continue;
+      seen.add(key(word));
       distractors.push(word);
     }
   };
