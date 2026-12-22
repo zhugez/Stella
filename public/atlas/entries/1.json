@@ -83,7 +83,7 @@
         "pos": "n.",
         "zh": "罗马（意大利首都）",
         "en": "The capital city of Italy",
-        "vi": "thành phố Rome (thủ đô nước Ý)"
+        "vi": "Rome (thủ đô nước Ý)"
       }
     ],
     "ex": [
@@ -122,7 +122,7 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/ik4273785_audio-by-183135.mp3",
     "vi_word": "Rô-ma",
     "zh_word": "罗马",
-    "tip_fr": "La première lettre du nom de la ville est en majuscule et le n'est généralement pas ajouté devant.",
+    "tip_fr": "Les noms de villes prennent une majuscule et ne sont généralement pas précédés de the.",
     "col_zh": [
       "古罗马｜thành Rome cổ đại",
       "罗马城｜thành phố Rome",
@@ -155,7 +155,7 @@
         "pos": "n.",
         "zh": "范围；频段；等级",
         "en": "A range of frequencies, values, or levels within a system.",
-        "vi": "dải tần số, khung mức, khoảng phân loại"
+        "vi": "dải, khoảng, khung (mức)"
       }
     ],
     "ex": [
@@ -196,7 +196,7 @@
     "zh": "乐队",
     "fr_word": "bande",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/zn52273_fra-d84a9e08.ogg.cvrt.mp3",
-    "tip_fr": "Le groupe dans l'IELTS fait référence au niveau de réussite, pas au groupe.",
+    "tip_fr": "À l'IELTS, band désigne un niveau de score, et non un groupe de musique.",
     "col_zh": [
       "摇滚乐队｜ban nhạc rock",
       "橡皮筋｜dây chun, dây thun",
@@ -275,7 +275,7 @@
     "zh": "东方；东部",
     "fr_word": "est",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/bf59721_fra-e2274fc9.ogg.cvrt.mp3",
-    "tip_fr": "à l'est de fait référence à l'est intérieur ; à l'est de fait référence à l'est de celui-ci.",
+    "tip_fr": "in the east of désigne la partie est à l'intérieur d'un lieu ; east of signifie à l'est de ce lieu, en dehors.",
     "col_zh": [
       "在东部｜ở phía đông",
       "东海岸｜bờ biển phía đông",
@@ -335,7 +335,7 @@
     "zh": "香蕉",
     "fr_word": "banane",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/LF132319_wikipedia-commons-f-fa-Fr-banane.ogg.cvrt.mp3",
-    "tip_fr": "Noms dénombrables : Une banane est une banane.",
+    "tip_fr": "Nom dénombrable : une banane se dit a banana.",
     "col_zh": [
       "熟香蕉｜chuối chín",
       "香蕉皮｜vỏ chuối",
@@ -356,7 +356,7 @@
         "pos": "n.",
         "zh": "照相机；摄像机",
         "en": "A device used to take photographs or record moving images.",
-        "vi": "máy ảnh, máy quay phim, camera giám sát"
+        "vi": "máy ảnh, máy quay"
       }
     ],
     "ex": [
@@ -397,7 +397,7 @@
     "zh": "照相机；摄像机",
     "fr_word": "caméra",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Hk44519_fra-49e789e5.ogg.cvrt.mp3",
-    "tip_fr": "Caméra peut faire référence à une caméra ou à une caméra vidéo, selon le contexte.",
+    "tip_fr": "camera peut désigner un appareil photo ou une caméra, selon le contexte.",
     "col_zh": [
       "数码相机｜máy ảnh kỹ thuật số",
       "监控摄像头｜camera an ninh",
@@ -426,7 +426,7 @@
         "pos": "n.",
         "zh": "计算机菜单；选项列表",
         "en": "A list of choices available on a computer or device",
-        "vi": "trình đơn, thanh chọn (trên thiết bị máy tính, ứng dụng)"
+        "vi": "trình đơn, menu (trên thiết bị)"
       }
     ],
     "ex": [
@@ -463,7 +463,7 @@
     "zh": "菜单",
     "fr_word": "menus",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/TM2321121_audio-by-166438.mp3",
-    "tip_fr": "Pour dire qu'un plat est au menu, utilisez sur le menu et non dedans.",
+    "tip_fr": "Pour dire qu'un plat est au menu, on emploie on the menu, et non in.",
     "col_zh": [
       "在菜单上｜trên thực đơn",
       "套餐菜单｜thực đơn theo set, thực đơn cố định",
@@ -526,7 +526,7 @@
     "zh": "女孩；姑娘",
     "fr_word": "fille",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/M8134222_wikipedia-commons-f-f1-Fr-fille.ogg.cvrt.mp3",
-    "tip_fr": "Les femmes adultes sont officiellement appelées femmes ; fille ne veut pas dire directement petite amie.",
+    "tip_fr": "Pour une femme adulte, le terme correct est woman ; girl ne signifie pas directement « petite amie ».",
     "col_zh": [
       "小女孩｜bé gái nhỏ tuổi",
       "十几岁的女孩｜cô gái tuổi thiếu niên",
@@ -547,13 +547,13 @@
         "pos": "n.",
         "zh": "回答；答案；解决办法",
         "en": "a reply, correct result, or solution to a problem",
-        "vi": "câu trả lời, lời đáp; đáp án; biện pháp giải quyết"
+        "vi": "câu trả lời, đáp án; giải pháp"
       },
       {
         "pos": "v.",
         "zh": "回答；答复；接听",
         "en": "to reply to someone or respond to a call",
-        "vi": "trả lời, hồi đáp; nhấc máy (điện thoại)"
+        "vi": "trả lời; nghe máy"
       }
     ],
     "ex": [
@@ -598,7 +598,7 @@
     "zh": "回答；答案；解决办法",
     "fr_word": "réponse",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/5a134714_wikipedia-commons-2-29-Fr-reponse.ogg.cvrt.mp3",
-    "tip_fr": "Le verbe répondre répond directement à la question ; le nom utilise la réponse à.",
+    "tip_fr": "Le verbe answer se construit directement avec son complément ; le nom s'emploie dans the answer to.",
     "col_zh": [
       "回答问题｜trả lời câu hỏi",
       "接电话｜nghe điện thoại, bắt máy",
@@ -674,7 +674,7 @@
     "zh": "线；线条",
     "fr_word": "ligne",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Pg51220_fra-57f0db83.ogg.cvrt.mp3",
-    "tip_fr": "Faire la queue est couramment utilisé en anglais américain et la file d'attente est couramment utilisée en anglais britannique.",
+    "tip_fr": "« Faire la queue » se dit souvent stand in line en anglais américain ; en anglais britannique, on emploie plutôt queue.",
     "col_zh": [
       "直线｜đường thẳng",
       "排队｜đứng xếp hàng",
@@ -697,7 +697,7 @@
         "pos": "n.",
         "zh": "先生",
         "en": "A title used before a man's surname or full name",
-        "vi": "ông, ngài, thầy (danh xưng trang trọng cho nam giới)"
+        "vi": "ông, ngài"
       }
     ],
     "ex": [
@@ -792,7 +792,7 @@
     "zh": "门",
     "fr_word": "porte",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/zP177387_wikipedia-commons-6-66-Fr-porte.ogg.cvrt.mp3",
-    "tip_fr": "à la porte signifie être à la porte ; répondre à la porte signifie ouvrir la porte en réponse.",
+    "tip_fr": "at the door signifie à la porte ; answer the door signifie aller ouvrir quand on sonne ou frappe.",
     "col_zh": [
       "前门；正门｜cửa trước, cửa chính",
       "应声开门｜ra mở cửa (khi có khách)",
@@ -860,7 +860,7 @@
     "zh": "微笑",
     "fr_word": "sourire",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/1b136964_wikipedia-commons-7-7b-Fr-Sourire-fr-Paris.ogg.cvrt.mp3",
-    "tip_fr": "Pour sourire à quelqu'un, utilisez sourire à, pas sourire à.",
+    "tip_fr": "« Sourire à quelqu'un » se dit smile at, et non smile to.",
     "col_zh": [
       "对某人微笑｜mỉm cười với ai",
       "温暖的笑容｜nụ cười ấm áp",
@@ -917,7 +917,7 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/gH126903_wikipedia-commons-9-9c-Fr-octobre.ogg.cvrt.mp3",
     "vi_word": "tháng Mười",
     "zh_word": "十月",
-    "tip_fr": "La première lettre du mois est en majuscule ; utiliser avant le mois et avant la date spécifique.",
+    "tip_fr": "Les noms de mois prennent une majuscule ; on emploie in devant un mois et on devant une date précise.",
     "col_zh": [
       "在十月｜vào tháng Mười",
       "十月初｜đầu tháng Mười",
@@ -944,7 +944,7 @@
         "pos": "n.",
         "zh": "空间；余地",
         "en": "Available space or opportunity for something.",
-        "vi": "khoảng trống, chỗ trống; dư địa, cơ hội để phát triển"
+        "vi": "chỗ trống; cơ hội (để phát triển)"
       }
     ],
     "ex": [
@@ -1011,7 +1011,7 @@
         "pos": "v.",
         "zh": "休息；让…休息",
         "en": "to relax or allow someone or something to recover",
-        "vi": "nghỉ ngơi, tĩnh dưỡng; để cho (cái gì) nghỉ"
+        "vi": "nghỉ ngơi; cho nghỉ"
       },
       {
         "pos": "n.",
@@ -1058,7 +1058,7 @@
     "zh": "休息",
     "fr_word": "repos",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/9B53813_fra-36507c3d.ogg.cvrt.mp3",
-    "tip_fr": "Le reste de est suivi d'un nom, et les prédicats singulier et pluriel changent selon le contenu auquel ils se réfèrent.",
+    "tip_fr": "Après the rest of vient un nom ; le verbe est au singulier ou au pluriel selon ce dont il s'agit.",
     "col_zh": [
       "休息一下｜nghỉ ngơi một chút",
       "休息一会儿｜nghỉ ngơi một lát",
@@ -1195,7 +1195,7 @@
     "zh": "观看；注视",
     "fr_word": "regarder",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/CE137345_wikipedia-commons-a-ab-Fr-regarder.ogg.cvrt.mp3",
-    "tip_fr": "watch met l'accent sur une surveillance continue ; voir souligne voir le résultat.",
+    "tip_fr": "watch insiste sur le fait de regarder pendant un certain temps ; see insiste sur le résultat, le fait de voir.",
     "col_zh": [
       "看电视｜xem ti vi",
       "仔细观察｜quan sát kỹ lưỡng",
@@ -1218,7 +1218,7 @@
         "pos": "adj.",
         "zh": "令人兴奋的；刺激的",
         "en": "Making someone feel eager, enthusiastic, or thrilled.",
-        "vi": "thú vị, hấp dẫn, hào hứng, đầy kích thích"
+        "vi": "thú vị, hào hứng, kích thích"
       }
     ],
     "ex": [
@@ -1266,7 +1266,7 @@
     "zh": "令人兴奋的；刺激的",
     "fr_word": "passionnant",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/80170263_wikipedia-commons-9-96-Fr-passionnant.ogg.cvrt.mp3",
-    "tip_fr": "Passionnant décrit des choses passionnantes ; excité décrit les sentiments des gens.",
+    "tip_fr": "exciting décrit ce qui est passionnant ; excited décrit ce que ressent une personne.",
     "col_zh": [
       "令人振奋的机会｜cơ hội đầy hứa hẹn",
       "令人振奋的进展｜bước tiến đáng phấn khởi",
@@ -1390,7 +1390,7 @@
     "zh": "有时；偶尔",
     "fr_word": "parfois",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Gl162053_wikipedia-commons-e-e8-Fr-parfois.ogg.cvrt.mp3",
-    "tip_fr": "sometimes means sometimes; un certain temps signifie une période de temps.",
+    "tip_fr": "sometimes signifie parfois ; some time signifie un certain temps.",
     "col_zh": [
       "有时感到｜đôi khi cảm thấy",
       "有时发生｜thỉnh thoảng xảy ra",
@@ -1417,7 +1417,7 @@
         "pos": "n.",
         "zh": "报社",
         "en": "An organization that produces and publishes news in a newspaper.",
-        "vi": "tòa soạn báo, cơ quan báo chí"
+        "vi": "tòa soạn báo"
       }
     ],
     "ex": [
@@ -1455,7 +1455,7 @@
     "zh": "报纸",
     "fr_word": "journal",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/y147771_fra-c2f626f9.ogg.cvrt.mp3",
-    "tip_fr": "Un journal est utilisé comme un journal ; lorsqu'il est utilisé comme matériau d'emballage, il ne peut pas être compté.",
+    "tip_fr": "Un journal se dit a newspaper ; comme matériau d'emballage, le mot peut être indénombrable.",
     "col_zh": [
       "日报｜báo ra hằng ngày, nhật báo",
       "地方报纸｜tờ báo địa phương",
@@ -1490,7 +1490,7 @@
         "pos": "n.",
         "zh": "罚款",
         "en": "Money that must be paid as punishment for breaking rules.",
-        "vi": "tiền phạt (do vi phạm pháp luật hoặc quy định)"
+        "vi": "tiền phạt"
       }
     ],
     "ex": [
@@ -1531,7 +1531,7 @@
     "zh": "好的；健康的；优质的",
     "fr_word": "bien",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/6E41980_fra-45edc386.ogg.cvrt.mp3",
-    "tip_fr": "Fine en tant que verbe fait également référence à fine : fine sb pour qc.",
+    "tip_fr": "Le verbe fine signifie aussi infliger une amende : fine sb for sth.",
     "col_zh": [
       "感觉良好｜thấy trong người khỏe khoắn",
       "细沙｜cát mịn",
@@ -1594,7 +1594,7 @@
     "zh": "船；小船",
     "fr_word": "bateau",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/8b51877_fra-a664b05a.ogg.cvrt.mp3",
-    "tip_fr": "En bateau sans l'article ; sur un bateau signifie sur un bateau.",
+    "tip_fr": "by boat s'emploie sans article ; on a boat signifie à bord d'un bateau.",
     "col_zh": [
       "渔船｜thuyền đánh cá",
       "划艇｜thuyền chèo tay",
@@ -1617,7 +1617,7 @@
         "pos": "n.",
         "zh": "卡；卡片；证件",
         "en": "A small stiff rectangle used for payment, identification, or information.",
-        "vi": "thẻ cứng, thẻ thanh toán, thẻ định danh"
+        "vi": "thẻ"
       },
       {
         "pos": "n.",
@@ -1667,7 +1667,7 @@
     "zh": "卡；卡片；证件",
     "fr_word": "carte",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Tk131564_wikipedia-commons-1-11-Fr-carte.ogg.cvrt.mp3",
-    "tip_fr": "Les cartes à jouer font référence aux cartes à jouer. Cards est utilisé au pluriel sans l’article devant.",
+    "tip_fr": "play cards signifie jouer aux cartes ; cards est au pluriel, sans article devant.",
     "col_zh": [
       "信用卡｜thẻ tín dụng",
       "身份证件｜thẻ căn cước, giấy tờ tùy thân",
@@ -1696,7 +1696,7 @@
         "pos": "adj.",
         "zh": "恐怕；遗憾地认为",
         "en": "used to introduce unwelcome information politely",
-        "vi": "e rằng, tiếc là (dùng để từ chối hoặc báo tin không vui một cách lịch sự)"
+        "vi": "e rằng, tiếc là"
       }
     ],
     "ex": [
@@ -1739,7 +1739,7 @@
     "zh": "害怕的；担心的",
     "fr_word": "peur",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/nq42825_fra-0a83f23c.ogg.cvrt.mp3",
-    "tip_fr": "Habituellement utilisé comme prédicat, ne le mettez pas avant le nom ; utiliser peur de ou peur de faire.",
+    "tip_fr": "S'emploie généralement comme attribut, et non devant un nom ; on dit afraid of ou afraid to do.",
     "col_zh": [
       "害怕……｜sợ hãi điều gì",
       "不敢问｜ngại ngần không dám hỏi",
@@ -1762,19 +1762,19 @@
         "pos": "v.",
         "zh": "开始；着手",
         "en": "To begin doing something or cause something to begin.",
-        "vi": "bắt đầu, khởi đầu, bắt tay vào làm"
+        "vi": "bắt đầu"
       },
       {
         "pos": "v.",
         "zh": "启动；发动",
         "en": "To make a machine operate, or begin operating.",
-        "vi": "khởi động, nổ máy (động cơ, máy móc)"
+        "vi": "khởi động, nổ máy"
       },
       {
         "pos": "n.",
         "zh": "开始；起点",
         "en": "The moment or place where something begins.",
-        "vi": "sự bắt đầu, vạch xuất phát, khởi điểm"
+        "vi": "sự bắt đầu, điểm xuất phát"
       }
     ],
     "ex": [
@@ -1821,7 +1821,7 @@
     "zh": "开始；着手",
     "fr_word": "commencer",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/5t47327_fra-b21ca8ff.ogg.cvrt.mp3",
-    "tip_fr": "Commencer à faire et commencer à faire signifie généralement commencer à faire quelque chose.",
+    "tip_fr": "start doing et start to do peuvent généralement tous deux signifier « commencer à faire quelque chose ».",
     "col_zh": [
       "创业｜khởi nghiệp, mở việc kinh doanh",
       "发动引擎｜khởi động động cơ",
@@ -1885,7 +1885,7 @@
     "zh": "医院",
     "fr_word": "hôpital",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/u7143258_wikipedia-commons-f-fb-Fr-hopital.ogg.cvrt.mp3",
-    "tip_fr": "Hospitalisation : style britannique à l'hôpital, style américain à l'hôpital.",
+    "tip_fr": "« Être hospitalisé » : in hospital en anglais britannique, in the hospital en anglais américain.",
     "col_zh": [
       "入院治疗｜nhập viện điều trị",
       "出院｜xuất viện",
@@ -1920,7 +1920,7 @@
         "pos": "n.",
         "zh": "寿命；使用期限",
         "en": "the period during which someone lives or something works",
-        "vi": "tuổi thọ sử dụng, thời gian hoạt động (của thiết bị)"
+        "vi": "tuổi thọ, thời gian hoạt động"
       }
     ],
     "ex": [
@@ -1964,7 +1964,7 @@
     "zh": "生活；人生",
     "fr_word": "la vie",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Gc43058_fra-130fce9a.ogg.cvrt.mp3",
-    "tip_fr": "Le pluriel est vies ; lorsqu'on fait référence à la vie en général, il est généralement indénombrable.",
+    "tip_fr": "Le pluriel est lives ; pour parler de la vie en général, le mot est généralement indénombrable.",
     "col_zh": [
       "生活质量｜chất lượng cuộc sống",
       "日常生活｜cuộc sống thường nhật",
@@ -1993,7 +1993,7 @@
         "pos": "n.",
         "zh": "活动中心；服务机构",
         "en": "A place providing particular activities, services, or facilities.",
-        "vi": "trung tâm dịch vụ, cơ sở sinh hoạt cộng đồng"
+        "vi": "trung tâm (cơ sở dịch vụ)"
       },
       {
         "pos": "v.",
@@ -2043,7 +2043,7 @@
     "zh": "中心；中央",
     "fr_word": "centre",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/sN50242_fra-c6a0ea75.ogg.cvrt.mp3",
-    "tip_fr": "Center est l'orthographe britannique et l'orthographe américaine est center ; le verbe est souvent suivi de on.",
+    "tip_fr": "centre est l'orthographe britannique, l'américaine étant center ; le verbe se construit souvent avec on.",
     "col_zh": [
       "市中心｜trung tâm thành phố",
       "社区中心｜nhà văn hóa cộng đồng",
@@ -2127,7 +2127,7 @@
         "pos": "v.",
         "zh": "练习",
         "en": "Do something repeatedly to improve your skill",
-        "vi": "luyện tập, rèn luyện (để nâng cao kỹ năng)"
+        "vi": "luyện tập"
       },
       {
         "pos": "v.",
@@ -2139,7 +2139,7 @@
         "pos": "v.",
         "zh": "践行；实行",
         "en": "Regularly follow a belief, custom, or method",
-        "vi": "thực hành, áp dụng vào thực tế"
+        "vi": "thực hành, tuân theo"
       }
     ],
     "ex": [
@@ -2183,7 +2183,7 @@
     "zh": "练习",
     "fr_word": "pratique",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/gz42595_fra-01f2b781.ogg.cvrt.mp3",
-    "tip_fr": "Dans le style britannique, la pratique est utilisée pour les verbes et la pratique pour les noms ; dans le style américain, la pratique est utilisée.",
+    "tip_fr": "En anglais britannique, le verbe s'écrit practise et le nom practice ; l'anglais américain écrit practice dans les deux cas.",
     "col_zh": [
       "练习口语｜luyện nói",
       "行医｜hành nghề y",
@@ -2244,7 +2244,7 @@
     "zh": "城市；都市",
     "fr_word": "ville",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/r951023_fra-43c3d9c3.ogg.cvrt.mp3",
-    "tip_fr": "Le pluriel est villes ; le mot britannique pour centre-ville est city centre.",
+    "tip_fr": "Le pluriel est cities ; en anglais britannique, le centre-ville se dit city centre.",
     "col_zh": [
       "市中心｜trung tâm thành phố",
       "大城市｜thành phố lớn",
@@ -2267,7 +2267,7 @@
         "pos": "adj.",
         "zh": "无聊的；乏味的",
         "en": "Not interesting or exciting.",
-        "vi": "tẻ nhạt, buồn chán, thiếu hấp dẫn"
+        "vi": "tẻ nhạt, nhàm chán"
       }
     ],
     "ex": [
@@ -2316,7 +2316,7 @@
     "zh": "无聊的；乏味的",
     "fr_word": "ennuyeux",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Zz58601_fra-71d1d5fb.ogg.cvrt.mp3",
-    "tip_fr": "Ennuyeux signifie ennuyeux ; s'ennuyer signifie que les gens s'ennuient.",
+    "tip_fr": "boring qualifie ce qui ennuie ; bored qualifie la personne qui s'ennuie.",
     "col_zh": [
       "乏味的任务｜công việc tẻ nhạt",
       "枯燥的讲座｜bài giảng chán ngắt",
@@ -2349,7 +2349,7 @@
         "pos": "n.",
         "zh": "表面处理；光洁度",
         "en": "the appearance or texture of a completed surface",
-        "vi": "độ bóng, lớp phủ bề mặt (của gỗ, kim loại)"
+        "vi": "lớp hoàn thiện bề mặt"
       }
     ],
     "ex": [
@@ -2459,7 +2459,7 @@
     "zh": "猪",
     "fr_word": "cochon",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/tQ54149_fra-03f8c589.ogg.cvrt.mp3",
-    "tip_fr": "Le cochon fait référence à un animal ; pour le porc comme aliment, le porc est généralement utilisé.",
+    "tip_fr": "pig désigne l'animal ; la viande de porc se dit généralement pork.",
     "col_zh": [
       "养猪场｜trang trại nuôi lợn",
       "养猪｜nuôi lợn",
@@ -2522,7 +2522,7 @@
     "zh": "我们的",
     "fr_word": "notre",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/FY50458_fra-f04c974b.ogg.cvrt.mp3",
-    "tip_fr": "Notre doit être suivi d'un nom ; le nôtre peut être utilisé indépendamment.",
+    "tip_fr": "our doit être suivi d'un nom ; ours s'emploie seul.",
     "col_zh": [
       "我们的日常生活｜đời sống hằng ngày của chúng ta",
       "我们所在的社区｜cộng đồng dân cư nơi chúng ta sống",
@@ -2543,13 +2543,13 @@
         "pos": "n.",
         "zh": "足球；足球运动",
         "en": "a game where teams kick a ball into opposing goals",
-        "vi": "môn bóng đá (theo cách gọi của người Anh)"
+        "vi": "bóng đá"
       },
       {
         "pos": "n.",
         "zh": "美式橄榄球运动",
         "en": "an American game involving carrying, throwing, and kicking an oval ball",
-        "vi": "môn bóng bầu dục Mỹ (theo cách gọi của người Mỹ)"
+        "vi": "bóng bầu dục Mỹ"
       }
     ],
     "ex": [
@@ -2618,13 +2618,13 @@
         "pos": "n.",
         "zh": "工作站；台；所",
         "en": "A place or organisation providing a particular service.",
-        "vi": "trạm làm việc, đồn, đài phát thanh/truyền hình"
+        "vi": "trạm, đồn, đài"
       },
       {
         "pos": "v.",
         "zh": "派驻；安置",
         "en": "To place someone somewhere to perform a duty.",
-        "vi": "bố trí, điều động (nhân sự đến vị trí công tác)"
+        "vi": "bố trí, cho đóng quân"
       }
     ],
     "ex": [
@@ -2664,7 +2664,7 @@
     "zh": "车站",
     "fr_word": "gare",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Nb42891_fra-0cd626c6.ogg.cvrt.mp3",
-    "tip_fr": "En tant que verbe, le temps passif être stationné est couramment utilisé, ce qui signifie être stationné.",
+    "tip_fr": "Comme verbe, on l'emploie souvent au passif, be stationed at, pour dire qu'on est affecté quelque part.",
     "col_zh": [
       "火车站｜nhà ga xe lửa",
       "警察局｜đồn công an, trạm cảnh sát",
@@ -2733,7 +2733,7 @@
     "zh": "在明天",
     "fr_word": "demain",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/lq48863_fra-ed1906aa.ogg.cvrt.mp3",
-    "tip_fr": "On n'est généralement pas ajouté avant demain ; demain matin c'est demain matin.",
+    "tip_fr": "On n'emploie généralement pas on devant tomorrow ; « demain matin » se dit tomorrow morning.",
     "col_zh": [
       "明天早上｜sáng mai",
       "到明天为止｜trước ngày mai",
@@ -2802,7 +2802,7 @@
     "zh": "第四",
     "fr_word": "quatrième",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Ro47915_fra-c88320ac.ogg.cvrt.mp3",
-    "tip_fr": "Le quatrième est le quatrième ; forward signifie avancer, faites attention à l’orthographe.",
+    "tip_fr": "« Quatrième » s'écrit fourth ; forth signifie en avant : attention à l'orthographe.",
     "col_zh": [
       "四楼｜tầng bốn",
       "第四名｜vị trí thứ tư, giải tư",
@@ -2868,7 +2868,7 @@
     "zh": "今天；现今",
     "fr_word": "aujourd'hui",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Wj42189_fra-a334d47e.ogg.cvrt.mp3",
-    "tip_fr": "Aujourd'hui peut faire référence à aujourd'hui ou à aujourd'hui en général ; on n'est pas utilisé devant lui.",
+    "tip_fr": "today peut désigner aujourd'hui ou l'époque actuelle en général ; il ne prend pas on.",
     "col_zh": [
       "今天早些时候｜lúc sớm hơn trong ngày hôm nay",
       "当今社会｜xã hội ngày nay",
@@ -2895,7 +2895,7 @@
         "pos": "n.",
         "zh": "平面",
         "en": "a flat surface extending in every direction",
-        "vi": "mặt phẳng (trong toán học hoặc hình học)"
+        "vi": "mặt phẳng"
       },
       {
         "pos": "v.",
@@ -2941,7 +2941,7 @@
     "zh": "飞机",
     "fr_word": "avion",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/iB145794_wikipedia-commons-1-1a-Fr-avion.ogg.cvrt.mp3",
-    "tip_fr": "L'avion ne nécessite pas d'article ; dans un avion nécessite un article.",
+    "tip_fr": "by plane s'emploie sans article ; on a plane exige l'article.",
     "col_zh": [
       "乘飞机｜đi bằng máy bay",
       "登机｜lên máy bay",
@@ -2970,7 +2970,7 @@
         "pos": "n.",
         "zh": "任务；活儿",
         "en": "a particular task or piece of work",
-        "vi": "nhiệm vụ, phần việc phải hoàn thành"
+        "vi": "nhiệm vụ, phần việc"
       }
     ],
     "ex": [
@@ -3010,7 +3010,7 @@
     "zh": "工作；职位",
     "fr_word": "travail",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Hp53148_fra-90897abb.ogg.cvrt.mp3",
-    "tip_fr": "Le travail fait référence à un travail spécifique, qui est dénombrable ; le travail fait référence au travail en général, qui est généralement indénombrable.",
+    "tip_fr": "job désigne un emploi ou une tâche précise, dénombrable ; work désigne le travail en général, habituellement indénombrable.",
     "col_zh": [
       "申请工作｜nộp đơn xin việc",
       "全职工作｜công việc toàn thời gian",
@@ -3070,7 +3070,7 @@
     "zh": "超级市场；超市",
     "fr_word": "supermarché",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Yq2129095_audio-by-166438.mp3",
-    "tip_fr": "Lorsqu’on fait ses courses dans un supermarché, on dit souvent faire ses courses au supermarché.",
+    "tip_fr": "Pour parler de ses courses au supermarché, on dit souvent shop at a supermarket.",
     "col_zh": [
       "连锁超市｜chuỗi siêu thị",
       "超市收银台｜quầy thanh toán siêu thị",
@@ -3131,7 +3131,7 @@
     "zh": "厨房",
     "fr_word": "cuisine",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/rQ58994_fra-10d52c6b.ogg.cvrt.mp3",
-    "tip_fr": "dans la cuisine signifie dans la cuisine ; ch prononce /tʃ/.",
+    "tip_fr": "in the kitchen signifie dans la cuisine ; ch se prononce /tʃ/.",
     "col_zh": [
       "厨房电器｜thiết bị nhà bếp",
       "厨房水槽｜bồn rửa bát trong bếp",
@@ -3154,19 +3154,19 @@
         "pos": "adv.",
         "zh": "什么时候",
         "en": "At what time.",
-        "vi": "khi nào, bao giờ (từ để hỏi thời gian)"
+        "vi": "khi nào, bao giờ"
       },
       {
         "pos": "conj.",
         "zh": "当……时；一……就",
         "en": "At the time that something happens.",
-        "vi": "khi, vào lúc, mỗi khi (liên từ chỉ thời gian)"
+        "vi": "khi, lúc"
       },
       {
         "pos": "conj.",
         "zh": "既然；考虑到",
         "en": "Considering that something is true.",
-        "vi": "trong khi, xét thấy là (liên từ nối ý)"
+        "vi": "trong khi, xét thấy"
       }
     ],
     "ex": [
@@ -3205,7 +3205,7 @@
     "zh": "什么时候",
     "fr_word": "quand",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Xj46991_fra-a6c52cb3.ogg.cvrt.mp3",
-    "tip_fr": "Dans les clauses exprimant le temps futur, le présent est généralement utilisé après quand.",
+    "tip_fr": "Dans une subordonnée de temps à valeur future, when est généralement suivi du présent simple.",
     "col_zh": [
       "必要时｜khi cần thiết",
       "尽可能｜khi có thể, nếu điều kiện cho phép",
@@ -3282,7 +3282,7 @@
     "zh": "北；北方；北部",
     "fr_word": "nord",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/cZ176932_wikipedia-commons-4-4f-Fr-Paris-Nord.ogg.cvrt.mp3",
-    "tip_fr": "au nord des moyens dans le nord intérieur ; au nord de signifie au nord de celui-ci.",
+    "tip_fr": "in the north of désigne la partie nord à l'intérieur d'un lieu ; north of signifie au nord de ce lieu, en dehors.",
     "col_zh": [
       "……的北部｜khu vực phía bắc của",
       "向北行进｜đi về hướng bắc",
@@ -3346,7 +3346,7 @@
     "zh": "糖；食糖",
     "fr_word": "sucre",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Xt177086_wikipedia-commons-f-f9-Fr-Sucre-fr-Paris.ogg.cvrt.mp3",
-    "tip_fr": "Lorsqu’on fait référence au sucre en général, il est généralement indénombrable ; une cuillerée de sucre fait référence à une cuillerée de sucre.",
+    "tip_fr": "Pour parler du sucre en général, le mot est généralement indénombrable ; a spoonful of sugar désigne une cuillerée de sucre.",
     "col_zh": [
       "加糖｜thêm đường, nêm đường",
       "糖的摄入量｜lượng đường tiêu thụ",
@@ -3375,7 +3375,7 @@
         "pos": "v.",
         "zh": "节约使用",
         "en": "to use resources carefully so they last longer",
-        "vi": "tiết kiệm, dè xẻn, quản lý cẩn thận (nguồn lực, tài nguyên)"
+        "vi": "dè sẻn, quản lý tiết kiệm"
       }
     ],
     "ex": [
@@ -3435,19 +3435,19 @@
         "pos": "adj.",
         "zh": "正确的；准确的",
         "en": "free from mistakes and matching the facts",
-        "vi": "đúng đắn, chính xác, không có lỗi sai"
+        "vi": "đúng, chính xác"
       },
       {
         "pos": "v.",
         "zh": "改正；纠正；批改",
         "en": "to identify mistakes or change something to make it right",
-        "vi": "chỉnh sửa, sửa chữa (lỗi sai để cho đúng lại)"
+        "vi": "sửa, chỉnh sửa"
       },
       {
         "pos": "adj.",
         "zh": "恰当的；合适的",
         "en": "suitable or accepted as proper for a particular situation",
-        "vi": "đúng mực, chuẩn mực, phù hợp với quy tắc"
+        "vi": "đúng mực, phù hợp"
       }
     ],
     "ex": [
@@ -3525,7 +3525,7 @@
         "pos": "adj.",
         "zh": "动物的",
         "en": "relating to animals rather than plants",
-        "vi": "thuộc về động vật (phân biệt với thực vật)"
+        "vi": "(thuộc) động vật"
       }
     ],
     "ex": [
@@ -3594,7 +3594,7 @@
         "pos": "adj.",
         "zh": "渴望的",
         "en": "having a strong desire for something",
-        "vi": "khao khát, thèm muốn cháy bỏng (kiến thức, sự thành công)"
+        "vi": "khao khát"
       }
     ],
     "ex": [
@@ -3634,7 +3634,7 @@
     "zh": "口渴的",
     "fr_word": "soif",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/NE49198_fra-f9fc9df8.ogg.cvrt.mp3",
-    "tip_fr": "Pour exprimer le désir de quelque chose, utilisez Soif de au lieu de Soif de.",
+    "tip_fr": "Pour dire qu'on a soif de quelque chose au figuré, on emploie thirsty for, et non thirsty of.",
     "col_zh": [
       "感到口渴｜cảm thấy khát nước",
       "渴求知识｜khao khát kiến thức",
@@ -3661,13 +3661,13 @@
         "pos": "n.",
         "zh": "动物围栏；圈",
         "en": "A small enclosed area where animals are kept.",
-        "vi": "chuồng nuôi nhốt (gia súc, gia cầm nhỏ)"
+        "vi": "chuồng (nhốt gia súc)"
       },
       {
         "pos": "v.",
         "zh": "撰写",
         "en": "To write a letter, story or other piece of writing.",
-        "vi": "chắp bút, viết nên (lá thư, cuốn sách)"
+        "vi": "viết, chấp bút"
       }
     ],
     "ex": [
@@ -3705,7 +3705,7 @@
     "zh": "笔；钢笔",
     "fr_word": "stylo",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/he44495_fra-48fdd47a.ogg.cvrt.mp3",
-    "tip_fr": "Un stylo fait généralement référence à un stylo à encre ; un stylo plume peut spécifiquement faire référence à un stylo plume.",
+    "tip_fr": "pen désigne de manière générale les stylos à encre ; pour un stylo-plume, on peut préciser fountain pen.",
     "col_zh": [
       "圆珠笔｜bút bi",
       "钢笔｜bút máy",
@@ -3734,13 +3734,13 @@
         "pos": "v.",
         "zh": "留下；忘带",
         "en": "To let something remain somewhere, deliberately or accidentally.",
-        "vi": "để lại, bỏ quên, giữ nguyên tình trạng"
+        "vi": "để lại, bỏ lại"
       },
       {
         "pos": "n.",
         "zh": "休假；假期",
         "en": "An officially allowed period away from work.",
-        "vi": "kỳ nghỉ phép, sự cho phép vắng mặt (ở chỗ làm, quân ngũ)"
+        "vi": "kỳ nghỉ phép"
       }
     ],
     "ex": [
@@ -3784,7 +3784,7 @@
     "zh": "离开；出发",
     "fr_word": "partir",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/nf139665_wikipedia-commons-b-b8-Fr-partir.ogg.cvrt.mp3",
-    "tip_fr": "Le passé et le participe passé de congé sont tous deux laissés.",
+    "tip_fr": "Le prétérit et le participe passé de leave sont tous deux left.",
     "col_zh": [
       "离家｜rời khỏi nhà",
       "留言｜để lại lời nhắn",
@@ -3813,13 +3813,13 @@
         "pos": "n.",
         "zh": "电脑窗口",
         "en": "An area on a screen displaying a program or document",
-        "vi": "cửa sổ ứng dụng, khung hiển thị (trên màn hình máy tính)"
+        "vi": "cửa sổ (trên màn hình)"
       },
       {
         "pos": "n.",
         "zh": "可利用的短暂时机",
         "en": "A limited period when something can be done",
-        "vi": "khoảng thời gian ngắn ngủi, cơ hội ngắn ngủi để hành động"
+        "vi": "khoảng thời gian cơ hội"
       }
     ],
     "ex": [
@@ -3859,7 +3859,7 @@
     "zh": "窗；窗户",
     "fr_word": "fenêtre",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/IY51350_fra-679c5e78.ogg.cvrt.mp3",
-    "tip_fr": "La fenêtre de l'ordinateur est également appelée fenêtre ; la fenêtre d’opportunité souligne que l’opportunité est limitée.",
+    "tip_fr": "La fenêtre d'ordinateur se dit aussi window ; a window of opportunity insiste sur le caractère limité du moment favorable.",
     "col_zh": [
       "打开窗户｜mở cửa sổ",
       "窗框｜khung cửa sổ",
@@ -3882,13 +3882,13 @@
         "pos": "v.",
         "zh": "骑；乘坐",
         "en": "To travel on a bicycle, animal, or vehicle.",
-        "vi": "cưỡi (ngựa), đi (xe đạp, xe máy), đi trên phương tiện"
+        "vi": "cưỡi, đi (xe)"
       },
       {
         "pos": "n.",
         "zh": "乘车行程；骑行",
         "en": "A journey on a bicycle, animal, or vehicle.",
-        "vi": "chuyến đi, chuyến đi xe, lượt chơi (tàu lượn, đu quay)"
+        "vi": "chuyến đi (xe, ngựa); lượt chơi"
       }
     ],
     "ex": [
@@ -3929,7 +3929,7 @@
     "zh": "骑；乘坐",
     "fr_word": "monter",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/6l43841_fra-304a92f5.ogg.cvrt.mp3",
-    "tip_fr": "Changements irréguliers : rouler, rouler, monter.",
+    "tip_fr": "Verbe irrégulier : ride, rode, ridden.",
     "col_zh": [
       "骑自行车｜đạp xe đạp",
       "骑马｜cưỡi ngựa",
@@ -3952,7 +3952,7 @@
         "pos": "n.",
         "zh": "腿",
         "en": "a body part used for standing and walking",
-        "vi": "chân (bộ phận cơ thể người hoặc động vật)"
+        "vi": "chân"
       },
       {
         "pos": "n.",
@@ -3964,7 +3964,7 @@
         "pos": "n.",
         "zh": "一段行程",
         "en": "one stage of a journey or race",
-        "vi": "chặng đường, chặng thi đấu, giai đoạn của chuyến đi"
+        "vi": "chặng"
       }
     ],
     "ex": [
@@ -4004,7 +4004,7 @@
     "zh": "腿",
     "fr_word": "jambe",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/kB137600_wikipedia-commons-2-26-Fr-jambe.ogg.cvrt.mp3",
-    "tip_fr": "Une jambe fait également référence aux pieds d'une table ou d'une chaise ou à une section d'un voyage.",
+    "tip_fr": "leg désigne aussi le pied d'une table ou d'une chaise, ou une étape d'un voyage.",
     "col_zh": [
       "活动一下腿脚｜duỗi chân đứng dậy đi lại cho đỡ mỏi",
       "桌腿｜chân bàn",
@@ -4062,7 +4062,7 @@
     "zh": "番茄；西红柿",
     "fr_word": "tomate",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/s752197_fra-ccc1a904.ogg.cvrt.mp3",
-    "tip_fr": "Le pluriel est tomates ; les voyelles sont accentuées différemment dans la prononciation britannique et américaine.",
+    "tip_fr": "Le pluriel est tomatoes ; la voyelle accentuée se prononce différemment en anglais britannique et en anglais américain.",
     "col_zh": [
       "熟番茄｜cà chua chín",
       "番茄酱汁｜sốt cà chua",
@@ -4083,19 +4083,19 @@
         "pos": "v.",
         "zh": "尝试；试图",
         "en": "make an effort to do something",
-        "vi": "cố gắng, nỗ lực làm điều gì"
+        "vi": "cố gắng"
       },
       {
         "pos": "v.",
         "zh": "试用；试验",
         "en": "use or do something to see whether it works",
-        "vi": "thử nghiệm, thử xem có được không"
+        "vi": "thử"
       },
       {
         "pos": "n.",
         "zh": "尝试",
         "en": "an attempt to do something",
-        "vi": "sự nỗ lực, lần thử, lượt thử sức"
+        "vi": "sự cố gắng, lần thử"
       }
     ],
     "ex": [
@@ -4137,7 +4137,7 @@
     "zh": "尝试；试图",
     "fr_word": "essayez",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Pu2163260_audio-by-166438.mp3",
-    "tip_fr": "Essayez de mettre l'accent sur le travail acharné ; essayer de faire met l'accent sur l'essai d'une méthode.",
+    "tip_fr": "try to do insiste sur l'effort ; try doing insiste sur le fait d'essayer une méthode.",
     "col_zh": [
       "努力做某事｜cố gắng hết sức làm việc gì",
       "试着做某事｜thử làm việc gì xem sao",
@@ -4197,7 +4197,7 @@
     "zh": "餐馆；餐厅",
     "fr_word": "restaurant",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/wZ59329_fra-eb95123f.ogg.cvrt.mp3",
-    "tip_fr": "Le restaurant fait référence à un lieu de restauration ; hôtel fait principalement référence à un hôtel où vous séjournez.",
+    "tip_fr": "restaurant désigne un lieu où l'on mange ; hotel désigne surtout un établissement où l'on loge.",
     "col_zh": [
       "预订餐馆座位｜đặt bàn tại nhà hàng",
       "经营餐馆｜kinh doanh quán ăn, mở nhà hàng",
@@ -4262,7 +4262,7 @@
     "zh": "公共汽车",
     "fr_word": "autobus",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/hF147267_wikipedia-commons-b-b3-Fr-autobus.ogg.cvrt.mp3",
-    "tip_fr": "En bus ne nécessite pas d'article ; prendre un bus nécessite un article.",
+    "tip_fr": "by bus s'emploie sans article ; take a bus exige l'article.",
     "col_zh": [
       "赶上公交车｜bắt kịp xe buýt",
       "公交车站｜điểm dừng xe buýt, trạm xe buýt",
@@ -4291,7 +4291,7 @@
         "pos": "n.",
         "zh": "奠基人；创始人",
         "en": "A man who established or greatly influenced a field.",
-        "vi": "người sáng lập, ông tổ (của một ngành nghề, học thuyết)"
+        "vi": "người sáng lập, ông tổ"
       },
       {
         "pos": "v.",
@@ -4340,7 +4340,7 @@
     "zh": "父亲；爸爸",
     "fr_word": "père",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/P251936_fra-acb2d441.ogg.cvrt.mp3",
-    "tip_fr": "le père est plus formel, papa est plus familier ; utilisez la fête des pères pour la fête des pères.",
+    "tip_fr": "father est assez formel, dad plus familier ; la fête des Pères se dit Father's Day.",
     "col_zh": [
       "单亲父亲｜ông bố đơn thân",
       "父亲般的人物｜người có vai trò như người cha",
@@ -4369,7 +4369,7 @@
         "pos": "n.",
         "zh": "英尺",
         "en": "a unit of length equal to twelve inches",
-        "vi": "bộ (đơn vị đo độ dài Anh-Mỹ, bằng 12 inch hay khoảng 30,48 cm)"
+        "vi": "foot (đơn vị đo, bằng 30,48 cm)"
       },
       {
         "pos": "n.",
@@ -4417,7 +4417,7 @@
     "zh": "脚；足",
     "fr_word": "pied",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/qE137618_wikipedia-commons-4-40-Fr-pied.ogg.cvrt.mp3",
-    "tip_fr": "Le pluriel de pieds et pieds est pieds ; pour marcher, on utilise le pied.",
+    "tip_fr": "Au sens de partie du corps comme d'unité de longueur, le pluriel est feet ; « à pied » se dit on foot.",
     "col_zh": [
       "步行｜đi bộ",
       "在……底部｜ở chân núi, dưới đáy",
@@ -4481,7 +4481,7 @@
     "zh": "飞机",
     "fr_word": "avion",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/iB145794_wikipedia-commons-1-1a-Fr-avion.ogg.cvrt.mp3",
-    "tip_fr": "Airplane est couramment utilisé en anglais américain et plane est couramment utilisé en anglais britannique.",
+    "tip_fr": "airplane s'emploie surtout en anglais américain ; l'anglais britannique emploie généralement aeroplane.",
     "col_zh": [
       "登机｜lên máy bay",
       "驾驶飞机｜lái máy bay",
@@ -4502,7 +4502,7 @@
         "pos": "adj.",
         "zh": "法国的；法语的",
         "en": "relating to France, its people, or its language",
-        "vi": "thuộc về nước Pháp, người Pháp hoặc tiếng Pháp"
+        "vi": "thuộc nước Pháp, người Pháp, tiếng Pháp"
       },
       {
         "pos": "n.",
@@ -4514,7 +4514,7 @@
         "pos": "n.",
         "zh": "法国人（总称）",
         "en": "the people of France, referred to collectively as the French",
-        "vi": "người dân nước Pháp (dùng dạng số nhiều tập hợp the French)"
+        "vi": "người Pháp (nói chung)"
       }
     ],
     "ex": [
@@ -4551,7 +4551,7 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/jO277979_Fr-fran-C3-A7ais.ogg.cvrt.mp3",
     "vi_word": "thuộc Pháp",
     "zh_word": "法国的",
-    "tip_fr": "La première lettre est toujours en majuscule ; le français désigne les Français en général.",
+    "tip_fr": "L'initiale est toujours en majuscule ; the French désigne les Français dans leur ensemble.",
     "col_zh": [
       "法国菜｜ẩm thực Pháp",
       "说法语｜nói tiếng Pháp",
@@ -4574,7 +4574,7 @@
         "pos": "pron.",
         "zh": "他（宾格）",
         "en": "used for a male person receiving an action or following a preposition",
-        "vi": "anh ấy, ông ấy, cậu ấy (dùng làm tân ngữ nhận hành động hoặc sau giới từ)"
+        "vi": "anh ấy, ông ấy (làm tân ngữ)"
       }
     ],
     "ex": [
@@ -4615,7 +4615,7 @@
     "zh": "他（宾格）",
     "fr_word": "lui",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/tn134281_wikipedia-commons-2-2a-Fr-lui.ogg.cvrt.mp3",
-    "tip_fr": "Il sert de sujet et il sert d'objet au verbe ou à la préposition.",
+    "tip_fr": "he est sujet ; him est complément d'un verbe ou d'une préposition.",
     "col_zh": [
       "帮助他｜giúp đỡ anh ấy",
       "和他一起｜đi cùng anh ấy, ở bên anh ấy",
@@ -4636,7 +4636,7 @@
         "pos": "adv.",
         "zh": "下午；午后至午夜前",
         "en": "after noon and before midnight, used when stating a time",
-        "vi": "chiều, tối, đêm (khoảng thời gian sau 12 giờ trưa đến trước nửa đêm)"
+        "vi": "chiều, tối (sau 12 giờ trưa)"
       }
     ],
     "ex": [
@@ -4692,7 +4692,7 @@
         "pos": "n.",
         "zh": "开始；开端",
         "en": "The first part or starting point of something.",
-        "vi": "phần đầu, đoạn mở đầu, thời điểm khởi đầu"
+        "vi": "phần đầu, sự khởi đầu"
       }
     ],
     "ex": [
@@ -4737,7 +4737,7 @@
     "zh": "开始；开端",
     "fr_word": "début",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/6p160749_wikipedia-commons-4-45-Fr-debut.ogg.cvrt.mp3",
-    "tip_fr": "au début de est suivi d'un nom ; au début signifie le début.",
+    "tip_fr": "at the beginning of est suivi d'un nom ; in the beginning signifie au début, au départ.",
     "col_zh": [
       "在……开始时｜vào thời điểm bắt đầu của",
       "从头到尾｜từ đầu chí cuối",
@@ -4764,7 +4764,7 @@
         "pos": "adj.",
         "zh": "卑鄙的；不公平的",
         "en": "Dishonest or unfair, especially when trying to gain an advantage.",
-        "vi": "chơi xấu, gian lận, không trung thực"
+        "vi": "chơi xấu, không trung thực"
       },
       {
         "pos": "v.",
@@ -4816,7 +4816,7 @@
     "zh": "脏的",
     "fr_word": "sale",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/xx138040_wikipedia-commons-f-f4-Fr-sale.ogg.cvrt.mp3",
-    "tip_fr": "Comparatif sale, superlatif sale.",
+    "tip_fr": "Le comparatif est dirtier et le superlatif dirtiest.",
     "col_zh": [
       "脏衣服｜quần áo lấm bẩn",
       "污水｜nước bẩn, nước ô nhiễm",
@@ -4839,7 +4839,7 @@
         "pos": "n.",
         "zh": "语法；语法规则",
         "en": "The rules for combining words and changing their forms.",
-        "vi": "ngữ pháp (hệ thống quy tắc kết hợp từ ngữ trong ngôn ngữ)"
+        "vi": "ngữ pháp"
       }
     ],
     "ex": [
@@ -4881,7 +4881,7 @@
     "zh": "语法；语法规则",
     "fr_word": "grammaire",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Wn138820_wikipedia-commons-a-a0-Fr-grammaire.ogg.cvrt.mp3",
-    "tip_fr": "C'est indénombrable lorsqu'on exprime des connaissances grammaticales ; une erreur de grammaire est utilisée pour une erreur grammaticale.",
+    "tip_fr": "Au sens de connaissances grammaticales, le mot est indénombrable ; une faute de grammaire se dit a grammar mistake.",
     "col_zh": [
       "语法规则｜quy tắc ngữ pháp",
       "英语语法｜ngữ pháp tiếng Anh",
@@ -4904,19 +4904,19 @@
         "pos": "det.",
         "zh": "那；那个",
         "en": "used before a noun to identify something farther away",
-        "vi": "người đó, cái đó, điều đó (chỉ vật/người ở xa)"
+        "vi": "đó, kia"
       },
       {
         "pos": "pron.",
         "zh": "那个；那件事；关系代词",
         "en": "refers to something indicated, or introduces a defining relative clause",
-        "vi": "mà, người mà, cái mà (đại từ quan hệ dẫn mệnh đề quan hệ xác định)"
+        "vi": "cái mà, người mà"
       },
       {
         "pos": "conj.",
         "zh": "引导陈述性从句",
         "en": "introduces a clause expressing a statement, belief, or fact",
-        "vi": "rằng, là (liên từ dẫn mệnh đề danh ngữ)"
+        "vi": "rằng, là"
       }
     ],
     "ex": [
@@ -4954,7 +4954,7 @@
     "zh": "那；那个",
     "fr_word": "que",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/3O47841_fra-c5e2c311.ogg.cvrt.mp3",
-    "tip_fr": "Lorsqu'il est utilisé comme démonstratif, la forme plurielle est celle-là ; la clause objet introductive peut souvent être omise.",
+    "tip_fr": "Comme démonstratif, le pluriel est those ; quand that introduit une proposition complément d'objet, on peut souvent l'omettre.",
     "col_zh": [
       "在那时｜vào thời điểm đó",
       "那种｜loại đó, kiểu đó",
@@ -4977,19 +4977,19 @@
         "pos": "n.",
         "zh": "票；入场券",
         "en": "A paper or electronic pass allowing travel or entry.",
-        "vi": "vé (đi tàu xe, xem phim, tham quan)"
+        "vi": "vé"
       },
       {
         "pos": "n.",
         "zh": "交通违章罚单",
         "en": "An official notice requiring payment for a traffic offence.",
-        "vi": "phiếu phạt, biên lai xử phạt vi phạm giao thông"
+        "vi": "phiếu phạt (giao thông)"
       },
       {
         "pos": "v.",
         "zh": "向……开交通罚单",
         "en": "To give someone an official notice for a traffic offence.",
-        "vi": "phạt biên bản (do vi phạm luật lệ giao thông)"
+        "vi": "ghi phiếu phạt (giao thông)"
       }
     ],
     "ex": [
@@ -5027,7 +5027,7 @@
     "zh": "票；入场券",
     "fr_word": "billet",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/2453780_fra-1f034af6.ogg.cvrt.mp3",
-    "tip_fr": "Le billet aller simple/aller-retour britannique fait respectivement référence au billet aller simple et au billet aller-retour.",
+    "tip_fr": "En anglais britannique, single ticket et return ticket désignent respectivement un aller simple et un aller-retour.",
     "col_zh": [
       "往返票｜vé khứ hồi",
       "单程票｜vé một chiều",
@@ -5097,7 +5097,7 @@
     "zh": "第三",
     "fr_word": "troisième",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/yh132673_wikipedia-commons-4-40-Fr-troisieme.ogg.cvrt.mp3",
-    "tip_fr": "Indique des fractions : un tiers ; two thirds.",
+    "tip_fr": "Pour les fractions : one third (un tiers), two thirds (deux tiers).",
     "col_zh": [
       "第三名｜vị trí thứ ba, giải ba",
       "三楼｜tầng ba",
@@ -5166,7 +5166,7 @@
     "zh": "数学",
     "fr_word": "mathématiques",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/30155979_wikipedia-commons-4-49-Fr-mathematiques.ogg.cvrt.mp3",
-    "tip_fr": "Utiliser les mathématiques en britannique et les mathématiques en américain ; utiliser le verbe au singulier comme sujet.",
+    "tip_fr": "L'anglais britannique dit maths, l'anglais américain math ; en tant que sujet, le verbe est au singulier.",
     "col_zh": [
       "数学老师｜giáo viên dạy toán",
       "数学课｜tiết học toán",
@@ -5189,19 +5189,19 @@
         "pos": "num.",
         "zh": "第二",
         "en": "Coming immediately after the first in an order.",
-        "vi": "thứ nhì, thứ hai (về thứ tự hoặc thời gian)"
+        "vi": "thứ hai, thứ nhì"
       },
       {
         "pos": "n.",
         "zh": "秒；片刻",
         "en": "A unit of time equal to one sixtieth of a minute.",
-        "vi": "giây (đơn vị đo thời gian bằng 1/60 phút); khoảnh khắc ngắn ngủi"
+        "vi": "giây; khoảnh khắc"
       },
       {
         "pos": "v.",
         "zh": "附议；支持提议",
         "en": "To formally support a proposal made by someone else.",
-        "vi": "tán thành, ủng hộ chính thức (một đề xuất, kiến nghị tại cuộc họp)"
+        "vi": "tán thành (đề xuất)"
       }
     ],
     "ex": [
@@ -5242,7 +5242,7 @@
     "zh": "第二",
     "fr_word": "seconde",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/rY45997_fra-8230beea.ogg.cvrt.mp3",
-    "tip_fr": "Le second fait référence au second ; une seconde peut faire référence à une autre.",
+    "tip_fr": "the second désigne le deuxième ; a second peut signifier « un autre », un de plus.",
     "col_zh": [
       "第二名｜vị trí thứ nhì, giải nhì",
       "第二次机会｜cơ hội làm lại lần hai",
@@ -5317,7 +5317,7 @@
     "zh": "地板；室内地面",
     "fr_word": "sol",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/L0277350_Fr-Paris-sol.ogg.cvrt.mp3",
-    "tip_fr": "Le premier étage britannique est le deuxième étage ; le premier étage américain est le premier étage.",
+    "tip_fr": "En anglais britannique, first floor désigne le premier étage ; en anglais américain, first floor désigne le rez-de-chaussée.",
     "col_zh": [
       "木地板｜sàn gỗ",
       "底层｜tầng trệt",
@@ -5346,7 +5346,7 @@
         "pos": "v.",
         "zh": "务农；耕种；养殖",
         "en": "to grow crops or raise animals for food or other products",
-        "vi": "làm nông, trồng trọt hoặc chăn nuôi (gia súc, gia cầm, thủy sản)"
+        "vi": "làm nông, trồng trọt, chăn nuôi"
       }
     ],
     "ex": [
@@ -5411,7 +5411,7 @@
         "pos": "adj.",
         "zh": "低的；少的",
         "en": "Not high in position, amount, level, or degree.",
-        "vi": "thấp (về chiều cao, vị trí, số lượng, mức độ)"
+        "vi": "thấp"
       },
       {
         "pos": "adj.",
@@ -5423,7 +5423,7 @@
         "pos": "adv.",
         "zh": "在低处；低声地",
         "en": "At a small height, level, or volume.",
-        "vi": "ở mức thấp, khẽ khàng, nhỏ giọng"
+        "vi": "thấp; khẽ, nhỏ (âm lượng)"
       }
     ],
     "ex": [
@@ -5466,7 +5466,7 @@
     "zh": "低的；少的",
     "fr_word": "faible",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/bW43908_fra-32d005a2.ogg.cvrt.mp3",
-    "tip_fr": "Si le prix est bas, utilisez bas, et si les choses sont bon marché, utilisez bon marché.",
+    "tip_fr": "Un prix bas se dit low ; un objet bon marché se dit cheap.",
     "col_zh": [
       "低收入｜thu nhập thấp",
       "低温｜nhiệt độ thấp, trời rét lạnh",
@@ -5489,19 +5489,19 @@
         "pos": "n.",
         "zh": "绘画作品；画",
         "en": "A picture made using paint.",
-        "vi": "bức tranh (được vẽ bằng sơn hoặc màu)"
+        "vi": "bức tranh"
       },
       {
         "pos": "n.",
         "zh": "绘画；画画",
         "en": "The activity of creating pictures with paint.",
-        "vi": "nghệ thuật hội họa, hoạt động vẽ tranh"
+        "vi": "hội họa, việc vẽ tranh"
       },
       {
         "pos": "n.",
         "zh": "刷漆；粉刷",
         "en": "The activity of covering a surface with paint.",
-        "vi": "công việc quét sơn, sơn quét bề mặt"
+        "vi": "việc quét sơn"
       }
     ],
     "ex": [
@@ -5574,7 +5574,7 @@
         "pos": "v.",
         "zh": "绘制地图；标出分布",
         "en": "To draw or record the position of places or features",
-        "vi": "vẽ bản đồ, lập bản đồ, khảo sát sự phân bố"
+        "vi": "lập bản đồ, vẽ bản đồ"
       }
     ],
     "ex": [
@@ -5616,7 +5616,7 @@
     "zh": "地图",
     "fr_word": "carte",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Tk131564_wikipedia-commons-1-11-Fr-carte.ogg.cvrt.mp3",
-    "tip_fr": "Lorsque map est utilisé comme verbe, le passé est mappé et le participe est mappé.",
+    "tip_fr": "Comme verbe, map fait mapped au prétérit et mapping au participe présent.",
     "col_zh": [
       "看地图｜đọc bản đồ, xem bản đồ",
       "街道地图｜bản đồ đường phố",
@@ -5639,19 +5639,19 @@
         "pos": "v.",
         "zh": "移动；搬家",
         "en": "To change position or go to live somewhere else.",
-        "vi": "chuyển động, dịch chuyển; chuyển nhà, dọn đi nơi khác"
+        "vi": "di chuyển; chuyển nhà"
       },
       {
         "pos": "v.",
         "zh": "使感动",
         "en": "To make someone feel a strong emotion.",
-        "vi": "làm xúc động, khiến ai cảm động sâu sắc"
+        "vi": "làm xúc động"
       },
       {
         "pos": "n.",
         "zh": "行动；举措",
         "en": "An action taken to achieve a particular result.",
-        "vi": "bước đi, hành động, nước đi (trong cờ hoặc chiến lược)"
+        "vi": "bước đi, hành động; nước đi"
       }
     ],
     "ex": [
@@ -5693,7 +5693,7 @@
     "zh": "移动；搬家",
     "fr_word": "bouger",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/9q52905_fra-5864ed97.ogg.cvrt.mp3",
-    "tip_fr": "Bouger signifie bouger, et ému signifie se sentir ému.",
+    "tip_fr": "moving qualifie ce qui émeut ; moved qualifie la personne qui est émue.",
     "col_zh": [
       "搬家｜chuyển nhà, dọn nhà",
       "向前移动；取得进展｜tiến về phía trước; đạt được bước tiến mới",
@@ -5716,13 +5716,13 @@
         "pos": "v.",
         "zh": "发送；寄送",
         "en": "To make something go or be delivered to another place.",
-        "vi": "gửi đi, chuyển phát (thư từ, bưu phẩm, tín hiệu)"
+        "vi": "gửi"
       },
       {
         "pos": "v.",
         "zh": "派遣；打发",
         "en": "To arrange for someone to go somewhere.",
-        "vi": "phái đi, cử đi, điều động (người làm nhiệm vụ)"
+        "vi": "phái, cử (ai) đi"
       }
     ],
     "ex": [
@@ -5766,7 +5766,7 @@
     "zh": "发送；寄送",
     "fr_word": "envoyer",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Br130160_wikipedia-commons-d-da-Fr-envoyer.ogg.cvrt.mp3",
-    "tip_fr": "Le passé et le participe passé sont envoyés ; vous pouvez utiliser envoyer qc à qn.",
+    "tip_fr": "Le prétérit et le participe passé de send sont tous deux sent ; on peut dire send sth to sb.",
     "col_zh": [
       "发送消息｜gửi một tin nhắn",
       "寄包裹｜gửi một bưu kiện",
@@ -5826,7 +5826,7 @@
     "zh": "六十",
     "fr_word": "soixante",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Py133512_wikipedia-commons-c-c3-Fr-soixante.ogg.cvrt.mp3",
-    "tip_fr": "Soixante a l'accent sur la première syllabe ; seize accentue généralement la dernière syllabe.",
+    "tip_fr": "sixty est accentué sur la première syllabe ; sixteen est généralement accentué sur la dernière.",
     "col_zh": [
       "百分之六十｜sáu mươi phần trăm",
       "六十岁｜sáu mươi tuổi",
@@ -5892,7 +5892,7 @@
     "zh": "清单；名单",
     "fr_word": "liste",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/9i52499_fra-fcf22af4.ogg.cvrt.mp3",
-    "tip_fr": "Utiliser sur la liste plutôt que dedans.",
+    "tip_fr": "« Sur la liste » se dit on the list, et non in.",
     "col_zh": [
       "列清单｜lập danh sách, lên danh sách",
       "购物清单｜danh sách đồ cần mua",
@@ -5913,13 +5913,13 @@
         "pos": "v.",
         "zh": "遇见；会面；结识",
         "en": "come together with someone, by arrangement or chance",
-        "vi": "gặp gỡ, chạm mặt, làm quen (tình cờ hoặc hẹn trước)"
+        "vi": "gặp, gặp gỡ"
       },
       {
         "pos": "v.",
         "zh": "满足；达到",
         "en": "fulfil a need or reach a required standard",
-        "vi": "đáp ứng, thỏa mãn (nhu cầu, tiêu chuẩn, kỳ hạn)"
+        "vi": "đáp ứng"
       }
     ],
     "ex": [
@@ -5959,7 +5959,7 @@
     "zh": "遇见；会面；结识",
     "fr_word": "rencontrer",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/mf139986_wikipedia-commons-0-04-Fr-rencontrer.ogg.cvrt.mp3",
-    "tip_fr": "Le passé et le participe passé sont tous deux rencontrés ; rencontrer signifie satisfaire sur demande.",
+    "tip_fr": "Le prétérit et le participe passé sont tous deux met ; suivi d'une exigence, meet signifie y satisfaire.",
     "col_zh": [
       "初次见到某人｜lần đầu tiên gặp gỡ ai",
       "符合要求｜đáp ứng các yêu cầu, tiêu chuẩn",
@@ -5988,13 +5988,13 @@
         "pos": "v.",
         "zh": "保持某种状态",
         "en": "To continue being in a particular condition.",
-        "vi": "duy trì, giữ nguyên (ở một trạng thái nào đó)"
+        "vi": "vẫn, giữ nguyên (trạng thái)"
       },
       {
         "pos": "n.",
         "zh": "停留；暂住期间",
         "en": "A period spent living or visiting somewhere.",
-        "vi": "thời gian lưu trú, kỳ nghỉ, đợt ở lại"
+        "vi": "thời gian lưu trú"
       }
     ],
     "ex": [
@@ -6036,7 +6036,7 @@
     "zh": "停留；暂住",
     "fr_word": "rester",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/HM141164_wikipedia-commons-b-be-Fr-rester.ogg.cvrt.mp3",
-    "tip_fr": "Stay peut être suivi d'un adjectif, comme rester calme.",
+    "tip_fr": "stay peut être suivi directement d'un adjectif, comme dans stay calm (rester calme).",
     "col_zh": [
       "住旅馆｜nghỉ lại tại khách sạn",
       "保持健康｜giữ gìn sức khỏe, duy trì sự khỏe mạnh",
@@ -6099,7 +6099,7 @@
     "zh": "食物；食品",
     "fr_word": "nourriture",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/ML139406_wikipedia-commons-d-d0-Fr-nourriture.ogg.cvrt.mp3",
-    "tip_fr": "C'est indénombrable lorsqu'il s'agit de nourriture en général ; les aliments font référence à différents types d’aliments.",
+    "tip_fr": "Pour parler de la nourriture en général, le mot est indénombrable ; foods désigne différents types d'aliments.",
     "col_zh": [
       "新鲜食物｜thực phẩm tươi sống",
       "食物浪费｜sự lãng phí thực phẩm, thức ăn thừa",
@@ -6128,7 +6128,7 @@
         "pos": "n.",
         "zh": "乐谱",
         "en": "Written symbols showing how a piece should be played or sung",
-        "vi": "bản nhạc, nốt nhạc ghi trên giấy (music score/sheet)"
+        "vi": "bản nhạc (ghi trên giấy)"
       }
     ],
     "ex": [
@@ -6170,7 +6170,7 @@
     "zh": "音乐；乐曲",
     "fr_word": "musique",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Qf129576_wikipedia-commons-9-94-Fr-musique.ogg.cvrt.mp3",
-    "tip_fr": "La musique est innombrable ; on dit qu'un morceau de musique est un morceau de musique.",
+    "tip_fr": "music est indénombrable ; un morceau de musique se dit a piece of music.",
     "col_zh": [
       "听音乐｜nghe nhạc",
       "现场音乐｜âm nhạc biểu diễn trực tiếp",
@@ -6253,7 +6253,7 @@
         "pos": "n.",
         "zh": "网站",
         "en": "A collection of connected web pages available on the internet",
-        "vi": "trang web, cổng thông tin điện tử"
+        "vi": "trang web"
       }
     ],
     "ex": [
@@ -6295,7 +6295,7 @@
     "zh": "网站",
     "fr_word": "site internet",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/ou329456_Fr-Paris-site_Internet.ogg.cvrt.mp3",
-    "tip_fr": "Utilisation sur un site Internet sur un site Internet ; page Web fait référence à une seule page Web.",
+    "tip_fr": "« Sur un site web » se dit on a website ; webpage désigne une page web en particulier.",
     "col_zh": [
       "访问网站｜truy cập vào một trang web",
       "官方网站｜trang web chính thức",
@@ -6318,7 +6318,7 @@
         "pos": "n.",
         "zh": "中国",
         "en": "a country in East Asia",
-        "vi": "nước Trung Quốc, đất nước Trung Hoa"
+        "vi": "Trung Quốc"
       }
     ],
     "ex": [
@@ -6357,7 +6357,7 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/nd2210543_audio-by-166438.mp3",
     "vi_word": "Trung Quốc",
     "zh_word": "中国",
-    "tip_fr": "La Chine fait référence à la Chine ; la porcelaine minuscule fait référence à la porcelaine et le chinois est utilisé comme adjectif.",
+    "tip_fr": "China désigne la Chine ; china, avec une minuscule, désigne la porcelaine ; l'adjectif est Chinese.",
     "col_zh": [
       "中国大陆｜Trung Quốc đại lục",
       "访问中国｜đến thăm Trung Quốc",
@@ -6378,7 +6378,7 @@
         "pos": "n.",
         "zh": "电话；电话机",
         "en": "A device or system for speaking to people far away.",
-        "vi": "máy điện thoại, ống nghe điện thoại"
+        "vi": "điện thoại"
       },
       {
         "pos": "v.",
@@ -6424,7 +6424,7 @@
     "zh": "电话；电话机",
     "fr_word": "téléphone",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/nO49611_fra-383c018c.ogg.cvrt.mp3",
-    "tip_fr": "Le téléphone n'est pas exclusivement américain ; on l'appelle généralement simplement téléphone.",
+    "tip_fr": "telephone n'est pas réservé à l'anglais américain ; dans la vie courante, on dit généralement phone.",
     "col_zh": [
       "电话通话｜cuộc gọi điện thoại",
       "电话号码｜số điện thoại",
@@ -6453,13 +6453,13 @@
         "pos": "n.",
         "zh": "议题；待解决的问题",
         "en": "An issue that needs discussion, consideration, or a decision",
-        "vi": "vấn đề cần xem xét, điều đáng bàn thảo"
+        "vi": "vấn đề (cần bàn, cần giải quyết)"
       },
       {
         "pos": "v.",
         "zh": "询问；质疑",
         "en": "To ask someone for information or express doubt about something",
-        "vi": "chất vấn, hoài nghi, đặt dấu hỏi về"
+        "vi": "chất vấn; nghi ngờ"
       }
     ],
     "ex": [
@@ -6532,7 +6532,7 @@
         "pos": "n.",
         "zh": "全村居民",
         "en": "The people who live in a village, considered together.",
-        "vi": "toàn thể dân làng, người dân trong làng"
+        "vi": "dân làng"
       }
     ],
     "ex": [
@@ -6572,7 +6572,7 @@
     "zh": "村庄",
     "fr_word": "village",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/3p44582_fra-4d3dbe1e.ogg.cvrt.mp3",
-    "tip_fr": "Le village entier peut désigner l'ensemble des habitants du village, et non les bâtiments.",
+    "tip_fr": "the whole village peut désigner tous les habitants du village, et non les bâtiments.",
     "col_zh": [
       "偏远村庄｜ngôi làng hẻo lánh",
       "渔村｜làng chài ven biển",
@@ -6595,13 +6595,13 @@
         "pos": "n.",
         "zh": "新闻；消息",
         "en": "information about recent events or something previously unknown",
-        "vi": "tin tức, tin thời sự, thông tin mới"
+        "vi": "tin tức"
       },
       {
         "pos": "n.",
         "zh": "新闻节目；新闻报道",
         "en": "a broadcast or report presenting recent events",
-        "vi": "chương trình thời sự, bản tin phát thanh/truyền hình"
+        "vi": "bản tin, chương trình thời sự"
       }
     ],
     "ex": [
@@ -6639,7 +6639,7 @@
     "zh": "新闻；消息",
     "fr_word": "nouvelles",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/9n53983_fra-a821d079.ogg.cvrt.mp3",
-    "tip_fr": "Les nouvelles sont innombrables et prennent un prédicat étrange : les nouvelles sont bonnes.",
+    "tip_fr": "news est indénombrable et se construit avec un verbe au singulier : The news is good.",
     "col_zh": [
       "好消息｜tin vui, tin tốt lành",
       "突发新闻｜tin nóng hổi, tin giờ chót",
@@ -6668,13 +6668,13 @@
         "pos": "n.",
         "zh": "诺言；保证",
         "en": "A promise or assurance that someone gives.",
-        "vi": "lời hứa, lời cam kết danh dự"
+        "vi": "lời hứa"
       },
       {
         "pos": "v.",
         "zh": "措辞；用言语表达",
         "en": "To express something using particular language.",
-        "vi": "chọn lời lẽ, diễn đạt bằng ngôn từ"
+        "vi": "diễn đạt, dùng từ"
       }
     ],
     "ex": [
@@ -6716,7 +6716,7 @@
     "zh": "单词；词",
     "fr_word": "mot",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Fj46631_fra-991fc1fd.ogg.cvrt.mp3",
-    "tip_fr": "Tenir sa parole signifie tenir sa parole, et le mot n'a pas besoin d'être au pluriel.",
+    "tip_fr": "keep your word signifie tenir parole ; word ne s'y met pas au pluriel.",
     "col_zh": [
       "信守诺言｜giữ đúng lời hứa",
       "换句话说｜nói cách khác, diễn giải theo cách khác",
@@ -6745,7 +6745,7 @@
         "pos": "adj.",
         "zh": "深色的",
         "en": "having a colour closer to black than white",
-        "vi": "sẫm màu, đậm màu (màu sắc ngả về sắc đen)"
+        "vi": "sẫm, đậm (màu)"
       },
       {
         "pos": "n.",
@@ -6798,7 +6798,7 @@
     "zh": "黑暗的；昏暗的",
     "fr_word": "sombre",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/r646114_fra-85d88063.ogg.cvrt.mp3",
-    "tip_fr": "Sombre fait référence à la fois à la lumière sombre et à la couleur profonde ; l'obscurité est couramment utilisée.",
+    "tip_fr": "dark qualifie aussi bien le manque de lumière qu'une couleur foncée ; l'obscurité se dit souvent the dark.",
     "col_zh": [
       "天色变暗｜trời bắt đầu nhá nhem tối",
       "深蓝色｜màu xanh lam thẫm, xanh đậm",
@@ -6827,13 +6827,13 @@
         "pos": "v.",
         "zh": "理解；明白",
         "en": "to understand something",
-        "vi": "hiểu ra, nhận thức được (vấn đề)"
+        "vi": "hiểu, nhận ra"
       },
       {
         "pos": "v.",
         "zh": "会见；探望",
         "en": "to meet or visit someone",
-        "vi": "gặp gỡ, thăm hỏi (bác sĩ, bạn bè)"
+        "vi": "gặp, đi khám (bác sĩ)"
       }
     ],
     "ex": [
@@ -6872,7 +6872,7 @@
     "zh": "看见",
     "fr_word": "voir",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/CO43611_fra-26af6cbf.ogg.cvrt.mp3",
-    "tip_fr": "Passé vu, participe passé vu ; mettre l’accent sur voir plutôt que voir.",
+    "tip_fr": "Le prétérit est saw et le participe passé seen ; ce verbe désigne le fait de voir, et non de regarder.",
     "col_zh": [
       "看医生｜đi khám bác sĩ",
       "看出区别｜nhận ra điểm khác biệt",
@@ -6930,7 +6930,7 @@
     "zh": "土豆；马铃薯",
     "fr_word": "pomme de terre",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Km53905_fra-77588531.ogg.cvrt.mp3",
-    "tip_fr": "Le pluriel est pommes de terre, avec un es ajouté à la fin.",
+    "tip_fr": "Le pluriel est potatoes : on ajoute es à la fin.",
     "col_zh": [
       "烤土豆｜khoai tây nướng",
       "土豆泥｜khoai tây nghiền",

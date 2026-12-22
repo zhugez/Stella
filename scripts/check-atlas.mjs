@@ -95,6 +95,12 @@ for (let n = 0; n * index.chunk < index.count; n++) {
     const terms = [...new Set((e.tip || "").replace(/(^|[^A-Za-z])\/[^/\s]+\//g, "$1 ").match(/[A-Za-z][A-Za-z'-]*[A-Za-z]|[A-Za-z]{2,}/g) || [])];
     const tipVi = (e.tip_vi || "").toLowerCase();
     if (terms.some((t) => !tipVi.includes(t.toLowerCase()))) warn.tipViLostTerms++;
+    // tip_fr explains English words, so each of them must still be there as a whole word.
+    const latin = "A-Za-zÀ-ÖØ-öø-ÿ";
+    const tipWords = (e.tip || "").replace(new RegExp(`(^|[^${latin}])/[^/\\s]+/`, "g"), "$1 ").match(new RegExp(`[${latin}][${latin}'-]*[${latin}]`, "g")) || [];
+    const lostFr = tipWords.filter((t) => !new RegExp(`(?<![${latin}])${t}(?![${latin}])`, "i").test(e.tip_fr || ""));
+    if (lostFr.length) fail(`tip_fr lost English words: ${e.id}: ${lostFr.join(", ")}`);
+    if (/[\u200b-\u200f\u2060\ufeff\u00ad]/.test(JSON.stringify(e))) fail(`invisible character: ${e.id}`);
     const stem = e.w.toLowerCase().split(" ")[0].replace(/(e|y)$/, "").slice(0, 5);
     if (e.ex[0] && !e.ex[0].en.toLowerCase().includes(stem)) warn.headwordNotInExample++;
     for (const k of ["col", "fam", "syn", "ant"]) if (!Array.isArray(e[k])) fail(`${k} not array: ${e.id}`);

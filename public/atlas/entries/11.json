@@ -8,7 +8,7 @@
       {
         "pos": "n.",
         "zh": "访客；参观者；游客",
-        "vi": "Một người đi gặp một người hoặc một nơi nào đó.",
+        "vi": "khách đến thăm, khách tham quan",
         "en": "Someone who goes to see a person or place."
       }
     ],
@@ -48,7 +48,7 @@
     "zh": "访客；参观者；游客",
     "fr_word": "visiteur",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/nd174817_wikipedia-commons-5-5a-Fr-visiteur.ogg.cvrt.mp3",
-    "tip_fr": "Le visiteur fait référence à une personne ; visit peut être utilisé comme verbe ou comme nom.",
+    "tip_fr": "visitor désigne une personne ; visit peut être un verbe ou un nom.",
     "col_zh": [
       "吸引游客｜thu hút khách tham quan",
       "海外游客｜du khách nước ngoài",
@@ -69,7 +69,7 @@
       {
         "pos": "n.",
         "zh": "千米；公里",
-        "vi": "một đơn vị khoảng cách bằng một nghìn mét",
+        "vi": "ki-lô-mét, cây số",
         "en": "a unit of distance equal to one thousand meters"
       }
     ],
@@ -108,7 +108,7 @@
     "zh": "千米；公里",
     "fr_word": "kilomètre",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/as146941_wikipedia-commons-0-04-Fr-kilometre.ogg.cvrt.mp3",
-    "tip_fr": "Orthographe américaine ; L'orthographe britannique est kilomètre, le symbole km n'ajoute pas de s.",
+    "tip_fr": "C'est l'orthographe américaine ; en anglais britannique, on écrit kilometre ; le symbole km ne prend pas de s.",
     "col_zh": [
       "一平方公里｜một ki lô mét vuông",
       "公里每小时｜cây số giờ",
@@ -129,7 +129,7 @@
       {
         "pos": "n.",
         "zh": "死亡；去世",
-        "vi": "kết thúc cuộc đời của một người hoặc động vật",
+        "vi": "cái chết, sự qua đời",
         "en": "the end of a person's or animal's life"
       }
     ],
@@ -173,7 +173,7 @@
     "zh": "死亡；去世",
     "fr_word": "la mort",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/do43073_fra-13b50786.ogg.cvrt.mp3",
-    "tip_fr": "Mourir est un verbe, mort est un adjectif et mort est un nom.",
+    "tip_fr": "die est un verbe, dead un adjectif et death un nom.",
     "col_zh": [
       "死因｜nguyên nhân tử vong",
       "过早死亡｜chết yểu",
@@ -196,19 +196,19 @@
       {
         "pos": "n.",
         "zh": "流行音乐",
-        "vi": "âm nhạc đại chúng với giai điệu dễ nhớ và thường là những cấu trúc đơn giản",
+        "vi": "nhạc pop",
         "en": "popular music with catchy tunes and usually simple structures"
       },
       {
         "pos": "v.",
         "zh": "爆开；发出砰声",
-        "vi": "phát ra một âm thanh ngắn, sắc nhọn",
+        "vi": "nổ bốp, kêu bụp",
         "en": "to burst or make a short, sharp sound"
       },
       {
         "pos": "v.",
         "zh": "短暂去；顺手放",
-        "vi": "đi đâu đó một thời gian ngắn hoặc để cái gì đó vào một nơi nào đó nhanh chóng",
+        "vi": "tạt qua, đút nhanh vào",
         "en": "to go somewhere briefly or put something somewhere quickly"
       }
     ],
@@ -269,7 +269,7 @@
       {
         "pos": "n.",
         "zh": "橱柜；壁橱",
-        "vi": "Tủ đựng đồ có cửa ra vào và kệ để cất đồ",
+        "vi": "tủ có cửa, tủ đựng đồ",
         "en": "A cabinet with doors and shelves for storing things"
       }
     ],
@@ -308,7 +308,7 @@
     "zh": "橱柜；壁橱",
     "fr_word": "placard",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/an154574_wikipedia-commons-4-4c-Fr-placard.ogg.cvrt.mp3",
-    "tip_fr": "Le p dans le placard est silencieux ; fait généralement référence à un casier avec une porte.",
+    "tip_fr": "Le p de cupboard est muet ; le mot désigne généralement un meuble de rangement à portes.",
     "col_zh": [
       "厨房橱柜｜tủ bếp",
       "嵌入式橱柜｜tủ đựng thức ăn tích hợp sẵn",
@@ -329,7 +329,7 @@
       {
         "pos": "adj.",
         "zh": "更差的；更严重的",
-        "vi": "Ít tốt hơn hoặc khó chịu hơn, có hại hơn, hoặc nghiêm trọng hơn.",
+        "vi": "tệ hơn, nghiêm trọng hơn",
         "en": "Less good or more unpleasant, harmful, or serious."
       },
       {
@@ -379,7 +379,7 @@
     "zh": "更差的；更严重的",
     "fr_word": "pire",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/tj43769_fra-2dac018c.ogg.cvrt.mp3",
-    "tip_fr": "La forme comparative de mauvais et mal ; le superlatif est le pire.",
+    "tip_fr": "C'est le comparatif de bad et de badly ; le superlatif est worst.",
     "col_zh": [
       "变得更糟｜xấu đi",
       "甚至更糟｜thậm chí còn tệ hơn",
@@ -400,13 +400,13 @@
       {
         "pos": "n.",
         "zh": "文件；证件；文档",
-        "vi": "giấy hoặc hồ sơ kỹ thuật số chứa thông tin",
+        "vi": "tài liệu, văn bản, giấy tờ",
         "en": "a paper or digital record containing information"
       },
       {
         "pos": "v.",
         "zh": "记录；记载",
-        "vi": "ghi lại thông tin về cái gì đó bằng văn bản, hình ảnh hoặc các hình thức khác",
+        "vi": "ghi chép lại, lập tư liệu",
         "en": "record information about something in writing, photographs, or other forms"
       }
     ],
@@ -472,13 +472,13 @@
       {
         "pos": "n.",
         "zh": "板球运动",
-        "vi": "Một môn thể thao đồng đội sử dụng gậy, bóng và bấc đèn.",
+        "vi": "môn cricket, bóng gậy",
         "en": "A team sport using a bat, ball, and wickets."
       },
       {
         "pos": "n.",
         "zh": "蟋蟀",
-        "vi": "Một con côn trùng nhảy múa tạo ra âm thanh líu lo.",
+        "vi": "con dế",
         "en": "A jumping insect that makes a chirping sound."
       }
     ],
@@ -541,13 +541,13 @@
       {
         "pos": "n.",
         "zh": "鲨鱼",
-        "vi": "Một con cá có bộ xương sụn và thường có răng nhọn.",
+        "vi": "cá mập",
         "en": "A fish with a cartilage skeleton and usually sharp teeth."
       },
       {
         "pos": "n.",
         "zh": "骗子；敲诈者",
-        "vi": "Một người gian lận người khác, đặc biệt là để lấy tiền.",
+        "vi": "kẻ lừa đảo, kẻ bòn tiền",
         "en": "Someone who cheats others, especially to get their money."
       }
     ],
@@ -585,7 +585,7 @@
     "zh": "鲨鱼",
     "fr_word": "requin",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/x254292_fra-397604a7.ogg.cvrt.mp3",
-    "tip_fr": "Un usurier fait référence à un usurier, et non à un certain type de requin.",
+    "tip_fr": "loan shark désigne un usurier, et non une espèce de requin.",
     "col_zh": [
       "鲨鱼鳍｜vây cá mập",
       "鲸鲨｜cá mập cá voi",
@@ -608,13 +608,13 @@
       {
         "pos": "v.",
         "zh": "取消；撤销",
-        "vi": "Để quyết định rằng điều gì đó đã được lên kế hoạch sẽ không xảy ra.",
+        "vi": "hủy, hủy bỏ",
         "en": "To decide that something planned will not happen."
       },
       {
         "pos": "v.",
         "zh": "抵消",
-        "vi": "Cân bằng một hiệu ứng đối lập để không làm thay đổi kết quả.",
+        "vi": "triệt tiêu, bù trừ",
         "en": "To balance an opposing effect so neither changes the result."
       }
     ],
@@ -653,7 +653,7 @@
     "zh": "取消；撤销",
     "fr_word": "annuler",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/dg140011_wikipedia-commons-d-d4-Fr-annuler.ogg.cvrt.mp3",
-    "tip_fr": "Le passé britannique annulé est couramment utilisé dans le passé américain ; pour compenser, utilisez.",
+    "tip_fr": "Le prétérit britannique est cancelled, l'américain emploie souvent canceled ; au sens de compenser, on ajoute out.",
     "col_zh": [
       "取消预订｜hủy đặt chỗ",
       "取消航班｜hủy chuyến bay",
@@ -680,7 +680,7 @@
       {
         "pos": "n.",
         "zh": "特质；品德",
-        "vi": "Một đặc điểm của một người hay một vật gì đó.",
+        "vi": "phẩm chất, đức tính, đặc điểm",
         "en": "A characteristic of a person or thing."
       },
       {
@@ -753,13 +753,13 @@
       {
         "pos": "adj.",
         "zh": "国际的；跨国的",
-        "vi": "Liên quan đến hai hoặc nhiều quốc gia hơn.",
+        "vi": "quốc tế",
         "en": "Involving two or more countries."
       },
       {
         "pos": "n.",
         "zh": "国际比赛；国家队选手",
-        "vi": "Một trận đấu giữa các quốc gia, hoặc một cầu thủ đại diện cho một quốc gia.",
+        "vi": "trận đấu quốc tế, tuyển thủ quốc gia",
         "en": "A match between countries, or a player representing a country."
       }
     ],
@@ -804,7 +804,7 @@
     "zh": "国际的；跨国的",
     "fr_word": "internationale",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/1P4372971_audio-by-183135.mp3",
-    "tip_fr": "L’international implique plusieurs pays ; domestique fait référence à domestique.",
+    "tip_fr": "international concerne plusieurs pays ; domestic désigne ce qui est intérieur à un pays.",
     "col_zh": [
       "国际贸易｜thương mại quốc tế",
       "国际合作｜hợp tác quốc tế",
@@ -827,13 +827,13 @@
       {
         "pos": "n.",
         "zh": "活动；重大事件",
-        "vi": "Một chuyện gì đó xảy ra, đặc biệt là một dịp quan trọng hoặc có kế hoạch.",
+        "vi": "sự kiện",
         "en": "Something that happens, especially an important or planned occasion."
       },
       {
         "pos": "n.",
         "zh": "比赛项目",
-        "vi": "Một cuộc thi đặc biệt trong một cuộc thi thể thao.",
+        "vi": "nội dung thi đấu",
         "en": "A particular contest within a sports competition."
       }
     ],
@@ -877,7 +877,7 @@
     "zh": "活动；重大事件",
     "fr_word": "événement",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Of284275_Fr-C3-A9v-C3-A9nement.ogg.cvrt.mp3",
-    "tip_fr": "dans le cas de est suivi d'un nom signifiant « au cas où cela arriverait ».",
+    "tip_fr": "in the event of est suivi d'un nom et signifie en cas de.",
     "col_zh": [
       "组织活动｜tổ chức một sự kiện",
       "重大事件｜sự kiện lớn",
@@ -900,19 +900,19 @@
       {
         "pos": "adv.",
         "zh": "然而；不过",
-        "vi": "Được sử dụng để giới thiệu một tuyên bố trái ngược.",
+        "vi": "tuy nhiên, tuy vậy",
         "en": "Used to introduce a contrasting statement."
       },
       {
         "pos": "adv.",
         "zh": "无论多么",
-        "vi": "Không quan trọng bao nhiêu hay ở mức độ nào.",
+        "vi": "dù ... đến mấy",
         "en": "No matter how much or to what degree."
       },
       {
         "pos": "conj.",
         "zh": "无论以何种方式",
-        "vi": "Theo bất cứ cách nào mà người khác chọn.",
+        "vi": "bằng bất cứ cách nào",
         "en": "In any way that someone chooses."
       }
     ],
@@ -973,19 +973,19 @@
       {
         "pos": "adj.",
         "zh": "在场的；目前的",
-        "vi": "đang ở một nơi; tồn tại hoặc đang diễn ra",
+        "vi": "có mặt, hiện tại",
         "en": "being in a place; existing or happening now"
       },
       {
         "pos": "v.",
         "zh": "展示；提出；颁发",
-        "vi": "trình bày, giải thích hoặc chính thức đưa ra cái gì",
+        "vi": "trình bày, trao tặng",
         "en": "to show, explain or formally give something"
       },
       {
         "pos": "n.",
         "zh": "礼物；现在",
-        "vi": "một cái gì đó được trao cho ai; thời điểm hiện tại đang diễn ra",
+        "vi": "món quà, hiện tại",
         "en": "something given to someone; the time happening now"
       }
     ],
@@ -1052,13 +1052,13 @@
       {
         "pos": "adj.",
         "zh": "亚洲的；亚洲人的",
-        "vi": "Liên quan đến châu á hay người dân của nó.",
+        "vi": "thuộc châu Á, của người châu Á",
         "en": "Relating to Asia or its people."
       },
       {
         "pos": "n.",
         "zh": "亚洲人；亚裔人士",
-        "vi": "Một người đến từ châu Á hoặc có nguồn gốc gia đình ở đó.",
+        "vi": "người châu Á, người gốc Á",
         "en": "A person from Asia or with family origins there."
       }
     ],
@@ -1096,7 +1096,7 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Xl55571_fra-22972676.ogg.cvrt.mp3",
     "vi_word": "thuộc châu Á",
     "zh_word": "亚洲的",
-    "tip_fr": "La première lettre doit être en majuscule ; L'Asie est le nom du continent et asiatique peut être utilisé comme adjectif.",
+    "tip_fr": "La majuscule initiale est obligatoire ; Asia est le nom du continent et Asian peut être un adjectif.",
     "col_zh": [
       "亚洲国家｜Các nước châu á",
       "亚洲文化｜Các nền văn hoá châu á",
@@ -1117,19 +1117,19 @@
       {
         "pos": "n.",
         "zh": "形状；外形",
-        "vi": "hình thái bên ngoài của cái gì",
+        "vi": "hình dạng, hình dáng",
         "en": "the outer form of something"
       },
       {
         "pos": "v.",
         "zh": "塑造；影响",
-        "vi": "ảnh hưởng đến sự phát triển của cái gì",
+        "vi": "định hình, ảnh hưởng đến",
         "en": "to influence how something develops"
       },
       {
         "pos": "v.",
         "zh": "使成形",
-        "vi": "đưa ra một hình thức vật lý cụ thể cho cái gì",
+        "vi": "tạo hình, nặn thành",
         "en": "to give something a particular physical form"
       }
     ],
@@ -1173,7 +1173,7 @@
     "zh": "形状；外形",
     "fr_word": "forme",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/8q46198_fra-88b71f72.ogg.cvrt.mp3",
-    "tip_fr": "La forme peut faire référence à une bonne condition physique, pas seulement à la forme.",
+    "tip_fr": "in shape peut signifier en bonne condition physique et ne concerne pas seulement la forme.",
     "col_zh": [
       "呈……形状｜dưới hình thức",
       "逐渐成形｜hình thành",
@@ -1196,7 +1196,7 @@
       {
         "pos": "n.",
         "zh": "洗手间；厕所",
-        "vi": "một phòng có nhà vệ sinh và tiện nghi để rửa tay",
+        "vi": "nhà vệ sinh, phòng rửa tay",
         "en": "a room with toilets and facilities for washing hands"
       }
     ],
@@ -1236,7 +1236,7 @@
     "zh": "洗手间；厕所",
     "fr_word": "salle de bain",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Tr42212_fra-ae295e6d.ogg.cvrt.mp3",
-    "tip_fr": "Principalement utilisé en Amérique du Nord, notamment au Canada ; les Britanniques disent souvent toilettes.",
+    "tip_fr": "Le mot s'emploie surtout en Amérique du Nord, en particulier au Canada ; en anglais britannique, on dit souvent toilet.",
     "col_zh": [
       "公共洗手间｜nhà vệ sinh công cộng",
       "无障碍洗手间｜nhà vệ sinh có thể vào được",
@@ -1305,7 +1305,7 @@
     "zh": "令人惊讶的；出乎意料的",
     "fr_word": "surprenant",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/0656684_fra-6f1f106d.ogg.cvrt.mp3",
-    "tip_fr": "Surprenant décrit les choses ; surprenant décrit les sentiments des gens.",
+    "tip_fr": "surprising qualifie les choses ; surprised exprime ce que ressent une personne.",
     "col_zh": [
       "令人惊讶的结果｜những kết quả đáng ngạc nhiên",
       "数量出奇多的｜một con số đáng ngạc nhiên của",
@@ -1326,7 +1326,7 @@
       {
         "pos": "adj.",
         "zh": "下雪的；多雪的",
-        "vi": "Có tuyết rơi hoặc tuyết rơi thường xuyên.",
+        "vi": "có tuyết rơi, nhiều tuyết",
         "en": "Having falling snow or frequent snowfall."
       },
       {
@@ -1373,7 +1373,7 @@
     "zh": "下雪的；多雪的",
     "fr_word": "enneigé",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/F62157676_audio-by-166438.mp3",
-    "tip_fr": "Neigeux peut décrire le temps qu'il fait, ou peut également faire référence au sol recouvert de neige.",
+    "tip_fr": "snowy peut décrire le temps, mais aussi un sol ou d'autres surfaces couverts de neige.",
     "col_zh": [
       "下雪的天气｜thời tiết tuyết rơi",
       "白雪覆盖的群山｜núi phủ đầy tuyết",
@@ -1394,13 +1394,13 @@
       {
         "pos": "n.",
         "zh": "汽水",
-        "vi": "một thức uống có ga ngọt ngào, đặc biệt là trong tiếng Anh Mỹ",
+        "vi": "nước ngọt có ga",
         "en": "a sweet fizzy drink, especially in American English"
       },
       {
         "pos": "n.",
         "zh": "苏打水",
-        "vi": "nước chứa khí hòa tan, thường được trộn với các thức uống khác",
+        "vi": "nước sô-đa",
         "en": "water containing dissolved gas, often mixed with other drinks"
       }
     ],
@@ -1437,7 +1437,7 @@
     "zh": "汽水",
     "fr_word": "un soda",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/SU4389411_audio-by-183135.mp3",
-    "tip_fr": "Le style américain fait souvent référence au soda ; le bicarbonate de soude fait référence au bicarbonate de soude.",
+    "tip_fr": "En anglais américain, le mot désigne souvent une boisson gazeuse sucrée ; c'est baking soda qui désigne le bicarbonate de soude.",
     "col_zh": [
       "一罐汽水｜một lon nước ngọt có ga",
       "苏打水｜nước có ga",
@@ -1458,7 +1458,7 @@
       {
         "pos": "pron.",
         "zh": "任何人；有人",
-        "vi": "Bất kỳ người nào, hoặc người nào đó không được xác định danh tính.",
+        "vi": "bất kỳ ai, ai đó",
         "en": "Any person, or someone whose identity is not specified."
       }
     ],
@@ -1499,7 +1499,7 @@
     "zh": "任何人；有人",
     "fr_word": "n'importe qui",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/qo2113138_audio-by-166438.mp3",
-    "tip_fr": "Lorsque quelqu'un est le sujet, le prédicat est au singulier.",
+    "tip_fr": "Quand anybody est sujet, le verbe se met au singulier.",
     "col_zh": [
       "其他人｜bất cứ ai khác",
       "几乎没有人｜hầu như không có ai",
@@ -1520,13 +1520,13 @@
       {
         "pos": "n.",
         "zh": "乒乓球运动",
-        "vi": "Một trò chơi đánh bóng qua bàn bằng gậy",
+        "vi": "môn bóng bàn",
         "en": "A game hitting a light ball across a table with bats"
       },
       {
         "pos": "v.",
         "zh": "来回移动；反复往返",
-        "vi": "Đi đi lại lại lại nhiều lần",
+        "vi": "chuyền qua chuyền lại, đi tới đi lui",
         "en": "To move or pass repeatedly back and forth"
       }
     ],
@@ -1589,19 +1589,19 @@
       {
         "pos": "n.",
         "zh": "租金",
-        "vi": "tiền trả thường xuyên để sử dụng tài sản của người khác",
+        "vi": "tiền thuê",
         "en": "money paid regularly to use someone else's property"
       },
       {
         "pos": "v.",
         "zh": "租用；租借",
-        "vi": "trả tiền để dùng cái gì của người khác",
+        "vi": "thuê, mướn",
         "en": "to pay to use something owned by someone else"
       },
       {
         "pos": "v.",
         "zh": "出租",
-        "vi": "để cho ai dùng tài sản của anh để đổi lấy tiền trả",
+        "vi": "cho thuê",
         "en": "to let someone use your property in exchange for payment"
       }
     ],
@@ -1642,7 +1642,7 @@
     "zh": "租金",
     "fr_word": "louer",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Sd142317_wikipedia-commons-d-d2-Fr-louer.ogg.cvrt.mp3",
-    "tip_fr": "Le loyer peut signifier louer ou louer ; louer signifie clairement louer.",
+    "tip_fr": "rent peut signifier prendre en location ou donner en location ; rent out indique clairement qu'on donne en location.",
     "col_zh": [
       "付租金｜trả tiền thuê nhà",
       "租公寓｜thuê một căn hộ",
@@ -1665,7 +1665,7 @@
       {
         "pos": "n.",
         "zh": "侄子；外甥",
-        "vi": "Con trai của anh chị hoặc anh của chồng chị.",
+        "vi": "cháu trai (con của anh chị em)",
         "en": "A son of your sibling or your spouse's sibling."
       }
     ],
@@ -1701,7 +1701,7 @@
     "zh": "侄子；外甥",
     "fr_word": "neveu",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/1549922_fra-844137b3.ogg.cvrt.mp3",
-    "tip_fr": "Neveu fait référence à un junior masculin ; l'homologue féminin est la nièce.",
+    "tip_fr": "nephew désigne un neveu ; le mot correspondant pour une nièce est niece.",
     "col_zh": [
       "年幼的侄子或外甥｜cháu trai nhỏ",
       "侄甥辈孩子｜cháu chắt"
@@ -1720,19 +1720,19 @@
       {
         "pos": "v.",
         "zh": "打架；战斗",
-        "vi": "Dùng vũ lực chống lại một người hoặc một nhóm khác.",
+        "vi": "đánh nhau, giao chiến",
         "en": "To use physical force against another person or group."
       },
       {
         "pos": "v.",
         "zh": "抗争；努力争取",
-        "vi": "Để cố gắng hết sức để ngăn chặn một cái gì đó hoặc đạt được một mục tiêu.",
+        "vi": "đấu tranh, chống lại",
         "en": "To try hard to stop something or achieve a goal."
       },
       {
         "pos": "n.",
         "zh": "打斗；斗争",
-        "vi": "Một trường hợp xung đột vật lý hoặc một nỗ lực dứt khoát chống lại cái gì đó.",
+        "vi": "cuộc ẩu đả, cuộc đấu tranh",
         "en": "An occasion of physical conflict or a determined effort against something."
       }
     ],
@@ -1776,7 +1776,7 @@
     "zh": "打架；战斗",
     "fr_word": "se battre",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Ec42936_fra-0e8bf5b5.ogg.cvrt.mp3",
-    "tip_fr": "Le passé et le participe passé sont tous deux de la fatigue ; se battre pour signifie lutter.",
+    "tip_fr": "Le prétérit et le participe passé sont fought ; fight for signifie lutter pour obtenir quelque chose.",
     "col_zh": [
       "与贫困作斗争｜đấu tranh chống nghèo đói",
       "争取平等｜đấu tranh cho sự bình đẳng",
@@ -1841,7 +1841,7 @@
     "zh": "极其；非常",
     "fr_word": "extrêmement",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/aS45691_fra-773e5d24.ogg.cvrt.mp3",
-    "tip_fr": "En modifiant des adjectifs ou des adverbes qui peuvent être divisés en degrés, le ton est plus fort que très.",
+    "tip_fr": "Il modifie un adjectif ou un adverbe exprimant une qualité à degrés ; il est plus fort que very.",
     "col_zh": [
       "极其重要｜cực kỳ quan trọng",
       "极其困难｜cực khó",
@@ -1862,7 +1862,7 @@
       {
         "pos": "n.",
         "zh": "滑板运动",
-        "vi": "hoạt động cưỡi ngựa và biểu diễn các thủ thuật trên ván trượt",
+        "vi": "môn trượt ván",
         "en": "the activity of riding and performing tricks on a skateboard"
       }
     ],
@@ -1903,7 +1903,7 @@
     "zh": "滑板运动",
     "fr_word": "faire de la planche à roulettes",
     "fr_audio": "",
-    "tip_fr": "Pour le sport, le skateboard est utilisé ; pour le skateboard, le skateboard est utilisé.",
+    "tip_fr": "Le sport se dit skateboarding ; la planche elle-même se dit skateboard.",
     "col_zh": [
       "去玩滑板｜đi trượt ván",
       "滑板技巧｜kỹ năng trượt ván",
@@ -1924,7 +1924,7 @@
       {
         "pos": "n.",
         "zh": "生菜；莴苣",
-        "vi": "rau có lá thường được ăn sống trong rau trộn",
+        "vi": "rau xà lách, rau diếp",
         "en": "a vegetable with leaves often eaten raw in salads"
       }
     ],
@@ -1961,7 +1961,7 @@
     "zh": "生菜；莴苣",
     "fr_word": "laitue",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/m5160375_wikipedia-commons-a-a3-Fr-laitue.ogg.cvrt.mp3",
-    "tip_fr": "Fait référence à des ingrédients qui sont généralement innombrables ; une tête de laitue est utilisée.",
+    "tip_fr": "Comme aliment, le mot est généralement indénombrable ; une laitue entière se dit a head of lettuce.",
     "col_zh": [
       "生菜叶｜rau diếp",
       "一棵生菜｜một bó rau diếp",
@@ -1988,7 +1988,7 @@
       {
         "pos": "adj.",
         "zh": "令人不快的；险恶的",
-        "vi": "Khó chịu hay đe dọa, đặc biệt là giận dữ hay xung đột.",
+        "vi": "khó chịu, căng thẳng đáng ngại",
         "en": "Unpleasant or threatening, especially involving anger or conflict."
       }
     ],
@@ -2034,7 +2034,7 @@
     "zh": "丑陋的；难看的",
     "fr_word": "moche",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Ep41891_fra-1ea8a2b5.ogg.cvrt.mp3",
-    "tip_fr": "Comparatif plus laid, superlatif le plus laid ; décrit l'apparence impolie d'une personne.",
+    "tip_fr": "Le comparatif est uglier et le superlatif ugliest ; il est impoli de l'employer pour le physique de quelqu'un.",
     "col_zh": [
       "难看的建筑｜toà nhà xấu xí",
       "不堪入目的景象｜cảnh tượng xấu xí",
@@ -2057,13 +2057,13 @@
       {
         "pos": "n.",
         "zh": "成功；成就",
-        "vi": "đạt được một mục tiêu hoặc một kết quả mong muốn",
+        "vi": "sự thành công",
         "en": "the achievement of an aim or a desired result"
       },
       {
         "pos": "n.",
         "zh": "成功的人或事物",
-        "vi": "một người hay vật gì đó đạt được kết quả tốt",
+        "vi": "người thành đạt, việc thành công",
         "en": "a person or thing that achieves a good result"
       }
     ],
@@ -2109,7 +2109,7 @@
     "zh": "成功；成就",
     "fr_word": "succès",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/sA54050_fra-d039e2b4.ogg.cvrt.mp3",
-    "tip_fr": "Fait généralement référence au succès lorsqu'il est indénombrable ; un succès fait référence à une personne ou à une chose qui réussit.",
+    "tip_fr": "Pour la réussite en général, le mot est indénombrable ; a success désigne une personne ou une chose qui réussit.",
     "col_zh": [
       "取得成功｜đạt được thành công",
       "巨大的成功｜một thành công lớn",
@@ -2132,19 +2132,19 @@
       {
         "pos": "n.",
         "zh": "套头毛衣（英）",
-        "vi": "Một mảnh quần áo đan bao phủ phần thân trên.",
+        "vi": "áo len chui đầu",
         "en": "A knitted piece of clothing covering the upper body."
       },
       {
         "pos": "n.",
         "zh": "跳跃者；跳高或跳远运动员",
-        "vi": "Một người hay động vật nhảy, đặc biệt là trong thể thao.",
+        "vi": "người nhảy, vận động viên nhảy",
         "en": "A person or animal that jumps, especially in sport."
       },
       {
         "pos": "n.",
         "zh": "无袖连衣裙（美）",
-        "vi": "Một chiếc váy không tay mặc trên áo sơ mi hoặc áo blouse.",
+        "vi": "váy yếm",
         "en": "A sleeveless dress worn over a shirt or blouse."
       }
     ],
@@ -2186,7 +2186,7 @@
     "zh": "套头毛衣（英）",
     "fr_word": "cavalier",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Yl133674_wikipedia-commons-c-c1-Fr-cavalier.ogg.cvrt.mp3",
-    "tip_fr": "L'anglais britannique fait référence à un pull-over ; L'Américain utilise habituellement un pull.",
+    "tip_fr": "En anglais britannique, le mot désigne un pull ; en anglais américain, on dit généralement sweater.",
     "col_zh": [
       "羊毛套头衫｜áo len len",
       "穿上套头毛衣｜mặc một chiếc áo khoác",
@@ -2207,19 +2207,19 @@
       {
         "pos": "n.",
         "zh": "一段时间；时期",
-        "vi": "Một khoảng thời gian hay một giai đoạn trong lịch sử.",
+        "vi": "khoảng thời gian, thời kỳ",
         "en": "A length of time or a stage in history."
       },
       {
         "pos": "n.",
         "zh": "课时；一节课",
-        "vi": "Thời gian dự kiến cho một lớp học ở trường.",
+        "vi": "tiết học",
         "en": "A scheduled length of time for a school lesson."
       },
       {
         "pos": "n.",
         "zh": "月经；经期",
-        "vi": "Dòng máu chảy hàng tháng từ tử cung.",
+        "vi": "kinh nguyệt, kỳ kinh",
         "en": "The monthly flow of blood from the uterus."
       }
     ],
@@ -2260,7 +2260,7 @@
     "zh": "一段时间；时期",
     "fr_word": "période",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/se51967_fra-b06a3786.ogg.cvrt.mp3",
-    "tip_fr": "Une période de est couramment utilisée pour exprimer une période de temps ; en anglais américain, il fait également référence à un point.",
+    "tip_fr": "Pour une durée, on emploie souvent a period of ; en anglais américain, le mot désigne aussi le point final.",
     "col_zh": [
       "一段时间｜một khoảng thời gian",
       "过渡期｜thời kỳ quá độ",
@@ -2283,13 +2283,13 @@
       {
         "pos": "n.",
         "zh": "床单",
-        "vi": "Một miếng vải lớn dùng để phủ một chiếc giường.",
+        "vi": "ga trải giường",
         "en": "A large piece of cloth used to cover a bed."
       },
       {
         "pos": "n.",
         "zh": "一张；薄片",
-        "vi": "Một mảnh giấy phẳng, mảnh giấy, kim loại, hay một vật liệu khác.",
+        "vi": "tờ, tấm",
         "en": "A thin, flat piece of paper, metal, or another material."
       }
     ],
@@ -2329,7 +2329,7 @@
     "zh": "床单",
     "fr_word": "feuille",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/zN47430_fra-b6406e1b.ogg.cvrt.mp3",
-    "tip_fr": "Sheet est un nom dénombrable ; un morceau de papier est une feuille de papier.",
+    "tip_fr": "sheet est un nom dénombrable ; une feuille de papier se dit a sheet of paper.",
     "col_zh": [
       "床单｜ga trải giường",
       "一张纸｜một tờ giấy",
@@ -2352,7 +2352,7 @@
       {
         "pos": "n.",
         "zh": "升（容量单位）",
-        "vi": "Một đơn vị thể tích bằng một ngàn ml.",
+        "vi": "lít",
         "en": "A unit of volume equal to one thousand milliliters."
       }
     ],
@@ -2412,19 +2412,19 @@
       {
         "pos": "v.",
         "zh": "躺；平放",
-        "vi": "Nghỉ ngơi với cơ thể hoặc vật thể của bạn ở một vị trí phẳng",
+        "vi": "nằm, đặt nằm",
         "en": "Rest with your body or an object in a flat position"
       },
       {
         "pos": "v.",
         "zh": "说谎",
-        "vi": "Hãy nói những gì anh biết không phải là sự thật",
+        "vi": "nói dối",
         "en": "Say something you know is not true"
       },
       {
         "pos": "n.",
         "zh": "谎言",
-        "vi": "Điều gì đó không đúng sự thật rằng ai đó cố tình nói ra",
+        "vi": "lời nói dối",
         "en": "Something untrue that someone says deliberately"
       }
     ],
@@ -2470,7 +2470,7 @@
     "zh": "躺；平放",
     "fr_word": "mentir",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/dg139897_wikipedia-commons-e-e5-Fr-mentir.ogg.cvrt.mp3",
-    "tip_fr": "Mentir : mentir – allonger – allonger ; mentir : mentir – mentir – mentir.",
+    "tip_fr": "Être couché : lie–lay–lain ; mentir : lie–lied–lied.",
     "col_zh": [
       "躺下｜nằm xuống",
       "躺着睡不着｜nằm thao thức",
@@ -2493,13 +2493,13 @@
       {
         "pos": "n.",
         "zh": "塔；塔楼",
-        "vi": "một công trình cao, hẹp, đứng một mình hoặc trên một tòa nhà",
+        "vi": "tháp",
         "en": "a tall, narrow structure, standing alone or on a building"
       },
       {
         "pos": "v.",
         "zh": "高耸；远高于",
-        "vi": "lên cao hơn nhiều so với những người hoặc đồ vật gần đó",
+        "vi": "cao vượt hẳn, sừng sững",
         "en": "rise much higher than nearby people or things"
       }
     ],
@@ -2539,7 +2539,7 @@
     "zh": "塔；塔楼",
     "fr_word": "tour",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/4y46695_fra-9b9647a9.ogg.cvrt.mp3",
-    "tip_fr": "Le verbe est souvent suivi de over ou de over, ce qui signifie qu'il est beaucoup plus élevé que les choses qui l'entourent.",
+    "tip_fr": "Comme verbe, il est souvent suivi de over ou above et signifie être bien plus haut que ce qui entoure.",
     "col_zh": [
       "钟楼｜tháp đồng hồ",
       "瞭望塔｜tháp canh",
@@ -2562,7 +2562,7 @@
       {
         "pos": "adj.",
         "zh": "愚蠢的；欠考虑的",
-        "vi": "Thể hiện khả năng phán đoán kém hoặc thiếu suy nghĩ sáng suốt.",
+        "vi": "ngu ngốc, ngớ ngẩn",
         "en": "Showing poor judgment or a lack of sensible thought."
       }
     ],
@@ -2608,7 +2608,7 @@
     "zh": "愚蠢的；欠考虑的",
     "fr_word": "stupide",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/zT136236_wikipedia-commons-1-1e-Fr-stupide.ogg.cvrt.mp3",
-    "tip_fr": "Traiter directement quelqu'un de stupide est insultant et doit être évité lors de l'évaluation des autres.",
+    "tip_fr": "Traiter directement quelqu'un de stupid est insultant ; mieux vaut l'éviter pour juger une personne.",
     "col_zh": [
       "愚蠢的错误｜một sai lầm ngớ ngẩn",
       "愚蠢的主意｜một ý nghĩ ngu ngốc",
@@ -2629,19 +2629,19 @@
       {
         "pos": "adv.",
         "zh": "曾经；在任何时候",
-        "vi": "Bất cứ lúc nào, nhất là trong các câu hỏi và phát biểu tiêu cực.",
+        "vi": "từng, bao giờ",
         "en": "At any time, especially in questions and negative statements."
       },
       {
         "pos": "adv.",
         "zh": "始终；不断地",
-        "vi": "Liên tục hay luôn luôn, thường mô tả một sự thay đổi đang diễn ra.",
+        "vi": "luôn, ngày càng",
         "en": "Continuously or always, often describing an ongoing change."
       },
       {
         "pos": "adv.",
         "zh": "究竟；到底",
-        "vi": "Được dùng để nhấn mạnh sự ngạc nhiên trong một câu hỏi.",
+        "vi": "... thế không biết, rốt cuộc (nhấn mạnh câu hỏi)",
         "en": "Used to emphasize surprise in a question."
       }
     ],
@@ -2681,7 +2681,7 @@
     "zh": "曾经；在任何时候",
     "fr_word": "jamais",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/sO41974_fra-4195adc3.ogg.cvrt.mp3",
-    "tip_fr": "Avez-vous déjà... est couramment utilisé pour poser des questions sur les expériences ; les phrases affirmatives ne doivent pas toujours être remplacées.",
+    "tip_fr": "Pour interroger sur une expérience, on emploie souvent Have you ever… ; dans une phrase affirmative, on ne le met pas à la place de always sans raison.",
     "col_zh": [
       "自从……以来一直｜từ đó đến nay",
       "几乎从不｜hầu như không bao giờ",
@@ -2704,7 +2704,7 @@
       {
         "pos": "n.",
         "zh": "幸福；快乐",
-        "vi": "Cảm giác hài lòng hay thỏa mãn với cuộc sống.",
+        "vi": "hạnh phúc, niềm vui sướng",
         "en": "The feeling of being pleased or satisfied with life."
       }
     ],
@@ -2753,7 +2753,7 @@
     "zh": "幸福；快乐",
     "fr_word": "bonheur",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/PN151134_wikipedia-commons-b-b0-Fr-bonheur.ogg.cvrt.mp3",
-    "tip_fr": "Habituellement indénombrable : pour exprimer le bonheur, utilisez le bonheur sans ajouter de a.",
+    "tip_fr": "Généralement indénombrable : pour parler du bonheur, on dit happiness sans a.",
     "col_zh": [
       "持久的幸福｜hạnh phúc lâu dài",
       "个人幸福｜hạnh phúc cá nhân",
@@ -2776,7 +2776,7 @@
       {
         "pos": "n.",
         "zh": "孙女；外孙女",
-        "vi": "Con gái của con trai hoặc con gái của ai",
+        "vi": "cháu gái (nội, ngoại)",
         "en": "The daughter of someone's son or daughter"
       }
     ],
@@ -2835,7 +2835,7 @@
       {
         "pos": "n.",
         "zh": "乘客；旅客",
-        "vi": "Một người nào đó lái xe mà không cần lái hay vận hành nó",
+        "vi": "hành khách",
         "en": "Someone travelling in a vehicle without driving or operating it"
       }
     ],
@@ -2893,19 +2893,19 @@
       {
         "pos": "n.",
         "zh": "文章；报道",
-        "vi": "Một bài viết trên báo, tạp chí, hay website.",
+        "vi": "bài báo, bài viết",
         "en": "A piece of writing in a newspaper, magazine, or website."
       },
       {
         "pos": "n.",
         "zh": "物品；一件东西",
-        "vi": "Một mục duy nhất, đặc biệt một mục thuộc một nhóm cụ thể.",
+        "vi": "món đồ, vật phẩm",
         "en": "A single item, especially one belonging to a particular group."
       },
       {
         "pos": "n.",
         "zh": "冠词",
-        "vi": "Một từ như a, an, hoặc danh từ trước.",
+        "vi": "mạo từ",
         "en": "A word such as a, an, or the before a noun."
       }
     ],
@@ -2946,7 +2946,7 @@
     "zh": "文章；报道",
     "fr_word": "article",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/gT128893_wikipedia-commons-3-3a-Fr-article.ogg.cvrt.mp3",
-    "tip_fr": "Un vêtement peut être considéré comme un vêtement.",
+    "tip_fr": "Un vêtement peut se dire an article of clothing.",
     "col_zh": [
       "报纸文章｜một bài báo",
       "写文章｜viết một bài báo",
@@ -2969,7 +2969,7 @@
       {
         "pos": "n.",
         "zh": "网站主页",
-        "vi": "Trang chính của một trang web, liên kết với các phần khác.",
+        "vi": "trang chủ",
         "en": "The main page of a website, linking to other sections."
       }
     ],
@@ -3006,7 +3006,7 @@
     "zh": "网站主页",
     "fr_word": "page d'accueil",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/pT2152956_audio-by-166438.mp3",
-    "tip_fr": "Il peut également être écrit sous forme de page d'accueil ; il n’est égal à aucune page Web du site Web.",
+    "tip_fr": "On peut aussi écrire home page ; le mot ne désigne pas n'importe quelle page d'un site.",
     "col_zh": [
       "网站主页｜trang chủ trang web",
       "主页设计｜thiết kế trang chủ",
@@ -3027,7 +3027,7 @@
       {
         "pos": "adv.",
         "zh": "百分之……",
-        "vi": "Cứ mỗi một trăm, được sử dụng khi thể hiện một tỷ lệ.",
+        "vi": "phần trăm",
         "en": "For every hundred, used when expressing a proportion."
       }
     ],
@@ -3066,7 +3066,7 @@
     "zh": "百分之……",
     "fr_word": "pour cent",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/yY2127804_audio-by-166438.mp3",
-    "tip_fr": "Dans le style britannique, nous écrivons également pour cent ; pour des proportions spécifiques, nous utilisons le pourcentage.",
+    "tip_fr": "L'anglais britannique écrit aussi per cent ; pour un pourcentage précis, on emploie percent.",
     "col_zh": [
       "百分之十的｜mười phần trăm của",
       "百分之五的增长｜tăng năm phần trăm",
@@ -3087,7 +3087,7 @@
       {
         "pos": "n.",
         "zh": "十三至十九岁青少年",
-        "vi": "Một người từ 13 đến 19 tuổi.",
+        "vi": "thiếu niên (13–19 tuổi)",
         "en": "A person aged thirteen to nineteen."
       }
     ],
@@ -3151,19 +3151,19 @@
       {
         "pos": "n.",
         "zh": "方向；发展趋势",
-        "vi": "cách thức cái gì chỉ, di chuyển hoặc phát triển",
+        "vi": "hướng, chiều hướng",
         "en": "the way something points, moves, or develops"
       },
       {
         "pos": "n.",
         "zh": "路线指引；使用说明",
-        "vi": "hướng dẫn giải thích làm thế nào để đạt đến một nơi nào đó hoặc làm điều gì đó",
+        "vi": "chỉ dẫn, hướng dẫn",
         "en": "instructions explaining how to reach somewhere or do something"
       },
       {
         "pos": "n.",
         "zh": "指导；管理",
-        "vi": "sự kiểm soát hoặc chỉ đạo một hoạt động hoặc nhóm",
+        "vi": "sự chỉ đạo, sự quản lý",
         "en": "the control or guidance of an activity or group"
       }
     ],
@@ -3228,7 +3228,7 @@
       {
         "pos": "adv.",
         "zh": "代替；反而",
-        "vi": "thay cho ai đó hoặc cái gì đó khác",
+        "vi": "thay vào đó",
         "en": "in place of someone or something else"
       }
     ],
@@ -3265,7 +3265,7 @@
     "zh": "代替；反而",
     "fr_word": "à la place",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/YQ2139349_audio-by-166438.mp3",
-    "tip_fr": "Au lieu de cela, peut être utilisé comme adverbe seul ; au lieu de est suivi d'un nom ou d'un gérondif.",
+    "tip_fr": "instead peut s'employer seul comme adverbe ; instead of est suivi d'un nom ou d'un gérondif.",
     "col_zh": [
       "而不是；代替｜thay vì",
       "改为去｜thay vào đó",
@@ -3286,7 +3286,7 @@
       {
         "pos": "adj.",
         "zh": "令人惊叹的；极好的",
-        "vi": "Gây ngạc nhiên lớn hoặc ngưỡng mộ.",
+        "vi": "tuyệt vời, đáng kinh ngạc",
         "en": "Causing great surprise or admiration."
       }
     ],
@@ -3333,7 +3333,7 @@
     "zh": "令人惊叹的；极好的",
     "fr_word": "incroyable",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/us54964_fra-4e737ac5.ogg.cvrt.mp3",
-    "tip_fr": "Incroyable décrit des choses étonnantes ; incroyable décrit les sentiments des gens.",
+    "tip_fr": "amazing qualifie ce qui stupéfie ; amazed exprime ce que ressent une personne.",
     "col_zh": [
       "极其精彩的｜hết sức ngạc nhiên",
       "惊人的成果｜những kết quả đáng kinh ngạc",
@@ -3354,7 +3354,7 @@
       {
         "pos": "n.",
         "zh": "家庭主妇",
-        "vi": "Một người phụ nữ đã có gia đình quản lý nhà cửa thay vì làm công ăn lương.",
+        "vi": "bà nội trợ",
         "en": "A married woman managing her home rather than doing paid work."
       }
     ],
@@ -3394,7 +3394,7 @@
     "zh": "家庭主妇",
     "fr_word": "femme au foyer",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/8F2296146_audio-by-166438.mp3",
-    "tip_fr": "Le pluriel est femmes au foyer ; la femme au foyer ne limite pas le sexe.",
+    "tip_fr": "Le pluriel est housewives ; homemaker ne précise pas le sexe.",
     "col_zh": [
       "全职家庭主妇｜một bà nội trợ toàn thời gian",
       "做家庭主妇｜làm nội trợ"
@@ -3413,7 +3413,7 @@
       {
         "pos": "n.",
         "zh": "所有者；物主",
-        "vi": "Một người hay tổ chức mà cái gì đó thuộc về.",
+        "vi": "chủ sở hữu, chủ nhân",
         "en": "A person or organisation that something belongs to."
       }
     ],
@@ -3455,7 +3455,7 @@
     "zh": "所有者；物主",
     "fr_word": "propriétaire",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/tI53022_fra-729cff9d.ogg.cvrt.mp3",
-    "tip_fr": "Pour exprimer le propriétaire de quelque chose, utilisez le propriétaire de avec un nom.",
+    "tip_fr": "Pour désigner le propriétaire de quelque chose, on emploie the owner of suivi d'un nom.",
     "col_zh": [
       "企业主｜chủ doanh nghiệp",
       "房产业主｜người sở hữu tài sản",
@@ -3476,19 +3476,19 @@
       {
         "pos": "n.",
         "zh": "盘；碟",
-        "vi": "Một hộp đựng dùng để phục vụ hoặc nấu thức ăn.",
+        "vi": "đĩa, đĩa đựng thức ăn",
         "en": "A container used for serving or cooking food."
       },
       {
         "pos": "n.",
         "zh": "一道菜；菜肴",
-        "vi": "Thực phẩm được chế biến theo một cách đặc biệt như một phần của bữa ăn.",
+        "vi": "món ăn",
         "en": "Food prepared in a particular way as part of a meal."
       },
       {
         "pos": "n.",
         "zh": "餐具（复数）",
-        "vi": "Đĩa, bát và các dụng cụ khác được sử dụng trong bữa ăn.",
+        "vi": "bát đĩa",
         "en": "Plates, bowls, and other utensils used for meals."
       }
     ],
@@ -3526,7 +3526,7 @@
     "zh": "盘；碟",
     "fr_word": "plat",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/td134738_wikipedia-commons-9-9a-Fr-plat.ogg.cvrt.mp3",
-    "tip_fr": "Un plat peut faire référence à un plat ; faire la vaisselle fait référence au lavage de la vaisselle.",
+    "tip_fr": "a dish peut désigner un plat cuisiné ; do the dishes signifie faire la vaisselle.",
     "col_zh": [
       "上菜用的盘子｜món ăn phục vụ",
       "传统菜肴｜món ăn truyền thống",
@@ -3549,13 +3549,13 @@
       {
         "pos": "adv.",
         "zh": "相当；颇",
-        "vi": "Ở một mức độ khá lớn, nhưng không quá cao.",
+        "vi": "khá, tương đối",
         "en": "To a fairly large degree, but not extremely."
       },
       {
         "pos": "adv.",
         "zh": "完全；十分",
-        "vi": "Hoàn toàn hoặc đến mức tối đa có thể.",
+        "vi": "hoàn toàn",
         "en": "Completely or to the greatest possible degree."
       }
     ],
@@ -3593,7 +3593,7 @@
     "zh": "相当；颇",
     "fr_word": "tout à fait",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/5Y155747_wikipedia-commons-3-30-Fr-tout_a_fait.ogg.cvrt.mp3",
-    "tip_fr": "Assez bon signifie souvent assez bon ; tout à fait impossible signifie complètement impossible.",
+    "tip_fr": "quite good signifie souvent assez bon ; quite impossible signifie tout à fait impossible.",
     "col_zh": [
       "相当不错｜kha khá",
       "相当多｜khá nhiều",
@@ -3616,7 +3616,7 @@
       {
         "pos": "n.",
         "zh": "克",
-        "vi": "Một đơn vị khối lượng tương đương với một phần nghìn của một kg.",
+        "vi": "gam",
         "en": "A unit of mass equal to one thousandth of a kilogram."
       }
     ],
@@ -3642,7 +3642,7 @@
     "fam": [],
     "syn": [],
     "ant": [],
-    "tip": "符号为g；复数为grams；一千克等于一千克中的一千克？",
+    "tip": "符号为g；复数为grams；一千克等于1000克。",
     "tip_vi": "Ký hiệu là g. Số nhiều là grams.",
     "cefr": "A2",
     "topic": "daily",
@@ -3653,7 +3653,7 @@
     "zh": "克",
     "fr_word": "gramme",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/qx144346_wikipedia-commons-c-c3-Fr-gramme.ogg.cvrt.mp3",
-    "tip_fr": "Le symbole est g ; le pluriel est grammes ; un kilogramme est égal à un kilogramme dans un kilogramme ?",
+    "tip_fr": "Le symbole est g ; le pluriel est grams ; un kilogramme vaut 1000 grammes.",
     "col_zh": [
       "一克盐｜một gram muối",
       "每克｜mỗi gram",
@@ -3674,13 +3674,13 @@
       {
         "pos": "n.",
         "zh": "曲奇饼；小甜饼",
-        "vi": "Một món ăn nhỏ, dẹt, ngọt nướng",
+        "vi": "bánh quy ngọt",
         "en": "A small, flat, sweet baked food"
       },
       {
         "pos": "n.",
         "zh": "网站存于设备的小型数据",
-        "vi": "Một mẩu dữ liệu nhỏ mà trang web lưu trữ trên thiết bị của bạn",
+        "vi": "cookie (dữ liệu web)",
         "en": "A small piece of data a website stores on your device"
       }
     ],
@@ -3720,7 +3720,7 @@
     "zh": "曲奇饼；小甜饼",
     "fr_word": "biscuit",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/gl159937_wikipedia-commons-d-d8-Fr-biscuit.ogg.cvrt.mp3",
-    "tip_fr": "Le style américain fait généralement référence aux cookies ; les cookies du site Web ne sont pas équivalents aux fichiers de cache.",
+    "tip_fr": "En anglais américain, le mot désigne les petits gâteaux sucrés en général ; un cookie de site web n'est pas la même chose qu'un fichier de cache.",
     "col_zh": [
       "巧克力豆曲奇｜bánh quy sôcôla",
       "饼干罐｜lọ đựng bánh quy",
@@ -3743,13 +3743,13 @@
       {
         "pos": "adj.",
         "zh": "找不到的；失踪的",
-        "vi": "thất lạc hay vắng mặt, không biết ở đâu",
+        "vi": "thất lạc, mất tích",
         "en": "lost or absent, with whereabouts unknown"
       },
       {
         "pos": "adj.",
         "zh": "缺少的；缺失的",
-        "vi": "không có mặt ở nơi lẽ ra nên có cái gì",
+        "vi": "bị thiếu, không có",
         "en": "not present where something should be"
       }
     ],
@@ -3794,7 +3794,7 @@
     "zh": "找不到的；失踪的",
     "fr_word": "manquant",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/rk2181648_audio-by-166438.mp3",
-    "tip_fr": "Manquant est utilisé comme adjectif pour exprimer une absence ou une absence ; être absent d'exprime son absence.",
+    "tip_fr": "Comme adjectif, missing signifie disparu ou manquant ; be missing from signifie manquer dans.",
     "col_zh": [
       "失踪；不见｜mất tích",
       "失踪者｜người mất tích",
@@ -3859,7 +3859,7 @@
     "zh": "左侧的；左手边的",
     "fr_word": "main gauche",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/2U2140732_audio-by-166438.mp3",
-    "tip_fr": "la main gauche fait référence au côté gauche ; gaucher fait référence à quelqu'un qui est gaucher.",
+    "tip_fr": "left-hand désigne le côté gauche ; left-handed désigne une personne gauchère.",
     "col_zh": [
       "左侧｜phía tay trái",
       "左边的角落｜góc trái",
@@ -3880,19 +3880,19 @@
       {
         "pos": "n.",
         "zh": "口袋",
-        "vi": "Một cái túi nhỏ khâu vào quần áo để mang đồ.",
+        "vi": "túi (quần áo)",
         "en": "A small bag sewn into clothing for carrying things."
       },
       {
         "pos": "v.",
         "zh": "把…放入口袋；私吞",
-        "vi": "Bỏ thứ gì đó vào túi, hoặc lấy tiền một cách không trung thực.",
+        "vi": "bỏ túi, đút túi, biển thủ",
         "en": "To put something in your pocket, or take money dishonestly."
       },
       {
         "pos": "adj.",
         "zh": "袖珍的",
-        "vi": "Đủ nhỏ để nhét vừa túi một cách dễ dàng.",
+        "vi": "bỏ túi, cỡ nhỏ",
         "en": "Small enough to fit easily inside a pocket."
       }
     ],
@@ -3932,7 +3932,7 @@
     "zh": "口袋",
     "fr_word": "poche",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/C9140841_wikipedia-commons-6-66-Fr-poche.ogg.cvrt.mp3",
-    "tip_fr": "L'argent de poche fait référence à l'argent de poche, couramment utilisé en anglais britannique.",
+    "tip_fr": "pocket money désigne l'argent de poche ; l'expression est courante en anglais britannique.",
     "col_zh": [
       "外套口袋｜túi áo khoác",
       "零花钱｜tiền tiêu vặt",
@@ -3955,19 +3955,19 @@
       {
         "pos": "adj.",
         "zh": "总的；完全的",
-        "vi": "kể cả mọi thứ, hoặc hoàn thành về bằng cấp",
+        "vi": "tổng cộng, hoàn toàn",
         "en": "including everything, or complete in degree"
       },
       {
         "pos": "n.",
         "zh": "总数；总额",
-        "vi": "số tiền thu được bằng cách cộng tất cả mọi thứ lại với nhau",
+        "vi": "tổng số, tổng cộng (con số)",
         "en": "the amount obtained by adding everything together"
       },
       {
         "pos": "v.",
         "zh": "总计达；合计",
-        "vi": "cộng một số tiền nhất định với nhau",
+        "vi": "lên tới, cộng lại",
         "en": "to reach a particular amount or add amounts together"
       }
     ],
@@ -4013,7 +4013,7 @@
     "zh": "总的；完全的",
     "fr_word": "total",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/bZ57297_fra-c22fe15e.ogg.cvrt.mp3",
-    "tip_fr": "au total signifie « au total » ; totalement signifie souvent « complètement ».",
+    "tip_fr": "in total signifie au total ; totally signifie généralement complètement.",
     "col_zh": [
       "总费用｜tổng chi phí",
       "总共｜tổng cộng",
@@ -4036,7 +4036,7 @@
       {
         "pos": "n.",
         "zh": "士兵；军人",
-        "vi": "một người phục vụ trong quân đội",
+        "vi": "người lính, quân nhân",
         "en": "a person who serves in an army"
       }
     ],
@@ -4096,13 +4096,13 @@
       {
         "pos": "n.",
         "zh": "饼干（英式用法）",
-        "vi": "một món ăn nhỏ, dẹt, giòn, thường ngọt",
+        "vi": "bánh quy (Anh)",
         "en": "a small, flat, crisp baked food, often sweet"
       },
       {
         "pos": "n.",
         "zh": "松软小圆面包（美式）",
-        "vi": "bánh mì cuộn nhỏ, mềm được nâng lên mà không có men",
+        "vi": "bánh mì tròn nhỏ (Mỹ)",
         "en": "a small, soft bread roll raised without yeast"
       }
     ],
@@ -4160,7 +4160,7 @@
       {
         "pos": "adj.",
         "zh": "非洲的；非洲人的",
-        "vi": "liên quan đến châu Phi hoặc người dân của nó",
+        "vi": "thuộc châu Phi, của người châu Phi",
         "en": "relating to Africa or its people"
       },
       {
@@ -4225,19 +4225,19 @@
       {
         "pos": "n.",
         "zh": "画廊；美术馆",
-        "vi": "Một căn phòng hoặc tòa nhà trưng bày hoặc bán các tác phẩm nghệ thuật.",
+        "vi": "phòng tranh, phòng trưng bày nghệ thuật",
         "en": "A room or building where artworks are displayed or sold."
       },
       {
         "pos": "n.",
         "zh": "楼座；旁听席",
-        "vi": "Một chỗ ngồi nâng cao nhìn ra sảnh hoặc nhà hát.",
+        "vi": "khán đài trên cao, ban công (khán phòng)",
         "en": "A raised seating area overlooking a hall or theatre."
       },
       {
         "pos": "n.",
         "zh": "图片集；图库",
-        "vi": "Một tập hợp các hình ảnh sẵn có để xem, nhất là trực tuyến.",
+        "vi": "thư viện ảnh, bộ sưu tập ảnh",
         "en": "A collection of images available to view, especially online."
       }
     ],
@@ -4274,7 +4274,7 @@
     "zh": "画廊；美术馆",
     "fr_word": "galerie",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/hd47874_fra-c74f17cd.ogg.cvrt.mp3",
-    "tip_fr": "La galerie expose principalement des œuvres d'art ; le musée couvre un plus large éventail d'expositions.",
+    "tip_fr": "Une gallery expose surtout des œuvres d'art ; un museum présente des collections plus variées.",
     "col_zh": [
       "美术馆；画廊｜phòng trưng bày nghệ thuật",
       "公共美术馆；旁听席｜phòng trưng bày công cộng",
@@ -4295,13 +4295,13 @@
       {
         "pos": "n.",
         "zh": "脂肪；食用油脂",
-        "vi": "một chất được lưu trữ trong cơ thể hoặc được sử dụng trong nấu ăn",
+        "vi": "chất béo, mỡ",
         "en": "a substance stored in bodies or used in cooking"
       },
       {
         "pos": "adj.",
         "zh": "肥胖的；肥的",
-        "vi": "có lượng mỡ lớn trong cơ thể",
+        "vi": "béo, mập",
         "en": "having a large amount of body fat"
       }
     ],
@@ -4341,7 +4341,7 @@
     "zh": "脂肪；食用油脂",
     "fr_word": "graisse",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Gr42838_fra-0b1c20f4.ogg.cvrt.mp3",
-    "tip_fr": "Utiliser la graisse pour décrire les gens peut offenser ; quand on parle de santé, il vaut mieux utiliser le surpoids.",
+    "tip_fr": "Qualifier quelqu'un de fat peut être offensant ; pour parler de santé, mieux vaut dire overweight.",
     "col_zh": [
       "体脂｜mỡ trong cơ thể",
       "饱和脂肪｜chất béo bão hoà",
@@ -4362,19 +4362,19 @@
       {
         "pos": "n.",
         "zh": "出售；销售",
-        "vi": "hành vi đổi cái gì lấy tiền",
+        "vi": "việc bán, sự mua bán",
         "en": "the act of exchanging something for money"
       },
       {
         "pos": "n.",
         "zh": "降价促销",
-        "vi": "thời kỳ mà một cửa hàng bán hàng hoá với giá giảm",
+        "vi": "đợt giảm giá",
         "en": "a period when a shop sells goods at reduced prices"
       },
       {
         "pos": "n.",
         "zh": "销售额；销量",
-        "vi": "số tiền bán hàng hoặc số tiền kiếm được từ việc bán hàng",
+        "vi": "doanh số, doanh thu bán hàng",
         "en": "the amount sold or money earned from selling goods"
       }
     ],
@@ -4415,7 +4415,7 @@
     "zh": "出售；销售",
     "fr_word": "vente",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/xp52556_fra-09d69b98.ogg.cvrt.mp3",
-    "tip_fr": "à vendre signifie être vendu ; les ventes ou le volume des ventes sont généralement des ventes plurielles.",
+    "tip_fr": "for sale signifie à vendre ; pour le chiffre ou le volume des ventes, on emploie généralement le pluriel sales.",
     "col_zh": [
       "待售｜để bán",
       "出售中；降价出售｜bán hạ giá",
@@ -4438,7 +4438,7 @@
       {
         "pos": "n.",
         "zh": "滑雪运动",
-        "vi": "Hoạt động di chuyển trên tuyết trên ván trượt.",
+        "vi": "môn trượt tuyết",
         "en": "The activity of moving over snow on skis."
       }
     ],
@@ -4479,7 +4479,7 @@
     "zh": "滑雪运动",
     "fr_word": "skier",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/5T2105913_audio-by-166438.mp3",
-    "tip_fr": "Pour le ski, utilisez aller skier ; pour le ski nautique, utilisez le ski nautique.",
+    "tip_fr": "Pour aller skier, on dit go skiing ; pour le ski nautique, il faut dire water skiing.",
     "col_zh": [
       "去滑雪｜đi trượt tuyết",
       "越野滑雪｜trượt tuyết xuyên quốc gia",
@@ -4502,7 +4502,7 @@
       {
         "pos": "n.",
         "zh": "密码；口令",
-        "vi": "Một từ bí mật hay một dãy được dùng để truy cập.",
+        "vi": "mật khẩu",
         "en": "A secret word or sequence used to gain access."
       }
     ],
@@ -4540,7 +4540,7 @@
     "zh": "密码；口令",
     "fr_word": "mot de passe",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/0i55900_fra-81048fb2.ogg.cvrt.mp3",
-    "tip_fr": "Le mot de passe est un mot de passe ; le mot de passe peut également faire référence à un mot de passe numérique.",
+    "tip_fr": "password signifie mot de passe ; passcode peut aussi désigner un code numérique.",
     "col_zh": [
       "安全性高的密码｜một mật khẩu mạnh",
       "重置密码｜đặt lại mật khẩu",
@@ -4563,7 +4563,7 @@
       {
         "pos": "n.",
         "zh": "邮筒；邮政信箱",
-        "vi": "Một hộp thư công cộng nơi mọi người để thư được thu thập.",
+        "vi": "hòm thư công cộng, thùng thư",
         "en": "A public box where people put mail to be collected."
       }
     ],
@@ -4605,7 +4605,7 @@
     "zh": "邮筒；邮政信箱",
     "fr_word": "boîte aux lettres",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/zW2202204_audio-by-166438.mp3",
-    "tip_fr": "L'anglais britannique fait référence à une boîte aux lettres publique ; Les Américains utilisent généralement la boîte aux lettres.",
+    "tip_fr": "En anglais britannique, le mot désigne une boîte aux lettres publique où l'on poste du courrier ; en américain, on dit généralement mailbox.",
     "col_zh": [
       "最近的邮筒｜hòm thư gần nhất",
       "把某物投入邮筒｜bỏ cái gì vào thùng thư"
@@ -4624,13 +4624,13 @@
       {
         "pos": "n.",
         "zh": "结尾；结局",
-        "vi": "phần cuối của câu chuyện, sự kiện hoặc hoạt động",
+        "vi": "đoạn kết, kết cục",
         "en": "the final part of a story, event, or activity"
       },
       {
         "pos": "n.",
         "zh": "词尾",
-        "vi": "phần cuối của từ thường hiển thị thông tin ngữ pháp",
+        "vi": "đuôi từ",
         "en": "a final word part that often shows grammatical information"
       }
     ],
@@ -4675,7 +4675,7 @@
     "zh": "结尾；结局",
     "fr_word": "fin",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/5951945_fra-ad2ef231.ogg.cvrt.mp3",
-    "tip_fr": "La fin de l'histoire est exprimée comme une fin ; à la fin est exprimé à la fin.",
+    "tip_fr": "Pour la fin d'une histoire, on emploie ending ; at the end signifie à la fin.",
     "col_zh": [
       "圆满结局｜một kết thúc có hậu",
       "出人意料的结局｜một kết thúc bất ngờ",
@@ -4696,7 +4696,7 @@
       {
         "pos": "v.",
         "zh": "支持；帮助；供养",
-        "vi": "giúp đỡ, động viên, chu cấp hoặc đồng ý với ai",
+        "vi": "ủng hộ, giúp đỡ, chu cấp",
         "en": "to help, encourage, provide for, or agree with someone"
       },
       {
@@ -4708,7 +4708,7 @@
       {
         "pos": "n.",
         "zh": "支持；援助；支撑",
-        "vi": "giúp đỡ, động viên, tiền bạc, hoặc một cái gì đó có thể nâng đỡ một điều khác",
+        "vi": "sự ủng hộ, sự hỗ trợ, vật chống đỡ",
         "en": "help, encouragement, money, or something that holds another thing up"
       }
     ],
@@ -4756,7 +4756,7 @@
     "zh": "支持；帮助；供养",
     "fr_word": "soutien",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/ap53206_fra-9af61295.ogg.cvrt.mp3",
-    "tip_fr": "Support est un verbe transitif ; le nom couramment utilisé est support pour.",
+    "tip_fr": "Le verbe support est transitif ; le nom s'emploie souvent avec for : support for.",
     "col_zh": [
       "资金支持｜hỗ trợ tài chính",
       "养家｜chu cấp cho một gia đình",
@@ -4779,7 +4779,7 @@
       {
         "pos": "n.",
         "zh": "直升机",
-        "vi": "Một chiếc máy bay có lưỡi quay có thể bay thẳng lên trên.",
+        "vi": "máy bay trực thăng",
         "en": "An aircraft with rotating blades that can rise straight upwards."
       }
     ],
@@ -4818,7 +4818,7 @@
     "zh": "直升机",
     "fr_word": "hélicoptère",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/gJ4341852_audio-by-183135.mp3",
-    "tip_fr": "Pour faire un tour en hélicoptère, utilisez l'hélicoptère sans l'article.",
+    "tip_fr": "Pour dire en hélicoptère, on emploie by helicopter, sans article.",
     "col_zh": [
       "救援直升机｜trực thăng cứu hộ",
       "直升机驾驶员｜phi công trực thăng",
@@ -4845,7 +4845,7 @@
       {
         "pos": "adj.",
         "zh": "不爱收拾的",
-        "vi": "không giữ cho đồ đạc hay môi trường của bạn sạch sẽ",
+        "vi": "bừa bộn, luộm thuộm",
         "en": "not keeping your belongings or surroundings neat"
       }
     ],
@@ -4892,7 +4892,7 @@
     "zh": "凌乱的；不整洁的",
     "fr_word": "en désordre",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/fa2289745_audio-by-166438.mp3",
-    "tip_fr": "Désordonné met l'accent sur le fait d'être en désordre et ne contient pas nécessairement de saleté comme sale.",
+    "tip_fr": "untidy insiste sur le désordre et n'implique pas forcément la saleté, contrairement à dirty.",
     "col_zh": [
       "凌乱的房间｜một căn phòng lộn xộn",
       "杂乱的书桌｜bàn làm việc lộn xộn",
@@ -4913,7 +4913,7 @@
       {
         "pos": "n.",
         "zh": "足球运动",
-        "vi": "Một trận đấu mà hai đội đá bóng vào khung thành.",
+        "vi": "môn bóng đá",
         "en": "A game where two teams kick a ball into goals."
       }
     ],
@@ -4953,7 +4953,7 @@
     "zh": "足球运动",
     "fr_word": "football",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/8C132764_wikipedia-commons-1-15-Fr-football.ogg.cvrt.mp3",
-    "tip_fr": "On l'appelle généralement football en anglais britannique et football en anglais américain.",
+    "tip_fr": "En anglais britannique, on dit généralement football ; en américain, soccer.",
     "col_zh": [
       "踢足球｜đá bóng",
       "足球队｜đội bóng",
@@ -4976,19 +4976,19 @@
       {
         "pos": "n.",
         "zh": "靴子",
-        "vi": "giày bao phủ bàn chân và một phần chân",
+        "vi": "giày ống, ủng",
         "en": "footwear that covers the foot and part of the leg"
       },
       {
         "pos": "n.",
         "zh": "汽车后备箱",
-        "vi": "khoang chứa kín ở phía sau xe ô tô",
+        "vi": "cốp xe",
         "en": "the enclosed storage space at the back of a car"
       },
       {
         "pos": "v.",
         "zh": "启动电脑",
-        "vi": "khởi động máy tính và tải hệ điều hành của nó",
+        "vi": "khởi động (máy tính)",
         "en": "to start a computer and load its operating system"
       }
     ],
@@ -5051,19 +5051,19 @@
       {
         "pos": "n.",
         "zh": "戒指；环状物",
-        "vi": "một dải hình tròn, đặc biệt là một dải đeo trên ngón tay",
+        "vi": "nhẫn, vòng tròn",
         "en": "a circular band, especially one worn on a finger"
       },
       {
         "pos": "v.",
         "zh": "响铃；使响铃",
-        "vi": "phát ra tiếng chuông hoặc làm cho người ta phát ra tiếng động",
+        "vi": "rung chuông, reo",
         "en": "to make a bell sound or cause one to sound"
       },
       {
         "pos": "v.",
         "zh": "打电话给",
-        "vi": "liên lạc với ai qua điện thoại",
+        "vi": "gọi điện cho",
         "en": "to contact someone by telephone"
       }
     ],
@@ -5103,7 +5103,7 @@
     "zh": "戒指；环状物",
     "fr_word": "bague",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/NC141205_wikipedia-commons-1-10-Fr-bague.ogg.cvrt.mp3",
-    "tip_fr": "Le passé de sonner et de passer un appel téléphonique est sonné, et le participe passé est sonné.",
+    "tip_fr": "Au sens de sonner ou de téléphoner, le prétérit est rang et le participe passé rung.",
     "col_zh": [
       "结婚戒指｜nhẫn cưới",
       "按门铃｜rung chuông cửa",
@@ -5126,13 +5126,13 @@
       {
         "pos": "n.",
         "zh": "供暖；暖气系统",
-        "vi": "Hệ thống hay quy trình giữ ấm cho một toà nhà.",
+        "vi": "hệ thống sưởi",
         "en": "The system or process that keeps a building warm."
       },
       {
         "pos": "n.",
         "zh": "加热",
-        "vi": "Quá trình làm một cái gì đó ấm hơn.",
+        "vi": "sự làm nóng, việc đun nóng",
         "en": "The process of making something warmer."
       }
     ],
@@ -5177,7 +5177,7 @@
     "zh": "供暖；暖气系统",
     "fr_word": "chauffage",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/SA51826_fra-a0892a70.ogg.cvrt.mp3",
-    "tip_fr": "Désigne le chauffage, généralement indénombrable : allumez le chauffage.",
+    "tip_fr": "Au sens de chauffage, le mot est généralement indénombrable : turn on the heating.",
     "col_zh": [
       "中央供暖｜hệ thống sưởi trung tâm",
       "地板供暖｜hệ thống sưởi dưới sàn",
@@ -5200,7 +5200,7 @@
       {
         "pos": "n.",
         "zh": "烟；烟雾",
-        "vi": "hỗn hợp khí và các hạt sinh ra khi cái gì đó cháy",
+        "vi": "khói",
         "en": "a mixture of gases and particles produced when something burns"
       },
       {
@@ -5254,7 +5254,7 @@
     "zh": "烟；烟雾",
     "fr_word": "fumée",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/SW45729_fra-7885e9ef.ogg.cvrt.mp3",
-    "tip_fr": "La fumée en tant que « fumée » est généralement indénombrable ; enfumé signifie enfumé.",
+    "tip_fr": "Au sens de fumée, smoke est généralement indénombrable ; smoky signifie enfumé.",
     "col_zh": [
       "浓烟｜khói dày đặc",
       "烟雾报警器｜chuông báo cháy",
@@ -5277,13 +5277,13 @@
       {
         "pos": "n.",
         "zh": "录音；录像",
-        "vi": "âm thanh hoặc di chuyển ảnh được lưu trữ để nghe hoặc xem sau",
+        "vi": "bản ghi âm, bản ghi hình",
         "en": "sound or moving images saved for later listening or viewing"
       },
       {
         "pos": "n.",
         "zh": "录制；记录",
-        "vi": "quá trình lưu âm thanh, hình ảnh hoặc thông tin",
+        "vi": "việc ghi âm, việc ghi lại",
         "en": "the process of saving sounds, images, or information"
       }
     ],
@@ -5348,13 +5348,13 @@
       {
         "pos": "adj.",
         "zh": "禁止吸烟的",
-        "vi": "mô tả một nơi không được phép hút thuốc",
+        "vi": "cấm hút thuốc",
         "en": "describing a place where smoking is not allowed"
       },
       {
         "pos": "adj.",
         "zh": "不吸烟的",
-        "vi": "miêu tả một người không hút thuốc",
+        "vi": "không hút thuốc (người)",
         "en": "describing someone who does not smoke"
       }
     ],
@@ -5419,7 +5419,7 @@
       {
         "pos": "n.",
         "zh": "邮政编码",
-        "vi": "mã xác định khu vực giao bưu phẩm",
+        "vi": "mã bưu chính",
         "en": "a code identifying a postal delivery area"
       }
     ],
@@ -5459,7 +5459,7 @@
     "zh": "邮政编码",
     "fr_word": "code postal",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/0L4358106_audio-by-183135.mp3",
-    "tip_fr": "Le code postal est couramment utilisé dans le style britannique ; Le code postal est couramment utilisé dans le style américain.",
+    "tip_fr": "L'anglais britannique emploie souvent postcode ; l'américain dit souvent ZIP code.",
     "col_zh": [
       "输入邮政编码｜nhập mã bưu điện",
       "邮编区域｜khu vực bưu điện",
@@ -5480,13 +5480,13 @@
       {
         "pos": "adj.",
         "zh": "金发的；浅金色的",
-        "vi": "Tóc vàng nhạt, hay mô tả màu tóc này.",
+        "vi": "vàng hoe (tóc), có tóc vàng",
         "en": "Having pale yellow hair, or describing this hair colour."
       },
       {
         "pos": "n.",
         "zh": "金发女子",
-        "vi": "Một người phụ nữ hoặc cô gái với mái tóc vàng nhạt.",
+        "vi": "cô gái tóc vàng",
         "en": "A woman or girl with pale yellow hair."
       }
     ],
@@ -5548,13 +5548,13 @@
       {
         "pos": "v.",
         "zh": "借出；贷出",
-        "vi": "Hãy để ai đó sử dụng tạm thời thứ gì đó, mong đợi nó quay trở lại.",
+        "vi": "cho mượn, cho vay",
         "en": "Let someone use something temporarily, expecting its return."
       },
       {
         "pos": "v.",
         "zh": "给予；增添",
-        "vi": "Ủng hộ hoặc bổ sung một chất lượng cụ thể cho cái gì.",
+        "vi": "tăng thêm, tạo thêm (sự ủng hộ, nét đặc trưng)",
         "en": "Give support or add a particular quality to something."
       }
     ],
@@ -5599,7 +5599,7 @@
     "zh": "借出；贷出",
     "fr_word": "prêter",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/HL44636_fra-4ef4878b.ogg.cvrt.mp3",
-    "tip_fr": "Prêter signifie prêter, emprunter signifie emprunter ; le passé est prêté.",
+    "tip_fr": "lend signifie prêter et borrow emprunter ; le prétérit de lend est lent.",
     "col_zh": [
       "把某物借给某人｜cho ai mượn cái gì",
       "借钱给｜cho vay tiền",
@@ -5622,7 +5622,7 @@
       {
         "pos": "n.",
         "zh": "凉鞋",
-        "vi": "Một đôi giày nhẹ với dây buộc để lại phần lớn bàn chân không bị che.",
+        "vi": "dép quai hậu, xăng đan",
         "en": "A light shoe with straps that leaves much of the foot uncovered."
       }
     ],
@@ -5659,7 +5659,7 @@
     "zh": "凉鞋",
     "fr_word": "sandale",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Jl54532_fra-ac877024.ogg.cvrt.mp3",
-    "tip_fr": "Utilisez une sandale seule ou une paire de sandales.",
+    "tip_fr": "Pour une seule, on dit sandal ; pour une paire, a pair of sandals.",
     "col_zh": [
       "一双凉鞋｜một đôi sandal",
       "皮凉鞋｜dép da",
@@ -5680,19 +5680,19 @@
       {
         "pos": "n.",
         "zh": "兴趣；关注",
-        "vi": "ham muốn tìm hiểu hoặc tham gia vào việc gì",
+        "vi": "sự quan tâm, hứng thú",
         "en": "a desire to learn about or become involved in something"
       },
       {
         "pos": "n.",
         "zh": "利息",
-        "vi": "tiền được trả để vay tiền hoặc kiếm tiền tiết kiệm",
+        "vi": "tiền lãi, lãi suất",
         "en": "money paid for borrowing money or earned on savings"
       },
       {
         "pos": "v.",
         "zh": "使感兴趣",
-        "vi": "làm cho ai muốn biết thêm hoặc muốn học thêm",
+        "vi": "làm cho quan tâm, gây hứng thú",
         "en": "to make someone want to know or learn more"
       }
     ],
@@ -5734,7 +5734,7 @@
     "zh": "兴趣；关注",
     "fr_word": "intérêt",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Yj141452_wikipedia-commons-5-57-Fr-interet.ogg.cvrt.mp3",
-    "tip_fr": "Pour les intérêts, utilisez l'intérêt pour ; pour des passe-temps spécifiques, utilisez le pluriel « intérêts ».",
+    "tip_fr": "Pour l'intérêt porté à quelque chose, on emploie interest in ; pour des loisirs précis, on peut employer le pluriel interests.",
     "col_zh": [
       "对……产生兴趣｜quan tâm đến",
       "激发兴趣｜kích thích sự quan tâm",
@@ -5763,13 +5763,13 @@
       {
         "pos": "adj.",
         "zh": "没电的；无法运作的",
-        "vi": "Không còn làm việc nữa, thường là vì hết điện",
+        "vi": "hết pin, không hoạt động",
         "en": "No longer working, often because power has run out"
       },
       {
         "pos": "adv.",
         "zh": "完全地；正好",
-        "vi": "Hoàn toàn hoặc chính xác, dùng để nhấn mạnh",
+        "vi": "hoàn toàn, ngay đúng (nhấn mạnh)",
         "en": "Completely or exactly, used for emphasis"
       }
     ],
@@ -5816,7 +5816,7 @@
     "zh": "死的；枯死的",
     "fr_word": "mort",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/do43073_fra-13b50786.ogg.cvrt.mp3",
-    "tip_fr": "Mort est un état, mourir est une action et mort est un nom.",
+    "tip_fr": "dead désigne un état, die une action et death est le nom.",
     "col_zh": [
       "枯叶｜lá rụng",
       "没电的电池｜một cục pin chết",
@@ -5839,19 +5839,19 @@
       {
         "pos": "n.",
         "zh": "鸭；鸭肉",
-        "vi": "Chim nước có mỏ rộng, hoặc thịt của nó",
+        "vi": "con vịt, thịt vịt",
         "en": "A waterbird with a broad bill, or its meat"
       },
       {
         "pos": "v.",
         "zh": "低头躲闪；弯身避开",
-        "vi": "Nhanh chóng cúi đầu hoặc cơ thể của bạn để tránh điều gì đó",
+        "vi": "cúi nhanh để né",
         "en": "Lower your head or body quickly to avoid something"
       },
       {
         "pos": "v.",
         "zh": "逃避；回避",
-        "vi": "Tránh một câu hỏi khó, trách nhiệm hoặc tình huống",
+        "vi": "né tránh, lảng tránh",
         "en": "Avoid a difficult question, responsibility, or situation"
       }
     ],
@@ -5914,19 +5914,19 @@
       {
         "pos": "v.",
         "zh": "意思是；意味着；打算",
-        "vi": "biểu lộ, lôi kéo hoặc có ý định làm điều gì",
+        "vi": "có nghĩa là, định",
         "en": "to express, involve, or intend something"
       },
       {
         "pos": "adj.",
         "zh": "刻薄的；吝啬的",
-        "vi": "không tử tế hoặc không muốn chia sẻ hoặc tiêu tiền",
+        "vi": "xấu tính, keo kiệt",
         "en": "unkind or unwilling to share or spend money"
       },
       {
         "pos": "n.",
         "zh": "平均值",
-        "vi": "tổng số giá trị chia cho bao nhiêu giá trị tồn tại",
+        "vi": "giá trị trung bình",
         "en": "the total of several values divided by how many exist"
       }
     ],
@@ -5969,7 +5969,7 @@
     "zh": "意思是；意味着；打算",
     "fr_word": "signifier",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/R049147_fra-f7848ed1.ogg.cvrt.mp3",
-    "tip_fr": "vouloir faire signifie « avoir l'intention de faire » ; signifier faire signifie « sens faire ».",
+    "tip_fr": "mean to do signifie avoir l'intention de faire ; mean doing signifie impliquer de faire.",
     "col_zh": [
       "打算做某事｜có ý định làm gì",
       "意味着做某事｜có ý định làm điều gì",
@@ -5992,19 +5992,19 @@
       {
         "pos": "n.",
         "zh": "梦；梦境",
-        "vi": "những hình ảnh, cảm xúc và sự kiện trải qua trong khi ngủ",
+        "vi": "giấc mơ",
         "en": "images, feelings, and events experienced while sleeping"
       },
       {
         "pos": "n.",
         "zh": "梦想；理想",
-        "vi": "điều gì đó mà anh rất hy vọng đạt được hoặc trải nghiệm",
+        "vi": "ước mơ, lý tưởng",
         "en": "something you strongly hope to achieve or experience"
       },
       {
         "pos": "v.",
         "zh": "做梦；梦想",
-        "vi": "trải nghiệm những giấc mơ trong khi ngủ hoặc tưởng tượng ra điều gì mình muốn",
+        "vi": "nằm mơ, mơ ước",
         "en": "to experience dreams while sleeping or imagine something you want"
       }
     ],
@@ -6046,7 +6046,7 @@
     "zh": "梦；梦境",
     "fr_word": "rêve",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/pj139317_wikipedia-commons-c-cb-Fr-reve.ogg.cvrt.mp3",
-    "tip_fr": "dream of/about est suivi d'un nom ou d'un gérondif ; le passé peut être rêvé ou rêvé.",
+    "tip_fr": "dream of ou dream about est suivi d'un nom ou d'un gérondif ; le prétérit peut être dreamt ou dreamed.",
     "col_zh": [
       "做梦｜có một giấc mơ",
       "追求梦想｜theo đuổi một giấc mơ",
@@ -6069,19 +6069,19 @@
       {
         "pos": "adj.",
         "zh": "定期的；经常的",
-        "vi": "Xảy ra liên tục, thường với khoảng cách tương tự giữa các sự kiện.",
+        "vi": "đều đặn, thường xuyên",
         "en": "Happening repeatedly, often with similar gaps between events."
       },
       {
         "pos": "adj.",
         "zh": "规则的；均匀的",
-        "vi": "Có một hình dạng, kiểu mẫu, hoặc sự sắp xếp đều.",
+        "vi": "đều, cân đối",
         "en": "Having an even shape, pattern, or arrangement."
       },
       {
         "pos": "n.",
         "zh": "常客",
-        "vi": "Một người hay đến thăm cùng một nơi.",
+        "vi": "khách quen",
         "en": "Someone who often visits the same place."
       }
     ],
@@ -6127,7 +6127,7 @@
     "zh": "定期的；经常的",
     "fr_word": "régulier",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/8L47107_fra-aaf24e2f.ogg.cvrt.mp3",
-    "tip_fr": "Régulier se concentre sur la régularité ou la régularité et ne signifie pas continu.",
+    "tip_fr": "regular insiste sur la régularité ou la fréquence et n'est pas synonyme de continuous, qui signifie sans interruption.",
     "col_zh": [
       "规律运动｜thể dục đều đặn",
       "每隔固定时间｜ở những khoảng thời gian đều đặn",
@@ -6150,7 +6150,7 @@
       {
         "pos": "n.",
         "zh": "楼梯；梯级",
-        "vi": "Một tập hợp các bước nối các tầng khác nhau của một toà nhà.",
+        "vi": "cầu thang",
         "en": "A set of steps connecting different levels of a building."
       }
     ],
@@ -6191,7 +6191,7 @@
     "zh": "楼梯；梯级",
     "fr_word": "escaliers",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/292219279_audio-by-166438.mp3",
-    "tip_fr": "Escaliers est une forme plurielle et le prédicat est pluriel ; pour une volée d'escaliers, une volée d'escaliers est utilisée.",
+    "tip_fr": "stairs est un pluriel et le verbe s'accorde au pluriel ; une volée de marches se dit a flight of stairs.",
     "col_zh": [
       "爬楼梯｜lên cầu thang",
       "一段楼梯｜một dãy cầu thang",
@@ -6212,19 +6212,19 @@
       {
         "pos": "v.",
         "zh": "接受；同意",
-        "vi": "Đồng ý nhận cái gì hoặc đồng ý với một đề nghị",
+        "vi": "chấp nhận, nhận lời",
         "en": "Agree to receive something or say yes to an offer"
       },
       {
         "pos": "v.",
         "zh": "承认；认可",
-        "vi": "Thừa nhận rằng cái gì là đúng hoặc có giá trị",
+        "vi": "thừa nhận, công nhận",
         "en": "Recognize that something is true or valid"
       },
       {
         "pos": "v.",
         "zh": "承担；接受现实",
-        "vi": "Chịu trách nhiệm hoặc thôi chống cự lại một tình huống khó chịu",
+        "vi": "nhận (trách nhiệm), cam chịu",
         "en": "Take responsibility or stop resisting an unpleasant situation"
       }
     ],
@@ -6269,7 +6269,7 @@
     "zh": "接受；同意",
     "fr_word": "accepter",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/dc128072_wikipedia-commons-e-ec-Fr-accepter-fr-Paris.ogg.cvrt.mp3",
-    "tip_fr": "Utilisez accepter pour accepter les suggestions ; accepter quelque chose n’est pas la même chose que simplement recevoir.",
+    "tip_fr": "Pour accepter un conseil, on emploie accept ; accept n'est pas la même chose que receive, qui signifie simplement recevoir.",
     "col_zh": [
       "接受提议｜chấp nhận một đề nghị",
       "承担责任｜nhận trách nhiệm",
@@ -6332,7 +6332,7 @@
     "zh": "在国外；到国外",
     "fr_word": "à l'étranger",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/SE45420_fra-6d4dfa01.ogg.cvrt.mp3",
-    "tip_fr": "À l'étranger est un adverbe : dites allez à l'étranger, ne dites pas allez à l'étranger.",
+    "tip_fr": "abroad est un adverbe : on dit go abroad, et non go to abroad.",
     "col_zh": [
       "出国留学｜du học",
       "出国｜đi nước ngoài",
@@ -6355,13 +6355,13 @@
       {
         "pos": "v.",
         "zh": "出席；参加；上学",
-        "vi": "đi dự một sự kiện hoặc thường xuyên đến thăm một tổ chức",
+        "vi": "tham dự, theo học",
         "en": "to go to an event or regularly visit an institution"
       },
       {
         "pos": "v.",
         "zh": "处理；照料",
-        "vi": "giải quyết cái gì hoặc quan tâm đến ai",
+        "vi": "giải quyết, chăm sóc",
         "en": "to deal with something or care for someone"
       }
     ],
@@ -6401,7 +6401,7 @@
     "zh": "出席；参加；上学",
     "fr_word": "assister",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/5t140793_wikipedia-commons-a-ad-Fr-assister.ogg.cvrt.mp3",
-    "tip_fr": "Participer à une activité et récupérer l'objet directement ; utilisez-le pour le manipuler et en prendre soin.",
+    "tip_fr": "Pour assister à une activité, on met directement le complément ; pour s'occuper de ou soigner, on emploie attend to.",
     "col_zh": [
       "参加会议｜tham dự một cuộc họp",
       "上学｜đi học",
@@ -6422,13 +6422,13 @@
       {
         "pos": "phr.",
         "zh": "买走食用；外带",
-        "vi": "mua thức ăn đã chuẩn bị rồi đi chỗ khác ăn",
+        "vi": "mua mang về",
         "en": "to buy prepared food and eat it somewhere else"
       },
       {
         "pos": "phr.",
         "zh": "拿走；移除",
-        "vi": "đem vật gì ra khỏi chỗ nào hoặc người nào",
+        "vi": "lấy đi, mang đi",
         "en": "to remove something from a place or person"
       }
     ],
@@ -6466,7 +6466,7 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/MA4322972_audio-by-183135.mp3",
     "vi_word": "mang đi",
     "zh_word": "买走食用",
-    "tip_fr": "Take away est une phrase verbale ; le nom d'un repas à emporter s'écrit à emporter.",
+    "tip_fr": "take away est un verbe à particule ; pour un repas à emporter, le nom s'écrit takeaway.",
     "col_zh": [
       "外带食品｜thức ăn mang đi",
       "收走盘子｜lấy đĩa đi",
@@ -6487,7 +6487,7 @@
       {
         "pos": "n.",
         "zh": "糖果",
-        "vi": "thức ăn ngọt chủ yếu làm từ đường",
+        "vi": "kẹo",
         "en": "a sweet food made mainly from sugar"
       }
     ],
@@ -6527,7 +6527,7 @@
     "zh": "糖果",
     "fr_word": "bonbons",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/7p170501_wikipedia-commons-c-c9-Fr-Paris-bonbons_-des-.ogg.cvrt.mp3",
-    "tip_fr": "Les bonbons sont couramment utilisés dans le style américain, les bonbons sont couramment utilisés dans le style britannique ; un morceau de est utilisé.",
+    "tip_fr": "L'américain dit souvent candy, le britannique sweets ; pour une unité, on emploie a piece of.",
     "col_zh": [
       "一块糖果｜một viên kẹo",
       "硬糖｜kẹo cứng",
@@ -6550,13 +6550,13 @@
       {
         "pos": "adj.",
         "zh": "基本的；基础的",
-        "vi": "Tạo thành phần chính hoặc phần cần thiết nhất của một cái gì đó.",
+        "vi": "cơ bản, căn bản",
         "en": "Forming the main or most necessary part of something."
       },
       {
         "pos": "adj.",
         "zh": "简单的；无额外设施的",
-        "vi": "Chỉ có những tính năng cần thiết, không có gì thêm.",
+        "vi": "đơn giản, sơ sài",
         "en": "Having only necessary features, without anything extra."
       }
     ],
@@ -6603,7 +6603,7 @@
     "zh": "基本的；基础的",
     "fr_word": "de base",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/pH2137583_audio-by-166438.mp3",
-    "tip_fr": "Le nom « connaissances de base » est pluriel comme bases.",
+    "tip_fr": "Pour les notions de base, le nom s'emploie au pluriel : the basics.",
     "col_zh": [
       "基本技能｜kỹ năng cơ bản",
       "基本需求｜nhu cầu cơ bản",
@@ -6626,19 +6626,19 @@
       {
         "pos": "adj.",
         "zh": "公众的；公用的；公开的",
-        "vi": "Để mọi người có thể sử dụng, xem, hoặc biết về.",
+        "vi": "công cộng, công khai",
         "en": "For everyone to use, see, or know about."
       },
       {
         "pos": "adj.",
         "zh": "政府的；公立的",
-        "vi": "Được chính phủ cung cấp hoặc kiểm soát.",
+        "vi": "công lập, thuộc nhà nước",
         "en": "Provided or controlled by the government."
       },
       {
         "pos": "n.",
         "zh": "公众；民众",
-        "vi": "Những người bình thường trong xã hội được coi là một nhóm.",
+        "vi": "công chúng",
         "en": "Ordinary people in society considered as a group."
       }
     ],
@@ -6682,7 +6682,7 @@
     "zh": "公众的；公用的；公开的",
     "fr_word": "publique",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/3m2328875_audio-by-166438.mp3",
-    "tip_fr": "le public désigne le public ; en public signifie dans un lieu public.",
+    "tip_fr": "the public désigne le public ; in public signifie en public.",
     "col_zh": [
       "公共交通｜giao thông công cộng",
       "公共服务｜công vụ",
@@ -6705,7 +6705,7 @@
       {
         "pos": "n.",
         "zh": "登机牌",
-        "vi": "Tài liệu cho phép hành khách lên máy bay.",
+        "vi": "thẻ lên máy bay",
         "en": "A document that allows a passenger to board a plane."
       }
     ],
@@ -6743,7 +6743,7 @@
     "fr_audio": "",
     "vi_word": "thẻ lên máy bay",
     "zh_word": "登机牌",
-    "tip_fr": "Il s’agit de la carte d’embarquement et non du billet ; la carte d'embarquement est également couramment utilisée.",
+    "tip_fr": "Il s'agit de la carte d'embarquement, et non du billet d'avion ; boarding pass est aussi très courant.",
     "col_zh": [
       "出示登机牌｜xuất trình thẻ lên máy bay",
       "打印登机牌｜in thẻ lên máy bay",
@@ -6764,13 +6764,13 @@
       {
         "pos": "n.",
         "zh": "垃圾；废物",
-        "vi": "Những thứ mà người ta vứt đi vì họ không còn cần đến nữa.",
+        "vi": "rác, đồ bỏ đi",
         "en": "Things people throw away because they no longer need them."
       },
       {
         "pos": "n.",
         "zh": "废话；胡说",
-        "vi": "Những ý tưởng hay những phát biểu ngớ ngẩn hoặc không đúng sự thật.",
+        "vi": "lời nhảm nhí, chuyện vớ vẩn",
         "en": "Ideas or statements that are silly or untrue."
       }
     ],
@@ -6834,7 +6834,7 @@
       {
         "pos": "n.",
         "zh": "公共洗手间；厕所",
-        "vi": "phòng có nhà vệ sinh ở nơi công cộng",
+        "vi": "nhà vệ sinh công cộng",
         "en": "a room with toilets in a public place"
       }
     ],
