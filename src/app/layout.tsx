@@ -5,6 +5,7 @@ import "@fontsource-variable/fraunces/opsz-italic.css";
 import "../styles/app.css";
 import App from "../App";
 import { SITE } from "../atlas/server";
+import { OLD_LINKS } from "../lib/route";
 
 const TITLE = "Stella · Illustrated IELTS Vocabulary & Skills";
 const DESCRIPTION =
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: OLD_LINKS }} />
         <script dangerouslySetInnerHTML={{ __html: THEME }} />
         <link rel="preload" href="/atlas/index.json?v=stella-v2" as="fetch" crossOrigin="anonymous" />
         <link rel="preload" as="image" href="/brand/hero-sm.webp" media="(max-width: 759px)" fetchPriority="high" />
