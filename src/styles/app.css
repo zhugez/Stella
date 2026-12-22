@@ -5244,3 +5244,45 @@ a:hover .mark-needle,
 .app:has(.note-detail-sheet) .note-badge {
   z-index: 59;
 }
+
+/* ---------- server-rendered atlas pages ---------- */
+
+.seo-page ~ .boot[aria-busy] {
+  display: none;
+}
+.seo-page .page {
+  max-width: 1040px;
+  animation: none;
+}
+.seo-page .atlas-head {
+  margin-bottom: 12px;
+}
+.seo-page .eyebrow {
+  margin-bottom: 14px;
+}
+.seo-ipa {
+  color: var(--ink-3);
+}
+.seo-ipa .ipa {
+  color: var(--ink-2);
+  margin-right: 12px;
+}
+.seo-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+}
+.seo-nav [rel="next"] {
+  margin-left: auto;
+}
+.seo-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.seo-words a {
+  display: inline-flex;
+  align-items: center;
+}

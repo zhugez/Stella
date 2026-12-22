@@ -590,4 +590,7 @@ export const en = {
   note_in_atlas: "This word is already in Stella.",
   note_open_card: "Open card",
   note_src_session: "Learning session",
+
+  // Server-rendered Atlas pages
+  seo_sample: "Here is every 100th word, from A1 to C2. Open one, then go to the previous or next word.",
 } as const;

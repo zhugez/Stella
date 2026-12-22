@@ -591,4 +591,7 @@ export const vi: Record<keyof typeof en, string> = {
   note_in_atlas: "Từ này đã có trong Stella.",
   note_open_card: "Mở thẻ",
   note_src_session: "Buổi học",
+
+  // Server-rendered Atlas pages
+  seo_sample: "Danh sách này cứ 100 từ lấy một, từ A1 đến C2. Bạn mở một từ, rồi xem từ trước hoặc từ sau.",
 };

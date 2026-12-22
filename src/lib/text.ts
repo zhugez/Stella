@@ -68,6 +68,9 @@ export function hashSeed(s: string) {
   return h >>> 0;
 }
 
+/** "librarian (n.)" → "librarian": the atlas spelling of a word listed with its part of speech. */
+export const bareWord = (s: string) => s.replace(/\s*\(.*\)\s*$/, "").trim().toLowerCase();
+
 const ZH_RE = /[\u4e00-\u9fff]/;
 
 /** Collocations are stored as "english｜vietnamese". */

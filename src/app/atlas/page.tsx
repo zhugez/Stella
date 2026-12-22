@@ -1,3 +1,6 @@
+import { atlasSample } from "../../atlas/server";
+import { ServerAtlas } from "../../views/ServerAtlas";
+
 export default function Page() {
-  return null;
+  return <ServerAtlas sample={atlasSample()} />;
 }

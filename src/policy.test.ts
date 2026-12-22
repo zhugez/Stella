@@ -18,7 +18,7 @@ test("no new runtime dependency: state and UI stay on plain React", () => {
 });
 
 test("the app contacts no third party and bundles no credentials", () => {
-  const hosts = new Set(["stella.lyngocvu.tech", "github.com", "raw.githubusercontent.com", "ko-fi.com", "www.w3.org"]);
+  const hosts = new Set(["stella.lyngocvu.tech", "github.com", "raw.githubusercontent.com", "ko-fi.com", "www.w3.org", "schema.org"]);
   for (const file of source) {
     const text = read(file);
     for (const [, host] of text.matchAll(/(?:https?|wss?):\/\/([a-z0-9.-]+)/gi)) assert.ok(hosts.has(host), `${file}: ${host}`);
