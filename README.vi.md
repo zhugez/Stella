@@ -99,7 +99,7 @@ pnpm deploy
 
 ## Lộ trình
 
-Phần từ vựng, tranh minh hoạ, audio và ôn tập ngắt quãng đã xong. Reading đã có bài luyện ở dạng bản nháp. Listening và Writing chưa làm.
+Phần từ vựng, tranh minh hoạ, audio và ôn tập ngắt quãng đã xong. Reading có bài luyện ở dạng bản nháp, Listening có bài nghe điền từ theo từng câu. Writing chưa làm.
 
 - [x] Atlas — 7.298 từ có tranh và audio UK/US
 - [x] Lịch ôn tập FSRS

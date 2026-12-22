@@ -99,7 +99,7 @@ pnpm deploy
 
 ## Roadmap
 
-Vocabulary, illustration, audio, and spaced repetition are complete. Reading is available as practice drafts. Listening and Writing are not built yet.
+Vocabulary, illustration, audio, and spaced repetition are complete. Reading is available as practice drafts, and Listening as gap-fill on single sentences. Writing is not built yet.
 
 - [x] Atlas — 7,298 illustrated words with UK/US audio
 - [x] FSRS review scheduling
