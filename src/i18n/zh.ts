@@ -103,6 +103,8 @@ export const zh: Partial<Record<keyof typeof en, string>> = {
   listening_help: "Enter：下一个空。Ctrl + 空格：再听一遍。一个空可能不止一个词。",
   listening_silent: "无法播放这个句子。没有可用的录音，此设备也没有可用的英语语音。请再听一次或继续下一句。",
   listening_score: "答对 {n}/{m} 个空",
+  listening_right: "正确",
+  listening_wrong: "错误",
   listening_done: "你听对并填对的空格数。",
   listening_none_checked: "本轮没有检查任何句子。",
 

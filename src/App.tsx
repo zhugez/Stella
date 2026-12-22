@@ -75,7 +75,8 @@ export default function App({ children }: { children: ReactNode }) {
       async (a) => {
         // Keep the server-rendered word on screen until its sheet can open without a spinner.
         const { word } = currentLocation();
-        if (word) await a.entry(word).catch(() => null);
+        // A stalled request may hold the app back for 4 s at most.
+        if (word) await Promise.race([a.entry(word).catch(() => null), new Promise((r) => setTimeout(r, 4000))]);
         setOpen(a);
         if (import.meta.env.DEV) loadPrivateAtlas(a).then(setPriv, () => null);
       },

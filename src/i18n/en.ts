@@ -368,6 +368,8 @@ export const en = {
   listening_help: "Enter: next blank. Ctrl + Space: listen again. A blank can hold more than one word.",
   listening_silent: "This sentence can't be played. No recording is available, and this device has no working English voice. Listen again or move on.",
   listening_score: "{n} of {m} blanks correct",
+  listening_right: "Correct",
+  listening_wrong: "Wrong",
   listening_done: "Blanks you filled in correctly by ear.",
   listening_none_checked: "No sentence was checked in this round.",
 
