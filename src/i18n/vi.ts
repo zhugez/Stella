@@ -357,6 +357,21 @@ export const vi: Record<keyof typeof en, string> = {
   show_answer: "Hiện đáp án",
   see_result: "Xem kết quả",
 
+  // Practice: listening round
+  listening_mode: "Nghe điền từ",
+  listening_mode_desc: "Nghe câu IELTS dài hơn, điền 2–3 chỗ trống",
+  listening_note: "Bạn nghe câu IELTS dài của mỗi từ rồi gõ phần còn thiếu. Từ chưa có bản thu sẽ do giọng của thiết bị đọc. Không ảnh hưởng đến lịch ôn tập.",
+  listening_prompt: "Nghe rồi điền vào chỗ trống.",
+  listening_blank: "Chỗ trống {i}/{n}",
+  listening_speed: "Tốc độ phát",
+  listening_stop: "Dừng",
+  listening_device: "Giọng của thiết bị, không phải bản thu",
+  listening_help: "Enter: sang ô tiếp theo. Ctrl + Space: nghe lại. Một ô có thể có nhiều hơn một từ.",
+  listening_silent: "Không phát được câu này. Không có bản thu, và thiết bị không có giọng đọc tiếng Anh dùng được. Hãy bấm nghe lại hoặc sang câu tiếp theo.",
+  listening_score: "Đúng {n}/{m} chỗ trống",
+  listening_done: "Số chỗ trống bạn nghe và điền đúng.",
+  listening_none_checked: "Lượt này chưa có câu nào được kiểm tra.",
+
   // Reading page
   reading_title: "Đọc, hiểu, khám phá.",
   reading_lede: "Luyện đọc học thuật và các đoạn trích kinh điển. Các mức chỉ là mục tiêu biên tập, không phải trình độ CEFR được chứng nhận hay điểm IELTS.",

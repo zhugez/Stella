@@ -1,10 +1,10 @@
 "use client";
-import { ArrowRight, Blocks, Check, Ear, GitBranch, Headphones, Keyboard, PenLine, Repeat, RotateCcw, Type, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowRight, AudioLines, Blocks, Check, Ear, GitBranch, Headphones, Keyboard, PenLine, Repeat, RotateCcw, Square, Type, Volume2, X } from "lucide-react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { prefetch, useAtlas } from "../atlas/context";
 import type { Entry } from "../atlas/types";
-import { clozeTarget, collocationQuestion, familyQuestion, paraphraseQuestion, parseFamily, sentenceCheck, type FamilyMember, type Pos, type SentenceCheck } from "../lib/drills";
-import { play, stopAudio } from "../lib/audio";
+import { clozeTarget, collocationQuestion, familyQuestion, gapCorrect, listeningGaps, paraphraseQuestion, parseFamily, sentenceCheck, type FamilyMember, type ListeningGaps, type Pos, type SentenceCheck } from "../lib/drills";
+import { hasDeviceVoice, play, stopAudio } from "../lib/audio";
 import { useT, type TranslationKey } from "../i18n";
 import { cue } from "../lib/sound";
 import { gap, hashSeed, shuffle, splitHighlight, splitPair } from "../lib/text";
@@ -15,14 +15,15 @@ import { Illustration } from "../ui/Illustration";
 import { Speak } from "../ui/Speak";
 
 type ChoiceMode = "collocation" | "paraphrase" | "family";
-type Mode = "word" | "sentence" | "dictation" | "cloze" | "write" | ChoiceMode;
+type Mode = "word" | "sentence" | "dictation" | "cloze" | "listening" | "write" | ChoiceMode;
 type Source = "recent" | "mistakes" | "saved" | "path";
-type TypeMode = Exclude<Mode, ChoiceMode | "write">;
+type TypeMode = Exclude<Mode, ChoiceMode | "listening" | "write">;
 
 const MODES: [Mode, TranslationKey, TranslationKey, typeof Type][] = [
   ["word", "mode_word", "mode_word_desc", Type],
   ["dictation", "mode_dictation", "mode_dictation_desc", Headphones],
   ["cloze", "mode_cloze", "mode_cloze_desc", Ear],
+  ["listening", "listening_mode", "listening_mode_desc", AudioLines],
   ["collocation", "mode_collocation", "mode_collocation_desc", Blocks],
   ["paraphrase", "mode_paraphrase", "mode_paraphrase_desc", Repeat],
   ["family", "mode_family", "mode_family_desc", GitBranch],
@@ -35,6 +36,7 @@ const NOTES: Partial<Record<Mode, TranslationKey>> = {
   paraphrase: "paraphrase_note",
   family: "family_note",
   write: "write_note",
+  listening: "listening_note",
 };
 const SOURCES: [Source, TranslationKey][] = [
   ["recent", "pool_recent"],
@@ -78,6 +80,8 @@ export function Practice() {
   if (round)
     return mode === "collocation" || mode === "paraphrase" || mode === "family" ? (
       <ChoiceRound key={round.key} mode={mode} entries={round.entries} onExit={() => setRound(null)} onAgain={start} />
+    ) : mode === "listening" ? (
+      <ListeningRound key={round.key} entries={round.entries} onExit={() => setRound(null)} onAgain={start} />
     ) : mode === "write" ? (
       <WriteRound key={round.key} entries={round.entries} onExit={() => setRound(null)} onAgain={start} />
     ) : (
@@ -125,7 +129,7 @@ export function Practice() {
           </button>
         </section>
         <section className="panel practice-side">
-          <img src={`${import.meta.env.BASE_URL}brand/${mode === "dictation" ? "listen" : "typing"}.webp`} alt="" />
+          <img src={`${import.meta.env.BASE_URL}brand/${mode === "dictation" || mode === "listening" ? "listen" : "typing"}.webp`} alt="" />
           <dl className="mini-stats">
             <div>
               <dt>{note ? t("pool_words") : t("best_speed")}</dt>
@@ -673,5 +677,251 @@ function WriteRound({ entries, onExit, onAgain }: { entries: Entry[]; onExit: ()
         </p>
       </section>
     </div>
+  );
+}
+
+const SPEEDS = [0.75, 1, 1.25];
+
+function ListeningRound({ entries, onExit, onAgain }: { entries: Entry[]; onExit: () => void; onAgain: () => void }) {
+  const t = useT();
+  const questions = useMemo(
+    () =>
+      entries.flatMap((entry) => {
+        const gaps = listeningGaps(entry, hashSeed(entry.id));
+        return gaps ? [{ entry, gaps }] : [];
+      }),
+    [entries],
+  );
+  const [i, setI] = useState(0);
+  const [rate, setRate] = useState(1);
+  // Only checked sentences count: one that could not be played is skipped, not marked wrong.
+  const [score, setScore] = useState({ right: 0, total: 0 });
+  const q = questions[i];
+
+  if (!q)
+    return (
+      <div className="page practice">
+        <section className="panel typing-done">
+          <p className="eyebrow">{t(questions.length ? "round_complete" : "no_questions")}</p>
+          {score.total > 0 && (
+            <h1 className="display">
+              {score.right} <small>/ {score.total}</small>
+            </h1>
+          )}
+          <p className="lede">{t(!questions.length ? "no_questions_note" : score.total ? "listening_done" : "listening_none_checked")}</p>
+          <div className="summary-actions">
+            <button className="btn btn-ghost" onClick={onExit}>
+              {t("back")}
+            </button>
+            {questions.length > 0 && (
+              <button className="btn btn-primary btn-xl" onClick={onAgain} autoFocus>
+                <RotateCcw size={18} /> {t("practice_again")}
+              </button>
+            )}
+          </div>
+        </section>
+      </div>
+    );
+
+  return (
+    <div className="page practice typing">
+      <header className="typing-top">
+        <button className="btn btn-ghost" onClick={onExit}>
+          {t("exit")}
+        </button>
+        <div className="learn-progress">
+          <span style={{ transform: `scaleX(${Math.max(0.01, i / questions.length)})` }} />
+        </div>
+        <span className="typing-meter">
+          <b>{score.right}</b> / {score.total}
+        </span>
+      </header>
+      <ListeningItem
+        key={i}
+        entry={q.entry}
+        gaps={q.gaps}
+        rate={rate}
+        onRate={setRate}
+        onCheck={(right) => setScore((s) => ({ right: s.right + right, total: s.total + q.gaps.answers.length }))}
+        onNext={() => setI(i + 1)}
+        last={i + 1 === questions.length}
+        place={t("typing_item").replace("{i}", String(i + 1)).replace("{n}", String(questions.length))}
+      />
+    </div>
+  );
+}
+
+/** One sentence. Until it is checked, nothing rendered here may contain or hint at an answer, labels and attributes included. */
+function ListeningItem({ entry, gaps, rate, onRate, onCheck, onNext, last, place }: { entry: Entry; gaps: ListeningGaps; rate: number; onRate: (rate: number) => void; onCheck: (right: number) => void; onNext: () => void; last: boolean; place: string }) {
+  const t = useT();
+  const atlas = useAtlas();
+  const settings = useStore((s) => s.settings);
+  const url = atlas.audio(entry, "ex2");
+  const [values, setValues] = useState(() => gaps.answers.map(() => ""));
+  const [checked, setChecked] = useState(false);
+  const [sound, setSound] = useState<"idle" | "playing" | "silent">("playing");
+  const [device, setDevice] = useState(!url);
+  // Every play, stop and unmount starts a new run; a playback from an older run may not touch the state.
+  const run = useRef(0);
+
+  const listen = async (speed: number) => {
+    const mine = ++run.current;
+    const { en } = entry.ex[1];
+    stopAudio();
+    setSound("playing");
+    setDevice(!url);
+    let heard = await play(url, en, settings.accent, speed, false);
+    if (mine !== run.current) return;
+    if (heard === "unavailable") {
+      setDevice(true);
+      const voice = await hasDeviceVoice();
+      if (mine !== run.current) return;
+      heard = voice ? await play(null, en, settings.accent, speed) : "unsupported";
+      if (mine !== run.current) return;
+    }
+    setSound(heard === "unsupported" ? "silent" : "idle");
+  };
+  const stop = () => {
+    run.current++;
+    stopAudio();
+    setSound("idle");
+  };
+
+  useEffect(() => {
+    void listen(rate);
+    return () => {
+      run.current++;
+      stopAudio();
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Ctrl+Space replays the sentence without leaving the keyboard, as in dictation.
+  useEffect(() => {
+    const onKey = (ev: KeyboardEvent) => {
+      if (!ev.ctrlKey || ev.key !== " " || ev.repeat) return;
+      ev.preventDefault();
+      void listen(rate);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const results = gaps.answers.map((answer, k) => gapCorrect(values[k], answer));
+  const right = results.filter(Boolean).length;
+  const check = () => {
+    setChecked(true);
+    onCheck(right);
+    if (settings.sfx) void cue(right === results.length ? "correct" : "wrong");
+  };
+
+  return (
+    <section className="typing-stage write-stage">
+      <p className="stage-label">
+        <span className="dot dot-review" /> {t("listening_prompt")}
+      </p>
+      <div className="listening-controls">
+        <button type="button" className="btn btn-ghost" onClick={() => (sound === "playing" ? stop() : void listen(rate))}>
+          {sound === "playing" ? <Square size={16} /> : <Volume2 size={18} />} {t(sound === "playing" ? "listening_stop" : "listen_again")}
+        </button>
+        <div className="segmented" role="group" aria-label={t("listening_speed")}>
+          {SPEEDS.map((speed) => (
+            <button
+              key={speed}
+              type="button"
+              className={rate === speed ? "is-on" : ""}
+              aria-pressed={rate === speed}
+              onClick={() => {
+                onRate(speed);
+                void listen(speed);
+              }}
+            >
+              {speed}x
+            </button>
+          ))}
+        </div>
+        {device && sound !== "silent" && <small className="listening-device">{t("listening_device")}</small>}
+      </div>
+      {sound === "silent" && (
+        <p className="listening-silent" role="alert">
+          {t("listening_silent")}
+        </p>
+      )}
+      {!checked && sound !== "silent" && (
+        <form
+          className="listening-form"
+          onSubmit={(ev) => {
+            ev.preventDefault();
+            check();
+          }}
+        >
+          <p className="paraphrase-sentence listening-sentence">
+            {gaps.text.map((part, k) => (
+              <Fragment key={k}>
+                <span lang="en">{part}</span>
+                {k < values.length && (
+                  <input
+                    className="listening-blank"
+                    value={values[k]}
+                    onChange={(ev) => setValues(values.map((v, n) => (n === k ? ev.target.value : v)))}
+                    onKeyDown={(ev) => {
+                      if (ev.key !== "Enter" || ev.nativeEvent.isComposing) return;
+                      // Enter goes to the next empty blank; with none left it submits the form.
+                      const next = values.findIndex((v, n) => n > k && !v.trim());
+                      if (next < 0) return;
+                      ev.preventDefault();
+                      ev.currentTarget.form?.querySelectorAll("input")[next].focus();
+                    }}
+                    placeholder={String(k + 1)}
+                    aria-label={t("listening_blank").replace("{i}", String(k + 1)).replace("{n}", String(values.length))}
+                    autoFocus={k === 0}
+                    autoCapitalize="off"
+                    autoCorrect="off"
+                    autoComplete="off"
+                    spellCheck={false}
+                  />
+                )}
+              </Fragment>
+            ))}
+          </p>
+          <button className="btn btn-primary btn-xl">{t("write_check")}</button>
+        </form>
+      )}
+      {checked && (
+        <>
+          <p className="write-ok" role="alert">
+            {t("listening_score").replace("{n}", String(right)).replace("{m}", String(results.length))}
+          </p>
+          <p className="paraphrase-sentence listening-sentence" lang="en">
+            {gaps.text.map((part, k) => (
+              <Fragment key={k}>
+                {part}
+                {k < results.length && (
+                  <>
+                    {!results[k] && values[k].trim() && <><del>{values[k].trim()}</del> </>}
+                    <mark className={results[k] ? "is-right" : "is-wrong"}>
+                      {results[k] ? <Check size={18} aria-hidden="true" /> : <X size={18} aria-hidden="true" />}
+                      {gaps.answers[k]}
+                    </mark>
+                  </>
+                )}
+              </Fragment>
+            ))}
+          </p>
+          {entry.ex[1].vi && (
+            <p className="muted" lang="vi">
+              {entry.ex[1].vi}
+            </p>
+          )}
+        </>
+      )}
+      {(checked || sound === "silent") && (
+        <button className="btn btn-primary btn-xl" onClick={onNext} autoFocus>
+          {t(last ? "see_result" : "continue_label")} <ArrowRight size={20} />
+        </button>
+      )}
+      <p className="muted typing-help">
+        {!checked && sound !== "silent" && t("listening_help")} {place}
+      </p>
+    </section>
   );
 }

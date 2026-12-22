@@ -3,10 +3,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { Entry } from "../atlas/types";
 import type { Progress } from "../store/store";
-import { headwordPattern } from "./text";
+import { baseForms, hashSeed, headwordPattern } from "./text";
 import * as drills from "./drills";
-import { clozeTarget, collocationQuestion, familyQuestion, paraphraseQuestion, parseFamily, passage, sentenceCheck, weakWords } from "./drills";
-import { accepts, twinOf } from "./spelling";
+import { clozeTarget, collocationQuestion, familyQuestion, gapCorrect, listeningGaps, paraphraseQuestion, parseFamily, passage, sentenceCheck, weakWords } from "./drills";
+import { accepts, canon, twinOf } from "./spelling";
 import { same } from "./typing";
 
 const card = (lapses: number, d = 5) => ({ due: 0, s: 1, d, el: 0, sd: 0, ls: 0, reps: 1, lapses, st: 2 as const, seen: 0 });
@@ -209,4 +209,52 @@ test("no choice question offers two spellings of one word", () => {
         options.forEach((a, k) => options.slice(k + 1).forEach((b) => assert.ok(!accepts(a, b), `${name} ${target.id}: ${a} / ${b}`)));
       }
   });
+});
+
+const long = (w: string, sentence: string) => listeningGaps(word(w, { ex: ex("Short one.", sentence) }), 1);
+
+test("listening blanks include the headword once, stay apart and hide every form of the word", () => {
+  const sentence = "Older residents often prefer quiet streets because heavy traffic disturbs their sleep.";
+  const g = long("prefer", sentence);
+  assert.ok(g?.answers.includes("prefer"));
+  assert.deepEqual(long("prefer", sentence), g);
+  // Repeated, inflected or spelled the other way in view: never a blank.
+  for (const [w, text] of [
+    ["study", "Students who study abroad say that studying there improves their language skills quickly."],
+    ["teach", "Schools taught music for years before anyone began teaching their staff modern methods."],
+    ["colour", "Bright colour attracts young buyers while pale colors usually calm nervous visitors."],
+    ["use", "Farmers using less water can still use modern machines during long summers."],
+  ]) {
+    const seen = long(w, text)!;
+    assert.ok(!seen.answers.some((a) => headwordPattern(w).test(a) || headwordPattern(canon(w)).test(a)), `${w}: ${seen.answers}`);
+  }
+  // Only two usable words, side by side; then no second sentence at all.
+  assert.equal(long("absent", "It was the public transport."), null);
+  assert.equal(listeningGaps(word("absent", { ex: ex("Only one short sentence here.") }), 1), null);
+});
+
+test("every real entry gives two or three listening blanks that the visible text does not reveal", () => {
+  const all: Entry[] = readdirSync("public/atlas/entries").flatMap((f) => JSON.parse(readFileSync(`public/atlas/entries/${f}`, "utf8")));
+  let headwords = 0;
+  for (const e of all) {
+    const g = listeningGaps(e, hashSeed(e.id));
+    assert.ok(g && (g.answers.length === 2 || g.answers.length === 3), e.id);
+    assert.equal(g.text.map((part, i) => part + (g.answers[i] ?? "")).join(""), e.ex[1].en);
+    for (const between of g.text.slice(1, -1)) assert.match(between, /\p{L}/u, `${e.id}: adjacent blanks`);
+    const visible = (g.text.join(" ").match(/\p{L}+/gu) ?? []).map(canon);
+    // "with" and "must" look like bases of "wither" and "muster".
+    const forms = new Set(visible.filter((v) => v.length > 3 && !/^(?:with|must|their)$/.test(v)).flatMap(baseForms));
+    for (const a of g.answers) {
+      assert.ok(!visible.includes(canon(a)), `${e.id}: ${a} is visible`);
+      assert.ok(!baseForms(canon(a)).some((b) => forms.has(b)), `${e.id}: a form of ${a} is visible`);
+    }
+    if (g.answers.some((a) => headwordPattern(e.w.split("/")[0]).test(a))) headwords++;
+  }
+  // The rest repeat the headword, or show another form of it.
+  assert.ok(headwords > all.length * 0.99, String(headwords));
+});
+
+test("a listening blank ignores case, outer punctuation, typography and UK/US spelling", () => {
+  for (const [input, answer] of [["  Reduce. ", "reduce"], ["“color”", "colour"], ["organise", "organize"], ["o’clock", "o'clock"], ["P.M", "p.m."], ["check‑out", "check-out"]]) assert.ok(gapCorrect(input, answer), input);
+  for (const [input, answer] of [["", "reduce"], ["...", "reduce"], ["reduces", "reduce"], ["check", "cheque"]]) assert.ok(!gapCorrect(input, answer), input);
 });

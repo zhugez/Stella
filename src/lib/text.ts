@@ -6,6 +6,17 @@ export const IRREGULAR = new Map(
     .map(([base, ...forms]) => [base, forms] as const),
 );
 
+const IRREGULAR_BASE = new Map<string, string[]>();
+for (const [base, forms] of IRREGULAR) for (const form of forms) IRREGULAR_BASE.set(form, [...(IRREGULAR_BASE.get(form) ?? []), base]);
+
+const INFLECTIONS: [RegExp, string][] = [
+  [/s$/, ""], [/(?<=[sxzo]|[cs]h)es$/, ""], [/es$/, "is"], [/ies$/, "y"], [/ves$/, "f"], [/ves$/, "fe"], [/men$/, "man"],
+  [/ie(?:d|r|st)$/, "y"], [/ying$/, "ie"], [/(?<=..)(?:ed|ing|er|est)$/, ""], [/(?<=..)(?:ed|ing|er|est)$/, "e"], [/(.)\1(?:ed|ing|er|est)$/, "$1"],
+];
+
+/** Every base a lowercase word could be inflected from, itself included. Two words that share one may be forms of the same word. */
+export const baseForms = (w: string) => [w, ...(IRREGULAR_BASE.get(w) ?? []), ...INFLECTIONS.flatMap(([ending, to]) => (ending.test(w) ? [w.replace(ending, to)] : []))];
+
 /** Find the headword (or an inflected form) inside an example sentence. */
 export function headwordPattern(word: string) {
   const w = word.trim().toLowerCase();

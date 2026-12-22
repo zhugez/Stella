@@ -356,6 +356,21 @@ export const en = {
   show_answer: "Show answer",
   see_result: "See result",
 
+  // Practice: listening round
+  listening_mode: "Listening",
+  listening_mode_desc: "Hear a longer IELTS sentence and fill in 2–3 blanks",
+  listening_note: "You hear the longer IELTS sentence of each word and type what is missing. Words without a recording are read by your device's voice. No effect on your review schedule.",
+  listening_prompt: "Listen and fill in the blanks.",
+  listening_blank: "Blank {i} of {n}",
+  listening_speed: "Playback speed",
+  listening_stop: "Stop",
+  listening_device: "Device voice, not a recording",
+  listening_help: "Enter: next blank. Ctrl + Space: listen again. A blank can hold more than one word.",
+  listening_silent: "This sentence can't be played. No recording is available, and this device has no working English voice. Listen again or move on.",
+  listening_score: "{n} of {m} blanks correct",
+  listening_done: "Blanks you filled in correctly by ear.",
+  listening_none_checked: "No sentence was checked in this round.",
+
   // Reading page
   reading_title: "Read, understand, explore.",
   reading_lede: "Academic practice and classic extracts. Levels are editorial targets, not certified CEFR levels or IELTS scores.",

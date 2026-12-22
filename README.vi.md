@@ -105,7 +105,7 @@ Phần từ vựng, tranh minh hoạ, audio và ôn tập ngắt quãng đã xon
 - [x] Lịch ôn tập FSRS
 - [x] Luyện gõ và nghe chép
 - [x] PWA và deploy lên edge
-- [ ] Listening — bài điền khuyết theo ngữ cảnh, chỉnh tốc độ audio, có transcript
+- [x] Listening — điền chỗ trống trong từng câu kiểu IELTS, chỉnh tốc độ audio, có transcript; từ chưa có bản thu dùng giọng của thiết bị
 - [ ] Reading — bài đọc học thuật, bấm vào từ để tra ngay
 - [ ] Writing — đề Task 1 và Task 2 kèm kho collocation theo chủ đề
 
