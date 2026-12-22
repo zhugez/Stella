@@ -21,7 +21,7 @@ export function wordMeta(id: string) {
   return r ? { id: r[0], word: r[1], gloss: r[2], ipa: r[3], cefr: index.cefr[r[4]], hasImage: !!(r[6] & MEDIA.img) } : undefined;
 }
 
-type Assets = { fetch(url: string): Promise<Response> };
+type Assets = { fetch(path: string): Promise<Response> };
 let assets: Assets | undefined;
 /** The Worker entry hands over its ASSETS binding before any page renders. */
 export const bindAssets = (binding: Assets) => {
@@ -36,7 +36,7 @@ const chunks = new Map<number, Entry[]>();
 async function loadChunk(n: number): Promise<Entry[]> {
   let list = chunks.get(n);
   if (!list) {
-    const res = await assets?.fetch(`${SITE}/atlas/entries/${n}.json`);
+    const res = await assets?.fetch(`/atlas/entries/${n}.json`);
     if (!res?.ok) throw new Error(`entries/${n}.json: ${res?.status ?? "no ASSETS binding"}`);
     list = (await res.json()) as Entry[];
   }
