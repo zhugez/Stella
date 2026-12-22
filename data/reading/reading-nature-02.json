@@ -5,9 +5,9 @@
   "title": "The Long Life of a Dead Tree",
   "cefr": "B2",
   "paragraphs": [
-    "When an old oak comes down in a storm, the obvious conclusion is that its life is over. A tidy forester might cut it up and take it away within a week. Left where it fell, however, the trunk enters a second career that can last for decades, and during that time it may support more species than it did when it was standing and green. Ecologists have come to regard dead wood not as the rubbish of a forest but as one of its most important habitats.",
+    "When an old oak comes down in a storm, the obvious conclusion is that its life is over. A tidy forester might cut it up and take it away within a week. Left where it fell, however, the trunk enters a second career that can last for decades, and during that time it may, in some cases, support more species than it did when it was standing and green. Ecologists have come to regard dead wood not as the rubbish of a forest but as one of its most important habitats.",
     "Among the first arrivals are beetles. Some kinds bore through the bark within a season, cutting tunnels in which they lay their eggs. The tunnels matter less for the wood the insects eat than for the doors they open. Water enters, and with it come the spores of fungi, which could not easily have passed through solid bark. From this point the two groups work together, although neither intends to help the other: the beetles let the fungi in, and the fungi soften the wood for later insects.",
-    "Fungi do the heaviest work. Wood is difficult to digest, because its cellulose is bound up with a tough substance called lignin that few living things are able to break down. Certain fungi can do it. Their fine threads spread through the trunk, turning hard timber into something that crumbles between the fingers. The change is slow, and its speed depends on the conditions. Warm, damp wood decays quickly, while a trunk that is very dry, or completely under water, may hardly change for centuries. This is why wooden ships and tools have sometimes been recovered from deep mud in surprisingly good condition.",
+    "Fungi do the heaviest work. Wood is difficult to digest, because its cellulose is bound up with a tough substance called lignin that few living things are able to break down. Certain fungi can do it. Their fine threads spread through the trunk, turning hard timber into something that crumbles between the fingers. The change is slow, and its speed depends on the conditions. Warm, damp wood decays quickly, while a trunk that is very dry, or sealed off from oxygen, may hardly change for centuries. This is why wooden ships and tools have sometimes been recovered from deep mud in surprisingly good condition.",
     "As the wood softens, larger animals take an interest. Woodpeckers hammer at it in search of insects and dig holes in standing dead trees, and when they move out, the holes are taken over by small owls, bats and other creatures that cannot make their own. Salamanders and toads shelter beneath the log, where the air stays moist even in summer. In some cool, wet forests, young trees grow best on top of old trunks, lifted clear of the thick moss on the ground. Foresters call such a trunk a nurse log. A single large trunk may therefore feed, shelter and support a great many living things at once.",
     "By the end, the log is little more than a line of dark earth. Many of the nutrients that the tree gathered during its life have returned to the soil, and much of its carbon has gone back to the air. This last fact is sometimes used as an argument for clearing dead trees away. But the wood releases its carbon gradually, over many years, whereas burning it for heat does so in an hour. And some of the carbon stays behind in the soil.",
     "For a long time, many managed forests contained very little dead wood. It was collected for fuel, or removed because foresters feared that it would spread pests. The second concern is not imaginary, since certain bark beetles breed in freshly fallen trees and then attack living ones nearby. Yet most of the insects found in old, rotten wood are harmless to healthy trees, and many of them are now rare precisely because their home has been cleared away. The sensible distinction is between wood that has just fallen and wood that has been lying for years.",
@@ -34,10 +34,10 @@
         "When it is both warm and damp",
         "When it is already full of fungi",
         "When it has been bored by beetles",
-        "When it lies completely under water"
+        "When no oxygen can reach it"
       ],
       "answer": 3,
-      "explanation": "Paragraph 3 says a trunk \"completely under water, may hardly change for centuries\".",
+      "explanation": "Paragraph 3 says a trunk \"sealed off from oxygen, may hardly change for centuries\".",
       "evidence": 3
     },
     {
@@ -68,14 +68,14 @@
     },
     {
       "type": "tfng",
-      "question": "A fallen oak may provide for more species than it did while it was alive.",
+      "question": "In some cases, a fallen oak may provide for more species than it did while it was alive.",
       "options": [
         "TRUE",
         "FALSE",
         "NOT GIVEN"
       ],
       "answer": 0,
-      "explanation": "Paragraph 1 says the trunk \"may support more species than it did when it was standing and green\".",
+      "explanation": "Paragraph 1 says the trunk \"may, in some cases, support more species than it did when it was standing and green\".",
       "evidence": 1
     },
     {
@@ -297,5 +297,5 @@
       "id": "decay"
     }
   ],
-  "wordCount": 686
+  "wordCount": 690
 }

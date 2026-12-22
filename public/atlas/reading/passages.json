@@ -427,7 +427,7 @@
       },
       {
         "type": "gap",
-        "question": "Some museums have shown coloured copies of statues made of ____.",
+        "question": "Some museums have shown coloured ____ copies of statues.",
         "accept": [
           "plaster"
         ],
@@ -890,7 +890,7 @@
     "paragraphs": [
       "An address is such an ordinary thing that it is easy to forget somebody had to invent it. In a village where every family is known, a letter needs only a name. In a city of strangers that method collapses. For centuries, people found their way around large towns by means of landmarks and painted signs: the baker's shop opposite the fountain, the house with the blue door, the inn at the sign of the swan. Directions of this kind work well for those who already know the area and badly for everyone else.",
       "House numbers spread through many European cities during the eighteenth century, and the motive was not usually the convenience of visitors. Governments wanted to know where people lived so that they could collect taxes, call men to the army and lodge soldiers in private homes. Residents understood this very well. In some places they resented being numbered like prisoners, and numbers were scratched off or covered with paint during the night. The sign on the door, which today seems so innocent, was at first felt as an intrusion.",
-      "Once the numbers existed, however, they proved useful to almost everybody. Shops could advertise, doctors could be called, and a letter could be delivered by someone who had never met the person it was meant for. The system also became more sensible. Some early schemes numbered all the houses of a town in one long series, so that a new building caused confusion. The pattern now familiar in much of the world, with odd numbers on one side of the street and even numbers on the other, allows a stranger to guess how far there is still to walk.",
+      "Once the numbers existed, however, they proved useful to almost everybody. Shops could advertise a precise location, doctors could find patients more easily, and a letter could be delivered by someone who had never met the person it was meant for. The system also became more sensible. Some early schemes numbered all the houses of a town in one long series, so that a new building caused confusion. The pattern now familiar in much of the world, with odd numbers on one side of the street and even numbers on the other, allows a stranger to guess how far there is still to walk.",
       "That pattern is not the only one possible. In Japan, most ordinary streets have no official name. An address identifies a district, then a block within it, and then a building within the block, so the space between the streets matters more than the streets themselves. In some areas, buildings were numbered in the order in which they were registered rather than by position, which means that number three may stand beside number eleven. Visitors find this puzzling. People who grew up with it may find it just as odd to give a name to the empty space between the buildings.",
       "The question is far from being merely historical. Large numbers of people, many of them in fast-growing informal settlements, still live in homes without an official address. The result is not only that parcels go astray. Without an address it can be difficult to open a bank account, register to vote, enrol a child at school or explain to an ambulance driver where to come. To be missing from the map is, for many practical purposes, to be missing from the city.",
       "Several solutions have been tried. Some local authorities paint a number on each door and put up street signs, which sounds simple but requires residents to agree on the names. Others rely on satellite positioning, and give each small patch of ground a code that can be read by a telephone. The digital approach is quick and cheap, yet a code tells a person nothing until a machine has interpreted it. A street name can be remembered, spoken and shouted across a road.",
@@ -1173,7 +1173,7 @@
         "id": "escape"
       }
     ],
-    "wordCount": 651
+    "wordCount": 656
   },
   {
     "id": "reading-daily-01",
@@ -1978,8 +1978,8 @@
       "There are never enough good seats, early appointments or fashionable trainers to give one to everybody who wants one. Economists call this condition scarcity, and every society has to find ways of dealing with it. The method most often studied is price: when there is too little of an item it becomes more expensive, some buyers drop out, and the rest are served. The queue does the same job by different means. Instead of asking who will pay the most money, it asks who is willing to give up the most time.",
       "Many people feel that queues are fairer. Everyone has the same twenty-four hours in a day, the argument goes, while incomes differ enormously. A concert ticket sold to whoever arrives first is therefore open to a student as well as to a banker. The rule is also easy to understand and easy to police, because anybody can see who came before whom. This explains why pushing in causes such anger. The person who does it gains only a minute or two, but he breaks a rule that everyone else has accepted.",
       "Looked at more closely, the claim to fairness is less secure. Time is not equally available to all. A retired person may be able to wait all morning, but a nurse who works shifts or a parent with small children often cannot. People paid by the hour lose wages while they stand in line; those with a flexible office job may lose nothing. In some cities it is even possible to pay another person to wait in one's place. Where a service is given to whoever waits longest, it may end up going not to those who need it most but to those whose hours are easiest to spare.",
-      "Queues have a second cost, and it is one that prices do not share. When a customer pays a high price, the money passes to the seller, who can spend it on something else. When a customer waits for two hours, the two hours benefit nobody. They are simply gone. Economists call this waste, since one side gives something up and the other side does not receive it. A long line outside a shop may look like a sign of success, but a good part of what the customers are paying never reaches the till.",
-      "Why, then, do sellers not just raise their prices until the line vanishes? Sometimes the law prevents them. More often they are afraid of damaging their reputation. A shop that doubles the price of snow shovels after a storm may make a quick profit, but customers are likely to remember it as greedy long after the snow has melted. The extra money, in other words, would have to be paid for later. A restaurant that keeps its prices steady and lets people wait has another motive too, for a crowd at the door tells passers-by that the food must be worth having.",
+      "Queues have a second cost, and it is one that prices do not share. When a customer pays a high price, the money passes to the seller, who can spend it on something else. When a customer waits for two hours, the two hours benefit nobody. They are simply gone. This is pure waste, since one side gives something up and the other side does not receive it. A long line outside a shop may look like a sign of success, but a good part of what the customers are paying never reaches the till.",
+      "Why, then, do sellers not just raise their prices until the line vanishes? Sometimes the law prevents them. More often they are afraid of damaging their reputation. A shop that doubles the price of snow shovels after a storm may make a quick profit, but customers are likely to remember it as greedy long after the snow has melted. The quick profit, in other words, could cost the shop dearly later. A restaurant that keeps its prices steady and lets people wait has another motive too, for a crowd at the door tells passers-by that the food must be worth having.",
       "Between these two systems lies a range of compromises. An appointment system allows people to hold a place without standing in it. Theme parks and airports sell a faster line to those who want one, and so mix the two methods openly, though the sight of others walking past can make the ordinary line feel longer. Some public services abandon both and sort people by need. A hospital emergency department does not treat patients simply in the order they arrive, nor does it put the richest first; a trained member of staff decides whose condition is most urgent.",
       "No single method is right for every case. Price encourages producers to supply more but shuts out the poor. The queue is open to all but wastes time and quietly favours those who have plenty of it. Sorting by need is the most humane, yet it depends on someone able to judge need honestly, and that is itself expensive. What matters is to recognise that waiting is never free. When a government or a company announces that something will cost nothing, it is worth asking how long the line will be."
     ],
@@ -2107,20 +2107,21 @@
       },
       {
         "type": "gap",
-        "question": "The word economists use for time that is given up without benefiting anyone is ____.",
+        "question": "Because nobody receives the hours spent waiting, the writer describes them as pure ____.",
         "accept": [
           "waste"
         ],
-        "explanation": "Paragraph 4 says \"Economists call this waste\".",
+        "explanation": "Paragraph 4 says \"This is pure waste\", because nobody receives what the customer gives up.",
         "evidence": 4
       },
       {
         "type": "gap",
-        "question": "Many sellers keep their prices steady because they fear harm to their ____.",
+        "question": "A crowd waiting at a restaurant's door suggests to ____ that the food must be good.",
         "accept": [
-          "reputation"
+          "passers-by",
+          "passersby"
         ],
-        "explanation": "Paragraph 5 says sellers \"are afraid of damaging their reputation\".",
+        "explanation": "Paragraph 5 says \"a crowd at the door tells passers-by that the food must be worth having\".",
         "evidence": 5
       },
       {
@@ -2231,7 +2232,7 @@
         "id": "recognise"
       }
     ],
-    "wordCount": 678
+    "wordCount": 677
   },
   {
     "id": "reading-education-01",
@@ -3167,8 +3168,8 @@
           "NOT GIVEN"
         ],
         "answer": 2,
-        "explanation": "Paragraph 3 describes typical nostalgic memories but does not compare age groups.",
-        "evidence": 3
+        "explanation": "Paragraph 4 says when nostalgia \"tends to arrive\" but does not compare age groups.",
+        "evidence": 4
       },
       {
         "type": "tfng",
@@ -4167,7 +4168,7 @@
     "cefr": "C1",
     "paragraphs": [
       "Suppose that the members of a parliament were chosen not by votes but by drawing names at random, much as winning tickets are drawn in a lottery. To most modern readers the proposal sounds like a joke, or an insult to democracy. To the citizens of ancient Athens it would have sounded perfectly ordinary. They filled many public offices by lot, including the seats on the council that prepared business for the assembly, and they tended to regard elections with some distrust.",
-      "Their reasoning was straightforward. An election, they observed, favours people who are already rich, well known or skilled at speaking, and so it produces a government of the few. A random draw favours nobody. It also makes bribery harder, since there is little point in paying for influence over a post when no one can predict who will hold it. The Athenians did not, however, trust everything to luck. Military commanders, whose work was thought to demand proven ability, were elected. Nor was the system as open as it sounds, for women, slaves and foreign residents had no part in it.",
+      "Their reasoning was straightforward. An election, they observed, favours people who are already rich, well known or skilled at speaking, and so it produces a government of the few. They therefore drew lots among eligible citizens who put themselves forward. A random draw favours none of them. It also makes bribery harder, since there is little point in paying for influence over a post when no one can predict who will hold it. The Athenians did not, however, trust everything to luck. Military commanders, whose work was thought to demand proven ability, were elected. Nor was the system as open as it sounds, for women, slaves and foreign residents had no part in it.",
       "Traces of the idea survive today in an institution that few people think of as political. In many countries that use juries, ordinary citizens are called at random from a public register and asked to decide whether an accused person is guilty. They need no legal training. The judge explains the law, the evidence is presented by both sides, and the jurors discuss it in private until they reach a verdict. Nobody claims that juries are always right. Their authority comes rather from the belief that a group of equals, with nothing to gain from the result, is likely to judge fairly.",
       "In recent years several governments have extended the principle to questions of policy. A citizens' assembly usually brings together a group of people, often around a hundred, selected so that its make-up reflects the wider population in age, sex, region and background. The members hear from specialists and campaigners, talk in small groups, and then vote on recommendations. In Ireland, an assembly of this kind considered constitutional questions, including the law on abortion, before the public voted on the matter in a national referendum.",
       "Supporters point to two advantages. The first is freedom from campaigning. Members of an assembly have no party to please and no seat to defend, so they can change their minds in public without being punished for it. The second is time. Voters in an ordinary election may have only a vague impression of a complicated issue, whereas assembly members spend several weekends studying it. What such a body offers, on this view, is a picture of what the public would think if it had the chance to look closely.",
@@ -4229,14 +4230,14 @@
       },
       {
         "type": "tfng",
-        "question": "Athenian citizens were inclined to be suspicious of elections.",
+        "question": "Places on the Athenian council that prepared the assembly's business were filled by drawing lots.",
         "options": [
           "TRUE",
           "FALSE",
           "NOT GIVEN"
         ],
         "answer": 0,
-        "explanation": "Paragraph 1 says the Athenians \"tended to regard elections with some distrust\".",
+        "explanation": "Paragraph 1 says offices filled \"by lot\" included \"the seats on the council that prepared business for the assembly\".",
         "evidence": 1
       },
       {
@@ -4470,7 +4471,7 @@
         "id": "cynical"
       }
     ],
-    "wordCount": 659
+    "wordCount": 672
   },
   {
     "id": "reading-health-01",
@@ -5279,11 +5280,11 @@
     "cefr": "B2",
     "paragraphs": [
       "At midday in Bristol, in the early nineteenth century, it was already about ten minutes past twelve in London. Neither city was wrong. Each set its clocks by the sun, and the sun is at its highest over the east of England some minutes before it is at its highest over the west. The same was true everywhere on Earth. Noon was a local event, like a market day, and a traveller who cared about accuracy simply adjusted his watch on arrival.",
-      "For most of history this caused hardly any trouble. News moved at the speed of a horse, and nobody could be in two places quickly enough to notice the difference. A person in one town had no means of knowing what the clock showed in another at that very moment, and no reason to ask. Even a fast coach was likely to arrive late by more than the clocks were apart. Time belonged to the community. The bell in the church tower called people to work and to prayer, and it needed to agree with nothing except the sky.",
+      "For most of history this caused hardly any trouble. News moved at the speed of a horse, and nobody could be in two places quickly enough to notice the difference. A person in one town had no means of knowing what the clock showed in another at that very moment, and no reason to ask. Time belonged to the community. The bell in the church tower called people to work and to prayer, and it needed to agree with nothing except the sky.",
       "The railway destroyed this arrangement. A timetable that crossed a country could not be printed sensibly if every station kept a different hour, and there was a graver problem than inconvenience. Where trains shared a single track, a disagreement of a few minutes between two clocks could put both on the same line at once. In Britain the Great Western Railway adopted London time along its route in 1840, and other companies followed. The electric telegraph, which was spreading during the same period, made it possible to send a time signal to distant stations almost instantly.",
       "Towns did not all surrender cheerfully. Some public clocks were given two minute hands, one for local time and one for railway time, and visitors can still see an example in Bristol. There were people who felt that a private company had no right to alter the hour at which a city ate its dinner. Others disliked the idea of taking orders from the capital in so personal a matter. For decades the two systems lived side by side, and the law did not recognise a single standard time for the whole of Great Britain until 1880.",
       "In larger countries one hour could not serve for all. The railway companies of the United States and Canada had been working with dozens of different times, and in November 1883 they reduced them to a handful of broad zones. They did so by agreement among themselves; the American government did not make the zones law until 1918. In 1884, delegates from about twenty-five countries met in Washington and recommended that the line passing through Greenwich should be the starting point for measuring longitude. The choice was practical, since most of the world's ships already used charts based on Greenwich, but it was not universally popular. France, for one, held on to Paris time for years afterwards.",
-      "What had happened was more than a technical adjustment. Noon had once meant that the sun had reached its highest point. Now it meant that an official clock said twelve, and the sun might be half an hour early or late. Time had become an agreement rather than an observation. The change suited factories, schools and stock exchanges, all of which depend on many people beginning at the same instant, and it prepared the way for the punctual, closely scheduled life that most of us now take for granted. A clerk could be blamed for arriving one minute late, a failure that his grandfather would hardly have been able to commit.",
+      "What had happened was more than a technical adjustment. Noon had once meant that the sun had reached its highest point. Now it meant that an official clock said twelve, whether or not the sun had got there. Time had become an agreement rather than an observation. The change suited factories, schools and stock exchanges, all of which depend on many people beginning at the same instant, and it prepared the way for the punctual, closely scheduled life that most of us now take for granted. A clerk could be blamed for arriving one minute late, a standard of exactness that his grandfather may seldom have faced.",
       "The agreement is still open to argument. Governments set their clocks for political reasons as well as for practical ones. China, which is wide enough for several zones, uses a single official time, so that in its far west the winter sun rises very late by the clock. Many countries continue to debate whether to shift the hour in summer. Such quarrels would have puzzled a villager of 1800, for whom the hour was a fact about the sky. They make sense only in a world that has decided, for the sake of its trains, that the clock comes first."
     ],
     "questions": [
@@ -5562,7 +5563,7 @@
         "id": "sake"
       }
     ],
-    "wordCount": 702
+    "wordCount": 682
   },
   {
     "id": "reading-media-01",
@@ -5809,7 +5810,7 @@
     "paragraphs": [
       "Somewhere on an inside page, in small type, a newspaper admits that it was wrong. A name was misspelt, a figure was ten times too large, or a quotation was given to the wrong speaker. The notice is usually two or three lines long. The story it refers to may have filled half the front page. This difference in size has become a standard complaint about the press, and it raises a question that is more difficult than it looks: can a published mistake ever really be taken back?",
       "Journalists make errors for understandable reasons. They work against the clock, they depend on what other people tell them, and they write about subjects in which they are rarely specialists. Traditionally, a number of checks stood between a mistake and the reader. An editor questioned the reporter, and a sub-editor went through the text line by line. Many organisations have cut these posts to save money, while the pressure to publish first has grown. A reporter may now place a story online within minutes, expecting to improve it later.",
-      "Digital publishing changed the nature of the correction as well. A printed error is permanent, but at least it is honest: anyone can return to the old copy and see what was said. A web page can be altered in silence. When an editor replaces a false sentence and says nothing, later readers receive accurate information, but those who saw the first version are never told that it has changed. Critics call this practice stealth editing. Responsible publishers avoid it by adding a dated note that explains what was altered and why.",
+      "Digital publishing changed the nature of the correction as well. A printed error is permanent, but at least the printed record is honest: anyone can return to the old copy and see what was said. A web page can be altered in silence. When an editor replaces a false sentence and says nothing, later readers receive accurate information, but those who saw the first version are never told that it has changed. Critics call this practice stealth editing. Responsible publishers avoid it by adding a dated note that explains what was altered and why.",
       "Even a clear correction faces a psychological barrier. Experiments on memory have shown repeatedly that people go on being influenced by a false statement after they have been told that it is untrue, and even when they remember being told. Researchers call this the continued influence effect. One explanation is that a story helps us to make sense of events. If we hear that a fire was caused by stored paint, and then that there was no paint, we are left with a fire and no cause. An empty space in a story is uncomfortable, and the old detail slips back to fill it.",
       "This explanation suggests how corrections might be written better. Simply repeating that a claim is false is not enough. A correction tends to work better when it offers a replacement, telling readers not only that paint did not cause the fire but also that an electrical fault did. It should state the true version plainly and early, and mention the error only as far as is necessary to identify it. Position matters too. A note placed at the top of the article will be seen by everyone who opens it, while one at the foot will reach only the few who finish.",
       "Some editors worry that frequent corrections will make a publication look careless. The fear is natural, but it may rest on a misunderstanding of what trust is. No reader seriously believes that a newspaper never makes mistakes. A title that admits none is therefore either extraordinarily lucky or not telling the whole truth. A visible list of corrections shows that somebody is checking, and that complaints from the public are read. In this respect a newspaper resembles a scientific journal, which is respected partly because it is willing to publish changes to earlier work.",
@@ -6099,7 +6100,7 @@
         "id": "institution"
       }
     ],
-    "wordCount": 665
+    "wordCount": 667
   },
   {
     "id": "reading-nature-01",
@@ -6364,9 +6365,9 @@
     "title": "The Long Life of a Dead Tree",
     "cefr": "B2",
     "paragraphs": [
-      "When an old oak comes down in a storm, the obvious conclusion is that its life is over. A tidy forester might cut it up and take it away within a week. Left where it fell, however, the trunk enters a second career that can last for decades, and during that time it may support more species than it did when it was standing and green. Ecologists have come to regard dead wood not as the rubbish of a forest but as one of its most important habitats.",
+      "When an old oak comes down in a storm, the obvious conclusion is that its life is over. A tidy forester might cut it up and take it away within a week. Left where it fell, however, the trunk enters a second career that can last for decades, and during that time it may, in some cases, support more species than it did when it was standing and green. Ecologists have come to regard dead wood not as the rubbish of a forest but as one of its most important habitats.",
       "Among the first arrivals are beetles. Some kinds bore through the bark within a season, cutting tunnels in which they lay their eggs. The tunnels matter less for the wood the insects eat than for the doors they open. Water enters, and with it come the spores of fungi, which could not easily have passed through solid bark. From this point the two groups work together, although neither intends to help the other: the beetles let the fungi in, and the fungi soften the wood for later insects.",
-      "Fungi do the heaviest work. Wood is difficult to digest, because its cellulose is bound up with a tough substance called lignin that few living things are able to break down. Certain fungi can do it. Their fine threads spread through the trunk, turning hard timber into something that crumbles between the fingers. The change is slow, and its speed depends on the conditions. Warm, damp wood decays quickly, while a trunk that is very dry, or completely under water, may hardly change for centuries. This is why wooden ships and tools have sometimes been recovered from deep mud in surprisingly good condition.",
+      "Fungi do the heaviest work. Wood is difficult to digest, because its cellulose is bound up with a tough substance called lignin that few living things are able to break down. Certain fungi can do it. Their fine threads spread through the trunk, turning hard timber into something that crumbles between the fingers. The change is slow, and its speed depends on the conditions. Warm, damp wood decays quickly, while a trunk that is very dry, or sealed off from oxygen, may hardly change for centuries. This is why wooden ships and tools have sometimes been recovered from deep mud in surprisingly good condition.",
       "As the wood softens, larger animals take an interest. Woodpeckers hammer at it in search of insects and dig holes in standing dead trees, and when they move out, the holes are taken over by small owls, bats and other creatures that cannot make their own. Salamanders and toads shelter beneath the log, where the air stays moist even in summer. In some cool, wet forests, young trees grow best on top of old trunks, lifted clear of the thick moss on the ground. Foresters call such a trunk a nurse log. A single large trunk may therefore feed, shelter and support a great many living things at once.",
       "By the end, the log is little more than a line of dark earth. Many of the nutrients that the tree gathered during its life have returned to the soil, and much of its carbon has gone back to the air. This last fact is sometimes used as an argument for clearing dead trees away. But the wood releases its carbon gradually, over many years, whereas burning it for heat does so in an hour. And some of the carbon stays behind in the soil.",
       "For a long time, many managed forests contained very little dead wood. It was collected for fuel, or removed because foresters feared that it would spread pests. The second concern is not imaginary, since certain bark beetles breed in freshly fallen trees and then attack living ones nearby. Yet most of the insects found in old, rotten wood are harmless to healthy trees, and many of them are now rare precisely because their home has been cleared away. The sensible distinction is between wood that has just fallen and wood that has been lying for years.",
@@ -6393,10 +6394,10 @@
           "When it is both warm and damp",
           "When it is already full of fungi",
           "When it has been bored by beetles",
-          "When it lies completely under water"
+          "When no oxygen can reach it"
         ],
         "answer": 3,
-        "explanation": "Paragraph 3 says a trunk \"completely under water, may hardly change for centuries\".",
+        "explanation": "Paragraph 3 says a trunk \"sealed off from oxygen, may hardly change for centuries\".",
         "evidence": 3
       },
       {
@@ -6427,14 +6428,14 @@
       },
       {
         "type": "tfng",
-        "question": "A fallen oak may provide for more species than it did while it was alive.",
+        "question": "In some cases, a fallen oak may provide for more species than it did while it was alive.",
         "options": [
           "TRUE",
           "FALSE",
           "NOT GIVEN"
         ],
         "answer": 0,
-        "explanation": "Paragraph 1 says the trunk \"may support more species than it did when it was standing and green\".",
+        "explanation": "Paragraph 1 says the trunk \"may, in some cases, support more species than it did when it was standing and green\".",
         "evidence": 1
       },
       {
@@ -6656,7 +6657,7 @@
         "id": "decay"
       }
     ],
-    "wordCount": 686
+    "wordCount": 690
   },
   {
     "id": "reading-science-01",
@@ -8009,8 +8010,8 @@
       "Ask supporters why their team wins more often at home and they will usually answer without hesitation: we cheered them on. The pattern itself is not in doubt. In most major team sports, the home side wins more than half of the matches that have a winner, although the size of the advantage varies from one sport to another. What is less certain is the cause. The noise of the crowd is only the most popular of several suspects, and like any suspect it deserves a fair hearing before it is convicted.",
       "The first alternative is travel. Visiting players may have spent hours on a coach or an aeroplane, slept in an unfamiliar bed and eaten at unusual times. Where a journey crosses several time zones, the body may still be half asleep when the match begins. Yet travel cannot be the whole explanation. When two teams from the same city meet, nobody has had a tiring journey, and the host may still have an edge.",
       "The second is familiarity. A playing surface is rarely identical from one ground to the next. Some football pitches are wider than others, and in baseball even the position of the outer wall changes from stadium to stadium. A team that practises every week in one place learns how the ball bounces and where the light falls in the late afternoon. If this matters, a club that moves to a new stadium should lose part of its advantage for a while. Some researchers have looked for such a drop, but it is difficult to separate from everything else that changes at the same time.",
-      "A third suspect is less obvious, because it wears neither team's colours. Referees are trained to be neutral, and most of them sincerely try to be. But a decision about a foul must be made in an instant, often with an imperfect view, and in such a moment a roar from thousands of people is a kind of information. Studies of football have found signs that officials may lean slightly towards the home side, for example in the amount of extra time they add when it is losing by a single goal. Nobody needs to be dishonest for this to happen. On this view the crowd does matter, but it works on the referee rather than on the players.",
-      "For many years it was hard to test these ideas separately, since crowds, travel and familiar grounds all came together. Then, in 2020, the pandemic closed stadiums to the public, and many professional matches were played in front of empty seats. Players still travelled and hosts still knew their own ground, so any change was likely to involve the missing spectators. In a number of football leagues the home advantage did become smaller, and the gap between the cautions given to visiting and to home players narrowed. But the results differed between leagues, and the advantage did not disappear everywhere.",
+      "A third suspect is less obvious, because it wears neither team's colours. Referees are trained to be neutral, and most of them sincerely try to be. But a decision about a foul must be made in an instant, often with an imperfect view, and in such a moment a roar from thousands of people is a kind of information. Studies of football have found signs that officials may lean slightly towards the home side, for example by adding more stoppage time when the home side is losing by a single goal. Nobody needs to be dishonest for this to happen. On this view the crowd does matter, but it works on the referee rather than on the players.",
+      "For many years it was hard to test these ideas separately, since crowds, travel and familiar grounds all came together. Then, in 2020, the pandemic closed stadiums to the public, and many professional matches were played in front of empty seats. Players still travelled and hosts still knew their own ground, so any change could well involve the missing spectators. In a number of football leagues the home advantage did become smaller, and the gap between the cautions given to visiting and to home players narrowed. But the results differed between leagues, and the advantage did not disappear everywhere.",
       "That outcome suggests that the search for a single culprit was mistaken from the start. Several small effects, each too weak to decide a match alone, may add up to something that can be measured over a season. Their relative weight probably depends on the sport. Where officials must judge many close calls, the crowd may count for more; where conditions differ greatly between grounds, local knowledge may be what matters.",
       "There is a practical lesson here for coaches. Nothing can be done about the shape of the opponents' ground, but a team can arrive a day earlier, train on a similar surface or practise with recorded noise. Players can also be warned that some decisions will go against them, so that they do not waste energy on anger. Supporters, for their part, may be pleased to learn that they are not wrong, only less important than they thought. Their shouting probably does help. It may simply be reaching a different pair of ears."
     ],
@@ -8051,7 +8052,7 @@
           "Referees had been given new instructions about fouls."
         ],
         "answer": 1,
-        "explanation": "Paragraph 5 says players still travelled and hosts still knew their ground, so any change \"was likely to involve the missing spectators\".",
+        "explanation": "Paragraph 5 says players still travelled and hosts still knew their ground, so any change \"could well involve the missing spectators\".",
         "evidence": 5
       },
       {
@@ -8138,11 +8139,11 @@
       },
       {
         "type": "gap",
-        "question": "Referees may allow more extra time when the home side is behind by one ____.",
+        "question": "Referees may add more stoppage time when the home side is behind by one ____.",
         "accept": [
           "goal"
         ],
-        "explanation": "Paragraph 4 mentions the extra time added when the home side \"is losing by a single goal\".",
+        "explanation": "Paragraph 4 mentions \"adding more stoppage time\" when the home side \"is losing by a single goal\".",
         "evidence": 4
       },
       {
@@ -8274,7 +8275,7 @@
         "id": "anger"
       }
     ],
-    "wordCount": 653
+    "wordCount": 651
   },
   {
     "id": "reading-technology-01",
@@ -9140,11 +9141,11 @@
     "paragraphs": [
       "\"Electricity flows through a wire like water through a pipe.\" Generations of schoolchildren have met this sentence, or one very like it, and for many of them something invisible suddenly became clear. The voltage is the pressure, the current is the flow, and a thin wire, like a narrow pipe, lets less through. Nothing has been proved. The pupils have simply been handed the shape of something they already understood and invited to lay it over something they did not.",
       "Reasoning of this kind is called analogy, and it is more than a teacher's trick. What is borrowed in a good analogy is not the appearance of a thing but the relations between its parts. Water and electricity look nothing alike. What they share is a pattern: a push, a path and something in the way. This distinction separates a useful comparison from a merely decorative one. To say that a lake is like a mirror is pleasant, but it leads nowhere, because once the shiny surface has been mentioned there is little further to say. The lake and the mirror share a surface; the wire and the pipe share a way of working.",
-      "Science is full of productive borrowing. Early in the twentieth century, physicists pictured the atom as a tiny solar system, with electrons circling a central nucleus as planets circle the sun. The image was wrong in important ways, and it was later replaced by a mathematical description that no one can easily picture. Yet it was a useful mistake. It suggested questions that could be tested, and it was by testing them that researchers discovered where the comparison broke down. An analogy of this kind does not have to be true in every detail, provided that it is wrong in ways that can be discovered.",
+      "Science is full of productive borrowing. Early in the twentieth century, physicists pictured the atom as a tiny solar system, with electrons circling a central nucleus as planets circle the sun. The image was wrong in important ways, and it was later replaced by a mathematical description that no one can easily picture. Yet it was a useful mistake. It suggested questions that could be tested, and working on them helped to show where the comparison broke down. An analogy of this kind does not have to be true in every detail, provided that it is wrong in ways that can be discovered.",
       "Every analogy breaks down somewhere, and this is where the danger lies. A person who has been told that the brain is a computer may go on to assume that memories are stored like files, complete and unchanged, waiting to be opened. In fact, remembering seems to involve rebuilding an event each time, which is one reason why honest witnesses can be mistaken. The comparison has quietly supplied an answer that nobody checked. Because it felt like understanding, it did not feel like a guess.",
-      "Public debate offers more serious examples. A government that calls a social problem a war will tend to look for enemies and expect a victory. If it calls the same problem an epidemic, it is more likely to look for causes and to speak of prevention. Neither word is a lie, and neither is neutral. Each brings a set of solutions with it and pushes others out of sight. Similarly, to compare a nation's budget with that of a household is to suggest that debt is always irresponsible, although a state, unlike a family, may issue its own currency and has no expected age of retirement.",
+      "Public debate offers more serious examples. A government that calls a social problem a war will tend to look for enemies and expect a victory. If it calls the same problem an epidemic, it is more likely to look for causes and to speak of prevention. Neither word is a lie, and neither is neutral. Each brings a set of solutions with it and pushes others out of sight. Similarly, to compare a nation's budget with that of a household is to suggest that the same limits on debt apply to both, although a state, unlike a family, may issue its own currency and has no expected age of retirement.",
       "How, then, can such comparisons be used without our being misled by them? One approach is to ask where the likeness ends. A teacher who uses the water pipe might add that, if a pipe is cut, water spills onto the floor, whereas electricity does not pour out of a broken wire. Another is to try a rival comparison. If the brain is also described as a garden, or as a busy city, the computer loses its air of being the simple truth. Each description hides something, but they do not all hide the same thing. Pictures that disagree with one another remind us that they are pictures.",
-      "It has sometimes been proposed that careful thinkers should avoid analogy altogether and state only what is literally the case. The advice is impossible to follow. Even the words used to give it are borrowed: we grasp an idea, support a claim and follow an argument, as though thoughts were objects, buildings and roads. The mind seems to reach the unfamiliar by way of the familiar, and there may be no other road. What can be improved is not the habit but the attention we pay to it. A borrowed shape should be returned once it no longer fits."
+      "It has sometimes been proposed that careful thinkers should avoid analogy altogether and state only what is literally the case. The advice is impossible to follow. Even our everyday words for thinking are borrowed: we grasp an idea, support a claim and follow an argument, as though thoughts were objects, buildings and roads. The mind seems to reach the unfamiliar by way of the familiar, and there may be no other road. What can be improved is not the habit but the attention we pay to it. A borrowed shape should be returned once it no longer fits."
     ],
     "questions": [
       {
@@ -9438,7 +9439,7 @@
         "id": "familiar"
       }
     ],
-    "wordCount": 697
+    "wordCount": 698
   },
   {
     "id": "reading-travel-01",
@@ -9755,8 +9756,8 @@
     "title": "How Guidebooks Taught Us to Look",
     "cefr": "B2",
     "paragraphs": [
-      "For most of history, a traveller who arrived in a strange town had to ask somebody what was worth seeing. The answer depended on whom he met: an innkeeper, a priest, a cousin of a friend. Wealthy young men who toured Europe in the eighteenth century often brought a tutor along to explain the ruins. The arrangement was slow, uneven and expensive, and it left the visitor at the mercy of his companions. A bad companion could spoil a month, and a good one was largely a matter of luck.",
-      "Railways and steamships altered this in the nineteenth century. They carried people who had a fortnight rather than a year to spend, and who had neither tutors nor letters of introduction. Publishers such as John Murray in London and Karl Baedeker in Germany produced a new kind of book for them. It was small enough to carry, it was revised regularly, and it was written in a dry, impersonal voice. Many earlier travel writers had described their own feelings. The handbook described opening hours, fares and the proper amount to tip a porter. Readers may have trusted it for exactly that reason, since a book that showed no emotion appeared to have nothing to sell.",
+      "Written guides to famous places are very old, yet for centuries a traveller who arrived in a strange town often depended on somebody to tell him what was worth seeing. The answer depended on whom he met: an innkeeper, a priest, a cousin of a friend. Wealthy young men who toured Europe in the eighteenth century often brought a tutor along to explain the ruins. The arrangement was slow, uneven and expensive, and it left the visitor at the mercy of his companions. A bad companion could spoil a month, and a good one was largely a matter of luck.",
+      "Railways and steamships altered this in the nineteenth century. They carried people who had a fortnight rather than a year to spend, and who had neither tutors nor letters of introduction. Publishers such as John Murray in London and Karl Baedeker in Germany produced a new kind of book for them. It was small enough to carry, it was revised regularly, and it was written in a dry, impersonal voice. Many earlier travel writers had described their own feelings. The handbook described opening hours, fares and the proper amount to tip a porter. Readers may have trusted it for exactly that reason, since a book that made so little display of emotion appeared to have nothing to sell.",
       "The great attraction of these books was independence. A reader who knew the price of a cab could not easily be cheated, and one who had a map did not need to hire a guide. For women travelling without a male relative, which many families considered improper, a reliable handbook could make a journey easier to plan and to defend. Ordinary members of the middle class began to go where only the rich had gone before, and they did so with a confidence that came largely out of a pocket.",
       "Freedom from the local guide, however, meant obedience to a new one. To help hurried readers, handbooks marked the most important sights with a star. The intention was modest, but the consequences were not. A church with a star was visited; the church beside it, equally old, was walked past. Some tourists began to judge the success of a day by the number of stars they had collected, and novelists made fun of visitors who looked at the page more carefully than at the painting.",
       "There was a further effect on the places themselves. Hotels and restaurants discovered that a line of praise could fill their rooms for years, while a line of criticism could empty them. The owner of a small hotel might feel that his living depended on a stranger's single visit. Sights that were listed attracted money for repairs, and those that were not listed often went without. A handbook claimed only to record what was there, yet by recording it the handbook helped to decide what would still be there a generation later.",
@@ -9905,11 +9906,11 @@
       },
       {
         "type": "gap",
-        "question": "The writer suggests that a guide should be seen as the start of a ____.",
+        "question": "Many well-known sights have earned their fame because they are ____.",
         "accept": [
-          "conversation"
+          "magnificent"
         ],
-        "explanation": "Paragraph 7 recommends treating a guide \"as the beginning of a conversation\".",
+        "explanation": "Paragraph 7 says \"many famous sights are famous because they are magnificent\".",
         "evidence": 7
       }
     ],
@@ -10047,7 +10048,7 @@
         "id": "magnificent"
       }
     ],
-    "wordCount": 691
+    "wordCount": 704
   },
   {
     "id": "reading-work-01",
@@ -10412,7 +10413,7 @@
       "The story is imagined, but most workplaces could supply a real one. Specialists in management divide what employees know into two kinds. Explicit knowledge can be put into words, numbers or diagrams, and so it travels easily from one person to another. Tacit knowledge is different. It is built up through experience, it is often used without conscious thought, and its owner may struggle to describe it. Riding a bicycle is the usual illustration: a skilled cyclist can keep her balance perfectly well and still be unable to tell a beginner exactly how she does it.",
       "Organisations tend to notice the second kind only when it disappears. Retirement is one cause, but it is at least predictable. Resignations, short contracts and sudden reorganisations can remove a person's experience within days. The cost rarely shows up in the accounts as a separate item. It appears instead as slower work, repeated mistakes and customers who have to explain their problem twice. For this reason, managers who cut staff to save money may believe that the saving was larger than it really was.",
       "The most common response is to ask people to document everything before they leave. Written records are certainly worth having, particularly for procedures that are rarely needed, such as closing the accounts at the end of a year. Yet there are two weaknesses in relying on them. First, people cannot record what they do not realise they know. Second, documents age. A guide that nobody updates soon describes a system that no longer exists, and a new employee who follows it faithfully may do more harm than one who simply asks for help.",
-      "An older method deals with the problem more directly. In an apprenticeship, a learner works beside an experienced person for months or even years, watching, copying and being corrected. Little of the teaching takes place in formal lessons. The learner absorbs the expert's judgement by seeing it applied to one case after another, including the awkward cases that no manual would mention. Surgeons, carpenters and chefs have all traditionally been trained in this way. The drawback is obvious: the expert works more slowly while teaching, and the employer pays two people to do what looks like one job.",
+      "An older method deals with the problem more directly. In an apprenticeship, a learner works beside an experienced person for months or even years, watching, copying and being corrected. Little of the teaching takes place in formal lessons. The learner absorbs the expert's judgement by seeing it applied to one case after another, including the awkward cases that no manual would mention. Carpenters and chefs have traditionally been trained in this way, and so have surgeons, alongside their formal study. The drawback is obvious: the expert works more slowly while teaching, and the employer pays two people to do what looks like one job.",
       "Few companies can afford to give every newcomer a personal guide, but cheaper arrangements borrow the same principle. Some firms ask employees to exchange roles for a short period, so that no task is understood by only one person. Others bring colleagues together after a difficult project to discuss what surprised them, a question that tends to draw out knowledge which people did not know they had. An overlap between the person leaving and the person arriving, even one of a week or two, allows questions to be asked while somebody can still answer them.",
       "There is a human obstacle as well as a practical one. Being the only person who understands a system is a form of security, and an employee who fears for her position has little reason to give that advantage away. Asking such a person to share what she knows, without changing anything else, is unlikely to succeed. Employers who want knowledge to circulate have to make sharing safe, for instance by recognising it when they decide on promotions. Otherwise the folder handed over on the last day will be neat, complete and of very little use."
     ],
@@ -10514,7 +10515,7 @@
           "NOT GIVEN"
         ],
         "answer": 2,
-        "explanation": "Paragraph 5 lists surgeons, carpenters and chefs together but does not compare the length of their training.",
+        "explanation": "Paragraph 5 mentions carpenters, chefs and surgeons together but does not compare the length of their training.",
         "evidence": 5
       },
       {
@@ -10704,6 +10705,6 @@
         "id": "advantage"
       }
     ],
-    "wordCount": 663
+    "wordCount": 669
   }
 ]

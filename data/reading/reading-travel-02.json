@@ -5,8 +5,8 @@
   "title": "How Guidebooks Taught Us to Look",
   "cefr": "B2",
   "paragraphs": [
-    "For most of history, a traveller who arrived in a strange town had to ask somebody what was worth seeing. The answer depended on whom he met: an innkeeper, a priest, a cousin of a friend. Wealthy young men who toured Europe in the eighteenth century often brought a tutor along to explain the ruins. The arrangement was slow, uneven and expensive, and it left the visitor at the mercy of his companions. A bad companion could spoil a month, and a good one was largely a matter of luck.",
-    "Railways and steamships altered this in the nineteenth century. They carried people who had a fortnight rather than a year to spend, and who had neither tutors nor letters of introduction. Publishers such as John Murray in London and Karl Baedeker in Germany produced a new kind of book for them. It was small enough to carry, it was revised regularly, and it was written in a dry, impersonal voice. Many earlier travel writers had described their own feelings. The handbook described opening hours, fares and the proper amount to tip a porter. Readers may have trusted it for exactly that reason, since a book that showed no emotion appeared to have nothing to sell.",
+    "Written guides to famous places are very old, yet for centuries a traveller who arrived in a strange town often depended on somebody to tell him what was worth seeing. The answer depended on whom he met: an innkeeper, a priest, a cousin of a friend. Wealthy young men who toured Europe in the eighteenth century often brought a tutor along to explain the ruins. The arrangement was slow, uneven and expensive, and it left the visitor at the mercy of his companions. A bad companion could spoil a month, and a good one was largely a matter of luck.",
+    "Railways and steamships altered this in the nineteenth century. They carried people who had a fortnight rather than a year to spend, and who had neither tutors nor letters of introduction. Publishers such as John Murray in London and Karl Baedeker in Germany produced a new kind of book for them. It was small enough to carry, it was revised regularly, and it was written in a dry, impersonal voice. Many earlier travel writers had described their own feelings. The handbook described opening hours, fares and the proper amount to tip a porter. Readers may have trusted it for exactly that reason, since a book that made so little display of emotion appeared to have nothing to sell.",
     "The great attraction of these books was independence. A reader who knew the price of a cab could not easily be cheated, and one who had a map did not need to hire a guide. For women travelling without a male relative, which many families considered improper, a reliable handbook could make a journey easier to plan and to defend. Ordinary members of the middle class began to go where only the rich had gone before, and they did so with a confidence that came largely out of a pocket.",
     "Freedom from the local guide, however, meant obedience to a new one. To help hurried readers, handbooks marked the most important sights with a star. The intention was modest, but the consequences were not. A church with a star was visited; the church beside it, equally old, was walked past. Some tourists began to judge the success of a day by the number of stars they had collected, and novelists made fun of visitors who looked at the page more carefully than at the painting.",
     "There was a further effect on the places themselves. Hotels and restaurants discovered that a line of praise could fill their rooms for years, while a line of criticism could empty them. The owner of a small hotel might feel that his living depended on a stranger's single visit. Sights that were listed attracted money for repairs, and those that were not listed often went without. A handbook claimed only to record what was there, yet by recording it the handbook helped to decide what would still be there a generation later.",
@@ -155,11 +155,11 @@
     },
     {
       "type": "gap",
-      "question": "The writer suggests that a guide should be seen as the start of a ____.",
+      "question": "Many well-known sights have earned their fame because they are ____.",
       "accept": [
-        "conversation"
+        "magnificent"
       ],
-      "explanation": "Paragraph 7 recommends treating a guide \"as the beginning of a conversation\".",
+      "explanation": "Paragraph 7 says \"many famous sights are famous because they are magnificent\".",
       "evidence": 7
     }
   ],
@@ -297,5 +297,5 @@
       "id": "magnificent"
     }
   ],
-  "wordCount": 691
+  "wordCount": 704
 }

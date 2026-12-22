@@ -8,8 +8,8 @@
     "There are never enough good seats, early appointments or fashionable trainers to give one to everybody who wants one. Economists call this condition scarcity, and every society has to find ways of dealing with it. The method most often studied is price: when there is too little of an item it becomes more expensive, some buyers drop out, and the rest are served. The queue does the same job by different means. Instead of asking who will pay the most money, it asks who is willing to give up the most time.",
     "Many people feel that queues are fairer. Everyone has the same twenty-four hours in a day, the argument goes, while incomes differ enormously. A concert ticket sold to whoever arrives first is therefore open to a student as well as to a banker. The rule is also easy to understand and easy to police, because anybody can see who came before whom. This explains why pushing in causes such anger. The person who does it gains only a minute or two, but he breaks a rule that everyone else has accepted.",
     "Looked at more closely, the claim to fairness is less secure. Time is not equally available to all. A retired person may be able to wait all morning, but a nurse who works shifts or a parent with small children often cannot. People paid by the hour lose wages while they stand in line; those with a flexible office job may lose nothing. In some cities it is even possible to pay another person to wait in one's place. Where a service is given to whoever waits longest, it may end up going not to those who need it most but to those whose hours are easiest to spare.",
-    "Queues have a second cost, and it is one that prices do not share. When a customer pays a high price, the money passes to the seller, who can spend it on something else. When a customer waits for two hours, the two hours benefit nobody. They are simply gone. Economists call this waste, since one side gives something up and the other side does not receive it. A long line outside a shop may look like a sign of success, but a good part of what the customers are paying never reaches the till.",
-    "Why, then, do sellers not just raise their prices until the line vanishes? Sometimes the law prevents them. More often they are afraid of damaging their reputation. A shop that doubles the price of snow shovels after a storm may make a quick profit, but customers are likely to remember it as greedy long after the snow has melted. The extra money, in other words, would have to be paid for later. A restaurant that keeps its prices steady and lets people wait has another motive too, for a crowd at the door tells passers-by that the food must be worth having.",
+    "Queues have a second cost, and it is one that prices do not share. When a customer pays a high price, the money passes to the seller, who can spend it on something else. When a customer waits for two hours, the two hours benefit nobody. They are simply gone. This is pure waste, since one side gives something up and the other side does not receive it. A long line outside a shop may look like a sign of success, but a good part of what the customers are paying never reaches the till.",
+    "Why, then, do sellers not just raise their prices until the line vanishes? Sometimes the law prevents them. More often they are afraid of damaging their reputation. A shop that doubles the price of snow shovels after a storm may make a quick profit, but customers are likely to remember it as greedy long after the snow has melted. The quick profit, in other words, could cost the shop dearly later. A restaurant that keeps its prices steady and lets people wait has another motive too, for a crowd at the door tells passers-by that the food must be worth having.",
     "Between these two systems lies a range of compromises. An appointment system allows people to hold a place without standing in it. Theme parks and airports sell a faster line to those who want one, and so mix the two methods openly, though the sight of others walking past can make the ordinary line feel longer. Some public services abandon both and sort people by need. A hospital emergency department does not treat patients simply in the order they arrive, nor does it put the richest first; a trained member of staff decides whose condition is most urgent.",
     "No single method is right for every case. Price encourages producers to supply more but shuts out the poor. The queue is open to all but wastes time and quietly favours those who have plenty of it. Sorting by need is the most humane, yet it depends on someone able to judge need honestly, and that is itself expensive. What matters is to recognise that waiting is never free. When a government or a company announces that something will cost nothing, it is worth asking how long the line will be."
   ],
@@ -137,20 +137,21 @@
     },
     {
       "type": "gap",
-      "question": "The word economists use for time that is given up without benefiting anyone is ____.",
+      "question": "Because nobody receives the hours spent waiting, the writer describes them as pure ____.",
       "accept": [
         "waste"
       ],
-      "explanation": "Paragraph 4 says \"Economists call this waste\".",
+      "explanation": "Paragraph 4 says \"This is pure waste\", because nobody receives what the customer gives up.",
       "evidence": 4
     },
     {
       "type": "gap",
-      "question": "Many sellers keep their prices steady because they fear harm to their ____.",
+      "question": "A crowd waiting at a restaurant's door suggests to ____ that the food must be good.",
       "accept": [
-        "reputation"
+        "passers-by",
+        "passersby"
       ],
-      "explanation": "Paragraph 5 says sellers \"are afraid of damaging their reputation\".",
+      "explanation": "Paragraph 5 says \"a crowd at the door tells passers-by that the food must be worth having\".",
       "evidence": 5
     },
     {
@@ -261,5 +262,5 @@
       "id": "recognise"
     }
   ],
-  "wordCount": 678
+  "wordCount": 677
 }

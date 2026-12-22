@@ -8,8 +8,8 @@
     "Ask supporters why their team wins more often at home and they will usually answer without hesitation: we cheered them on. The pattern itself is not in doubt. In most major team sports, the home side wins more than half of the matches that have a winner, although the size of the advantage varies from one sport to another. What is less certain is the cause. The noise of the crowd is only the most popular of several suspects, and like any suspect it deserves a fair hearing before it is convicted.",
     "The first alternative is travel. Visiting players may have spent hours on a coach or an aeroplane, slept in an unfamiliar bed and eaten at unusual times. Where a journey crosses several time zones, the body may still be half asleep when the match begins. Yet travel cannot be the whole explanation. When two teams from the same city meet, nobody has had a tiring journey, and the host may still have an edge.",
     "The second is familiarity. A playing surface is rarely identical from one ground to the next. Some football pitches are wider than others, and in baseball even the position of the outer wall changes from stadium to stadium. A team that practises every week in one place learns how the ball bounces and where the light falls in the late afternoon. If this matters, a club that moves to a new stadium should lose part of its advantage for a while. Some researchers have looked for such a drop, but it is difficult to separate from everything else that changes at the same time.",
-    "A third suspect is less obvious, because it wears neither team's colours. Referees are trained to be neutral, and most of them sincerely try to be. But a decision about a foul must be made in an instant, often with an imperfect view, and in such a moment a roar from thousands of people is a kind of information. Studies of football have found signs that officials may lean slightly towards the home side, for example in the amount of extra time they add when it is losing by a single goal. Nobody needs to be dishonest for this to happen. On this view the crowd does matter, but it works on the referee rather than on the players.",
-    "For many years it was hard to test these ideas separately, since crowds, travel and familiar grounds all came together. Then, in 2020, the pandemic closed stadiums to the public, and many professional matches were played in front of empty seats. Players still travelled and hosts still knew their own ground, so any change was likely to involve the missing spectators. In a number of football leagues the home advantage did become smaller, and the gap between the cautions given to visiting and to home players narrowed. But the results differed between leagues, and the advantage did not disappear everywhere.",
+    "A third suspect is less obvious, because it wears neither team's colours. Referees are trained to be neutral, and most of them sincerely try to be. But a decision about a foul must be made in an instant, often with an imperfect view, and in such a moment a roar from thousands of people is a kind of information. Studies of football have found signs that officials may lean slightly towards the home side, for example by adding more stoppage time when the home side is losing by a single goal. Nobody needs to be dishonest for this to happen. On this view the crowd does matter, but it works on the referee rather than on the players.",
+    "For many years it was hard to test these ideas separately, since crowds, travel and familiar grounds all came together. Then, in 2020, the pandemic closed stadiums to the public, and many professional matches were played in front of empty seats. Players still travelled and hosts still knew their own ground, so any change could well involve the missing spectators. In a number of football leagues the home advantage did become smaller, and the gap between the cautions given to visiting and to home players narrowed. But the results differed between leagues, and the advantage did not disappear everywhere.",
     "That outcome suggests that the search for a single culprit was mistaken from the start. Several small effects, each too weak to decide a match alone, may add up to something that can be measured over a season. Their relative weight probably depends on the sport. Where officials must judge many close calls, the crowd may count for more; where conditions differ greatly between grounds, local knowledge may be what matters.",
     "There is a practical lesson here for coaches. Nothing can be done about the shape of the opponents' ground, but a team can arrive a day earlier, train on a similar surface or practise with recorded noise. Players can also be warned that some decisions will go against them, so that they do not waste energy on anger. Supporters, for their part, may be pleased to learn that they are not wrong, only less important than they thought. Their shouting probably does help. It may simply be reaching a different pair of ears."
   ],
@@ -50,7 +50,7 @@
         "Referees had been given new instructions about fouls."
       ],
       "answer": 1,
-      "explanation": "Paragraph 5 says players still travelled and hosts still knew their ground, so any change \"was likely to involve the missing spectators\".",
+      "explanation": "Paragraph 5 says players still travelled and hosts still knew their ground, so any change \"could well involve the missing spectators\".",
       "evidence": 5
     },
     {
@@ -137,11 +137,11 @@
     },
     {
       "type": "gap",
-      "question": "Referees may allow more extra time when the home side is behind by one ____.",
+      "question": "Referees may add more stoppage time when the home side is behind by one ____.",
       "accept": [
         "goal"
       ],
-      "explanation": "Paragraph 4 mentions the extra time added when the home side \"is losing by a single goal\".",
+      "explanation": "Paragraph 4 mentions \"adding more stoppage time\" when the home side \"is losing by a single goal\".",
       "evidence": 4
     },
     {
@@ -273,5 +273,5 @@
       "id": "anger"
     }
   ],
-  "wordCount": 653
+  "wordCount": 651
 }
