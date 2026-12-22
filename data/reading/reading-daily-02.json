@@ -1,0 +1,273 @@
+{
+  "id": "reading-daily-02",
+  "topic": "daily",
+  "topicName": "Daily Life",
+  "title": "Why Washing Day Never Really Ended",
+  "cefr": "B2",
+  "paragraphs": [
+    "In a house without running water, clean clothes began with a bucket. Somebody, almost always a woman or a girl, carried water from a pump or a well, made several journeys, lit a fire beneath a large pot and waited for it to boil. Then came the soaking, the scrubbing, the rinsing and the wringing, followed by hours of ironing with heavy pieces of metal heated on the stove. The work was so exhausting that many families set aside a whole day for it, commonly a Monday, and did it as rarely as they decently could.",
+    "The electric washing machine, which became common in the homes of richer countries during the twentieth century, seemed to promise an end to all this. Few inventions have removed so much hard physical labour from the home. Water arrived by itself, heat required no fire, and the machine did the rubbing. Later models could even be left alone, so that a wash might be done while its owner was asleep or out of the house. Advertisements showed smiling women with free afternoons. It was natural to expect that the hours given to housework would fall just as steeply as the effort.",
+    "Historians of domestic life have pointed to a puzzle. The labour became lighter, but the time spent on the household as a whole did not fall nearly as fast as the advertisements had suggested. Laundry shows why. When washing a shirt meant a hard morning's work, a shirt was worn for several days. When it meant the press of a button, a shirt worn once was thrown into the basket. The machine reduced the work needed for each load, and at the same time it multiplied the number of loads. Sheets, towels and children's clothes followed the same path.",
+    "Behind this change lay another, in the meaning of the word clean. Standards are not fixed by nature. They rise when they become easy to meet, and what was once a sign of wealth, such as a fresh shirt every morning, turns into something that everyone is expected to manage. Few people notice this while it is happening, because each small step upwards seems perfectly reasonable. A person who kept to the habits of two centuries ago would now be thought careless or worse. The pressure does not come from the machine itself. It comes from the neighbours, colleagues and classmates who own the same machine.",
+    "There was also a change in who did the work. Many households that could afford it had once sent their washing out to a laundry, or paid a woman to come in and do it. With a machine in the kitchen this seemed an unnecessary expense, so a task that had been shared or paid for returned to the home, where it usually fell to one unpaid person. The hours of the laundry worker had at least been counted and paid for; the hours that replaced them were not written down anywhere. In that sense the machine did not simply save labour. It moved it.",
+    "It would be wrong to turn this into a complaint against the machine. Nobody who has scrubbed sheets by hand is likely to miss it, and the benefits to health and comfort are beyond dispute. What deserves criticism is the belief that a machine can settle a question about people. Where homes still lack running water and electricity, washing continues to take up many hours that girls might spend at school. Time gained from lighter chores can be turned into study, paid work or rest, but only if it is protected and not immediately filled.",
+    "The pattern is worth remembering when the next helpful device comes along. Email was quicker than the letter, and so people now write far more messages. A cleaning robot makes it easy to expect a floor without a single crumb. Before asking how much time a new gadget will save, a household might ask two other questions: who will use the time, and what will we begin to expect once the job is easy? The answers are decided by people, and not by the machine."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Why did many families in the past wash their clothes as seldom as possible?",
+      "options": [
+        "They could not buy enough soap for every week.",
+        "They thought that frequent washing was improper.",
+        "The job demanded a great deal of effort.",
+        "Water could be collected only on certain days."
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 1 says \"The work was so exhausting that many families set aside a whole day for it\" and did it rarely.",
+      "evidence": 1
+    },
+    {
+      "type": "mcq",
+      "question": "Which puzzle have historians of domestic life pointed out?",
+      "options": [
+        "Advertisements continued long after people stopped believing them.",
+        "Lighter tasks were given to men rather than to women.",
+        "Machines at home broke down more often than expected.",
+        "Housework became easier but still took a lot of time."
+      ],
+      "answer": 3,
+      "explanation": "Paragraph 3 says \"The labour became lighter, but the time spent on the household as a whole did not fall nearly as fast\".",
+      "evidence": 3
+    },
+    {
+      "type": "mcq",
+      "question": "According to the writer, why do people feel obliged to meet higher standards of cleanliness?",
+      "options": [
+        "The makers of machines tell them to do so.",
+        "The people around them expect it.",
+        "They know more than before about disease.",
+        "They want to live as the rich once did."
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 4 says the pressure \"comes from the neighbours, colleagues and classmates who own the same machine\".",
+      "evidence": 4
+    },
+    {
+      "type": "mcq",
+      "question": "Why does the writer mention email and cleaning robots?",
+      "options": [
+        "To show that the same process happens elsewhere",
+        "To argue that modern devices never save time",
+        "To compare the prices of different inventions",
+        "To recommend devices that reduce housework"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 7 says \"The pattern is worth remembering when the next helpful device comes along\" and gives these as examples.",
+      "evidence": 7
+    },
+    {
+      "type": "tfng",
+      "question": "The first electric washing machines were designed by women.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 2 describes the effect of the machine but says nothing about who designed it.",
+      "evidence": 2
+    },
+    {
+      "type": "tfng",
+      "question": "People changed their shirts more often once they had a washing machine.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 3 says shirts had been worn \"for several days\" but were later washed after being \"worn once\".",
+      "evidence": 3
+    },
+    {
+      "type": "tfng",
+      "question": "Wearing a fresh shirt each day used to suggest that a person was rich.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 4 calls a fresh shirt every morning \"once a sign of wealth\".",
+      "evidence": 4
+    },
+    {
+      "type": "tfng",
+      "question": "Owning a washing machine encouraged families to pay other people to do their laundry.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 5 says that paying others now \"seemed an unnecessary expense\", so the task returned to the home.",
+      "evidence": 5
+    },
+    {
+      "type": "tfng",
+      "question": "The writer doubts that washing machines have improved people's health.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 6 says \"the benefits to health and comfort are beyond dispute\".",
+      "evidence": 6
+    },
+    {
+      "type": "gap",
+      "question": "After washing, clothes were ironed with heavy pieces of ____ that had been heated on a stove.",
+      "accept": [
+        "metal"
+      ],
+      "explanation": "Paragraph 1 mentions \"heavy pieces of metal heated on the stove\".",
+      "evidence": 1
+    },
+    {
+      "type": "gap",
+      "question": "Cheerful women in ____ suggested that machines would give families more free time.",
+      "accept": [
+        "advertisements"
+      ],
+      "explanation": "Paragraph 2 says \"Advertisements showed smiling women with free afternoons\".",
+      "evidence": 2
+    },
+    {
+      "type": "gap",
+      "question": "Before they had their own machine, some better-off households sent their clothes to a ____.",
+      "accept": [
+        "laundry"
+      ],
+      "explanation": "Paragraph 5 says such households \"had once sent their washing out to a laundry\".",
+      "evidence": 5
+    },
+    {
+      "type": "gap",
+      "question": "Where there is no running water, the time needed for washing may keep girls out of ____.",
+      "accept": [
+        "school"
+      ],
+      "explanation": "Paragraph 6 says washing takes up hours \"that girls might spend at school\".",
+      "evidence": 6
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "bucket",
+      "id": "bucket"
+    },
+    {
+      "word": "pump",
+      "id": "pump"
+    },
+    {
+      "word": "beneath",
+      "id": "beneath"
+    },
+    {
+      "word": "rarely",
+      "id": "rarely"
+    },
+    {
+      "word": "physical",
+      "id": "physical"
+    },
+    {
+      "word": "effort",
+      "id": "effort"
+    },
+    {
+      "word": "domestic",
+      "id": "domestic"
+    },
+    {
+      "word": "puzzle",
+      "id": "puzzle"
+    },
+    {
+      "word": "household",
+      "id": "household"
+    },
+    {
+      "word": "laundry",
+      "id": "laundry"
+    },
+    {
+      "word": "load",
+      "id": "load"
+    },
+    {
+      "word": "wealth",
+      "id": "wealth"
+    },
+    {
+      "word": "reasonable",
+      "id": "reasonable"
+    },
+    {
+      "word": "careless",
+      "id": "careless"
+    },
+    {
+      "word": "pressure",
+      "id": "pressure"
+    },
+    {
+      "word": "afford",
+      "id": "afford"
+    },
+    {
+      "word": "unnecessary",
+      "id": "unnecessary"
+    },
+    {
+      "word": "expense",
+      "id": "expense"
+    },
+    {
+      "word": "unpaid",
+      "id": "unpaid"
+    },
+    {
+      "word": "comfort",
+      "id": "comfort"
+    },
+    {
+      "word": "dispute",
+      "id": "dispute"
+    },
+    {
+      "word": "belief",
+      "id": "belief"
+    },
+    {
+      "word": "pattern",
+      "id": "pattern"
+    },
+    {
+      "word": "device",
+      "id": "device"
+    },
+    {
+      "word": "crumb",
+      "id": "crumb"
+    },
+    {
+      "word": "gadget",
+      "id": "gadget"
+    }
+  ],
+  "wordCount": 687
+}

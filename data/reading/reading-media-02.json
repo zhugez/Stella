@@ -1,0 +1,301 @@
+{
+  "id": "reading-media-02",
+  "topic": "media",
+  "topicName": "Media",
+  "title": "The Correction Nobody Reads",
+  "cefr": "B2",
+  "paragraphs": [
+    "Somewhere on an inside page, in small type, a newspaper admits that it was wrong. A name was misspelt, a figure was ten times too large, or a quotation was given to the wrong speaker. The notice is usually two or three lines long. The story it refers to may have filled half the front page. This difference in size has become a standard complaint about the press, and it raises a question that is more difficult than it looks: can a published mistake ever really be taken back?",
+    "Journalists make errors for understandable reasons. They work against the clock, they depend on what other people tell them, and they write about subjects in which they are rarely specialists. Traditionally, a number of checks stood between a mistake and the reader. An editor questioned the reporter, and a sub-editor went through the text line by line. Many organisations have cut these posts to save money, while the pressure to publish first has grown. A reporter may now place a story online within minutes, expecting to improve it later.",
+    "Digital publishing changed the nature of the correction as well. A printed error is permanent, but at least it is honest: anyone can return to the old copy and see what was said. A web page can be altered in silence. When an editor replaces a false sentence and says nothing, later readers receive accurate information, but those who saw the first version are never told that it has changed. Critics call this practice stealth editing. Responsible publishers avoid it by adding a dated note that explains what was altered and why.",
+    "Even a clear correction faces a psychological barrier. Experiments on memory have shown repeatedly that people go on being influenced by a false statement after they have been told that it is untrue, and even when they remember being told. Researchers call this the continued influence effect. One explanation is that a story helps us to make sense of events. If we hear that a fire was caused by stored paint, and then that there was no paint, we are left with a fire and no cause. An empty space in a story is uncomfortable, and the old detail slips back to fill it.",
+    "This explanation suggests how corrections might be written better. Simply repeating that a claim is false is not enough. A correction tends to work better when it offers a replacement, telling readers not only that paint did not cause the fire but also that an electrical fault did. It should state the true version plainly and early, and mention the error only as far as is necessary to identify it. Position matters too. A note placed at the top of the article will be seen by everyone who opens it, while one at the foot will reach only the few who finish.",
+    "Some editors worry that frequent corrections will make a publication look careless. The fear is natural, but it may rest on a misunderstanding of what trust is. No reader seriously believes that a newspaper never makes mistakes. A title that admits none is therefore either extraordinarily lucky or not telling the whole truth. A visible list of corrections shows that somebody is checking, and that complaints from the public are read. In this respect a newspaper resembles a scientific journal, which is respected partly because it is willing to publish changes to earlier work.",
+    "None of this can make a correction travel as far as the mistake did. A surprising story is shared because it is surprising, and the dull truth that follows is not. Readers themselves therefore hold part of the solution. Someone who has passed on a false report can pass on the correction to the same people, although admitting an error in front of friends takes a little courage. The press can make that easier by setting an example. An institution that asks others to face uncomfortable facts should be the first to face its own."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Which common criticism of newspapers does the first paragraph describe?",
+      "options": [
+        "Corrections get far less space than the stories.",
+        "Corrections are written in language that is hard to follow.",
+        "Front pages contain more errors than inside pages do.",
+        "Names and figures are not checked before printing."
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 1 contrasts a notice of \"two or three lines\" with a story that \"filled half the front page\" and calls this a standard complaint.",
+      "evidence": 1
+    },
+    {
+      "type": "mcq",
+      "question": "What is the problem with stealth editing?",
+      "options": [
+        "It leaves inaccurate information on the page.",
+        "It makes old printed copies difficult to find.",
+        "Earlier readers do not learn that they were misinformed.",
+        "It takes longer than printing a new edition."
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 3 says those who saw the first version \"are never told that it has changed\".",
+      "evidence": 3
+    },
+    {
+      "type": "mcq",
+      "question": "Why does the writer describe a fire and some stored paint?",
+      "options": [
+        "To show how quickly reporters have to work",
+        "To illustrate why a false detail can stay in the mind",
+        "To prove that people forget that they were corrected",
+        "To suggest that accidents are often badly reported"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 4 uses the example to show how \"the old detail slips back\" to fill the empty space in a story.",
+      "evidence": 4
+    },
+    {
+      "type": "mcq",
+      "question": "What does the writer think of a newspaper that never admits a mistake?",
+      "options": [
+        "Its journalists are better trained than others.",
+        "Its readers have given up complaining.",
+        "It has earned the same respect as a scientific journal.",
+        "It is probably not being completely open."
+      ],
+      "answer": 3,
+      "explanation": "Paragraph 6 says such a title is \"either extraordinarily lucky or not telling the whole truth\".",
+      "evidence": 6
+    },
+    {
+      "type": "tfng",
+      "question": "Most journalists are experts in the subjects they report on.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 2 says they write about subjects \"in which they are rarely specialists\".",
+      "evidence": 2
+    },
+    {
+      "type": "tfng",
+      "question": "Sub-editors used to be better paid than reporters.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 2 describes the work of the sub-editor but says nothing about pay.",
+      "evidence": 2
+    },
+    {
+      "type": "tfng",
+      "question": "Responsible publishers tell readers that an online article has been changed.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 3 says they add \"a dated note that explains what was altered and why\".",
+      "evidence": 3
+    },
+    {
+      "type": "tfng",
+      "question": "A correction is more likely to succeed if it supplies a new explanation.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 5 says a correction \"tends to work better when it offers a replacement\".",
+      "evidence": 5
+    },
+    {
+      "type": "tfng",
+      "question": "Corrections usually reach as many people as the original errors.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 7 says nothing can make a correction \"travel as far as the mistake did\".",
+      "evidence": 7
+    },
+    {
+      "type": "gap",
+      "question": "Journalists today are under greater pressure to ____ a story before anyone else does.",
+      "accept": [
+        "publish"
+      ],
+      "explanation": "Paragraph 2 says \"the pressure to publish first has grown\".",
+      "evidence": 2
+    },
+    {
+      "type": "gap",
+      "question": "Experiments show that a false statement can keep its ____ on people even after it has been corrected.",
+      "accept": [
+        "influence"
+      ],
+      "explanation": "Paragraph 4 calls this \"the continued influence effect\".",
+      "evidence": 4
+    },
+    {
+      "type": "gap",
+      "question": "Readers who do not finish an article will probably miss a correction printed at its ____.",
+      "accept": [
+        "foot"
+      ],
+      "explanation": "Paragraph 5 says a note \"at the foot will reach only the few who finish\".",
+      "evidence": 5
+    },
+    {
+      "type": "gap",
+      "question": "It takes some ____ to tell friends that a report you shared was wrong.",
+      "accept": [
+        "courage"
+      ],
+      "explanation": "Paragraph 7 says admitting an error in front of friends \"takes a little courage\".",
+      "evidence": 7
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "quotation",
+      "id": "quotation"
+    },
+    {
+      "word": "complaint",
+      "id": "complaint"
+    },
+    {
+      "word": "editor",
+      "id": "editor"
+    },
+    {
+      "word": "pressure",
+      "id": "pressure"
+    },
+    {
+      "word": "publish",
+      "id": "publish"
+    },
+    {
+      "word": "correction",
+      "id": "correction"
+    },
+    {
+      "word": "error",
+      "id": "error"
+    },
+    {
+      "word": "permanent",
+      "id": "permanent"
+    },
+    {
+      "word": "honest",
+      "id": "honest"
+    },
+    {
+      "word": "accurate",
+      "id": "accurate"
+    },
+    {
+      "word": "version",
+      "id": "version"
+    },
+    {
+      "word": "editing",
+      "id": "editing"
+    },
+    {
+      "word": "repeatedly",
+      "id": "repeatedly"
+    },
+    {
+      "word": "statement",
+      "id": "statement"
+    },
+    {
+      "word": "influence",
+      "id": "influence"
+    },
+    {
+      "word": "effect",
+      "id": "effect"
+    },
+    {
+      "word": "explanation",
+      "id": "explanation"
+    },
+    {
+      "word": "uncomfortable",
+      "id": "uncomfortable"
+    },
+    {
+      "word": "electrical",
+      "id": "electrical"
+    },
+    {
+      "word": "fault",
+      "id": "fault"
+    },
+    {
+      "word": "identify",
+      "id": "identify"
+    },
+    {
+      "word": "frequent",
+      "id": "frequent"
+    },
+    {
+      "word": "careless",
+      "id": "careless"
+    },
+    {
+      "word": "trust",
+      "id": "trust"
+    },
+    {
+      "word": "truth",
+      "id": "truth"
+    },
+    {
+      "word": "visible",
+      "id": "visible"
+    },
+    {
+      "word": "respect",
+      "id": "respect"
+    },
+    {
+      "word": "scientific",
+      "id": "scientific"
+    },
+    {
+      "word": "journal",
+      "id": "journal"
+    },
+    {
+      "word": "dull",
+      "id": "dull"
+    },
+    {
+      "word": "solution",
+      "id": "solution"
+    },
+    {
+      "word": "courage",
+      "id": "courage"
+    },
+    {
+      "word": "institution",
+      "id": "institution"
+    }
+  ],
+  "wordCount": 665
+}

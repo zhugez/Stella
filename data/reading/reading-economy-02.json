@@ -1,0 +1,265 @@
+{
+  "id": "reading-economy-02",
+  "topic": "economy",
+  "topicName": "Economy",
+  "title": "What a Queue Really Costs",
+  "cefr": "B2",
+  "paragraphs": [
+    "There are never enough good seats, early appointments or fashionable trainers to give one to everybody who wants one. Economists call this condition scarcity, and every society has to find ways of dealing with it. The method most often studied is price: when there is too little of an item it becomes more expensive, some buyers drop out, and the rest are served. The queue does the same job by different means. Instead of asking who will pay the most money, it asks who is willing to give up the most time.",
+    "Many people feel that queues are fairer. Everyone has the same twenty-four hours in a day, the argument goes, while incomes differ enormously. A concert ticket sold to whoever arrives first is therefore open to a student as well as to a banker. The rule is also easy to understand and easy to police, because anybody can see who came before whom. This explains why pushing in causes such anger. The person who does it gains only a minute or two, but he breaks a rule that everyone else has accepted.",
+    "Looked at more closely, the claim to fairness is less secure. Time is not equally available to all. A retired person may be able to wait all morning, but a nurse who works shifts or a parent with small children often cannot. People paid by the hour lose wages while they stand in line; those with a flexible office job may lose nothing. In some cities it is even possible to pay another person to wait in one's place. Where a service is given to whoever waits longest, it may end up going not to those who need it most but to those whose hours are easiest to spare.",
+    "Queues have a second cost, and it is one that prices do not share. When a customer pays a high price, the money passes to the seller, who can spend it on something else. When a customer waits for two hours, the two hours benefit nobody. They are simply gone. Economists call this waste, since one side gives something up and the other side does not receive it. A long line outside a shop may look like a sign of success, but a good part of what the customers are paying never reaches the till.",
+    "Why, then, do sellers not just raise their prices until the line vanishes? Sometimes the law prevents them. More often they are afraid of damaging their reputation. A shop that doubles the price of snow shovels after a storm may make a quick profit, but customers are likely to remember it as greedy long after the snow has melted. The extra money, in other words, would have to be paid for later. A restaurant that keeps its prices steady and lets people wait has another motive too, for a crowd at the door tells passers-by that the food must be worth having.",
+    "Between these two systems lies a range of compromises. An appointment system allows people to hold a place without standing in it. Theme parks and airports sell a faster line to those who want one, and so mix the two methods openly, though the sight of others walking past can make the ordinary line feel longer. Some public services abandon both and sort people by need. A hospital emergency department does not treat patients simply in the order they arrive, nor does it put the richest first; a trained member of staff decides whose condition is most urgent.",
+    "No single method is right for every case. Price encourages producers to supply more but shuts out the poor. The queue is open to all but wastes time and quietly favours those who have plenty of it. Sorting by need is the most humane, yet it depends on someone able to judge need honestly, and that is itself expensive. What matters is to recognise that waiting is never free. When a government or a company announces that something will cost nothing, it is worth asking how long the line will be."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "According to the first paragraph, what do prices and queues have in common?",
+      "options": [
+        "Both are studied equally often by economists.",
+        "Both make popular products cost more to produce.",
+        "Both encourage sellers to increase their supplies.",
+        "Both decide who obtains something scarce."
+      ],
+      "answer": 3,
+      "explanation": "Paragraph 1 says the queue \"does the same job by different means\": both settle who gets an item when there is not enough.",
+      "evidence": 1
+    },
+    {
+      "type": "mcq",
+      "question": "Why, in the writer's view, does pushing in make people so angry?",
+      "options": [
+        "It forces everyone else to wait much longer.",
+        "It ignores a rule that the others have agreed to.",
+        "It is usually done by people with high incomes.",
+        "It is difficult for the others to notice in time."
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 2 says the person gains little but \"breaks a rule that everyone else has accepted\".",
+      "evidence": 2
+    },
+    {
+      "type": "mcq",
+      "question": "How does waiting differ from paying a high price?",
+      "options": [
+        "Nobody gains what the customer gives up.",
+        "The customer decides how much to give up.",
+        "It makes a business look less successful.",
+        "It leads the seller to improve the service."
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 4 says a high price passes to the seller, but \"the two hours benefit nobody\".",
+      "evidence": 4
+    },
+    {
+      "type": "mcq",
+      "question": "Why might a shop decide not to charge more for snow shovels after a storm?",
+      "options": [
+        "It expects demand to disappear when the snow melts.",
+        "It does not want customers to think badly of it.",
+        "It wants to clear its stock before another storm.",
+        "It has too few staff to deal with a large crowd."
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 5 says sellers fear for their reputation because customers will \"remember it as greedy\".",
+      "evidence": 5
+    },
+    {
+      "type": "tfng",
+      "question": "It is hard to tell whether people are respecting the order of a queue.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 2 says the rule is \"easy to police, because anybody can see who came before whom\".",
+      "evidence": 2
+    },
+    {
+      "type": "tfng",
+      "question": "People with flexible office jobs complain about queues less than other workers do.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 3 says these workers \"may lose nothing\" by waiting, but it does not mention how often anyone complains.",
+      "evidence": 3
+    },
+    {
+      "type": "tfng",
+      "question": "A queue may fail to give a service to the people who need it most.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 3 says a service may end up \"going not to those who need it most but to those whose hours are easiest to spare\".",
+      "evidence": 3
+    },
+    {
+      "type": "tfng",
+      "question": "Airports earn more money from faster lines than theme parks do.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 6 says both \"sell a faster line\" but does not compare their earnings.",
+      "evidence": 6
+    },
+    {
+      "type": "tfng",
+      "question": "Emergency departments see patients strictly according to their time of arrival.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 6 says they do \"not treat patients simply in the order they arrive\"; the most urgent cases come first.",
+      "evidence": 6
+    },
+    {
+      "type": "gap",
+      "question": "Economists use the term ____ for a situation in which there is not enough of something for everybody.",
+      "accept": [
+        "scarcity"
+      ],
+      "explanation": "Paragraph 1 says \"Economists call this condition scarcity\".",
+      "evidence": 1
+    },
+    {
+      "type": "gap",
+      "question": "The word economists use for time that is given up without benefiting anyone is ____.",
+      "accept": [
+        "waste"
+      ],
+      "explanation": "Paragraph 4 says \"Economists call this waste\".",
+      "evidence": 4
+    },
+    {
+      "type": "gap",
+      "question": "Many sellers keep their prices steady because they fear harm to their ____.",
+      "accept": [
+        "reputation"
+      ],
+      "explanation": "Paragraph 5 says sellers \"are afraid of damaging their reputation\".",
+      "evidence": 5
+    },
+    {
+      "type": "gap",
+      "question": "An ____ system lets people keep their place without physically standing in line.",
+      "accept": [
+        "appointment"
+      ],
+      "explanation": "Paragraph 6 says \"An appointment system allows people to hold a place without standing in it\".",
+      "evidence": 6
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "fashionable",
+      "id": "fashionable"
+    },
+    {
+      "word": "society",
+      "id": "society"
+    },
+    {
+      "word": "queue",
+      "id": "queue"
+    },
+    {
+      "word": "willing",
+      "id": "willing"
+    },
+    {
+      "word": "argument",
+      "id": "argument"
+    },
+    {
+      "word": "differ",
+      "id": "differ"
+    },
+    {
+      "word": "enormously",
+      "id": "enormously"
+    },
+    {
+      "word": "flexible",
+      "id": "flexible"
+    },
+    {
+      "word": "seller",
+      "id": "seller"
+    },
+    {
+      "word": "benefit",
+      "id": "benefit"
+    },
+    {
+      "word": "reputation",
+      "id": "reputation"
+    },
+    {
+      "word": "profit",
+      "id": "profit"
+    },
+    {
+      "word": "greedy",
+      "id": "greedy"
+    },
+    {
+      "word": "steady",
+      "id": "steady"
+    },
+    {
+      "word": "motive",
+      "id": "motive"
+    },
+    {
+      "word": "range",
+      "id": "range"
+    },
+    {
+      "word": "abandon",
+      "id": "abandon"
+    },
+    {
+      "word": "emergency",
+      "id": "emergency"
+    },
+    {
+      "word": "treat",
+      "id": "treat"
+    },
+    {
+      "word": "urgent",
+      "id": "urgent"
+    },
+    {
+      "word": "plenty",
+      "id": "plenty"
+    },
+    {
+      "word": "judge",
+      "id": "judge"
+    },
+    {
+      "word": "honestly",
+      "id": "honestly"
+    },
+    {
+      "word": "recognise",
+      "id": "recognise"
+    }
+  ],
+  "wordCount": 678
+}

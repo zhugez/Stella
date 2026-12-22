@@ -1,0 +1,314 @@
+{
+  "id": "reading-arts-02",
+  "topic": "arts",
+  "topicName": "Arts",
+  "title": "The Lost Colours of Marble",
+  "cefr": "B2",
+  "paragraphs": [
+    "Walk into almost any large museum and you will find a room of white marble figures, silent and pale under careful lighting. For generations visitors have taken that whiteness to be the essence of Greek and Roman art: pure, calm and above mere decoration. It is a powerful impression, and it is largely mistaken. Many ancient statues were painted. Hair was red or brown, clothes carried bright patterns, lips were pink, and eyes looked back at the viewer. Some pieces were partly covered in gold as well.",
+    "The evidence was never entirely hidden. Ancient writers mention the painting of statues, and traces of pigment were visible on some pieces when they came out of the ground. But colour is fragile. Centuries of rain, soil and sunlight had removed most of it, and some of what survived was lost soon after excavation, when contact with the air caused it to flake away. Cleaning did further damage. Dealers and restorers scrubbed surfaces that they believed to be dirty, because buyers expected marble to be white.",
+    "That expectation has a history of its own. When artists of the Renaissance began to study ancient sculpture, most of the examples they saw had already lost their paint. They admired the bare stone and imitated it, so that the great sculptors of the period usually left their own marble uncoloured. In the eighteenth century, influential critics went a step further and treated whiteness as a mark of good taste. Strong colour came to be associated with the childish, the foreign or the uneducated. A preference that had begun with damage was now defended as a principle. By the time scholars published clear signs of ancient paint in the nineteenth century, many art lovers found the news not merely surprising but offensive.",
+    "Modern technology has made the facts harder to ignore. Under ultraviolet light, areas that were once covered in different paints can show up differently, even when nothing is visible to the eye. Light directed from a low angle reveals faint outlines cut by the artist as a guide for the painter. Chemical analysis of tiny samples can identify the pigment itself, whether it was a natural earth such as ochre or a manufactured blue. Together these methods allow researchers to say with some confidence which colours were present, and where.",
+    "What to do with this knowledge is a more difficult matter. Several museums have displayed plaster copies painted in the colours that researchers believe were used. The results are startling, and some visitors dislike them intensely. Part of the trouble lies in the limits of the evidence. Analysis may show that a cloak was blue, but not how the painter handled shade, or whether several thin layers were placed one over another to soften the effect. A copy covered in flat, even colour may therefore be correct in every detail that can be tested and still look nothing like the original. A visitor who finds the copy crude may be reacting to the method rather than to the truth behind it.",
+    "For this reason, specialists describe such copies as experiments rather than as replacements. Nobody seriously proposes to repaint the original marbles. A reconstruction is a way of asking a question in public: it invites visitors to compare what they see with what they had assumed. When a coloured copy stands beside the pale original, neither is likely to be mistaken for the whole story. Digital projection offers another route, since coloured light can be thrown onto a statue and then switched off, leaving the stone untouched.",
+    "The debate reaches beyond archaeology. If generations of artists and critics built an ideal of beauty on an accident of the weather, other ideals may rest on similar accidents. The unpainted statues that later sculptors made are not worthless as a result; a misunderstanding can be wonderfully productive. But it is worth remembering that what a culture calls natural or timeless is sometimes only what happened to survive. The white figures in the museum are beautiful. They are also, in a sense, incomplete, and knowing this makes it possible to see them twice."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Why did dealers and restorers scrub the surfaces of ancient statues?",
+      "options": [
+        "They wanted to study the marble beneath the paint.",
+        "They were trying to stop the paint from flaking.",
+        "Their customers wanted the stone to look white.",
+        "They were following the advice of ancient writers."
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 2 says they did so \"because buyers expected marble to be white\".",
+      "evidence": 2
+    },
+    {
+      "type": "mcq",
+      "question": "What does the writer say about Renaissance sculptors?",
+      "options": [
+        "They cleaned the paint from many ancient works.",
+        "They copied a look that the passage of time had created.",
+        "They were criticised for their dislike of colour.",
+        "They published the first signs of ancient paint."
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 3 says the statues \"had already lost their paint\" and that the sculptors admired the bare stone \"and imitated it\".",
+      "evidence": 3
+    },
+    {
+      "type": "mcq",
+      "question": "Why may a painted copy look very different from the ancient statue?",
+      "options": [
+        "Plaster takes up less paint than marble does.",
+        "Museums avoid the strongest colours to please visitors.",
+        "The pigments made today are of poorer quality.",
+        "Tests cannot show how the paint was applied."
+      ],
+      "answer": 3,
+      "explanation": "Paragraph 5 says analysis does not show \"how the painter handled shade\" or whether thin layers were used.",
+      "evidence": 5
+    },
+    {
+      "type": "mcq",
+      "question": "What is the writer's opinion of the unpainted statues made by later sculptors?",
+      "options": [
+        "They should be shown beside coloured copies.",
+        "They are less beautiful than the ancient ones.",
+        "They have value although they rest on an error.",
+        "They prove that white marble is a timeless ideal."
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 7 says they \"are not worthless\" and that \"a misunderstanding can be wonderfully productive\".",
+      "evidence": 7
+    },
+    {
+      "type": "tfng",
+      "question": "Written sources from ancient times refer to the colouring of statues.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 2 says \"Ancient writers mention the painting of statues\".",
+      "evidence": 2
+    },
+    {
+      "type": "tfng",
+      "question": "Most of the paint on ancient statues was removed by restorers.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 2 says rain, soil and sunlight \"had removed most of it\"; cleaning only did further damage.",
+      "evidence": 2
+    },
+    {
+      "type": "tfng",
+      "question": "Art lovers in the nineteenth century were generally pleased to learn about ancient paint.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 3 says many of them found the news \"not merely surprising but offensive\".",
+      "evidence": 3
+    },
+    {
+      "type": "tfng",
+      "question": "Blue was used on ancient statues more often than ochre.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 4 names both as pigments that can be identified but does not say which was more common.",
+      "evidence": 4
+    },
+    {
+      "type": "tfng",
+      "question": "Projecting coloured light onto a statue costs less than making a plaster copy.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 6 says projection leaves \"the stone untouched\" but does not mention the cost of either method.",
+      "evidence": 6
+    },
+    {
+      "type": "gap",
+      "question": "Some paint came off shortly after statues were dug up, because it was exposed to the ____.",
+      "accept": [
+        "air"
+      ],
+      "explanation": "Paragraph 2 says \"contact with the air caused it to flake away\".",
+      "evidence": 2
+    },
+    {
+      "type": "gap",
+      "question": "Faint outlines on a statue become visible when light falls on it from a low ____.",
+      "accept": [
+        "angle"
+      ],
+      "explanation": "Paragraph 4 says \"Light directed from a low angle reveals faint outlines\".",
+      "evidence": 4
+    },
+    {
+      "type": "gap",
+      "question": "Some museums have shown coloured copies of statues made of ____.",
+      "accept": [
+        "plaster"
+      ],
+      "explanation": "Paragraph 5 says museums \"have displayed plaster copies\".",
+      "evidence": 5
+    },
+    {
+      "type": "gap",
+      "question": "Specialists regard the painted copies as ____ and not as replacements.",
+      "accept": [
+        "experiments",
+        "experiment"
+      ],
+      "explanation": "Paragraph 6 says they describe such copies \"as experiments rather than as replacements\".",
+      "evidence": 6
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "marble",
+      "id": "marble"
+    },
+    {
+      "word": "pale",
+      "id": "pale"
+    },
+    {
+      "word": "essence",
+      "id": "essence"
+    },
+    {
+      "word": "decoration",
+      "id": "decoration"
+    },
+    {
+      "word": "impression",
+      "id": "impression"
+    },
+    {
+      "word": "mistaken",
+      "id": "mistaken"
+    },
+    {
+      "word": "evidence",
+      "id": "evidence"
+    },
+    {
+      "word": "visible",
+      "id": "visible"
+    },
+    {
+      "word": "fragile",
+      "id": "fragile"
+    },
+    {
+      "word": "soil",
+      "id": "soil"
+    },
+    {
+      "word": "contact",
+      "id": "contact"
+    },
+    {
+      "word": "expectation",
+      "id": "expectation"
+    },
+    {
+      "word": "sculpture",
+      "id": "sculpture"
+    },
+    {
+      "word": "influential",
+      "id": "influential"
+    },
+    {
+      "word": "childish",
+      "id": "childish"
+    },
+    {
+      "word": "preference",
+      "id": "preference"
+    },
+    {
+      "word": "principle",
+      "id": "principle"
+    },
+    {
+      "word": "offensive",
+      "id": "offensive"
+    },
+    {
+      "word": "ultraviolet",
+      "id": "ultraviolet"
+    },
+    {
+      "word": "angle",
+      "id": "angle"
+    },
+    {
+      "word": "faint",
+      "id": "faint"
+    },
+    {
+      "word": "chemical",
+      "id": "chemical"
+    },
+    {
+      "word": "analysis",
+      "id": "analysis"
+    },
+    {
+      "word": "identify",
+      "id": "identify"
+    },
+    {
+      "word": "plaster",
+      "id": "plaster"
+    },
+    {
+      "word": "shade",
+      "id": "shade"
+    },
+    {
+      "word": "soften",
+      "id": "soften"
+    },
+    {
+      "word": "original",
+      "id": "original"
+    },
+    {
+      "word": "statue",
+      "id": "statue"
+    },
+    {
+      "word": "debate",
+      "id": "debate"
+    },
+    {
+      "word": "archaeology",
+      "id": "archaeology"
+    },
+    {
+      "word": "ideal",
+      "id": "ideal"
+    },
+    {
+      "word": "worthless",
+      "id": "worthless"
+    },
+    {
+      "word": "productive",
+      "id": "productive"
+    },
+    {
+      "word": "survive",
+      "id": "survive"
+    },
+    {
+      "word": "incomplete",
+      "id": "incomplete"
+    }
+  ],
+  "wordCount": 685
+}
