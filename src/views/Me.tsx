@@ -2,10 +2,11 @@
 import { Download, Pencil, Plus, RotateCcw, Sparkles, Trash2, Upload } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useAtlas } from "../atlas/context";
-import { tr, useT, type TranslationKey } from "../i18n";
+import type { Atlas } from "../atlas/types";
+import { topicLabel, tr, useT, type TranslationKey } from "../i18n";
 import { weakWords } from "../lib/drills";
 import { go, openWord } from "../lib/router";
-import { buildSession, masteredCount, rememberedCount, retentionStats, streakOf } from "../store/session";
+import { buildSession, masteredCount, MISSED_MIN, missedStats, rememberedCount, retentionStats, streakOf } from "../store/session";
 import { formatInterval } from "../store/srs";
 import { dayKey, deleteNote, exportBackup, importBackup, resetProgress, store, useStore, type Settings } from "../store/store";
 import { Illustration } from "../ui/Illustration";
@@ -198,6 +199,8 @@ export function Me() {
           </ol>
         </section>
 
+        <MissedMost />
+
         <WeakWords />
 
         <NotesPanel />
@@ -292,20 +295,92 @@ export function Me() {
   );
 }
 
+/** Start a session with just these words; an unfinished session is never replaced. */
+function drill(atlas: Atlas, ids: string[]) {
+  const { progress: p, settings } = store.get();
+  if (p.session && !p.session.finished) return toast(tr("drill_finish_first"), "warn");
+  const s = buildSession(atlas, p, settings, { ids });
+  if (!s.steps.length) return toast(tr("drill_nothing"), "warn");
+  store.progress((prev) => ({ ...prev, session: s }));
+  go({ page: "learn" });
+}
+
+function WordRows({ rows }: { rows: { id: string; count: string }[] }) {
+  const atlas = useAtlas();
+  return (
+    <ul>
+      {rows.map(({ id, count }) => {
+        const ref = atlas.byId.get(id)!;
+        return (
+          <li key={id}>
+            <button onClick={() => openWord(id)}>
+              <Illustration src={atlas.img(ref, "thumb")} word={ref.word} topic={ref.topic} />
+              <span lang="en">{ref.word}</span>
+              <small>{ref.vi || (!/[\u4e00-\u9fff]/.test(ref.zh) ? ref.zh : "")}</small>
+              <em>{count}</em>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function MissedMost() {
+  const t = useT();
+  const atlas = useAtlas();
+  const log = useStore((s) => s.progress.log);
+  const { kinds, topics, words } = useMemo(() => missedStats(atlas, log), [atlas, log]);
+  const enough = kinds.length + topics.length > 0;
+  const top = words.slice(0, 8);
+  const count = (x: { n: number; miss: number }) => t("missed_count").replace("{m}", String(x.miss)).replace("{n}", String(x.n));
+  const rates = [
+    { title: t("missed_kinds"), rows: kinds.map((x) => ({ ...x, label: t(`missed_kind_${x.key}`) })) },
+    { title: t("missed_topics"), rows: topics.map((x) => ({ ...x, label: topicLabel(t, atlas.topics[x.key][1]) })) },
+  ]
+    .map((g) => ({ ...g, rows: g.rows.filter((x) => x.miss > 0).slice(0, 3) }))
+    .filter((g) => g.rows.length);
+
+  return (
+    <section className="panel weak-words missed">
+      <div className="panel-head">
+        <h3 className="eyebrow">{t("missed_title")}</h3>
+        <span className="muted">{t("missed_sub")}</span>
+      </div>
+      {!enough && <p className="muted">{t("missed_need").replace("{n}", String(MISSED_MIN))}</p>}
+      {enough && !rates.length && !top.length && <p className="muted">{t("missed_none")}</p>}
+      {enough &&
+        rates.map((g) => (
+          <div key={g.title}>
+            <h4>{g.title}</h4>
+            <ul className="missed-rates">
+              {g.rows.map((x) => (
+                <li key={x.key}>
+                  {x.label}
+                  <em>{count(x)}</em>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      {enough && top.length > 0 && (
+        <>
+          <h4>{t("missed_words")}</h4>
+          <WordRows rows={top.map((x) => ({ id: x.key, count: count(x) }))} />
+          <button className="btn btn-ghost" onClick={() => drill(atlas, top.map((x) => x.key))}>
+            <Sparkles size={18} /> {t("drill_these").replace("{n}", String(top.length))}
+          </button>
+        </>
+      )}
+    </section>
+  );
+}
+
 function WeakWords() {
   const t = useT();
   const atlas = useAtlas();
   const progress = useStore((s) => s.progress);
   const ids = useMemo(() => weakWords(progress, 8).filter((id) => atlas.byId.has(id)), [progress, atlas]);
-
-  const drill = () => {
-    if (progress.session && !progress.session.finished) return toast(t("drill_finish_first"), "warn");
-    const { progress: p, settings } = store.get();
-    const s = buildSession(atlas, p, settings, { ids });
-    if (!s.steps.length) return toast(t("drill_nothing"), "warn");
-    store.progress((prev) => ({ ...prev, session: s }));
-    go({ page: "learn" });
-  };
 
   return (
     <section className="panel weak-words">
@@ -314,26 +389,11 @@ function WeakWords() {
         <span className="muted">{t("weak_sub")}</span>
       </div>
       {ids.length ? (
-        <ul>
-          {ids.map((id) => {
-            const ref = atlas.byId.get(id)!;
-            const card = progress.cards[id];
-            return (
-              <li key={id}>
-                <button onClick={() => openWord(id)}>
-                  <Illustration src={atlas.img(ref, "thumb")} word={ref.word} topic={ref.topic} />
-                  <span lang="en">{ref.word}</span>
-                  <small>{ref.vi || (!/[\u4e00-\u9fff]/.test(ref.zh) ? ref.zh : "")}</small>
-                  <em>{card.lapses}×</em>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        <WordRows rows={ids.map((id) => ({ id, count: `${progress.cards[id].lapses}×` }))} />
       ) : (
         <p className="muted">{t("weak_empty")}</p>
       )}
-      <button className="btn btn-ghost" onClick={drill} disabled={!ids.length}>
+      <button className="btn btn-ghost" onClick={() => drill(atlas, ids)} disabled={!ids.length}>
         <Sparkles size={18} /> {ids.length ? t("drill_these").replace("{n}", String(ids.length)) : t("drill_these_none")}
       </button>
     </section>

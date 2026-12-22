@@ -3,9 +3,9 @@ import { test } from "node:test";
 import type { Atlas, WordRef } from "../atlas/types";
 import { MEDIA } from "../atlas/types";
 import { makeNote, noteRef, withNotes } from "../lib/notes";
-import { answer, advance, buildSession, distractors, gradeFor, nextNew, quizKind, rememberedCount, retentionStats, sessionStats, streakOf } from "./session";
+import { answer, advance, buildSession, distractors, gradeFor, MISSED_MIN, missedStats, nextNew, quizKind, rememberedCount, retentionStats, sessionStats, streakOf } from "./session";
 import { Rating, type CardState } from "./srs";
-import { defaultSettings, emptyProgress, exportBackup, importBackup, sanitizeProgress, store, type ActiveSession, type QuizKind, type Step } from "./store";
+import { defaultSettings, emptyProgress, exportBackup, importBackup, sanitizeProgress, store, type ActiveSession, type QuizKind, type ReviewLog, type Step } from "./store";
 
 const storage = new Map<string, string>();
 Object.assign(globalThis, {
@@ -368,4 +368,29 @@ test("answering a note creates a card and a log entry; a wrong answer retries wi
   assert.equal(Object.values(after.days)[0].n, 1);
   const retry = after.session!.steps[3];
   assert.ok(retry.kind === "recall" && retry.retry && !retry.options);
+});
+
+test("missedStats ranks kinds, topics and words by misses, ignoring old entries, lost ids and note topics", () => {
+  const now = Date.now();
+  const a = withNotes(makeAtlas([["six", "n. six"], ["once", "n. once"], ["fine", "n. fine"]]), [saltNote]);
+  a.topics = [["a", "A"], ["b", "B"], ["c", "C"]];
+  a.byId.get("once")!.topic = 1;
+  a.byId.get("fine")!.topic = 2;
+  const tries = (id: string, k: QuizKind, miss: number, n: number, daysAgo = 1) =>
+    Array.from({ length: n }, (_, i): ReviewLog => ({ id, t: now - daysAgo * 86400000, k, g: i < miss ? Rating.Again : Rating.Good, ms: 1000, st: 2 }));
+
+  assert.deepEqual(missedStats(a, [], now), { kinds: [], topics: [], words: [] });
+  assert.deepEqual(missedStats(a, tries("six", "recall", 10, 10, 91), now), { kinds: [], topics: [], words: [] });
+
+  const stats = missedStats(
+    a,
+    [...tries("once", "spell", 1, 1), ...tries("six", "recall", 6, 10), ...tries("fine", "meaning", 0, MISSED_MIN), ...tries("gone", "listen", 9, MISSED_MIN), ...tries("u:salt", "picture", 2, MISSED_MIN - 1)],
+    now,
+  );
+  // "spell" and "picture" are under the minimum; the lost id still counts for its kind.
+  assert.deepEqual(stats.kinds, [{ key: "listen", n: 10, miss: 9 }, { key: "recall", n: 10, miss: 6 }, { key: "meaning", n: 10, miss: 0 }]);
+  assert.deepEqual(stats.topics, [{ key: 0, n: 10, miss: 6 }, { key: 2, n: 10, miss: 0 }]);
+  assert.deepEqual(stats.words, [{ key: "six", n: 10, miss: 6 }, { key: "once", n: 1, miss: 1 }, { key: "u:salt", n: 9, miss: 2 }]);
+  a.topics = [];
+  assert.deepEqual(missedStats(a, tries("six", "recall", 6, 10), now).topics, []);
 });

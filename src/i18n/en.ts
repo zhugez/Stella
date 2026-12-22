@@ -465,6 +465,22 @@ export const en = {
   drill_these: "Drill these {n}",
   drill_these_none: "Drill these",
 
+  // Profile: what the learner misses most
+  missed_title: "What You Miss Most",
+  missed_sub: "Past 90 days",
+  missed_kinds: "Question types",
+  missed_topics: "Topics",
+  missed_words: "Words",
+  missed_count: "missed {m}/{n}",
+  missed_need: "Needs at least {n} answers in one question type or topic from the past 90 days.",
+  missed_none: "Nothing stands out yet. Words you miss will show up here.",
+  missed_kind_meaning: "Choose the meaning",
+  missed_kind_picture: "Fill in the sentence",
+  missed_kind_listen: "Hear a word, choose the meaning",
+  missed_kind_spell: "Spell the word",
+  missed_kind_recall: "Recall the meaning",
+  missed_kind_dictation: "Hear a sentence, type the word",
+
   // About page
   about_eyebrow: "About Stella",
   about_title: "One word, one canvas. Light up your IELTS.",

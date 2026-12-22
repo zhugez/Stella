@@ -466,6 +466,22 @@ export const vi: Record<keyof typeof en, string> = {
   drill_these: "Luyện {n} từ này",
   drill_these_none: "Luyện các từ này",
 
+  // Profile: what the learner misses most
+  missed_title: "Hay sai nhất",
+  missed_sub: "90 ngày qua",
+  missed_kinds: "Dạng câu hỏi",
+  missed_topics: "Chủ đề",
+  missed_words: "Từ",
+  missed_count: "sai {m}/{n}",
+  missed_need: "Cần ít nhất {n} câu trả lời cùng một dạng hoặc cùng một chủ đề trong 90 ngày qua.",
+  missed_none: "Chưa có gì sai nhiều. Từ bạn trả lời sai sẽ hiện ở đây.",
+  missed_kind_meaning: "Chọn nghĩa",
+  missed_kind_picture: "Điền từ vào câu",
+  missed_kind_listen: "Nghe từ, chọn nghĩa",
+  missed_kind_spell: "Viết chính tả",
+  missed_kind_recall: "Tự nhớ nghĩa",
+  missed_kind_dictation: "Nghe câu, gõ từ",
+
   // About page
   about_eyebrow: "Giới thiệu Stella",
   about_title: "Mỗi từ một bức tranh. Thắp sáng IELTS của bạn.",
