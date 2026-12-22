@@ -2,6 +2,7 @@
 
 import { BookOpen, ChevronLeft, ChevronRight, Compass, Github, Keyboard, Moon, Newspaper, Search, Sun, User } from "lucide-react";
 import Link from "next/link";
+import { useSelectedLayoutSegment } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AtlasContext, useAtlas, useEntry } from "./atlas/context";
 import { loadOpenAtlas, loadPrivateAtlas } from "./atlas/data";
@@ -56,6 +57,8 @@ export default function App({ children }: { children: ReactNode }) {
   const notes = useStore((s) => s.progress.notes);
   // The atlas the pages see also answers for the learner's notes; it changes only when the notes do.
   const noted = useMemo(() => (atlas ? withNotes(atlas, notes) : null), [atlas, notes]);
+  // From the rendered page, not the URL: offline, the service worker answers any URL with the home page.
+  const inAtlas = useSelectedLayoutSegment() === "atlas";
   useTheme();
   const t = useT();
   const lang = useLang();
@@ -69,7 +72,10 @@ export default function App({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     loadOpenAtlas().then(
-      (a) => {
+      async (a) => {
+        // Keep the server-rendered word on screen until its sheet can open without a spinner.
+        const { word } = currentLocation();
+        if (word) await a.entry(word).catch(() => null);
         setOpen(a);
         if (import.meta.env.DEV) loadPrivateAtlas(a).then(setPriv, () => null);
       },
@@ -97,10 +103,13 @@ export default function App({ children }: { children: ReactNode }) {
     );
   if (!noted)
     return (
-      <div className="boot" aria-busy="true">
-        <Logo />
-        <span className="spinner" />
-      </div>
+      <>
+        {inAtlas && children}
+        <div className="boot" aria-busy="true">
+          <Logo />
+          <span className="spinner" />
+        </div>
+      </>
     );
   return (
     <AtlasContext.Provider value={noted}>

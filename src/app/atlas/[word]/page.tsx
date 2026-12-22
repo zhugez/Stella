@@ -1,4 +1,5 @@
-import { wordMeta } from "../../../atlas/server";
+import { wordJsonLd, wordMeta, wordPage } from "../../../atlas/server";
+import { ServerWord } from "../../../views/ServerAtlas";
 
 type Props = { params: Promise<{ word: string }> };
 
@@ -17,6 +18,13 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-export default function Page() {
-  return null;
+export default async function Page({ params }: Props) {
+  const data = await wordPage(decodeURIComponent((await params).word));
+  if (!data) return null;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: wordJsonLd(data) }} />
+      <ServerWord data={data} />
+    </>
+  );
 }

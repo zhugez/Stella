@@ -175,4 +175,7 @@ export const zh: Partial<Record<keyof typeof en, string>> = {
   missed_kind_spell: "拼写单词",
   missed_kind_recall: "回忆词义",
   missed_kind_dictation: "听句子，写单词",
+
+  // Server-rendered Atlas pages
+  seo_sample: "这里每隔 100 个词列出一个，从 A1 到 C2。打开一个词，再看上一个或下一个词。",
 };

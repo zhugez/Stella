@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { store, useStore } from "../store/store";
 import { en } from "./en";
 import { vi } from "./vi";
@@ -25,6 +26,12 @@ export const useLang = (): Lang => useStore((s) => pick(s.settings.lang));
 export function useT() {
   const lang = useLang();
   return (key: TranslationKey): string => lookup(lang, key);
+}
+
+/** useT for server-rendered pages. Their HTML is always Vietnamese, so hydration starts there too, then switches to the saved language. */
+export function useServerT() {
+  const lang = useSyncExternalStore<Lang>(store.subscribe, uiLang, () => "vi");
+  return { lang, t: (key: TranslationKey): string => lookup(lang, key) };
 }
 
 /** Atlas topic names arrive as English text from the data layer; show them in the UI language. */

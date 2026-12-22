@@ -3,7 +3,7 @@ import type { Entry, WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
 import { topicLabel, useT } from "../i18n";
 import { isNoteId } from "../lib/notes";
-import { splitHighlight, splitPair } from "../lib/text";
+import { bareWord, splitHighlight, splitPair } from "../lib/text";
 import { formatInterval, isMastered } from "../store/srs";
 import { deleteNote, toggleBookmark, useStore } from "../store/store";
 import { Illustration } from "./Illustration";
@@ -67,7 +67,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
   const topic = atlas.topics[topicIdx];
   const exUrls = [atlas.audio(entry, "ex"), atlas.audio(entry, "ex2")];
   const famLinks = entry.fam.map((f) => {
-    const w = f.replace(/\s*\(.*\)\s*$/, "").trim().toLowerCase();
+    const w = bareWord(f);
     const hit = atlas.words.find((x) => x.word.toLowerCase() === w);
     return { label: f, id: hit?.id };
   });

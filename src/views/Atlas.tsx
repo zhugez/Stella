@@ -1,8 +1,8 @@
 "use client";
 import { Grid3x3, List, Search, Sparkles, X } from "lucide-react";
 import { Galaxy } from "../galaxy/Galaxy";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useAtlas } from "../atlas/context";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
+import { AtlasContext, useAtlas } from "../atlas/context";
 import type { WordRef } from "../atlas/types";
 import { topicLabel, useT, type TranslationKey } from "../i18n";
 import { morphFrom } from "../lib/motion";
@@ -32,7 +32,12 @@ function readView(): View {
   }
 }
 
+/** Renders nothing until the atlas is loaded; the page shows its server HTML (ServerAtlas) meanwhile. */
 export function AtlasPage() {
+  return useContext(AtlasContext) ? <LiveAtlas /> : null;
+}
+
+function LiveAtlas() {
   const { route: loc } = useLocation();
   const route = loc as Extract<Route, { page: "atlas" }>;
   const t = useT();
