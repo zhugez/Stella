@@ -1,0 +1,294 @@
+{
+  "id": "reading-city-02",
+  "topic": "city",
+  "topicName": "City Life",
+  "title": "Finding Number Twelve",
+  "cefr": "B2",
+  "paragraphs": [
+    "An address is such an ordinary thing that it is easy to forget somebody had to invent it. In a village where every family is known, a letter needs only a name. In a city of strangers that method collapses. For centuries, people found their way around large towns by means of landmarks and painted signs: the baker's shop opposite the fountain, the house with the blue door, the inn at the sign of the swan. Directions of this kind work well for those who already know the area and badly for everyone else.",
+    "House numbers spread through many European cities during the eighteenth century, and the motive was not usually the convenience of visitors. Governments wanted to know where people lived so that they could collect taxes, call men to the army and lodge soldiers in private homes. Residents understood this very well. In some places they resented being numbered like prisoners, and numbers were scratched off or covered with paint during the night. The sign on the door, which today seems so innocent, was at first felt as an intrusion.",
+    "Once the numbers existed, however, they proved useful to almost everybody. Shops could advertise, doctors could be called, and a letter could be delivered by someone who had never met the person it was meant for. The system also became more sensible. Some early schemes numbered all the houses of a town in one long series, so that a new building caused confusion. The pattern now familiar in much of the world, with odd numbers on one side of the street and even numbers on the other, allows a stranger to guess how far there is still to walk.",
+    "That pattern is not the only one possible. In Japan, most ordinary streets have no official name. An address identifies a district, then a block within it, and then a building within the block, so the space between the streets matters more than the streets themselves. In some areas, buildings were numbered in the order in which they were registered rather than by position, which means that number three may stand beside number eleven. Visitors find this puzzling. People who grew up with it may find it just as odd to give a name to the empty space between the buildings.",
+    "The question is far from being merely historical. Large numbers of people, many of them in fast-growing informal settlements, still live in homes without an official address. The result is not only that parcels go astray. Without an address it can be difficult to open a bank account, register to vote, enrol a child at school or explain to an ambulance driver where to come. To be missing from the map is, for many practical purposes, to be missing from the city.",
+    "Several solutions have been tried. Some local authorities paint a number on each door and put up street signs, which sounds simple but requires residents to agree on the names. Others rely on satellite positioning, and give each small patch of ground a code that can be read by a telephone. The digital approach is quick and cheap, yet a code tells a person nothing until a machine has interpreted it. A street name can be remembered, spoken and shouted across a road.",
+    "Names also carry meaning in a way that codes cannot. They honour the dead, record vanished trades and start arguments, which is why a change of government is so often followed by a change of street signs. Giving a place an address therefore does two things at once. It makes residents easier for the state to find, as the householders who painted over their numbers understood. It also gives them a claim on the state, since a person who can be taxed can also be served. Few citizens today would choose to give up the second benefit in order to escape the first cost."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Why did governments in the eighteenth century want houses to have numbers?",
+      "options": [
+        "To help visitors find their way around",
+        "To keep track of people for tax and military purposes",
+        "To make the delivery of letters more reliable",
+        "To slow down the growth of the largest cities"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 2 says they wanted to \"collect taxes, call men to the army and lodge soldiers in private homes\".",
+      "evidence": 2
+    },
+    {
+      "type": "mcq",
+      "question": "What is the advantage of having odd and even numbers on opposite sides of a street?",
+      "options": [
+        "New buildings can be left without a number.",
+        "Shops can be told apart from private houses.",
+        "People can estimate the distance that remains.",
+        "Every house in the town has a different number."
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 3 says the pattern \"allows a stranger to guess how far there is still to walk\".",
+      "evidence": 3
+    },
+    {
+      "type": "mcq",
+      "question": "The writer describes Japanese addresses in order to show that",
+      "options": [
+        "other ways of organising addresses can work.",
+        "naming streets is cheaper than numbering blocks.",
+        "visitors generally prefer unfamiliar systems.",
+        "buildings ought to be numbered by their age."
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 4 introduces Japan with the statement that the usual pattern \"is not the only one possible\".",
+      "evidence": 4
+    },
+    {
+      "type": "mcq",
+      "question": "What is the writer's final view of having an address?",
+      "options": [
+        "It is of more use to the state than to residents.",
+        "It ought to be a matter of personal choice.",
+        "It has mattered less since digital codes appeared.",
+        "Its benefits outweigh its drawbacks for most people."
+      ],
+      "answer": 3,
+      "explanation": "Paragraph 7 says few citizens \"would choose to give up the second benefit in order to escape the first cost\".",
+      "evidence": 7
+    },
+    {
+      "type": "tfng",
+      "question": "Directions based on landmarks are especially helpful to people who are new to an area.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 1 says they work well \"for those who already know the area and badly for everyone else\".",
+      "evidence": 1
+    },
+    {
+      "type": "tfng",
+      "question": "Some residents removed or hid the numbers on their houses.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 2 says numbers \"were scratched off or covered with paint during the night\".",
+      "evidence": 2
+    },
+    {
+      "type": "tfng",
+      "question": "In parts of Japan, two buildings next to each other may have numbers that are not consecutive.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 4 says that \"number three may stand beside number eleven\".",
+      "evidence": 4
+    },
+    {
+      "type": "tfng",
+      "question": "Homes without an official address are more common in Asia than anywhere else.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 5 says large numbers of people live in such homes but does not compare one part of the world with another.",
+      "evidence": 5
+    },
+    {
+      "type": "tfng",
+      "question": "A digital location code can be understood without the help of a device.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 6 says a code \"tells a person nothing until a machine has interpreted it\".",
+      "evidence": 6
+    },
+    {
+      "type": "gap",
+      "question": "In a village where everybody is known, a ____ is all that a letter needs.",
+      "accept": [
+        "name"
+      ],
+      "explanation": "Paragraph 1 says that in such a village \"a letter needs only a name\".",
+      "evidence": 1
+    },
+    {
+      "type": "gap",
+      "question": "Under some early schemes, every house in a town was numbered as part of a single ____.",
+      "accept": [
+        "series",
+        "long series"
+      ],
+      "explanation": "Paragraph 3 says they were numbered \"in one long series\".",
+      "evidence": 3
+    },
+    {
+      "type": "gap",
+      "question": "People who have no official address may be unable to open a ____.",
+      "accept": [
+        "bank account"
+      ],
+      "explanation": "Paragraph 5 says \"it can be difficult to open a bank account\".",
+      "evidence": 5
+    },
+    {
+      "type": "gap",
+      "question": "Street names can preserve the memory of ____ that people no longer practise.",
+      "accept": [
+        "trades"
+      ],
+      "explanation": "Paragraph 7 says names \"record vanished trades\".",
+      "evidence": 7
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "fountain",
+      "id": "fountain"
+    },
+    {
+      "word": "spread",
+      "id": "spread"
+    },
+    {
+      "word": "motive",
+      "id": "motive"
+    },
+    {
+      "word": "convenience",
+      "id": "convenience"
+    },
+    {
+      "word": "innocent",
+      "id": "innocent"
+    },
+    {
+      "word": "advertise",
+      "id": "advertise"
+    },
+    {
+      "word": "sensible",
+      "id": "sensible"
+    },
+    {
+      "word": "series",
+      "id": "series"
+    },
+    {
+      "word": "confusion",
+      "id": "confusion"
+    },
+    {
+      "word": "pattern",
+      "id": "pattern"
+    },
+    {
+      "word": "familiar",
+      "id": "familiar"
+    },
+    {
+      "word": "stranger",
+      "id": "stranger"
+    },
+    {
+      "word": "official",
+      "id": "official"
+    },
+    {
+      "word": "district",
+      "id": "district"
+    },
+    {
+      "word": "block",
+      "id": "block"
+    },
+    {
+      "word": "position",
+      "id": "position"
+    },
+    {
+      "word": "historical",
+      "id": "historical"
+    },
+    {
+      "word": "informal",
+      "id": "informal"
+    },
+    {
+      "word": "account",
+      "id": "account"
+    },
+    {
+      "word": "register",
+      "id": "register"
+    },
+    {
+      "word": "vote",
+      "id": "vote"
+    },
+    {
+      "word": "enrol",
+      "id": "enrol"
+    },
+    {
+      "word": "ambulance",
+      "id": "ambulance"
+    },
+    {
+      "word": "practical",
+      "id": "practical"
+    },
+    {
+      "word": "rely",
+      "id": "rely"
+    },
+    {
+      "word": "satellite",
+      "id": "satellite"
+    },
+    {
+      "word": "code",
+      "id": "code"
+    },
+    {
+      "word": "approach",
+      "id": "approach"
+    },
+    {
+      "word": "claim",
+      "id": "claim"
+    },
+    {
+      "word": "benefit",
+      "id": "benefit"
+    },
+    {
+      "word": "escape",
+      "id": "escape"
+    }
+  ],
+  "wordCount": 651
+}

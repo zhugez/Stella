@@ -1,0 +1,301 @@
+{
+  "id": "reading-travel-02",
+  "topic": "travel",
+  "topicName": "Travel",
+  "title": "How Guidebooks Taught Us to Look",
+  "cefr": "B2",
+  "paragraphs": [
+    "For most of history, a traveller who arrived in a strange town had to ask somebody what was worth seeing. The answer depended on whom he met: an innkeeper, a priest, a cousin of a friend. Wealthy young men who toured Europe in the eighteenth century often brought a tutor along to explain the ruins. The arrangement was slow, uneven and expensive, and it left the visitor at the mercy of his companions. A bad companion could spoil a month, and a good one was largely a matter of luck.",
+    "Railways and steamships altered this in the nineteenth century. They carried people who had a fortnight rather than a year to spend, and who had neither tutors nor letters of introduction. Publishers such as John Murray in London and Karl Baedeker in Germany produced a new kind of book for them. It was small enough to carry, it was revised regularly, and it was written in a dry, impersonal voice. Many earlier travel writers had described their own feelings. The handbook described opening hours, fares and the proper amount to tip a porter. Readers may have trusted it for exactly that reason, since a book that showed no emotion appeared to have nothing to sell.",
+    "The great attraction of these books was independence. A reader who knew the price of a cab could not easily be cheated, and one who had a map did not need to hire a guide. For women travelling without a male relative, which many families considered improper, a reliable handbook could make a journey easier to plan and to defend. Ordinary members of the middle class began to go where only the rich had gone before, and they did so with a confidence that came largely out of a pocket.",
+    "Freedom from the local guide, however, meant obedience to a new one. To help hurried readers, handbooks marked the most important sights with a star. The intention was modest, but the consequences were not. A church with a star was visited; the church beside it, equally old, was walked past. Some tourists began to judge the success of a day by the number of stars they had collected, and novelists made fun of visitors who looked at the page more carefully than at the painting.",
+    "There was a further effect on the places themselves. Hotels and restaurants discovered that a line of praise could fill their rooms for years, while a line of criticism could empty them. The owner of a small hotel might feel that his living depended on a stranger's single visit. Sights that were listed attracted money for repairs, and those that were not listed often went without. A handbook claimed only to record what was there, yet by recording it the handbook helped to decide what would still be there a generation later.",
+    "Online reviews appear to have swept this world away. Instead of one stern author there are thousands of amateurs, and instead of a new edition every few years there are fresh comments every hour. In one respect this is a real improvement, because a single writer's prejudices no longer settle the matter. The sheer quantity of opinion also allows a reader to notice where visitors disagree. In another respect very little has changed. People still sort places by the number of stars, still follow the list from the top, and still end up standing in the same spot as everybody else. The crowd has replaced the expert, but the habit of obeying remains.",
+    "It would be foolish to conclude that travellers should throw their guides away. Without any advice, a visitor with two days to spare is more likely to see the inside of a shopping centre than a hidden masterpiece. Nor is popularity a proof of dullness, for many famous sights are famous because they are magnificent. A better approach is to treat a guide as the beginning of a conversation. One might follow the list in the morning and then, after lunch, walk in a direction that no list suggests. What is found there may be disappointing. It will at least have been discovered rather than confirmed."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "How did the new handbooks differ from much of the travel writing that came before them?",
+      "options": [
+        "They were meant for readers with more time to spend.",
+        "They gave a fuller account of the author's emotions.",
+        "They were too large to be carried on a journey.",
+        "They concentrated on practical information."
+      ],
+      "answer": 3,
+      "explanation": "Paragraph 2 contrasts writers who \"described their own feelings\" with a handbook that gave \"opening hours, fares\" and advice on tipping.",
+      "evidence": 2
+    },
+    {
+      "type": "mcq",
+      "question": "What does the writer mean by \"a confidence that came largely out of a pocket\"?",
+      "options": [
+        "Carrying a handbook made people feel able to travel.",
+        "Only people with plenty of money felt safe abroad.",
+        "Travellers took more cash with them than before.",
+        "Local guides had become much cheaper to hire."
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 3 explains that the attraction of these pocket-sized books \"was independence\", which let ordinary people travel with confidence.",
+      "evidence": 3
+    },
+    {
+      "type": "mcq",
+      "question": "What was one result of marking sights with a star?",
+      "options": [
+        "Readers in a hurry stopped using handbooks.",
+        "Novelists began to produce their own guides.",
+        "Places without a star tended to be ignored.",
+        "Visitors looked more closely at paintings."
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 4 says the church without a star, \"equally old, was walked past\".",
+      "evidence": 4
+    },
+    {
+      "type": "mcq",
+      "question": "What does the writer say about online reviews?",
+      "options": [
+        "They are less reliable than printed handbooks.",
+        "They have not ended people's habit of following advice.",
+        "They are mostly written by professional authors.",
+        "They help visitors to stay away from crowds."
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 6 says \"the habit of obeying remains\" even though the crowd has replaced the expert.",
+      "evidence": 6
+    },
+    {
+      "type": "tfng",
+      "question": "Some rich young travellers of the eighteenth century were accompanied by a teacher.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 1 says they \"often brought a tutor along to explain the ruins\".",
+      "evidence": 1
+    },
+    {
+      "type": "tfng",
+      "question": "Murray's handbooks sold more copies than Baedeker's.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 2 names both publishers but does not compare their sales.",
+      "evidence": 2
+    },
+    {
+      "type": "tfng",
+      "question": "Handbooks made it harder for drivers to overcharge visitors.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 3 says a reader who knew the price of a cab \"could not easily be cheated\".",
+      "evidence": 3
+    },
+    {
+      "type": "tfng",
+      "question": "Being left out of a handbook made no difference to the upkeep of a sight.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 5 says listed sights attracted money for repairs, while those not listed \"often went without\".",
+      "evidence": 5
+    },
+    {
+      "type": "tfng",
+      "question": "The writer advises travellers to do without guides altogether.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 7 says it \"would be foolish to conclude that travellers should throw their guides away\".",
+      "evidence": 7
+    },
+    {
+      "type": "gap",
+      "question": "Many families thought it ____ for a woman to travel without a male relative.",
+      "accept": [
+        "improper"
+      ],
+      "explanation": "Paragraph 3 says \"many families considered improper\" such journeys.",
+      "evidence": 3
+    },
+    {
+      "type": "gap",
+      "question": "A single line of ____ in a handbook could leave a hotel without guests.",
+      "accept": [
+        "criticism"
+      ],
+      "explanation": "Paragraph 5 says \"a line of criticism could empty them\".",
+      "evidence": 5
+    },
+    {
+      "type": "gap",
+      "question": "One advantage of online reviews is that the ____ of a single writer no longer decide how a place is seen.",
+      "accept": [
+        "prejudices"
+      ],
+      "explanation": "Paragraph 6 says \"a single writer's prejudices no longer settle the matter\".",
+      "evidence": 6
+    },
+    {
+      "type": "gap",
+      "question": "The writer suggests that a guide should be seen as the start of a ____.",
+      "accept": [
+        "conversation"
+      ],
+      "explanation": "Paragraph 7 recommends treating a guide \"as the beginning of a conversation\".",
+      "evidence": 7
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "priest",
+      "id": "priest"
+    },
+    {
+      "word": "wealthy",
+      "id": "wealthy"
+    },
+    {
+      "word": "tutor",
+      "id": "tutor"
+    },
+    {
+      "word": "arrangement",
+      "id": "arrangement"
+    },
+    {
+      "word": "uneven",
+      "id": "uneven"
+    },
+    {
+      "word": "companion",
+      "id": "companion"
+    },
+    {
+      "word": "spoil",
+      "id": "spoil"
+    },
+    {
+      "word": "fortnight",
+      "id": "fortnight"
+    },
+    {
+      "word": "regularly",
+      "id": "regularly"
+    },
+    {
+      "word": "handbook",
+      "id": "handbook"
+    },
+    {
+      "word": "porter",
+      "id": "porter"
+    },
+    {
+      "word": "emotion",
+      "id": "emotion"
+    },
+    {
+      "word": "attraction",
+      "id": "attraction"
+    },
+    {
+      "word": "independence",
+      "id": "independence"
+    },
+    {
+      "word": "hire",
+      "id": "hire"
+    },
+    {
+      "word": "relative",
+      "id": "relative"
+    },
+    {
+      "word": "reliable",
+      "id": "reliable"
+    },
+    {
+      "word": "confidence",
+      "id": "confidence"
+    },
+    {
+      "word": "freedom",
+      "id": "freedom"
+    },
+    {
+      "word": "intention",
+      "id": "intention"
+    },
+    {
+      "word": "modest",
+      "id": "modest"
+    },
+    {
+      "word": "judge",
+      "id": "judge"
+    },
+    {
+      "word": "praise",
+      "id": "praise"
+    },
+    {
+      "word": "stranger",
+      "id": "stranger"
+    },
+    {
+      "word": "generation",
+      "id": "generation"
+    },
+    {
+      "word": "stern",
+      "id": "stern"
+    },
+    {
+      "word": "edition",
+      "id": "edition"
+    },
+    {
+      "word": "improvement",
+      "id": "improvement"
+    },
+    {
+      "word": "quantity",
+      "id": "quantity"
+    },
+    {
+      "word": "expert",
+      "id": "expert"
+    },
+    {
+      "word": "foolish",
+      "id": "foolish"
+    },
+    {
+      "word": "masterpiece",
+      "id": "masterpiece"
+    },
+    {
+      "word": "magnificent",
+      "id": "magnificent"
+    }
+  ],
+  "wordCount": 691
+}

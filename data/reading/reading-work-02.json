@@ -1,0 +1,305 @@
+{
+  "id": "reading-work-02",
+  "topic": "work",
+  "topicName": "Work & Career",
+  "title": "The Knowledge That Walks Out of the Door",
+  "cefr": "B2",
+  "paragraphs": [
+    "On her last day at the factory, a machine operator hands over a folder. It contains manuals, passwords and a neat list of weekly tasks, and her manager files it with relief. Three weeks later a machine begins to stop without warning, and nobody can explain why it never did so before. The folder has no answer, because the departing operator did not know that she had one. For years she had listened to the motor and adjusted the speed slightly whenever the sound changed. She had never mentioned the habit, since it seemed to her too obvious to write down.",
+    "The story is imagined, but most workplaces could supply a real one. Specialists in management divide what employees know into two kinds. Explicit knowledge can be put into words, numbers or diagrams, and so it travels easily from one person to another. Tacit knowledge is different. It is built up through experience, it is often used without conscious thought, and its owner may struggle to describe it. Riding a bicycle is the usual illustration: a skilled cyclist can keep her balance perfectly well and still be unable to tell a beginner exactly how she does it.",
+    "Organisations tend to notice the second kind only when it disappears. Retirement is one cause, but it is at least predictable. Resignations, short contracts and sudden reorganisations can remove a person's experience within days. The cost rarely shows up in the accounts as a separate item. It appears instead as slower work, repeated mistakes and customers who have to explain their problem twice. For this reason, managers who cut staff to save money may believe that the saving was larger than it really was.",
+    "The most common response is to ask people to document everything before they leave. Written records are certainly worth having, particularly for procedures that are rarely needed, such as closing the accounts at the end of a year. Yet there are two weaknesses in relying on them. First, people cannot record what they do not realise they know. Second, documents age. A guide that nobody updates soon describes a system that no longer exists, and a new employee who follows it faithfully may do more harm than one who simply asks for help.",
+    "An older method deals with the problem more directly. In an apprenticeship, a learner works beside an experienced person for months or even years, watching, copying and being corrected. Little of the teaching takes place in formal lessons. The learner absorbs the expert's judgement by seeing it applied to one case after another, including the awkward cases that no manual would mention. Surgeons, carpenters and chefs have all traditionally been trained in this way. The drawback is obvious: the expert works more slowly while teaching, and the employer pays two people to do what looks like one job.",
+    "Few companies can afford to give every newcomer a personal guide, but cheaper arrangements borrow the same principle. Some firms ask employees to exchange roles for a short period, so that no task is understood by only one person. Others bring colleagues together after a difficult project to discuss what surprised them, a question that tends to draw out knowledge which people did not know they had. An overlap between the person leaving and the person arriving, even one of a week or two, allows questions to be asked while somebody can still answer them.",
+    "There is a human obstacle as well as a practical one. Being the only person who understands a system is a form of security, and an employee who fears for her position has little reason to give that advantage away. Asking such a person to share what she knows, without changing anything else, is unlikely to succeed. Employers who want knowledge to circulate have to make sharing safe, for instance by recognising it when they decide on promotions. Otherwise the folder handed over on the last day will be neat, complete and of very little use."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Why did the operator's folder fail to explain the problem with the machine?",
+      "options": [
+        "Her manager had filed it in the wrong place.",
+        "The machine had been replaced after she left.",
+        "She had not realised that her habit was important.",
+        "She had decided to keep the information secret."
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 1 says the operator \"did not know that she had\" the answer, and that the habit seemed \"too obvious to write down\".",
+      "evidence": 1
+    },
+    {
+      "type": "mcq",
+      "question": "What does the writer suggest about managers who reduce the number of staff?",
+      "options": [
+        "They may overestimate how much money they have saved.",
+        "They usually dismiss the least experienced workers first.",
+        "They record the loss of experience as a separate cost.",
+        "They tend to lose their customers to rival companies."
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 3 says such managers \"may believe that the saving was larger than it really was\".",
+      "evidence": 3
+    },
+    {
+      "type": "mcq",
+      "question": "Which weakness of written records does the writer identify?",
+      "options": [
+        "They take new employees too long to read.",
+        "They are useless for tasks that are seldom done.",
+        "They are usually written by the wrong people.",
+        "They become inaccurate if they are not revised."
+      ],
+      "answer": 3,
+      "explanation": "Paragraph 4 says \"documents age\" and that a guide nobody updates \"soon describes a system that no longer exists\".",
+      "evidence": 4
+    },
+    {
+      "type": "mcq",
+      "question": "Why may an employee be unwilling to share what she knows?",
+      "options": [
+        "She assumes that her colleagues already understand it.",
+        "She feels safer if nobody else has the same knowledge.",
+        "She believes that promotions depend on working alone.",
+        "She would rather write the information down herself."
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 7 says that being the only person who understands a system \"is a form of security\".",
+      "evidence": 7
+    },
+    {
+      "type": "tfng",
+      "question": "People who have tacit knowledge may find it hard to put into words.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 2 says the owner of tacit knowledge \"may struggle to describe it\".",
+      "evidence": 2
+    },
+    {
+      "type": "tfng",
+      "question": "Retirement gives an organisation less warning than a sudden reorganisation does.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 3 calls retirement \"at least predictable\", while sudden reorganisations can remove experience \"within days\".",
+      "evidence": 3
+    },
+    {
+      "type": "tfng",
+      "question": "Formal lessons make up most of the training in an apprenticeship.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 5 says \"Little of the teaching takes place in formal lessons\".",
+      "evidence": 5
+    },
+    {
+      "type": "tfng",
+      "question": "Surgeons spend longer in training than carpenters and chefs.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 5 lists surgeons, carpenters and chefs together but does not compare the length of their training.",
+      "evidence": 5
+    },
+    {
+      "type": "tfng",
+      "question": "It can be useful for the old and the new employee to work at the same time, even briefly.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 6 says an overlap, \"even one of a week or two\", allows questions to be answered.",
+      "evidence": 6
+    },
+    {
+      "type": "gap",
+      "question": "Knowledge that can be expressed in words, numbers or diagrams is called ____ knowledge.",
+      "accept": [
+        "explicit"
+      ],
+      "explanation": "Paragraph 2 says \"Explicit knowledge can be put into words, numbers or diagrams\".",
+      "evidence": 2
+    },
+    {
+      "type": "gap",
+      "question": "Closing the ____ at the end of the year is given as an example of a procedure that is rarely needed.",
+      "accept": [
+        "accounts"
+      ],
+      "explanation": "Paragraph 4 gives the example of \"closing the accounts at the end of a year\".",
+      "evidence": 4
+    },
+    {
+      "type": "gap",
+      "question": "One disadvantage of apprenticeship is that the expert has to work more ____ while teaching.",
+      "accept": [
+        "slowly"
+      ],
+      "explanation": "Paragraph 5 says \"the expert works more slowly while teaching\".",
+      "evidence": 5
+    },
+    {
+      "type": "gap",
+      "question": "Talking with colleagues after a difficult ____ can bring hidden knowledge to the surface.",
+      "accept": [
+        "project"
+      ],
+      "explanation": "Paragraph 6 says some firms bring colleagues together \"after a difficult project to discuss what surprised them\".",
+      "evidence": 6
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "operator",
+      "id": "operator"
+    },
+    {
+      "word": "neat",
+      "id": "neat"
+    },
+    {
+      "word": "relief",
+      "id": "relief"
+    },
+    {
+      "word": "warning",
+      "id": "warning"
+    },
+    {
+      "word": "motor",
+      "id": "motor"
+    },
+    {
+      "word": "slightly",
+      "id": "slightly"
+    },
+    {
+      "word": "obvious",
+      "id": "obvious"
+    },
+    {
+      "word": "management",
+      "id": "management"
+    },
+    {
+      "word": "divide",
+      "id": "divide"
+    },
+    {
+      "word": "explicit",
+      "id": "explicit"
+    },
+    {
+      "word": "tacit",
+      "id": "tacit"
+    },
+    {
+      "word": "conscious",
+      "id": "conscious"
+    },
+    {
+      "word": "struggle",
+      "id": "struggle"
+    },
+    {
+      "word": "illustration",
+      "id": "illustration"
+    },
+    {
+      "word": "skilled",
+      "id": "skilled"
+    },
+    {
+      "word": "balance",
+      "id": "balance"
+    },
+    {
+      "word": "predictable",
+      "id": "predictable"
+    },
+    {
+      "word": "sudden",
+      "id": "sudden"
+    },
+    {
+      "word": "remove",
+      "id": "remove"
+    },
+    {
+      "word": "rarely",
+      "id": "rarely"
+    },
+    {
+      "word": "separate",
+      "id": "separate"
+    },
+    {
+      "word": "staff",
+      "id": "staff"
+    },
+    {
+      "word": "faithfully",
+      "id": "faithfully"
+    },
+    {
+      "word": "harm",
+      "id": "harm"
+    },
+    {
+      "word": "formal",
+      "id": "formal"
+    },
+    {
+      "word": "expert",
+      "id": "expert"
+    },
+    {
+      "word": "judgement",
+      "id": "judgement"
+    },
+    {
+      "word": "drawback",
+      "id": "drawback"
+    },
+    {
+      "word": "employer",
+      "id": "employer"
+    },
+    {
+      "word": "afford",
+      "id": "afford"
+    },
+    {
+      "word": "principle",
+      "id": "principle"
+    },
+    {
+      "word": "exchange",
+      "id": "exchange"
+    },
+    {
+      "word": "security",
+      "id": "security"
+    },
+    {
+      "word": "advantage",
+      "id": "advantage"
+    }
+  ],
+  "wordCount": 663
+}

@@ -99,14 +99,14 @@ pnpm deploy
 
 ## Roadmap
 
-Vocabulary, illustration, audio, and spaced repetition are complete. The remaining IELTS skills are not built yet.
+Vocabulary, illustration, audio, and spaced repetition are complete. Reading is available as practice drafts. Listening and Writing are not built yet.
 
 - [x] Atlas — 7,298 illustrated words with UK/US audio
 - [x] FSRS review scheduling
 - [x] Typing and dictation practice
 - [x] PWA and edge deployment
 - [x] Listening — gap-fill on single IELTS-style sentences with speed control and transcripts; words without a recording use the device voice
-- [ ] Reading — academic passages with tap-to-inspect vocabulary
+- [x] Reading — 38 academic practice drafts across 19 topics, with tap-to-inspect vocabulary (not a validated assessment)
 - [ ] Writing — Task 1 and Task 2 prompts with collocation banks
 
 ## Research papers

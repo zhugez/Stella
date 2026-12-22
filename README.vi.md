@@ -99,14 +99,14 @@ pnpm deploy
 
 ## Lộ trình
 
-Phần từ vựng, tranh minh hoạ, audio và ôn tập ngắt quãng đã xong. Các kỹ năng IELTS còn lại chưa làm.
+Phần từ vựng, tranh minh hoạ, audio và ôn tập ngắt quãng đã xong. Reading đã có bài luyện ở dạng bản nháp. Listening và Writing chưa làm.
 
 - [x] Atlas — 7.298 từ có tranh và audio UK/US
 - [x] Lịch ôn tập FSRS
 - [x] Luyện gõ và nghe chép
 - [x] PWA và deploy lên edge
 - [x] Listening — điền chỗ trống trong từng câu kiểu IELTS, chỉnh tốc độ audio, có transcript; từ chưa có bản thu dùng giọng của thiết bị
-- [ ] Reading — bài đọc học thuật, bấm vào từ để tra ngay
+- [x] Reading — 38 bài đọc học thuật dạng bản nháp để luyện, đủ 19 chủ đề, bấm vào từ để tra ngay (chưa phải bài kiểm tra đã kiểm định)
 - [ ] Writing — đề Task 1 và Task 2 kèm kho collocation theo chủ đề
 
 ## Ghi công

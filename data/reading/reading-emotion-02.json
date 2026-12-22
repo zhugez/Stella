@@ -1,0 +1,306 @@
+{
+  "id": "reading-emotion-02",
+  "topic": "emotion",
+  "topicName": "Emotions",
+  "title": "The Illness That Became a Comfort",
+  "cefr": "B2",
+  "paragraphs": [
+    "In 1688 a Swiss medical student named Johannes Hofer gave a name to a strange complaint. He had learned of people living far from their families who wept, lost their appetite and grew weak, and who recovered when they were able to go back. Joining the Greek words for homecoming and pain, he called the condition nostalgia. For Hofer this was not a mood but a disease, and like any disease it needed a cure. The most reliable one, he concluded, was to let the patient return to the place he missed.",
+    "The idea lasted well. Army doctors took particular interest in it, because soldiers serving abroad seemed especially likely to suffer, and until well into the nineteenth century nostalgia appeared in medical writing as something that could do serious harm. Gradually, however, the word drifted away from medicine. The illness lost its place in the textbooks, and during the twentieth century nostalgia came to mean a longing for the past and no longer for a place. That is a curious change, since a homesick person can buy a ticket, but nobody can travel back to childhood.",
+    "With the change of meaning came a change of reputation. For much of the last century, nostalgia was often treated with suspicion, as a refusal to face the present. More recent work in psychology has been kinder to it. When people are asked to write about a nostalgic memory, they rarely describe a perfect day on which nothing went wrong. Typical accounts involve other people, such as relatives and old friends, and often include a difficulty that was overcome. The feeling itself is mixed. It is mostly warm, but there is a thread of sadness in it, because the moment will not return.",
+    "Why should looking back be of any use? One suggestion is that it works as a reminder. Nostalgia tends to arrive when people are lonely, low in spirits or going through a major change, which are exactly the times when they feel cut off from others and uncertain who they are. A vivid memory of having once been loved, or of having once coped, answers both doubts. It tells us that there is a line connecting the person we were with the person we are now. On this account, the emotion is less a symptom of distress than the mind's own treatment for it.",
+    "Advertisers discovered the power of the feeling long ago. An old song or a faded style of packaging can make a new product seem like a trusted friend. Politicians use a similar method when they promise to bring back an earlier and better age. There is an important difference between personal and public memory here. A personal memory, however softened, belongs to someone who was present. The golden age of a political speech is frequently one that many listeners never knew, and it is usually silent about those for whom the period was not golden at all.",
+    "Memory is not a neutral witness in any case. We tend to forget the tedious hours of a holiday and to remember the view, so the past is edited before it is ever compared with the present. A comparison made on those terms is one that the present is bound to lose. Someone who visits the past in order to feel less alone, and then telephones an old friend, has gained something. Someone who goes there in order to prove that everything has become worse may find it difficult to leave.",
+    "Hofer's patients, then, were not entirely misunderstood. They had lost something real, and they suffered. What he could not have guessed is that the same feeling, in a smaller dose, might do some good. Many substances that are poisonous in quantity are used as medicines, and nostalgia appears to belong on that shelf. The sensible question is not whether we should look back but what we intend to bring with us when we return."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "How did Johannes Hofer regard nostalgia?",
+      "options": [
+        "As a mood that would soon pass",
+        "As a sign of a weak character",
+        "As a disease that had no cure",
+        "As an illness that could be treated"
+      ],
+      "answer": 3,
+      "explanation": "Paragraph 1 says that for Hofer it was \"not a mood but a disease\" and that he identified a reliable cure.",
+      "evidence": 1
+    },
+    {
+      "type": "mcq",
+      "question": "Why does the writer call the change in the meaning of the word \"curious\"?",
+      "options": [
+        "It was introduced by doctors in the army.",
+        "It took place before travel had become common.",
+        "What people now long for can never be reached.",
+        "The word became more frequent in textbooks."
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 2 says a homesick person can buy a ticket, \"but nobody can travel back to childhood\".",
+      "evidence": 2
+    },
+    {
+      "type": "mcq",
+      "question": "According to one suggestion, how does nostalgia help people?",
+      "options": [
+        "It strengthens their sense of who they are.",
+        "It takes their minds off a boring task.",
+        "It warns them about changes in the future.",
+        "It makes them more willing to meet strangers."
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 4 says it shows \"a line connecting the person we were with the person we are now\".",
+      "evidence": 4
+    },
+    {
+      "type": "mcq",
+      "question": "What criticism does the writer make of political appeals to the past?",
+      "options": [
+        "They borrow too many ideas from advertising.",
+        "They pass over people who did not do well at the time.",
+        "They depend too heavily on songs and pictures.",
+        "They describe the period in too much detail."
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 5 says such speeches are \"usually silent about those for whom the period was not golden at all\".",
+      "evidence": 5
+    },
+    {
+      "type": "tfng",
+      "question": "Soldiers stationed abroad were thought to be at particular risk of nostalgia.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 2 says they \"seemed especially likely to suffer\".",
+      "evidence": 2
+    },
+    {
+      "type": "tfng",
+      "question": "When people write about nostalgic memories, they usually describe events without any problems.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 3 says they \"rarely describe a perfect day\" and often include \"a difficulty that was overcome\".",
+      "evidence": 3
+    },
+    {
+      "type": "tfng",
+      "question": "Older people experience nostalgia more often than younger people do.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 3 describes typical nostalgic memories but does not compare age groups.",
+      "evidence": 3
+    },
+    {
+      "type": "tfng",
+      "question": "Nostalgia is less likely to appear at times of major change.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 4 says it \"tends to arrive when people are lonely, low in spirits or going through a major change\".",
+      "evidence": 4
+    },
+    {
+      "type": "tfng",
+      "question": "People generally recall the dull parts of a holiday as clearly as the pleasant ones.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 6 says \"We tend to forget the tedious hours of a holiday and to remember the view\".",
+      "evidence": 6
+    },
+    {
+      "type": "gap",
+      "question": "Hofer formed the word nostalgia from the Greek terms for ____ and pain.",
+      "accept": [
+        "homecoming"
+      ],
+      "explanation": "Paragraph 1 says he joined \"the Greek words for homecoming and pain\".",
+      "evidence": 1
+    },
+    {
+      "type": "gap",
+      "question": "Although nostalgia is mainly a warm feeling, it also contains some ____.",
+      "accept": [
+        "sadness"
+      ],
+      "explanation": "Paragraph 3 says \"there is a thread of sadness in it\".",
+      "evidence": 3
+    },
+    {
+      "type": "gap",
+      "question": "Giving a new product old-fashioned ____ can make buyers feel that they already know it.",
+      "accept": [
+        "packaging"
+      ],
+      "explanation": "Paragraph 5 says \"a faded style of packaging can make a new product seem like a trusted friend\".",
+      "evidence": 5
+    },
+    {
+      "type": "gap",
+      "question": "The writer compares nostalgia to substances that are harmful in large amounts but can serve as ____.",
+      "accept": [
+        "medicines",
+        "medicine"
+      ],
+      "explanation": "Paragraph 7 says that many substances that are poisonous in quantity \"are used as medicines\".",
+      "evidence": 7
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "medical",
+      "id": "medical"
+    },
+    {
+      "word": "complaint",
+      "id": "complaint"
+    },
+    {
+      "word": "appetite",
+      "id": "appetite"
+    },
+    {
+      "word": "condition",
+      "id": "condition"
+    },
+    {
+      "word": "nostalgia",
+      "id": "nostalgia"
+    },
+    {
+      "word": "mood",
+      "id": "mood"
+    },
+    {
+      "word": "cure",
+      "id": "cure"
+    },
+    {
+      "word": "reliable",
+      "id": "reliable"
+    },
+    {
+      "word": "suffer",
+      "id": "suffer"
+    },
+    {
+      "word": "harm",
+      "id": "harm"
+    },
+    {
+      "word": "gradually",
+      "id": "gradually"
+    },
+    {
+      "word": "longing",
+      "id": "longing"
+    },
+    {
+      "word": "childhood",
+      "id": "childhood"
+    },
+    {
+      "word": "reputation",
+      "id": "reputation"
+    },
+    {
+      "word": "suspicion",
+      "id": "suspicion"
+    },
+    {
+      "word": "refusal",
+      "id": "refusal"
+    },
+    {
+      "word": "psychology",
+      "id": "psychology"
+    },
+    {
+      "word": "typical",
+      "id": "typical"
+    },
+    {
+      "word": "difficulty",
+      "id": "difficulty"
+    },
+    {
+      "word": "sadness",
+      "id": "sadness"
+    },
+    {
+      "word": "uncertain",
+      "id": "uncertain"
+    },
+    {
+      "word": "vivid",
+      "id": "vivid"
+    },
+    {
+      "word": "symptom",
+      "id": "symptom"
+    },
+    {
+      "word": "distress",
+      "id": "distress"
+    },
+    {
+      "word": "treatment",
+      "id": "treatment"
+    },
+    {
+      "word": "packaging",
+      "id": "packaging"
+    },
+    {
+      "word": "political",
+      "id": "political"
+    },
+    {
+      "word": "neutral",
+      "id": "neutral"
+    },
+    {
+      "word": "tedious",
+      "id": "tedious"
+    },
+    {
+      "word": "comparison",
+      "id": "comparison"
+    },
+    {
+      "word": "poisonous",
+      "id": "poisonous"
+    },
+    {
+      "word": "quantity",
+      "id": "quantity"
+    },
+    {
+      "word": "sensible",
+      "id": "sensible"
+    },
+    {
+      "word": "intend",
+      "id": "intend"
+    }
+  ],
+  "wordCount": 656
+}

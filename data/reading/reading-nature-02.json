@@ -1,0 +1,301 @@
+{
+  "id": "reading-nature-02",
+  "topic": "nature",
+  "topicName": "Nature",
+  "title": "The Long Life of a Dead Tree",
+  "cefr": "B2",
+  "paragraphs": [
+    "When an old oak comes down in a storm, the obvious conclusion is that its life is over. A tidy forester might cut it up and take it away within a week. Left where it fell, however, the trunk enters a second career that can last for decades, and during that time it may support more species than it did when it was standing and green. Ecologists have come to regard dead wood not as the rubbish of a forest but as one of its most important habitats.",
+    "Among the first arrivals are beetles. Some kinds bore through the bark within a season, cutting tunnels in which they lay their eggs. The tunnels matter less for the wood the insects eat than for the doors they open. Water enters, and with it come the spores of fungi, which could not easily have passed through solid bark. From this point the two groups work together, although neither intends to help the other: the beetles let the fungi in, and the fungi soften the wood for later insects.",
+    "Fungi do the heaviest work. Wood is difficult to digest, because its cellulose is bound up with a tough substance called lignin that few living things are able to break down. Certain fungi can do it. Their fine threads spread through the trunk, turning hard timber into something that crumbles between the fingers. The change is slow, and its speed depends on the conditions. Warm, damp wood decays quickly, while a trunk that is very dry, or completely under water, may hardly change for centuries. This is why wooden ships and tools have sometimes been recovered from deep mud in surprisingly good condition.",
+    "As the wood softens, larger animals take an interest. Woodpeckers hammer at it in search of insects and dig holes in standing dead trees, and when they move out, the holes are taken over by small owls, bats and other creatures that cannot make their own. Salamanders and toads shelter beneath the log, where the air stays moist even in summer. In some cool, wet forests, young trees grow best on top of old trunks, lifted clear of the thick moss on the ground. Foresters call such a trunk a nurse log. A single large trunk may therefore feed, shelter and support a great many living things at once.",
+    "By the end, the log is little more than a line of dark earth. Many of the nutrients that the tree gathered during its life have returned to the soil, and much of its carbon has gone back to the air. This last fact is sometimes used as an argument for clearing dead trees away. But the wood releases its carbon gradually, over many years, whereas burning it for heat does so in an hour. And some of the carbon stays behind in the soil.",
+    "For a long time, many managed forests contained very little dead wood. It was collected for fuel, or removed because foresters feared that it would spread pests. The second concern is not imaginary, since certain bark beetles breed in freshly fallen trees and then attack living ones nearby. Yet most of the insects found in old, rotten wood are harmless to healthy trees, and many of them are now rare precisely because their home has been cleared away. The sensible distinction is between wood that has just fallen and wood that has been lying for years.",
+    "Many foresters now leave a proportion of dead trees on purpose, and some even damage living ones to speed up the process. Resistance often comes from the public. Visitors to a park may complain that fallen trunks look neglected, and there are places, such as beside a busy path, where a dying tree really is a danger. Decay also offends a common idea of what a healthy forest ought to look like. A small sign explaining what lives in the log can change the way it is seen. What looks like a failure to clean up turns out to be a decision, and what looks like an ending turns out to be the middle of the story."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Why are the tunnels made by beetles so important?",
+      "options": [
+        "They allow other organisms to get inside.",
+        "They protect the trunk from heavy rain.",
+        "They remove the hardest part of the wood.",
+        "They keep fungi away from the insects' eggs."
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 2 says the tunnels matter for \"the doors they open\": water and the spores of fungi can enter.",
+      "evidence": 2
+    },
+    {
+      "type": "mcq",
+      "question": "In which situation would a trunk change the least?",
+      "options": [
+        "When it is both warm and damp",
+        "When it is already full of fungi",
+        "When it has been bored by beetles",
+        "When it lies completely under water"
+      ],
+      "answer": 3,
+      "explanation": "Paragraph 3 says a trunk \"completely under water, may hardly change for centuries\".",
+      "evidence": 3
+    },
+    {
+      "type": "mcq",
+      "question": "How does the writer answer the argument that dead trees should be cleared because of their carbon?",
+      "options": [
+        "Burning the wood would release the carbon much faster.",
+        "Old logs no longer contain any carbon at all.",
+        "Soil gives off more carbon than rotting wood does.",
+        "Beetles prevent most of the carbon from escaping."
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 5 says the wood releases carbon gradually, \"whereas burning it for heat does so in an hour\".",
+      "evidence": 5
+    },
+    {
+      "type": "mcq",
+      "question": "Which distinction does the writer consider sensible?",
+      "options": [
+        "Between forests used for fuel and those used for leisure",
+        "Between insects that are rare and those that are common",
+        "Between newly fallen trees and old, rotting ones",
+        "Between wood in managed forests and in wild ones"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 6 makes the distinction \"between wood that has just fallen and wood that has been lying for years\".",
+      "evidence": 6
+    },
+    {
+      "type": "tfng",
+      "question": "A fallen oak may provide for more species than it did while it was alive.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 1 says the trunk \"may support more species than it did when it was standing and green\".",
+      "evidence": 1
+    },
+    {
+      "type": "tfng",
+      "question": "Beetles arrive sooner on oak trunks than on the trunks of other trees.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 2 says some beetles bore through bark \"within a season\" but does not compare different kinds of tree.",
+      "evidence": 2
+    },
+    {
+      "type": "tfng",
+      "question": "The owls that live in dead trees dig the holes themselves.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 4 says owls take over woodpecker holes and \"cannot make their own\".",
+      "evidence": 4
+    },
+    {
+      "type": "tfng",
+      "question": "All the carbon in a dead tree eventually returns to the air.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 5 says \"some of the carbon stays behind in the soil\".",
+      "evidence": 5
+    },
+    {
+      "type": "tfng",
+      "question": "Some foresters deliberately injure living trees.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 7 says some foresters \"even damage living ones to speed up the process\".",
+      "evidence": 7
+    },
+    {
+      "type": "gap",
+      "question": "A tough substance known as ____ makes wood difficult to digest.",
+      "accept": [
+        "lignin"
+      ],
+      "explanation": "Paragraph 3 describes \"a tough substance called lignin\".",
+      "evidence": 3
+    },
+    {
+      "type": "gap",
+      "question": "A fallen trunk that has young trees growing on top of it is known as a ____.",
+      "accept": [
+        "nurse log"
+      ],
+      "explanation": "Paragraph 4 says \"Foresters call such a trunk a nurse log\".",
+      "evidence": 4
+    },
+    {
+      "type": "gap",
+      "question": "In the past, people often took dead wood out of forests to use it as ____.",
+      "accept": [
+        "fuel"
+      ],
+      "explanation": "Paragraph 6 says dead wood \"was collected for fuel\".",
+      "evidence": 6
+    },
+    {
+      "type": "gap",
+      "question": "Park visitors sometimes object that fallen trunks look ____.",
+      "accept": [
+        "neglected"
+      ],
+      "explanation": "Paragraph 7 says visitors may complain that they \"look neglected\".",
+      "evidence": 7
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "oak",
+      "id": "oak"
+    },
+    {
+      "word": "obvious",
+      "id": "obvious"
+    },
+    {
+      "word": "conclusion",
+      "id": "conclusion"
+    },
+    {
+      "word": "trunk",
+      "id": "trunk"
+    },
+    {
+      "word": "species",
+      "id": "species"
+    },
+    {
+      "word": "regard",
+      "id": "regard"
+    },
+    {
+      "word": "bark",
+      "id": "bark"
+    },
+    {
+      "word": "solid",
+      "id": "solid"
+    },
+    {
+      "word": "soften",
+      "id": "soften"
+    },
+    {
+      "word": "digest",
+      "id": "digest"
+    },
+    {
+      "word": "tough",
+      "id": "tough"
+    },
+    {
+      "word": "substance",
+      "id": "substance"
+    },
+    {
+      "word": "timber",
+      "id": "timber"
+    },
+    {
+      "word": "damp",
+      "id": "damp"
+    },
+    {
+      "word": "mud",
+      "id": "mud"
+    },
+    {
+      "word": "shelter",
+      "id": "shelter"
+    },
+    {
+      "word": "beneath",
+      "id": "beneath"
+    },
+    {
+      "word": "log",
+      "id": "log"
+    },
+    {
+      "word": "moist",
+      "id": "moist"
+    },
+    {
+      "word": "moss",
+      "id": "moss"
+    },
+    {
+      "word": "soil",
+      "id": "soil"
+    },
+    {
+      "word": "carbon",
+      "id": "carbon"
+    },
+    {
+      "word": "argument",
+      "id": "argument"
+    },
+    {
+      "word": "gradually",
+      "id": "gradually"
+    },
+    {
+      "word": "fuel",
+      "id": "fuel"
+    },
+    {
+      "word": "concern",
+      "id": "concern"
+    },
+    {
+      "word": "imaginary",
+      "id": "imaginary"
+    },
+    {
+      "word": "breed",
+      "id": "breed"
+    },
+    {
+      "word": "rare",
+      "id": "rare"
+    },
+    {
+      "word": "precisely",
+      "id": "precisely"
+    },
+    {
+      "word": "distinction",
+      "id": "distinction"
+    },
+    {
+      "word": "proportion",
+      "id": "proportion"
+    },
+    {
+      "word": "decay",
+      "id": "decay"
+    }
+  ],
+  "wordCount": 686
+}

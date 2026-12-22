@@ -280,6 +280,320 @@
     "wordCount": 156
   },
   {
+    "id": "reading-arts-02",
+    "topic": "arts",
+    "topicName": "Arts",
+    "title": "The Lost Colours of Marble",
+    "cefr": "B2",
+    "paragraphs": [
+      "Walk into almost any large museum and you will find a room of white marble figures, silent and pale under careful lighting. For generations visitors have taken that whiteness to be the essence of Greek and Roman art: pure, calm and above mere decoration. It is a powerful impression, and it is largely mistaken. Many ancient statues were painted. Hair was red or brown, clothes carried bright patterns, lips were pink, and eyes looked back at the viewer. Some pieces were partly covered in gold as well.",
+      "The evidence was never entirely hidden. Ancient writers mention the painting of statues, and traces of pigment were visible on some pieces when they came out of the ground. But colour is fragile. Centuries of rain, soil and sunlight had removed most of it, and some of what survived was lost soon after excavation, when contact with the air caused it to flake away. Cleaning did further damage. Dealers and restorers scrubbed surfaces that they believed to be dirty, because buyers expected marble to be white.",
+      "That expectation has a history of its own. When artists of the Renaissance began to study ancient sculpture, most of the examples they saw had already lost their paint. They admired the bare stone and imitated it, so that the great sculptors of the period usually left their own marble uncoloured. In the eighteenth century, influential critics went a step further and treated whiteness as a mark of good taste. Strong colour came to be associated with the childish, the foreign or the uneducated. A preference that had begun with damage was now defended as a principle. By the time scholars published clear signs of ancient paint in the nineteenth century, many art lovers found the news not merely surprising but offensive.",
+      "Modern technology has made the facts harder to ignore. Under ultraviolet light, areas that were once covered in different paints can show up differently, even when nothing is visible to the eye. Light directed from a low angle reveals faint outlines cut by the artist as a guide for the painter. Chemical analysis of tiny samples can identify the pigment itself, whether it was a natural earth such as ochre or a manufactured blue. Together these methods allow researchers to say with some confidence which colours were present, and where.",
+      "What to do with this knowledge is a more difficult matter. Several museums have displayed plaster copies painted in the colours that researchers believe were used. The results are startling, and some visitors dislike them intensely. Part of the trouble lies in the limits of the evidence. Analysis may show that a cloak was blue, but not how the painter handled shade, or whether several thin layers were placed one over another to soften the effect. A copy covered in flat, even colour may therefore be correct in every detail that can be tested and still look nothing like the original. A visitor who finds the copy crude may be reacting to the method rather than to the truth behind it.",
+      "For this reason, specialists describe such copies as experiments rather than as replacements. Nobody seriously proposes to repaint the original marbles. A reconstruction is a way of asking a question in public: it invites visitors to compare what they see with what they had assumed. When a coloured copy stands beside the pale original, neither is likely to be mistaken for the whole story. Digital projection offers another route, since coloured light can be thrown onto a statue and then switched off, leaving the stone untouched.",
+      "The debate reaches beyond archaeology. If generations of artists and critics built an ideal of beauty on an accident of the weather, other ideals may rest on similar accidents. The unpainted statues that later sculptors made are not worthless as a result; a misunderstanding can be wonderfully productive. But it is worth remembering that what a culture calls natural or timeless is sometimes only what happened to survive. The white figures in the museum are beautiful. They are also, in a sense, incomplete, and knowing this makes it possible to see them twice."
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Why did dealers and restorers scrub the surfaces of ancient statues?",
+        "options": [
+          "They wanted to study the marble beneath the paint.",
+          "They were trying to stop the paint from flaking.",
+          "Their customers wanted the stone to look white.",
+          "They were following the advice of ancient writers."
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 2 says they did so \"because buyers expected marble to be white\".",
+        "evidence": 2
+      },
+      {
+        "type": "mcq",
+        "question": "What does the writer say about Renaissance sculptors?",
+        "options": [
+          "They cleaned the paint from many ancient works.",
+          "They copied a look that the passage of time had created.",
+          "They were criticised for their dislike of colour.",
+          "They published the first signs of ancient paint."
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 3 says the statues \"had already lost their paint\" and that the sculptors admired the bare stone \"and imitated it\".",
+        "evidence": 3
+      },
+      {
+        "type": "mcq",
+        "question": "Why may a painted copy look very different from the ancient statue?",
+        "options": [
+          "Plaster takes up less paint than marble does.",
+          "Museums avoid the strongest colours to please visitors.",
+          "The pigments made today are of poorer quality.",
+          "Tests cannot show how the paint was applied."
+        ],
+        "answer": 3,
+        "explanation": "Paragraph 5 says analysis does not show \"how the painter handled shade\" or whether thin layers were used.",
+        "evidence": 5
+      },
+      {
+        "type": "mcq",
+        "question": "What is the writer's opinion of the unpainted statues made by later sculptors?",
+        "options": [
+          "They should be shown beside coloured copies.",
+          "They are less beautiful than the ancient ones.",
+          "They have value although they rest on an error.",
+          "They prove that white marble is a timeless ideal."
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 7 says they \"are not worthless\" and that \"a misunderstanding can be wonderfully productive\".",
+        "evidence": 7
+      },
+      {
+        "type": "tfng",
+        "question": "Written sources from ancient times refer to the colouring of statues.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 2 says \"Ancient writers mention the painting of statues\".",
+        "evidence": 2
+      },
+      {
+        "type": "tfng",
+        "question": "Most of the paint on ancient statues was removed by restorers.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 2 says rain, soil and sunlight \"had removed most of it\"; cleaning only did further damage.",
+        "evidence": 2
+      },
+      {
+        "type": "tfng",
+        "question": "Art lovers in the nineteenth century were generally pleased to learn about ancient paint.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 3 says many of them found the news \"not merely surprising but offensive\".",
+        "evidence": 3
+      },
+      {
+        "type": "tfng",
+        "question": "Blue was used on ancient statues more often than ochre.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 4 names both as pigments that can be identified but does not say which was more common.",
+        "evidence": 4
+      },
+      {
+        "type": "tfng",
+        "question": "Projecting coloured light onto a statue costs less than making a plaster copy.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 6 says projection leaves \"the stone untouched\" but does not mention the cost of either method.",
+        "evidence": 6
+      },
+      {
+        "type": "gap",
+        "question": "Some paint came off shortly after statues were dug up, because it was exposed to the ____.",
+        "accept": [
+          "air"
+        ],
+        "explanation": "Paragraph 2 says \"contact with the air caused it to flake away\".",
+        "evidence": 2
+      },
+      {
+        "type": "gap",
+        "question": "Faint outlines on a statue become visible when light falls on it from a low ____.",
+        "accept": [
+          "angle"
+        ],
+        "explanation": "Paragraph 4 says \"Light directed from a low angle reveals faint outlines\".",
+        "evidence": 4
+      },
+      {
+        "type": "gap",
+        "question": "Some museums have shown coloured copies of statues made of ____.",
+        "accept": [
+          "plaster"
+        ],
+        "explanation": "Paragraph 5 says museums \"have displayed plaster copies\".",
+        "evidence": 5
+      },
+      {
+        "type": "gap",
+        "question": "Specialists regard the painted copies as ____ and not as replacements.",
+        "accept": [
+          "experiments",
+          "experiment"
+        ],
+        "explanation": "Paragraph 6 says they describe such copies \"as experiments rather than as replacements\".",
+        "evidence": 6
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "marble",
+        "id": "marble"
+      },
+      {
+        "word": "pale",
+        "id": "pale"
+      },
+      {
+        "word": "essence",
+        "id": "essence"
+      },
+      {
+        "word": "decoration",
+        "id": "decoration"
+      },
+      {
+        "word": "impression",
+        "id": "impression"
+      },
+      {
+        "word": "mistaken",
+        "id": "mistaken"
+      },
+      {
+        "word": "evidence",
+        "id": "evidence"
+      },
+      {
+        "word": "visible",
+        "id": "visible"
+      },
+      {
+        "word": "fragile",
+        "id": "fragile"
+      },
+      {
+        "word": "soil",
+        "id": "soil"
+      },
+      {
+        "word": "contact",
+        "id": "contact"
+      },
+      {
+        "word": "expectation",
+        "id": "expectation"
+      },
+      {
+        "word": "sculpture",
+        "id": "sculpture"
+      },
+      {
+        "word": "influential",
+        "id": "influential"
+      },
+      {
+        "word": "childish",
+        "id": "childish"
+      },
+      {
+        "word": "preference",
+        "id": "preference"
+      },
+      {
+        "word": "principle",
+        "id": "principle"
+      },
+      {
+        "word": "offensive",
+        "id": "offensive"
+      },
+      {
+        "word": "ultraviolet",
+        "id": "ultraviolet"
+      },
+      {
+        "word": "angle",
+        "id": "angle"
+      },
+      {
+        "word": "faint",
+        "id": "faint"
+      },
+      {
+        "word": "chemical",
+        "id": "chemical"
+      },
+      {
+        "word": "analysis",
+        "id": "analysis"
+      },
+      {
+        "word": "identify",
+        "id": "identify"
+      },
+      {
+        "word": "plaster",
+        "id": "plaster"
+      },
+      {
+        "word": "shade",
+        "id": "shade"
+      },
+      {
+        "word": "soften",
+        "id": "soften"
+      },
+      {
+        "word": "original",
+        "id": "original"
+      },
+      {
+        "word": "statue",
+        "id": "statue"
+      },
+      {
+        "word": "debate",
+        "id": "debate"
+      },
+      {
+        "word": "archaeology",
+        "id": "archaeology"
+      },
+      {
+        "word": "ideal",
+        "id": "ideal"
+      },
+      {
+        "word": "worthless",
+        "id": "worthless"
+      },
+      {
+        "word": "productive",
+        "id": "productive"
+      },
+      {
+        "word": "survive",
+        "id": "survive"
+      },
+      {
+        "word": "incomplete",
+        "id": "incomplete"
+      }
+    ],
+    "wordCount": 685
+  },
+  {
     "id": "reading-city-01",
     "topic": "city",
     "topicName": "City Life",
@@ -568,6 +882,300 @@
     "wordCount": 161
   },
   {
+    "id": "reading-city-02",
+    "topic": "city",
+    "topicName": "City Life",
+    "title": "Finding Number Twelve",
+    "cefr": "B2",
+    "paragraphs": [
+      "An address is such an ordinary thing that it is easy to forget somebody had to invent it. In a village where every family is known, a letter needs only a name. In a city of strangers that method collapses. For centuries, people found their way around large towns by means of landmarks and painted signs: the baker's shop opposite the fountain, the house with the blue door, the inn at the sign of the swan. Directions of this kind work well for those who already know the area and badly for everyone else.",
+      "House numbers spread through many European cities during the eighteenth century, and the motive was not usually the convenience of visitors. Governments wanted to know where people lived so that they could collect taxes, call men to the army and lodge soldiers in private homes. Residents understood this very well. In some places they resented being numbered like prisoners, and numbers were scratched off or covered with paint during the night. The sign on the door, which today seems so innocent, was at first felt as an intrusion.",
+      "Once the numbers existed, however, they proved useful to almost everybody. Shops could advertise, doctors could be called, and a letter could be delivered by someone who had never met the person it was meant for. The system also became more sensible. Some early schemes numbered all the houses of a town in one long series, so that a new building caused confusion. The pattern now familiar in much of the world, with odd numbers on one side of the street and even numbers on the other, allows a stranger to guess how far there is still to walk.",
+      "That pattern is not the only one possible. In Japan, most ordinary streets have no official name. An address identifies a district, then a block within it, and then a building within the block, so the space between the streets matters more than the streets themselves. In some areas, buildings were numbered in the order in which they were registered rather than by position, which means that number three may stand beside number eleven. Visitors find this puzzling. People who grew up with it may find it just as odd to give a name to the empty space between the buildings.",
+      "The question is far from being merely historical. Large numbers of people, many of them in fast-growing informal settlements, still live in homes without an official address. The result is not only that parcels go astray. Without an address it can be difficult to open a bank account, register to vote, enrol a child at school or explain to an ambulance driver where to come. To be missing from the map is, for many practical purposes, to be missing from the city.",
+      "Several solutions have been tried. Some local authorities paint a number on each door and put up street signs, which sounds simple but requires residents to agree on the names. Others rely on satellite positioning, and give each small patch of ground a code that can be read by a telephone. The digital approach is quick and cheap, yet a code tells a person nothing until a machine has interpreted it. A street name can be remembered, spoken and shouted across a road.",
+      "Names also carry meaning in a way that codes cannot. They honour the dead, record vanished trades and start arguments, which is why a change of government is so often followed by a change of street signs. Giving a place an address therefore does two things at once. It makes residents easier for the state to find, as the householders who painted over their numbers understood. It also gives them a claim on the state, since a person who can be taxed can also be served. Few citizens today would choose to give up the second benefit in order to escape the first cost."
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Why did governments in the eighteenth century want houses to have numbers?",
+        "options": [
+          "To help visitors find their way around",
+          "To keep track of people for tax and military purposes",
+          "To make the delivery of letters more reliable",
+          "To slow down the growth of the largest cities"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 2 says they wanted to \"collect taxes, call men to the army and lodge soldiers in private homes\".",
+        "evidence": 2
+      },
+      {
+        "type": "mcq",
+        "question": "What is the advantage of having odd and even numbers on opposite sides of a street?",
+        "options": [
+          "New buildings can be left without a number.",
+          "Shops can be told apart from private houses.",
+          "People can estimate the distance that remains.",
+          "Every house in the town has a different number."
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 3 says the pattern \"allows a stranger to guess how far there is still to walk\".",
+        "evidence": 3
+      },
+      {
+        "type": "mcq",
+        "question": "The writer describes Japanese addresses in order to show that",
+        "options": [
+          "other ways of organising addresses can work.",
+          "naming streets is cheaper than numbering blocks.",
+          "visitors generally prefer unfamiliar systems.",
+          "buildings ought to be numbered by their age."
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 4 introduces Japan with the statement that the usual pattern \"is not the only one possible\".",
+        "evidence": 4
+      },
+      {
+        "type": "mcq",
+        "question": "What is the writer's final view of having an address?",
+        "options": [
+          "It is of more use to the state than to residents.",
+          "It ought to be a matter of personal choice.",
+          "It has mattered less since digital codes appeared.",
+          "Its benefits outweigh its drawbacks for most people."
+        ],
+        "answer": 3,
+        "explanation": "Paragraph 7 says few citizens \"would choose to give up the second benefit in order to escape the first cost\".",
+        "evidence": 7
+      },
+      {
+        "type": "tfng",
+        "question": "Directions based on landmarks are especially helpful to people who are new to an area.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 1 says they work well \"for those who already know the area and badly for everyone else\".",
+        "evidence": 1
+      },
+      {
+        "type": "tfng",
+        "question": "Some residents removed or hid the numbers on their houses.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 2 says numbers \"were scratched off or covered with paint during the night\".",
+        "evidence": 2
+      },
+      {
+        "type": "tfng",
+        "question": "In parts of Japan, two buildings next to each other may have numbers that are not consecutive.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 4 says that \"number three may stand beside number eleven\".",
+        "evidence": 4
+      },
+      {
+        "type": "tfng",
+        "question": "Homes without an official address are more common in Asia than anywhere else.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 5 says large numbers of people live in such homes but does not compare one part of the world with another.",
+        "evidence": 5
+      },
+      {
+        "type": "tfng",
+        "question": "A digital location code can be understood without the help of a device.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 6 says a code \"tells a person nothing until a machine has interpreted it\".",
+        "evidence": 6
+      },
+      {
+        "type": "gap",
+        "question": "In a village where everybody is known, a ____ is all that a letter needs.",
+        "accept": [
+          "name"
+        ],
+        "explanation": "Paragraph 1 says that in such a village \"a letter needs only a name\".",
+        "evidence": 1
+      },
+      {
+        "type": "gap",
+        "question": "Under some early schemes, every house in a town was numbered as part of a single ____.",
+        "accept": [
+          "series",
+          "long series"
+        ],
+        "explanation": "Paragraph 3 says they were numbered \"in one long series\".",
+        "evidence": 3
+      },
+      {
+        "type": "gap",
+        "question": "People who have no official address may be unable to open a ____.",
+        "accept": [
+          "bank account"
+        ],
+        "explanation": "Paragraph 5 says \"it can be difficult to open a bank account\".",
+        "evidence": 5
+      },
+      {
+        "type": "gap",
+        "question": "Street names can preserve the memory of ____ that people no longer practise.",
+        "accept": [
+          "trades"
+        ],
+        "explanation": "Paragraph 7 says names \"record vanished trades\".",
+        "evidence": 7
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "fountain",
+        "id": "fountain"
+      },
+      {
+        "word": "spread",
+        "id": "spread"
+      },
+      {
+        "word": "motive",
+        "id": "motive"
+      },
+      {
+        "word": "convenience",
+        "id": "convenience"
+      },
+      {
+        "word": "innocent",
+        "id": "innocent"
+      },
+      {
+        "word": "advertise",
+        "id": "advertise"
+      },
+      {
+        "word": "sensible",
+        "id": "sensible"
+      },
+      {
+        "word": "series",
+        "id": "series"
+      },
+      {
+        "word": "confusion",
+        "id": "confusion"
+      },
+      {
+        "word": "pattern",
+        "id": "pattern"
+      },
+      {
+        "word": "familiar",
+        "id": "familiar"
+      },
+      {
+        "word": "stranger",
+        "id": "stranger"
+      },
+      {
+        "word": "official",
+        "id": "official"
+      },
+      {
+        "word": "district",
+        "id": "district"
+      },
+      {
+        "word": "block",
+        "id": "block"
+      },
+      {
+        "word": "position",
+        "id": "position"
+      },
+      {
+        "word": "historical",
+        "id": "historical"
+      },
+      {
+        "word": "informal",
+        "id": "informal"
+      },
+      {
+        "word": "account",
+        "id": "account"
+      },
+      {
+        "word": "register",
+        "id": "register"
+      },
+      {
+        "word": "vote",
+        "id": "vote"
+      },
+      {
+        "word": "enrol",
+        "id": "enrol"
+      },
+      {
+        "word": "ambulance",
+        "id": "ambulance"
+      },
+      {
+        "word": "practical",
+        "id": "practical"
+      },
+      {
+        "word": "rely",
+        "id": "rely"
+      },
+      {
+        "word": "satellite",
+        "id": "satellite"
+      },
+      {
+        "word": "code",
+        "id": "code"
+      },
+      {
+        "word": "approach",
+        "id": "approach"
+      },
+      {
+        "word": "claim",
+        "id": "claim"
+      },
+      {
+        "word": "benefit",
+        "id": "benefit"
+      },
+      {
+        "word": "escape",
+        "id": "escape"
+      }
+    ],
+    "wordCount": 651
+  },
+  {
     "id": "reading-daily-01",
     "topic": "daily",
     "topicName": "Daily Life",
@@ -778,6 +1386,279 @@
       }
     ],
     "wordCount": 165
+  },
+  {
+    "id": "reading-daily-02",
+    "topic": "daily",
+    "topicName": "Daily Life",
+    "title": "Why Washing Day Never Really Ended",
+    "cefr": "B2",
+    "paragraphs": [
+      "In a house without running water, clean clothes began with a bucket. Somebody, almost always a woman or a girl, carried water from a pump or a well, made several journeys, lit a fire beneath a large pot and waited for it to boil. Then came the soaking, the scrubbing, the rinsing and the wringing, followed by hours of ironing with heavy pieces of metal heated on the stove. The work was so exhausting that many families set aside a whole day for it, commonly a Monday, and did it as rarely as they decently could.",
+      "The electric washing machine, which became common in the homes of richer countries during the twentieth century, seemed to promise an end to all this. Few inventions have removed so much hard physical labour from the home. Water arrived by itself, heat required no fire, and the machine did the rubbing. Later models could even be left alone, so that a wash might be done while its owner was asleep or out of the house. Advertisements showed smiling women with free afternoons. It was natural to expect that the hours given to housework would fall just as steeply as the effort.",
+      "Historians of domestic life have pointed to a puzzle. The labour became lighter, but the time spent on the household as a whole did not fall nearly as fast as the advertisements had suggested. Laundry shows why. When washing a shirt meant a hard morning's work, a shirt was worn for several days. When it meant the press of a button, a shirt worn once was thrown into the basket. The machine reduced the work needed for each load, and at the same time it multiplied the number of loads. Sheets, towels and children's clothes followed the same path.",
+      "Behind this change lay another, in the meaning of the word clean. Standards are not fixed by nature. They rise when they become easy to meet, and what was once a sign of wealth, such as a fresh shirt every morning, turns into something that everyone is expected to manage. Few people notice this while it is happening, because each small step upwards seems perfectly reasonable. A person who kept to the habits of two centuries ago would now be thought careless or worse. The pressure does not come from the machine itself. It comes from the neighbours, colleagues and classmates who own the same machine.",
+      "There was also a change in who did the work. Many households that could afford it had once sent their washing out to a laundry, or paid a woman to come in and do it. With a machine in the kitchen this seemed an unnecessary expense, so a task that had been shared or paid for returned to the home, where it usually fell to one unpaid person. The hours of the laundry worker had at least been counted and paid for; the hours that replaced them were not written down anywhere. In that sense the machine did not simply save labour. It moved it.",
+      "It would be wrong to turn this into a complaint against the machine. Nobody who has scrubbed sheets by hand is likely to miss it, and the benefits to health and comfort are beyond dispute. What deserves criticism is the belief that a machine can settle a question about people. Where homes still lack running water and electricity, washing continues to take up many hours that girls might spend at school. Time gained from lighter chores can be turned into study, paid work or rest, but only if it is protected and not immediately filled.",
+      "The pattern is worth remembering when the next helpful device comes along. Email was quicker than the letter, and so people now write far more messages. A cleaning robot makes it easy to expect a floor without a single crumb. Before asking how much time a new gadget will save, a household might ask two other questions: who will use the time, and what will we begin to expect once the job is easy? The answers are decided by people, and not by the machine."
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Why did many families in the past wash their clothes as seldom as possible?",
+        "options": [
+          "They could not buy enough soap for every week.",
+          "They thought that frequent washing was improper.",
+          "The job demanded a great deal of effort.",
+          "Water could be collected only on certain days."
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 1 says \"The work was so exhausting that many families set aside a whole day for it\" and did it rarely.",
+        "evidence": 1
+      },
+      {
+        "type": "mcq",
+        "question": "Which puzzle have historians of domestic life pointed out?",
+        "options": [
+          "Advertisements continued long after people stopped believing them.",
+          "Lighter tasks were given to men rather than to women.",
+          "Machines at home broke down more often than expected.",
+          "Housework became easier but still took a lot of time."
+        ],
+        "answer": 3,
+        "explanation": "Paragraph 3 says \"The labour became lighter, but the time spent on the household as a whole did not fall nearly as fast\".",
+        "evidence": 3
+      },
+      {
+        "type": "mcq",
+        "question": "According to the writer, why do people feel obliged to meet higher standards of cleanliness?",
+        "options": [
+          "The makers of machines tell them to do so.",
+          "The people around them expect it.",
+          "They know more than before about disease.",
+          "They want to live as the rich once did."
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 4 says the pressure \"comes from the neighbours, colleagues and classmates who own the same machine\".",
+        "evidence": 4
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the writer mention email and cleaning robots?",
+        "options": [
+          "To show that the same process happens elsewhere",
+          "To argue that modern devices never save time",
+          "To compare the prices of different inventions",
+          "To recommend devices that reduce housework"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 7 says \"The pattern is worth remembering when the next helpful device comes along\" and gives these as examples.",
+        "evidence": 7
+      },
+      {
+        "type": "tfng",
+        "question": "The first electric washing machines were designed by women.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 2 describes the effect of the machine but says nothing about who designed it.",
+        "evidence": 2
+      },
+      {
+        "type": "tfng",
+        "question": "People changed their shirts more often once they had a washing machine.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 3 says shirts had been worn \"for several days\" but were later washed after being \"worn once\".",
+        "evidence": 3
+      },
+      {
+        "type": "tfng",
+        "question": "Wearing a fresh shirt each day used to suggest that a person was rich.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 4 calls a fresh shirt every morning \"once a sign of wealth\".",
+        "evidence": 4
+      },
+      {
+        "type": "tfng",
+        "question": "Owning a washing machine encouraged families to pay other people to do their laundry.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 5 says that paying others now \"seemed an unnecessary expense\", so the task returned to the home.",
+        "evidence": 5
+      },
+      {
+        "type": "tfng",
+        "question": "The writer doubts that washing machines have improved people's health.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 6 says \"the benefits to health and comfort are beyond dispute\".",
+        "evidence": 6
+      },
+      {
+        "type": "gap",
+        "question": "After washing, clothes were ironed with heavy pieces of ____ that had been heated on a stove.",
+        "accept": [
+          "metal"
+        ],
+        "explanation": "Paragraph 1 mentions \"heavy pieces of metal heated on the stove\".",
+        "evidence": 1
+      },
+      {
+        "type": "gap",
+        "question": "Cheerful women in ____ suggested that machines would give families more free time.",
+        "accept": [
+          "advertisements"
+        ],
+        "explanation": "Paragraph 2 says \"Advertisements showed smiling women with free afternoons\".",
+        "evidence": 2
+      },
+      {
+        "type": "gap",
+        "question": "Before they had their own machine, some better-off households sent their clothes to a ____.",
+        "accept": [
+          "laundry"
+        ],
+        "explanation": "Paragraph 5 says such households \"had once sent their washing out to a laundry\".",
+        "evidence": 5
+      },
+      {
+        "type": "gap",
+        "question": "Where there is no running water, the time needed for washing may keep girls out of ____.",
+        "accept": [
+          "school"
+        ],
+        "explanation": "Paragraph 6 says washing takes up hours \"that girls might spend at school\".",
+        "evidence": 6
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "bucket",
+        "id": "bucket"
+      },
+      {
+        "word": "pump",
+        "id": "pump"
+      },
+      {
+        "word": "beneath",
+        "id": "beneath"
+      },
+      {
+        "word": "rarely",
+        "id": "rarely"
+      },
+      {
+        "word": "physical",
+        "id": "physical"
+      },
+      {
+        "word": "effort",
+        "id": "effort"
+      },
+      {
+        "word": "domestic",
+        "id": "domestic"
+      },
+      {
+        "word": "puzzle",
+        "id": "puzzle"
+      },
+      {
+        "word": "household",
+        "id": "household"
+      },
+      {
+        "word": "laundry",
+        "id": "laundry"
+      },
+      {
+        "word": "load",
+        "id": "load"
+      },
+      {
+        "word": "wealth",
+        "id": "wealth"
+      },
+      {
+        "word": "reasonable",
+        "id": "reasonable"
+      },
+      {
+        "word": "careless",
+        "id": "careless"
+      },
+      {
+        "word": "pressure",
+        "id": "pressure"
+      },
+      {
+        "word": "afford",
+        "id": "afford"
+      },
+      {
+        "word": "unnecessary",
+        "id": "unnecessary"
+      },
+      {
+        "word": "expense",
+        "id": "expense"
+      },
+      {
+        "word": "unpaid",
+        "id": "unpaid"
+      },
+      {
+        "word": "comfort",
+        "id": "comfort"
+      },
+      {
+        "word": "dispute",
+        "id": "dispute"
+      },
+      {
+        "word": "belief",
+        "id": "belief"
+      },
+      {
+        "word": "pattern",
+        "id": "pattern"
+      },
+      {
+        "word": "device",
+        "id": "device"
+      },
+      {
+        "word": "crumb",
+        "id": "crumb"
+      },
+      {
+        "word": "gadget",
+        "id": "gadget"
+      }
+    ],
+    "wordCount": 687
   },
   {
     "id": "reading-economy-01",
@@ -1086,6 +1967,271 @@
       }
     ],
     "wordCount": 176
+  },
+  {
+    "id": "reading-economy-02",
+    "topic": "economy",
+    "topicName": "Economy",
+    "title": "What a Queue Really Costs",
+    "cefr": "B2",
+    "paragraphs": [
+      "There are never enough good seats, early appointments or fashionable trainers to give one to everybody who wants one. Economists call this condition scarcity, and every society has to find ways of dealing with it. The method most often studied is price: when there is too little of an item it becomes more expensive, some buyers drop out, and the rest are served. The queue does the same job by different means. Instead of asking who will pay the most money, it asks who is willing to give up the most time.",
+      "Many people feel that queues are fairer. Everyone has the same twenty-four hours in a day, the argument goes, while incomes differ enormously. A concert ticket sold to whoever arrives first is therefore open to a student as well as to a banker. The rule is also easy to understand and easy to police, because anybody can see who came before whom. This explains why pushing in causes such anger. The person who does it gains only a minute or two, but he breaks a rule that everyone else has accepted.",
+      "Looked at more closely, the claim to fairness is less secure. Time is not equally available to all. A retired person may be able to wait all morning, but a nurse who works shifts or a parent with small children often cannot. People paid by the hour lose wages while they stand in line; those with a flexible office job may lose nothing. In some cities it is even possible to pay another person to wait in one's place. Where a service is given to whoever waits longest, it may end up going not to those who need it most but to those whose hours are easiest to spare.",
+      "Queues have a second cost, and it is one that prices do not share. When a customer pays a high price, the money passes to the seller, who can spend it on something else. When a customer waits for two hours, the two hours benefit nobody. They are simply gone. Economists call this waste, since one side gives something up and the other side does not receive it. A long line outside a shop may look like a sign of success, but a good part of what the customers are paying never reaches the till.",
+      "Why, then, do sellers not just raise their prices until the line vanishes? Sometimes the law prevents them. More often they are afraid of damaging their reputation. A shop that doubles the price of snow shovels after a storm may make a quick profit, but customers are likely to remember it as greedy long after the snow has melted. The extra money, in other words, would have to be paid for later. A restaurant that keeps its prices steady and lets people wait has another motive too, for a crowd at the door tells passers-by that the food must be worth having.",
+      "Between these two systems lies a range of compromises. An appointment system allows people to hold a place without standing in it. Theme parks and airports sell a faster line to those who want one, and so mix the two methods openly, though the sight of others walking past can make the ordinary line feel longer. Some public services abandon both and sort people by need. A hospital emergency department does not treat patients simply in the order they arrive, nor does it put the richest first; a trained member of staff decides whose condition is most urgent.",
+      "No single method is right for every case. Price encourages producers to supply more but shuts out the poor. The queue is open to all but wastes time and quietly favours those who have plenty of it. Sorting by need is the most humane, yet it depends on someone able to judge need honestly, and that is itself expensive. What matters is to recognise that waiting is never free. When a government or a company announces that something will cost nothing, it is worth asking how long the line will be."
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "According to the first paragraph, what do prices and queues have in common?",
+        "options": [
+          "Both are studied equally often by economists.",
+          "Both make popular products cost more to produce.",
+          "Both encourage sellers to increase their supplies.",
+          "Both decide who obtains something scarce."
+        ],
+        "answer": 3,
+        "explanation": "Paragraph 1 says the queue \"does the same job by different means\": both settle who gets an item when there is not enough.",
+        "evidence": 1
+      },
+      {
+        "type": "mcq",
+        "question": "Why, in the writer's view, does pushing in make people so angry?",
+        "options": [
+          "It forces everyone else to wait much longer.",
+          "It ignores a rule that the others have agreed to.",
+          "It is usually done by people with high incomes.",
+          "It is difficult for the others to notice in time."
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 2 says the person gains little but \"breaks a rule that everyone else has accepted\".",
+        "evidence": 2
+      },
+      {
+        "type": "mcq",
+        "question": "How does waiting differ from paying a high price?",
+        "options": [
+          "Nobody gains what the customer gives up.",
+          "The customer decides how much to give up.",
+          "It makes a business look less successful.",
+          "It leads the seller to improve the service."
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 4 says a high price passes to the seller, but \"the two hours benefit nobody\".",
+        "evidence": 4
+      },
+      {
+        "type": "mcq",
+        "question": "Why might a shop decide not to charge more for snow shovels after a storm?",
+        "options": [
+          "It expects demand to disappear when the snow melts.",
+          "It does not want customers to think badly of it.",
+          "It wants to clear its stock before another storm.",
+          "It has too few staff to deal with a large crowd."
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 5 says sellers fear for their reputation because customers will \"remember it as greedy\".",
+        "evidence": 5
+      },
+      {
+        "type": "tfng",
+        "question": "It is hard to tell whether people are respecting the order of a queue.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 2 says the rule is \"easy to police, because anybody can see who came before whom\".",
+        "evidence": 2
+      },
+      {
+        "type": "tfng",
+        "question": "People with flexible office jobs complain about queues less than other workers do.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 3 says these workers \"may lose nothing\" by waiting, but it does not mention how often anyone complains.",
+        "evidence": 3
+      },
+      {
+        "type": "tfng",
+        "question": "A queue may fail to give a service to the people who need it most.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 3 says a service may end up \"going not to those who need it most but to those whose hours are easiest to spare\".",
+        "evidence": 3
+      },
+      {
+        "type": "tfng",
+        "question": "Airports earn more money from faster lines than theme parks do.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 6 says both \"sell a faster line\" but does not compare their earnings.",
+        "evidence": 6
+      },
+      {
+        "type": "tfng",
+        "question": "Emergency departments see patients strictly according to their time of arrival.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 6 says they do \"not treat patients simply in the order they arrive\"; the most urgent cases come first.",
+        "evidence": 6
+      },
+      {
+        "type": "gap",
+        "question": "Economists use the term ____ for a situation in which there is not enough of something for everybody.",
+        "accept": [
+          "scarcity"
+        ],
+        "explanation": "Paragraph 1 says \"Economists call this condition scarcity\".",
+        "evidence": 1
+      },
+      {
+        "type": "gap",
+        "question": "The word economists use for time that is given up without benefiting anyone is ____.",
+        "accept": [
+          "waste"
+        ],
+        "explanation": "Paragraph 4 says \"Economists call this waste\".",
+        "evidence": 4
+      },
+      {
+        "type": "gap",
+        "question": "Many sellers keep their prices steady because they fear harm to their ____.",
+        "accept": [
+          "reputation"
+        ],
+        "explanation": "Paragraph 5 says sellers \"are afraid of damaging their reputation\".",
+        "evidence": 5
+      },
+      {
+        "type": "gap",
+        "question": "An ____ system lets people keep their place without physically standing in line.",
+        "accept": [
+          "appointment"
+        ],
+        "explanation": "Paragraph 6 says \"An appointment system allows people to hold a place without standing in it\".",
+        "evidence": 6
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "fashionable",
+        "id": "fashionable"
+      },
+      {
+        "word": "society",
+        "id": "society"
+      },
+      {
+        "word": "queue",
+        "id": "queue"
+      },
+      {
+        "word": "willing",
+        "id": "willing"
+      },
+      {
+        "word": "argument",
+        "id": "argument"
+      },
+      {
+        "word": "differ",
+        "id": "differ"
+      },
+      {
+        "word": "enormously",
+        "id": "enormously"
+      },
+      {
+        "word": "flexible",
+        "id": "flexible"
+      },
+      {
+        "word": "seller",
+        "id": "seller"
+      },
+      {
+        "word": "benefit",
+        "id": "benefit"
+      },
+      {
+        "word": "reputation",
+        "id": "reputation"
+      },
+      {
+        "word": "profit",
+        "id": "profit"
+      },
+      {
+        "word": "greedy",
+        "id": "greedy"
+      },
+      {
+        "word": "steady",
+        "id": "steady"
+      },
+      {
+        "word": "motive",
+        "id": "motive"
+      },
+      {
+        "word": "range",
+        "id": "range"
+      },
+      {
+        "word": "abandon",
+        "id": "abandon"
+      },
+      {
+        "word": "emergency",
+        "id": "emergency"
+      },
+      {
+        "word": "treat",
+        "id": "treat"
+      },
+      {
+        "word": "urgent",
+        "id": "urgent"
+      },
+      {
+        "word": "plenty",
+        "id": "plenty"
+      },
+      {
+        "word": "judge",
+        "id": "judge"
+      },
+      {
+        "word": "honestly",
+        "id": "honestly"
+      },
+      {
+        "word": "recognise",
+        "id": "recognise"
+      }
+    ],
+    "wordCount": 678
   },
   {
     "id": "reading-education-01",
@@ -1921,6 +3067,312 @@
     "wordCount": 151
   },
   {
+    "id": "reading-emotion-02",
+    "topic": "emotion",
+    "topicName": "Emotions",
+    "title": "The Illness That Became a Comfort",
+    "cefr": "B2",
+    "paragraphs": [
+      "In 1688 a Swiss medical student named Johannes Hofer gave a name to a strange complaint. He had learned of people living far from their families who wept, lost their appetite and grew weak, and who recovered when they were able to go back. Joining the Greek words for homecoming and pain, he called the condition nostalgia. For Hofer this was not a mood but a disease, and like any disease it needed a cure. The most reliable one, he concluded, was to let the patient return to the place he missed.",
+      "The idea lasted well. Army doctors took particular interest in it, because soldiers serving abroad seemed especially likely to suffer, and until well into the nineteenth century nostalgia appeared in medical writing as something that could do serious harm. Gradually, however, the word drifted away from medicine. The illness lost its place in the textbooks, and during the twentieth century nostalgia came to mean a longing for the past and no longer for a place. That is a curious change, since a homesick person can buy a ticket, but nobody can travel back to childhood.",
+      "With the change of meaning came a change of reputation. For much of the last century, nostalgia was often treated with suspicion, as a refusal to face the present. More recent work in psychology has been kinder to it. When people are asked to write about a nostalgic memory, they rarely describe a perfect day on which nothing went wrong. Typical accounts involve other people, such as relatives and old friends, and often include a difficulty that was overcome. The feeling itself is mixed. It is mostly warm, but there is a thread of sadness in it, because the moment will not return.",
+      "Why should looking back be of any use? One suggestion is that it works as a reminder. Nostalgia tends to arrive when people are lonely, low in spirits or going through a major change, which are exactly the times when they feel cut off from others and uncertain who they are. A vivid memory of having once been loved, or of having once coped, answers both doubts. It tells us that there is a line connecting the person we were with the person we are now. On this account, the emotion is less a symptom of distress than the mind's own treatment for it.",
+      "Advertisers discovered the power of the feeling long ago. An old song or a faded style of packaging can make a new product seem like a trusted friend. Politicians use a similar method when they promise to bring back an earlier and better age. There is an important difference between personal and public memory here. A personal memory, however softened, belongs to someone who was present. The golden age of a political speech is frequently one that many listeners never knew, and it is usually silent about those for whom the period was not golden at all.",
+      "Memory is not a neutral witness in any case. We tend to forget the tedious hours of a holiday and to remember the view, so the past is edited before it is ever compared with the present. A comparison made on those terms is one that the present is bound to lose. Someone who visits the past in order to feel less alone, and then telephones an old friend, has gained something. Someone who goes there in order to prove that everything has become worse may find it difficult to leave.",
+      "Hofer's patients, then, were not entirely misunderstood. They had lost something real, and they suffered. What he could not have guessed is that the same feeling, in a smaller dose, might do some good. Many substances that are poisonous in quantity are used as medicines, and nostalgia appears to belong on that shelf. The sensible question is not whether we should look back but what we intend to bring with us when we return."
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "How did Johannes Hofer regard nostalgia?",
+        "options": [
+          "As a mood that would soon pass",
+          "As a sign of a weak character",
+          "As a disease that had no cure",
+          "As an illness that could be treated"
+        ],
+        "answer": 3,
+        "explanation": "Paragraph 1 says that for Hofer it was \"not a mood but a disease\" and that he identified a reliable cure.",
+        "evidence": 1
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the writer call the change in the meaning of the word \"curious\"?",
+        "options": [
+          "It was introduced by doctors in the army.",
+          "It took place before travel had become common.",
+          "What people now long for can never be reached.",
+          "The word became more frequent in textbooks."
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 2 says a homesick person can buy a ticket, \"but nobody can travel back to childhood\".",
+        "evidence": 2
+      },
+      {
+        "type": "mcq",
+        "question": "According to one suggestion, how does nostalgia help people?",
+        "options": [
+          "It strengthens their sense of who they are.",
+          "It takes their minds off a boring task.",
+          "It warns them about changes in the future.",
+          "It makes them more willing to meet strangers."
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 4 says it shows \"a line connecting the person we were with the person we are now\".",
+        "evidence": 4
+      },
+      {
+        "type": "mcq",
+        "question": "What criticism does the writer make of political appeals to the past?",
+        "options": [
+          "They borrow too many ideas from advertising.",
+          "They pass over people who did not do well at the time.",
+          "They depend too heavily on songs and pictures.",
+          "They describe the period in too much detail."
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 5 says such speeches are \"usually silent about those for whom the period was not golden at all\".",
+        "evidence": 5
+      },
+      {
+        "type": "tfng",
+        "question": "Soldiers stationed abroad were thought to be at particular risk of nostalgia.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 2 says they \"seemed especially likely to suffer\".",
+        "evidence": 2
+      },
+      {
+        "type": "tfng",
+        "question": "When people write about nostalgic memories, they usually describe events without any problems.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 3 says they \"rarely describe a perfect day\" and often include \"a difficulty that was overcome\".",
+        "evidence": 3
+      },
+      {
+        "type": "tfng",
+        "question": "Older people experience nostalgia more often than younger people do.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 3 describes typical nostalgic memories but does not compare age groups.",
+        "evidence": 3
+      },
+      {
+        "type": "tfng",
+        "question": "Nostalgia is less likely to appear at times of major change.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 4 says it \"tends to arrive when people are lonely, low in spirits or going through a major change\".",
+        "evidence": 4
+      },
+      {
+        "type": "tfng",
+        "question": "People generally recall the dull parts of a holiday as clearly as the pleasant ones.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 6 says \"We tend to forget the tedious hours of a holiday and to remember the view\".",
+        "evidence": 6
+      },
+      {
+        "type": "gap",
+        "question": "Hofer formed the word nostalgia from the Greek terms for ____ and pain.",
+        "accept": [
+          "homecoming"
+        ],
+        "explanation": "Paragraph 1 says he joined \"the Greek words for homecoming and pain\".",
+        "evidence": 1
+      },
+      {
+        "type": "gap",
+        "question": "Although nostalgia is mainly a warm feeling, it also contains some ____.",
+        "accept": [
+          "sadness"
+        ],
+        "explanation": "Paragraph 3 says \"there is a thread of sadness in it\".",
+        "evidence": 3
+      },
+      {
+        "type": "gap",
+        "question": "Giving a new product old-fashioned ____ can make buyers feel that they already know it.",
+        "accept": [
+          "packaging"
+        ],
+        "explanation": "Paragraph 5 says \"a faded style of packaging can make a new product seem like a trusted friend\".",
+        "evidence": 5
+      },
+      {
+        "type": "gap",
+        "question": "The writer compares nostalgia to substances that are harmful in large amounts but can serve as ____.",
+        "accept": [
+          "medicines",
+          "medicine"
+        ],
+        "explanation": "Paragraph 7 says that many substances that are poisonous in quantity \"are used as medicines\".",
+        "evidence": 7
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "medical",
+        "id": "medical"
+      },
+      {
+        "word": "complaint",
+        "id": "complaint"
+      },
+      {
+        "word": "appetite",
+        "id": "appetite"
+      },
+      {
+        "word": "condition",
+        "id": "condition"
+      },
+      {
+        "word": "nostalgia",
+        "id": "nostalgia"
+      },
+      {
+        "word": "mood",
+        "id": "mood"
+      },
+      {
+        "word": "cure",
+        "id": "cure"
+      },
+      {
+        "word": "reliable",
+        "id": "reliable"
+      },
+      {
+        "word": "suffer",
+        "id": "suffer"
+      },
+      {
+        "word": "harm",
+        "id": "harm"
+      },
+      {
+        "word": "gradually",
+        "id": "gradually"
+      },
+      {
+        "word": "longing",
+        "id": "longing"
+      },
+      {
+        "word": "childhood",
+        "id": "childhood"
+      },
+      {
+        "word": "reputation",
+        "id": "reputation"
+      },
+      {
+        "word": "suspicion",
+        "id": "suspicion"
+      },
+      {
+        "word": "refusal",
+        "id": "refusal"
+      },
+      {
+        "word": "psychology",
+        "id": "psychology"
+      },
+      {
+        "word": "typical",
+        "id": "typical"
+      },
+      {
+        "word": "difficulty",
+        "id": "difficulty"
+      },
+      {
+        "word": "sadness",
+        "id": "sadness"
+      },
+      {
+        "word": "uncertain",
+        "id": "uncertain"
+      },
+      {
+        "word": "vivid",
+        "id": "vivid"
+      },
+      {
+        "word": "symptom",
+        "id": "symptom"
+      },
+      {
+        "word": "distress",
+        "id": "distress"
+      },
+      {
+        "word": "treatment",
+        "id": "treatment"
+      },
+      {
+        "word": "packaging",
+        "id": "packaging"
+      },
+      {
+        "word": "political",
+        "id": "political"
+      },
+      {
+        "word": "neutral",
+        "id": "neutral"
+      },
+      {
+        "word": "tedious",
+        "id": "tedious"
+      },
+      {
+        "word": "comparison",
+        "id": "comparison"
+      },
+      {
+        "word": "poisonous",
+        "id": "poisonous"
+      },
+      {
+        "word": "quantity",
+        "id": "quantity"
+      },
+      {
+        "word": "sensible",
+        "id": "sensible"
+      },
+      {
+        "word": "intend",
+        "id": "intend"
+      }
+    ],
+    "wordCount": 656
+  },
+  {
     "id": "reading-environment-01",
     "topic": "environment",
     "topicName": "Environment",
@@ -2706,6 +4158,319 @@
       }
     ],
     "wordCount": 170
+  },
+  {
+    "id": "reading-government-02",
+    "topic": "government",
+    "topicName": "Law & Politics",
+    "title": "Choosing Leaders by Chance",
+    "cefr": "C1",
+    "paragraphs": [
+      "Suppose that the members of a parliament were chosen not by votes but by drawing names at random, much as winning tickets are drawn in a lottery. To most modern readers the proposal sounds like a joke, or an insult to democracy. To the citizens of ancient Athens it would have sounded perfectly ordinary. They filled many public offices by lot, including the seats on the council that prepared business for the assembly, and they tended to regard elections with some distrust.",
+      "Their reasoning was straightforward. An election, they observed, favours people who are already rich, well known or skilled at speaking, and so it produces a government of the few. A random draw favours nobody. It also makes bribery harder, since there is little point in paying for influence over a post when no one can predict who will hold it. The Athenians did not, however, trust everything to luck. Military commanders, whose work was thought to demand proven ability, were elected. Nor was the system as open as it sounds, for women, slaves and foreign residents had no part in it.",
+      "Traces of the idea survive today in an institution that few people think of as political. In many countries that use juries, ordinary citizens are called at random from a public register and asked to decide whether an accused person is guilty. They need no legal training. The judge explains the law, the evidence is presented by both sides, and the jurors discuss it in private until they reach a verdict. Nobody claims that juries are always right. Their authority comes rather from the belief that a group of equals, with nothing to gain from the result, is likely to judge fairly.",
+      "In recent years several governments have extended the principle to questions of policy. A citizens' assembly usually brings together a group of people, often around a hundred, selected so that its make-up reflects the wider population in age, sex, region and background. The members hear from specialists and campaigners, talk in small groups, and then vote on recommendations. In Ireland, an assembly of this kind considered constitutional questions, including the law on abortion, before the public voted on the matter in a national referendum.",
+      "Supporters point to two advantages. The first is freedom from campaigning. Members of an assembly have no party to please and no seat to defend, so they can change their minds in public without being punished for it. The second is time. Voters in an ordinary election may have only a vague impression of a complicated issue, whereas assembly members spend several weekends studying it. What such a body offers, on this view, is a picture of what the public would think if it had the chance to look closely.",
+      "Critics are not persuaded. Their most serious objection concerns responsibility. A politician who makes a bad decision can be removed at the next election, but members chosen by lot simply go home. A second difficulty is that an invitation can be refused. If those who accept are mainly people with spare time and confidence, the group may be less representative than its designers intended, although organisers try to correct for this. There is also a danger that the officials who choose the experts and write the agenda will steer the outcome without appearing to do so.",
+      "These objections carry weight, yet they are arguments against giving such assemblies the final word rather than against using them at all. Most existing assemblies only advise, and elected representatives remain free to ignore them. That arrangement has a weakness of its own, because citizens who give up their weekends and then hear nothing more are likely to become cynical. A government that asks a random group for its opinion should therefore promise in advance to give a public reply, even if the reply is no. Chance may be a poor master, but used in this limited way it could prove a useful adviser."
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "What did the Athenians see as a fault of elections?",
+        "options": [
+          "They took too much time to organise.",
+          "They gave the wealthy and famous an advantage.",
+          "They allowed foreign residents to influence the result.",
+          "They forced every citizen to speak in public."
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 2 says an election \"favours people who are already rich, well known or skilled at speaking\".",
+        "evidence": 2
+      },
+      {
+        "type": "mcq",
+        "question": "According to the writer, what gives juries their authority?",
+        "options": [
+          "The legal training that jurors are given",
+          "The fact that their verdicts are always correct",
+          "The guidance they receive from an experienced judge",
+          "The idea that impartial equals will decide justly"
+        ],
+        "answer": 3,
+        "explanation": "Paragraph 3 says it comes from the belief that \"a group of equals, with nothing to gain from the result, is likely to judge fairly\".",
+        "evidence": 3
+      },
+      {
+        "type": "mcq",
+        "question": "What do supporters say about the members of a citizens' assembly?",
+        "options": [
+          "They understand party politics better than voters do.",
+          "They normally share the opinions of the specialists.",
+          "They can revise their views without paying a price.",
+          "They are likely to stand for election afterwards."
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 5 says members \"can change their minds in public without being punished for it\".",
+        "evidence": 5
+      },
+      {
+        "type": "mcq",
+        "question": "Which statement best expresses the writer's conclusion about assemblies chosen by lot?",
+        "options": [
+          "They are worth using if their role is only to advise.",
+          "They should gradually take over from elected politicians.",
+          "Their recommendations ought to be followed in every case.",
+          "Their weaknesses are too serious for them to be used."
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 7 says the objections are against giving assemblies \"the final word rather than against using them at all\".",
+        "evidence": 7
+      },
+      {
+        "type": "tfng",
+        "question": "Athenian citizens were inclined to be suspicious of elections.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 1 says the Athenians \"tended to regard elections with some distrust\".",
+        "evidence": 1
+      },
+      {
+        "type": "tfng",
+        "question": "In Athens, the leaders of the army were picked at random.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 2 says that military commanders \"were elected\".",
+        "evidence": 2
+      },
+      {
+        "type": "tfng",
+        "question": "Juries reach better verdicts when they discuss a case for longer.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 3 says jurors talk \"until they reach a verdict\" but does not link the length of the discussion to its quality.",
+        "evidence": 3
+      },
+      {
+        "type": "tfng",
+        "question": "Anyone who is invited to join a citizens' assembly is obliged to attend.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 6 says that \"an invitation can be refused\".",
+        "evidence": 6
+      },
+      {
+        "type": "tfng",
+        "question": "Politicians are usually able to reject what an assembly recommends.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 7 says \"elected representatives remain free to ignore them\".",
+        "evidence": 7
+      },
+      {
+        "type": "gap",
+        "question": "Choosing officials by lot discouraged ____, because nobody knew in advance who would hold a post.",
+        "accept": [
+          "bribery"
+        ],
+        "explanation": "Paragraph 2 says a random draw \"makes bribery harder\".",
+        "evidence": 2
+      },
+      {
+        "type": "gap",
+        "question": "The names of possible jurors are taken from a public ____.",
+        "accept": [
+          "register"
+        ],
+        "explanation": "Paragraph 3 says citizens are called \"at random from a public register\".",
+        "evidence": 3
+      },
+      {
+        "type": "gap",
+        "question": "Members of an assembly are under no pressure to satisfy a political ____.",
+        "accept": [
+          "party"
+        ],
+        "explanation": "Paragraph 5 says members \"have no party to please\".",
+        "evidence": 5
+      },
+      {
+        "type": "gap",
+        "question": "Officials may influence the result by selecting the experts and by writing the ____.",
+        "accept": [
+          "agenda"
+        ],
+        "explanation": "Paragraph 6 warns that officials who \"choose the experts and write the agenda\" may steer the outcome.",
+        "evidence": 6
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "parliament",
+        "id": "parliament"
+      },
+      {
+        "word": "random",
+        "id": "random"
+      },
+      {
+        "word": "lottery",
+        "id": "lottery"
+      },
+      {
+        "word": "proposal",
+        "id": "proposal"
+      },
+      {
+        "word": "democracy",
+        "id": "democracy"
+      },
+      {
+        "word": "council",
+        "id": "council"
+      },
+      {
+        "word": "straightforward",
+        "id": "straightforward"
+      },
+      {
+        "word": "election",
+        "id": "election"
+      },
+      {
+        "word": "influence",
+        "id": "influence"
+      },
+      {
+        "word": "predict",
+        "id": "predict"
+      },
+      {
+        "word": "military",
+        "id": "military"
+      },
+      {
+        "word": "survive",
+        "id": "survive"
+      },
+      {
+        "word": "institution",
+        "id": "institution"
+      },
+      {
+        "word": "political",
+        "id": "political"
+      },
+      {
+        "word": "guilty",
+        "id": "guilty"
+      },
+      {
+        "word": "legal",
+        "id": "legal"
+      },
+      {
+        "word": "evidence",
+        "id": "evidence"
+      },
+      {
+        "word": "verdict",
+        "id": "verdict"
+      },
+      {
+        "word": "authority",
+        "id": "authority"
+      },
+      {
+        "word": "belief",
+        "id": "belief"
+      },
+      {
+        "word": "principle",
+        "id": "principle"
+      },
+      {
+        "word": "policy",
+        "id": "policy"
+      },
+      {
+        "word": "population",
+        "id": "population"
+      },
+      {
+        "word": "background",
+        "id": "background"
+      },
+      {
+        "word": "freedom",
+        "id": "freedom"
+      },
+      {
+        "word": "defend",
+        "id": "defend"
+      },
+      {
+        "word": "vague",
+        "id": "vague"
+      },
+      {
+        "word": "impression",
+        "id": "impression"
+      },
+      {
+        "word": "complicated",
+        "id": "complicated"
+      },
+      {
+        "word": "objection",
+        "id": "objection"
+      },
+      {
+        "word": "responsibility",
+        "id": "responsibility"
+      },
+      {
+        "word": "politician",
+        "id": "politician"
+      },
+      {
+        "word": "confidence",
+        "id": "confidence"
+      },
+      {
+        "word": "outcome",
+        "id": "outcome"
+      },
+      {
+        "word": "weakness",
+        "id": "weakness"
+      },
+      {
+        "word": "cynical",
+        "id": "cynical"
+      }
+    ],
+    "wordCount": 659
   },
   {
     "id": "reading-health-01",
@@ -3507,6 +5272,299 @@
     "wordCount": 162
   },
   {
+    "id": "reading-history-02",
+    "topic": "history",
+    "topicName": "History",
+    "title": "When Every Town Had Its Own Noon",
+    "cefr": "B2",
+    "paragraphs": [
+      "At midday in Bristol, in the early nineteenth century, it was already about ten minutes past twelve in London. Neither city was wrong. Each set its clocks by the sun, and the sun is at its highest over the east of England some minutes before it is at its highest over the west. The same was true everywhere on Earth. Noon was a local event, like a market day, and a traveller who cared about accuracy simply adjusted his watch on arrival.",
+      "For most of history this caused hardly any trouble. News moved at the speed of a horse, and nobody could be in two places quickly enough to notice the difference. A person in one town had no means of knowing what the clock showed in another at that very moment, and no reason to ask. Even a fast coach was likely to arrive late by more than the clocks were apart. Time belonged to the community. The bell in the church tower called people to work and to prayer, and it needed to agree with nothing except the sky.",
+      "The railway destroyed this arrangement. A timetable that crossed a country could not be printed sensibly if every station kept a different hour, and there was a graver problem than inconvenience. Where trains shared a single track, a disagreement of a few minutes between two clocks could put both on the same line at once. In Britain the Great Western Railway adopted London time along its route in 1840, and other companies followed. The electric telegraph, which was spreading during the same period, made it possible to send a time signal to distant stations almost instantly.",
+      "Towns did not all surrender cheerfully. Some public clocks were given two minute hands, one for local time and one for railway time, and visitors can still see an example in Bristol. There were people who felt that a private company had no right to alter the hour at which a city ate its dinner. Others disliked the idea of taking orders from the capital in so personal a matter. For decades the two systems lived side by side, and the law did not recognise a single standard time for the whole of Great Britain until 1880.",
+      "In larger countries one hour could not serve for all. The railway companies of the United States and Canada had been working with dozens of different times, and in November 1883 they reduced them to a handful of broad zones. They did so by agreement among themselves; the American government did not make the zones law until 1918. In 1884, delegates from about twenty-five countries met in Washington and recommended that the line passing through Greenwich should be the starting point for measuring longitude. The choice was practical, since most of the world's ships already used charts based on Greenwich, but it was not universally popular. France, for one, held on to Paris time for years afterwards.",
+      "What had happened was more than a technical adjustment. Noon had once meant that the sun had reached its highest point. Now it meant that an official clock said twelve, and the sun might be half an hour early or late. Time had become an agreement rather than an observation. The change suited factories, schools and stock exchanges, all of which depend on many people beginning at the same instant, and it prepared the way for the punctual, closely scheduled life that most of us now take for granted. A clerk could be blamed for arriving one minute late, a failure that his grandfather would hardly have been able to commit.",
+      "The agreement is still open to argument. Governments set their clocks for political reasons as well as for practical ones. China, which is wide enough for several zones, uses a single official time, so that in its far west the winter sun rises very late by the clock. Many countries continue to debate whether to shift the hour in summer. Such quarrels would have puzzled a villager of 1800, for whom the hour was a fact about the sky. They make sense only in a world that has decided, for the sake of its trains, that the clock comes first."
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Why did clocks in Bristol and London once show different times?",
+        "options": [
+          "The clocks in one of the cities were inaccurate.",
+          "The two cities held their markets on different days.",
+          "Travellers kept forgetting to adjust their watches.",
+          "Each city followed the sun as seen from there."
+        ],
+        "answer": 3,
+        "explanation": "Paragraph 1 says \"Each set its clocks by the sun\", which reaches its highest point earlier in the east.",
+        "evidence": 1
+      },
+      {
+        "type": "mcq",
+        "question": "What was the most serious problem that local time caused for railways?",
+        "options": [
+          "Passengers might miss their connections.",
+          "Trains might crash into each other.",
+          "Timetables would cost too much to print.",
+          "Signals might arrive at the wrong station."
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 3 describes \"a graver problem than inconvenience\": two trains could be put \"on the same line at once\".",
+        "evidence": 3
+      },
+      {
+        "type": "mcq",
+        "question": "Why was Greenwich considered a practical choice?",
+        "options": [
+          "It was close to the place where the delegates met.",
+          "Railway companies in America had asked for it.",
+          "Many sailors were already using it.",
+          "It had the support of the French government."
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 5 says \"most of the world's ships already used charts based on Greenwich\".",
+        "evidence": 5
+      },
+      {
+        "type": "mcq",
+        "question": "What does the writer mean by saying that time had become \"an agreement rather than an observation\"?",
+        "options": [
+          "The hour was now fixed by convention, not by the sky.",
+          "People no longer had any need to look at clocks.",
+          "Factories were free to choose their own hours.",
+          "Clocks had become more accurate than in the past."
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 6 explains that noon now meant \"that an official clock said twelve\", whatever the position of the sun.",
+        "evidence": 6
+      },
+      {
+        "type": "tfng",
+        "question": "Before the railways, differences in local time were a frequent source of difficulty.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 2 says that for most of history \"this caused hardly any trouble\".",
+        "evidence": 2
+      },
+      {
+        "type": "tfng",
+        "question": "Certain public clocks displayed local time and railway time together.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 4 says some clocks \"were given two minute hands\", one for each kind of time.",
+        "evidence": 4
+      },
+      {
+        "type": "tfng",
+        "question": "The strongest opponents of railway time were church leaders.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 4 mentions people who objected to the change but does not say that church leaders were among them.",
+        "evidence": 4
+      },
+      {
+        "type": "tfng",
+        "question": "The zones introduced in North America in 1883 were created by the American government.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 5 says the railway companies acted \"by agreement among themselves\", and the government passed its law only in 1918.",
+        "evidence": 5
+      },
+      {
+        "type": "tfng",
+        "question": "China has one official time even though it covers a wide area.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 7 says China is \"wide enough for several zones\" but \"uses a single official time\".",
+        "evidence": 7
+      },
+      {
+        "type": "gap",
+        "question": "The sound of a church ____ used to tell people when to work and when to pray.",
+        "accept": [
+          "bell"
+        ],
+        "explanation": "Paragraph 2 says \"The bell in the church tower called people to work and to prayer\".",
+        "evidence": 2
+      },
+      {
+        "type": "gap",
+        "question": "Thanks to the electric ____, a time signal could reach faraway stations almost at once.",
+        "accept": [
+          "telegraph"
+        ],
+        "explanation": "Paragraph 3 says \"The electric telegraph\" made it possible to send a time signal almost instantly.",
+        "evidence": 3
+      },
+      {
+        "type": "gap",
+        "question": "The meeting of 1884 recommended Greenwich as the starting point for measuring ____.",
+        "accept": [
+          "longitude"
+        ],
+        "explanation": "Paragraph 5 says the line through Greenwich \"should be the starting point for measuring longitude\".",
+        "evidence": 5
+      },
+      {
+        "type": "gap",
+        "question": "Many countries still discuss whether clocks should be changed in ____.",
+        "accept": [
+          "summer"
+        ],
+        "explanation": "Paragraph 7 says countries debate \"whether to shift the hour in summer\".",
+        "evidence": 7
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "accuracy",
+        "id": "accuracy"
+      },
+      {
+        "word": "arrival",
+        "id": "arrival"
+      },
+      {
+        "word": "community",
+        "id": "community"
+      },
+      {
+        "word": "prayer",
+        "id": "prayer"
+      },
+      {
+        "word": "arrangement",
+        "id": "arrangement"
+      },
+      {
+        "word": "track",
+        "id": "track"
+      },
+      {
+        "word": "disagreement",
+        "id": "disagreement"
+      },
+      {
+        "word": "route",
+        "id": "route"
+      },
+      {
+        "word": "telegraph",
+        "id": "telegraph"
+      },
+      {
+        "word": "signal",
+        "id": "signal"
+      },
+      {
+        "word": "surrender",
+        "id": "surrender"
+      },
+      {
+        "word": "alter",
+        "id": "alter"
+      },
+      {
+        "word": "capital",
+        "id": "capital"
+      },
+      {
+        "word": "recognise",
+        "id": "recognise"
+      },
+      {
+        "word": "standard",
+        "id": "standard"
+      },
+      {
+        "word": "handful",
+        "id": "handful"
+      },
+      {
+        "word": "agreement",
+        "id": "agreement"
+      },
+      {
+        "word": "longitude",
+        "id": "longitude"
+      },
+      {
+        "word": "practical",
+        "id": "practical"
+      },
+      {
+        "word": "universally",
+        "id": "universally"
+      },
+      {
+        "word": "technical",
+        "id": "technical"
+      },
+      {
+        "word": "adjustment",
+        "id": "adjustment"
+      },
+      {
+        "word": "official",
+        "id": "official"
+      },
+      {
+        "word": "observation",
+        "id": "observation"
+      },
+      {
+        "word": "instant",
+        "id": "instant"
+      },
+      {
+        "word": "punctual",
+        "id": "punctual"
+      },
+      {
+        "word": "clerk",
+        "id": "clerk"
+      },
+      {
+        "word": "political",
+        "id": "political"
+      },
+      {
+        "word": "debate",
+        "id": "debate"
+      },
+      {
+        "word": "shift",
+        "id": "shift"
+      },
+      {
+        "word": "sake",
+        "id": "sake"
+      }
+    ],
+    "wordCount": 702
+  },
+  {
     "id": "reading-media-01",
     "topic": "media",
     "topicName": "Media",
@@ -3741,6 +5799,307 @@
       }
     ],
     "wordCount": 151
+  },
+  {
+    "id": "reading-media-02",
+    "topic": "media",
+    "topicName": "Media",
+    "title": "The Correction Nobody Reads",
+    "cefr": "B2",
+    "paragraphs": [
+      "Somewhere on an inside page, in small type, a newspaper admits that it was wrong. A name was misspelt, a figure was ten times too large, or a quotation was given to the wrong speaker. The notice is usually two or three lines long. The story it refers to may have filled half the front page. This difference in size has become a standard complaint about the press, and it raises a question that is more difficult than it looks: can a published mistake ever really be taken back?",
+      "Journalists make errors for understandable reasons. They work against the clock, they depend on what other people tell them, and they write about subjects in which they are rarely specialists. Traditionally, a number of checks stood between a mistake and the reader. An editor questioned the reporter, and a sub-editor went through the text line by line. Many organisations have cut these posts to save money, while the pressure to publish first has grown. A reporter may now place a story online within minutes, expecting to improve it later.",
+      "Digital publishing changed the nature of the correction as well. A printed error is permanent, but at least it is honest: anyone can return to the old copy and see what was said. A web page can be altered in silence. When an editor replaces a false sentence and says nothing, later readers receive accurate information, but those who saw the first version are never told that it has changed. Critics call this practice stealth editing. Responsible publishers avoid it by adding a dated note that explains what was altered and why.",
+      "Even a clear correction faces a psychological barrier. Experiments on memory have shown repeatedly that people go on being influenced by a false statement after they have been told that it is untrue, and even when they remember being told. Researchers call this the continued influence effect. One explanation is that a story helps us to make sense of events. If we hear that a fire was caused by stored paint, and then that there was no paint, we are left with a fire and no cause. An empty space in a story is uncomfortable, and the old detail slips back to fill it.",
+      "This explanation suggests how corrections might be written better. Simply repeating that a claim is false is not enough. A correction tends to work better when it offers a replacement, telling readers not only that paint did not cause the fire but also that an electrical fault did. It should state the true version plainly and early, and mention the error only as far as is necessary to identify it. Position matters too. A note placed at the top of the article will be seen by everyone who opens it, while one at the foot will reach only the few who finish.",
+      "Some editors worry that frequent corrections will make a publication look careless. The fear is natural, but it may rest on a misunderstanding of what trust is. No reader seriously believes that a newspaper never makes mistakes. A title that admits none is therefore either extraordinarily lucky or not telling the whole truth. A visible list of corrections shows that somebody is checking, and that complaints from the public are read. In this respect a newspaper resembles a scientific journal, which is respected partly because it is willing to publish changes to earlier work.",
+      "None of this can make a correction travel as far as the mistake did. A surprising story is shared because it is surprising, and the dull truth that follows is not. Readers themselves therefore hold part of the solution. Someone who has passed on a false report can pass on the correction to the same people, although admitting an error in front of friends takes a little courage. The press can make that easier by setting an example. An institution that asks others to face uncomfortable facts should be the first to face its own."
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Which common criticism of newspapers does the first paragraph describe?",
+        "options": [
+          "Corrections get far less space than the stories.",
+          "Corrections are written in language that is hard to follow.",
+          "Front pages contain more errors than inside pages do.",
+          "Names and figures are not checked before printing."
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 1 contrasts a notice of \"two or three lines\" with a story that \"filled half the front page\" and calls this a standard complaint.",
+        "evidence": 1
+      },
+      {
+        "type": "mcq",
+        "question": "What is the problem with stealth editing?",
+        "options": [
+          "It leaves inaccurate information on the page.",
+          "It makes old printed copies difficult to find.",
+          "Earlier readers do not learn that they were misinformed.",
+          "It takes longer than printing a new edition."
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 3 says those who saw the first version \"are never told that it has changed\".",
+        "evidence": 3
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the writer describe a fire and some stored paint?",
+        "options": [
+          "To show how quickly reporters have to work",
+          "To illustrate why a false detail can stay in the mind",
+          "To prove that people forget that they were corrected",
+          "To suggest that accidents are often badly reported"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 4 uses the example to show how \"the old detail slips back\" to fill the empty space in a story.",
+        "evidence": 4
+      },
+      {
+        "type": "mcq",
+        "question": "What does the writer think of a newspaper that never admits a mistake?",
+        "options": [
+          "Its journalists are better trained than others.",
+          "Its readers have given up complaining.",
+          "It has earned the same respect as a scientific journal.",
+          "It is probably not being completely open."
+        ],
+        "answer": 3,
+        "explanation": "Paragraph 6 says such a title is \"either extraordinarily lucky or not telling the whole truth\".",
+        "evidence": 6
+      },
+      {
+        "type": "tfng",
+        "question": "Most journalists are experts in the subjects they report on.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 2 says they write about subjects \"in which they are rarely specialists\".",
+        "evidence": 2
+      },
+      {
+        "type": "tfng",
+        "question": "Sub-editors used to be better paid than reporters.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 2 describes the work of the sub-editor but says nothing about pay.",
+        "evidence": 2
+      },
+      {
+        "type": "tfng",
+        "question": "Responsible publishers tell readers that an online article has been changed.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 3 says they add \"a dated note that explains what was altered and why\".",
+        "evidence": 3
+      },
+      {
+        "type": "tfng",
+        "question": "A correction is more likely to succeed if it supplies a new explanation.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 5 says a correction \"tends to work better when it offers a replacement\".",
+        "evidence": 5
+      },
+      {
+        "type": "tfng",
+        "question": "Corrections usually reach as many people as the original errors.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 7 says nothing can make a correction \"travel as far as the mistake did\".",
+        "evidence": 7
+      },
+      {
+        "type": "gap",
+        "question": "Journalists today are under greater pressure to ____ a story before anyone else does.",
+        "accept": [
+          "publish"
+        ],
+        "explanation": "Paragraph 2 says \"the pressure to publish first has grown\".",
+        "evidence": 2
+      },
+      {
+        "type": "gap",
+        "question": "Experiments show that a false statement can keep its ____ on people even after it has been corrected.",
+        "accept": [
+          "influence"
+        ],
+        "explanation": "Paragraph 4 calls this \"the continued influence effect\".",
+        "evidence": 4
+      },
+      {
+        "type": "gap",
+        "question": "Readers who do not finish an article will probably miss a correction printed at its ____.",
+        "accept": [
+          "foot"
+        ],
+        "explanation": "Paragraph 5 says a note \"at the foot will reach only the few who finish\".",
+        "evidence": 5
+      },
+      {
+        "type": "gap",
+        "question": "It takes some ____ to tell friends that a report you shared was wrong.",
+        "accept": [
+          "courage"
+        ],
+        "explanation": "Paragraph 7 says admitting an error in front of friends \"takes a little courage\".",
+        "evidence": 7
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "quotation",
+        "id": "quotation"
+      },
+      {
+        "word": "complaint",
+        "id": "complaint"
+      },
+      {
+        "word": "editor",
+        "id": "editor"
+      },
+      {
+        "word": "pressure",
+        "id": "pressure"
+      },
+      {
+        "word": "publish",
+        "id": "publish"
+      },
+      {
+        "word": "correction",
+        "id": "correction"
+      },
+      {
+        "word": "error",
+        "id": "error"
+      },
+      {
+        "word": "permanent",
+        "id": "permanent"
+      },
+      {
+        "word": "honest",
+        "id": "honest"
+      },
+      {
+        "word": "accurate",
+        "id": "accurate"
+      },
+      {
+        "word": "version",
+        "id": "version"
+      },
+      {
+        "word": "editing",
+        "id": "editing"
+      },
+      {
+        "word": "repeatedly",
+        "id": "repeatedly"
+      },
+      {
+        "word": "statement",
+        "id": "statement"
+      },
+      {
+        "word": "influence",
+        "id": "influence"
+      },
+      {
+        "word": "effect",
+        "id": "effect"
+      },
+      {
+        "word": "explanation",
+        "id": "explanation"
+      },
+      {
+        "word": "uncomfortable",
+        "id": "uncomfortable"
+      },
+      {
+        "word": "electrical",
+        "id": "electrical"
+      },
+      {
+        "word": "fault",
+        "id": "fault"
+      },
+      {
+        "word": "identify",
+        "id": "identify"
+      },
+      {
+        "word": "frequent",
+        "id": "frequent"
+      },
+      {
+        "word": "careless",
+        "id": "careless"
+      },
+      {
+        "word": "trust",
+        "id": "trust"
+      },
+      {
+        "word": "truth",
+        "id": "truth"
+      },
+      {
+        "word": "visible",
+        "id": "visible"
+      },
+      {
+        "word": "respect",
+        "id": "respect"
+      },
+      {
+        "word": "scientific",
+        "id": "scientific"
+      },
+      {
+        "word": "journal",
+        "id": "journal"
+      },
+      {
+        "word": "dull",
+        "id": "dull"
+      },
+      {
+        "word": "solution",
+        "id": "solution"
+      },
+      {
+        "word": "courage",
+        "id": "courage"
+      },
+      {
+        "word": "institution",
+        "id": "institution"
+      }
+    ],
+    "wordCount": 665
   },
   {
     "id": "reading-nature-01",
@@ -3997,6 +6356,307 @@
       }
     ],
     "wordCount": 162
+  },
+  {
+    "id": "reading-nature-02",
+    "topic": "nature",
+    "topicName": "Nature",
+    "title": "The Long Life of a Dead Tree",
+    "cefr": "B2",
+    "paragraphs": [
+      "When an old oak comes down in a storm, the obvious conclusion is that its life is over. A tidy forester might cut it up and take it away within a week. Left where it fell, however, the trunk enters a second career that can last for decades, and during that time it may support more species than it did when it was standing and green. Ecologists have come to regard dead wood not as the rubbish of a forest but as one of its most important habitats.",
+      "Among the first arrivals are beetles. Some kinds bore through the bark within a season, cutting tunnels in which they lay their eggs. The tunnels matter less for the wood the insects eat than for the doors they open. Water enters, and with it come the spores of fungi, which could not easily have passed through solid bark. From this point the two groups work together, although neither intends to help the other: the beetles let the fungi in, and the fungi soften the wood for later insects.",
+      "Fungi do the heaviest work. Wood is difficult to digest, because its cellulose is bound up with a tough substance called lignin that few living things are able to break down. Certain fungi can do it. Their fine threads spread through the trunk, turning hard timber into something that crumbles between the fingers. The change is slow, and its speed depends on the conditions. Warm, damp wood decays quickly, while a trunk that is very dry, or completely under water, may hardly change for centuries. This is why wooden ships and tools have sometimes been recovered from deep mud in surprisingly good condition.",
+      "As the wood softens, larger animals take an interest. Woodpeckers hammer at it in search of insects and dig holes in standing dead trees, and when they move out, the holes are taken over by small owls, bats and other creatures that cannot make their own. Salamanders and toads shelter beneath the log, where the air stays moist even in summer. In some cool, wet forests, young trees grow best on top of old trunks, lifted clear of the thick moss on the ground. Foresters call such a trunk a nurse log. A single large trunk may therefore feed, shelter and support a great many living things at once.",
+      "By the end, the log is little more than a line of dark earth. Many of the nutrients that the tree gathered during its life have returned to the soil, and much of its carbon has gone back to the air. This last fact is sometimes used as an argument for clearing dead trees away. But the wood releases its carbon gradually, over many years, whereas burning it for heat does so in an hour. And some of the carbon stays behind in the soil.",
+      "For a long time, many managed forests contained very little dead wood. It was collected for fuel, or removed because foresters feared that it would spread pests. The second concern is not imaginary, since certain bark beetles breed in freshly fallen trees and then attack living ones nearby. Yet most of the insects found in old, rotten wood are harmless to healthy trees, and many of them are now rare precisely because their home has been cleared away. The sensible distinction is between wood that has just fallen and wood that has been lying for years.",
+      "Many foresters now leave a proportion of dead trees on purpose, and some even damage living ones to speed up the process. Resistance often comes from the public. Visitors to a park may complain that fallen trunks look neglected, and there are places, such as beside a busy path, where a dying tree really is a danger. Decay also offends a common idea of what a healthy forest ought to look like. A small sign explaining what lives in the log can change the way it is seen. What looks like a failure to clean up turns out to be a decision, and what looks like an ending turns out to be the middle of the story."
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Why are the tunnels made by beetles so important?",
+        "options": [
+          "They allow other organisms to get inside.",
+          "They protect the trunk from heavy rain.",
+          "They remove the hardest part of the wood.",
+          "They keep fungi away from the insects' eggs."
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 2 says the tunnels matter for \"the doors they open\": water and the spores of fungi can enter.",
+        "evidence": 2
+      },
+      {
+        "type": "mcq",
+        "question": "In which situation would a trunk change the least?",
+        "options": [
+          "When it is both warm and damp",
+          "When it is already full of fungi",
+          "When it has been bored by beetles",
+          "When it lies completely under water"
+        ],
+        "answer": 3,
+        "explanation": "Paragraph 3 says a trunk \"completely under water, may hardly change for centuries\".",
+        "evidence": 3
+      },
+      {
+        "type": "mcq",
+        "question": "How does the writer answer the argument that dead trees should be cleared because of their carbon?",
+        "options": [
+          "Burning the wood would release the carbon much faster.",
+          "Old logs no longer contain any carbon at all.",
+          "Soil gives off more carbon than rotting wood does.",
+          "Beetles prevent most of the carbon from escaping."
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 5 says the wood releases carbon gradually, \"whereas burning it for heat does so in an hour\".",
+        "evidence": 5
+      },
+      {
+        "type": "mcq",
+        "question": "Which distinction does the writer consider sensible?",
+        "options": [
+          "Between forests used for fuel and those used for leisure",
+          "Between insects that are rare and those that are common",
+          "Between newly fallen trees and old, rotting ones",
+          "Between wood in managed forests and in wild ones"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 6 makes the distinction \"between wood that has just fallen and wood that has been lying for years\".",
+        "evidence": 6
+      },
+      {
+        "type": "tfng",
+        "question": "A fallen oak may provide for more species than it did while it was alive.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 1 says the trunk \"may support more species than it did when it was standing and green\".",
+        "evidence": 1
+      },
+      {
+        "type": "tfng",
+        "question": "Beetles arrive sooner on oak trunks than on the trunks of other trees.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 2 says some beetles bore through bark \"within a season\" but does not compare different kinds of tree.",
+        "evidence": 2
+      },
+      {
+        "type": "tfng",
+        "question": "The owls that live in dead trees dig the holes themselves.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 4 says owls take over woodpecker holes and \"cannot make their own\".",
+        "evidence": 4
+      },
+      {
+        "type": "tfng",
+        "question": "All the carbon in a dead tree eventually returns to the air.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 5 says \"some of the carbon stays behind in the soil\".",
+        "evidence": 5
+      },
+      {
+        "type": "tfng",
+        "question": "Some foresters deliberately injure living trees.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 7 says some foresters \"even damage living ones to speed up the process\".",
+        "evidence": 7
+      },
+      {
+        "type": "gap",
+        "question": "A tough substance known as ____ makes wood difficult to digest.",
+        "accept": [
+          "lignin"
+        ],
+        "explanation": "Paragraph 3 describes \"a tough substance called lignin\".",
+        "evidence": 3
+      },
+      {
+        "type": "gap",
+        "question": "A fallen trunk that has young trees growing on top of it is known as a ____.",
+        "accept": [
+          "nurse log"
+        ],
+        "explanation": "Paragraph 4 says \"Foresters call such a trunk a nurse log\".",
+        "evidence": 4
+      },
+      {
+        "type": "gap",
+        "question": "In the past, people often took dead wood out of forests to use it as ____.",
+        "accept": [
+          "fuel"
+        ],
+        "explanation": "Paragraph 6 says dead wood \"was collected for fuel\".",
+        "evidence": 6
+      },
+      {
+        "type": "gap",
+        "question": "Park visitors sometimes object that fallen trunks look ____.",
+        "accept": [
+          "neglected"
+        ],
+        "explanation": "Paragraph 7 says visitors may complain that they \"look neglected\".",
+        "evidence": 7
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "oak",
+        "id": "oak"
+      },
+      {
+        "word": "obvious",
+        "id": "obvious"
+      },
+      {
+        "word": "conclusion",
+        "id": "conclusion"
+      },
+      {
+        "word": "trunk",
+        "id": "trunk"
+      },
+      {
+        "word": "species",
+        "id": "species"
+      },
+      {
+        "word": "regard",
+        "id": "regard"
+      },
+      {
+        "word": "bark",
+        "id": "bark"
+      },
+      {
+        "word": "solid",
+        "id": "solid"
+      },
+      {
+        "word": "soften",
+        "id": "soften"
+      },
+      {
+        "word": "digest",
+        "id": "digest"
+      },
+      {
+        "word": "tough",
+        "id": "tough"
+      },
+      {
+        "word": "substance",
+        "id": "substance"
+      },
+      {
+        "word": "timber",
+        "id": "timber"
+      },
+      {
+        "word": "damp",
+        "id": "damp"
+      },
+      {
+        "word": "mud",
+        "id": "mud"
+      },
+      {
+        "word": "shelter",
+        "id": "shelter"
+      },
+      {
+        "word": "beneath",
+        "id": "beneath"
+      },
+      {
+        "word": "log",
+        "id": "log"
+      },
+      {
+        "word": "moist",
+        "id": "moist"
+      },
+      {
+        "word": "moss",
+        "id": "moss"
+      },
+      {
+        "word": "soil",
+        "id": "soil"
+      },
+      {
+        "word": "carbon",
+        "id": "carbon"
+      },
+      {
+        "word": "argument",
+        "id": "argument"
+      },
+      {
+        "word": "gradually",
+        "id": "gradually"
+      },
+      {
+        "word": "fuel",
+        "id": "fuel"
+      },
+      {
+        "word": "concern",
+        "id": "concern"
+      },
+      {
+        "word": "imaginary",
+        "id": "imaginary"
+      },
+      {
+        "word": "breed",
+        "id": "breed"
+      },
+      {
+        "word": "rare",
+        "id": "rare"
+      },
+      {
+        "word": "precisely",
+        "id": "precisely"
+      },
+      {
+        "word": "distinction",
+        "id": "distinction"
+      },
+      {
+        "word": "proportion",
+        "id": "proportion"
+      },
+      {
+        "word": "decay",
+        "id": "decay"
+      }
+    ],
+    "wordCount": 686
   },
   {
     "id": "reading-science-01",
@@ -5340,6 +8000,283 @@
     "wordCount": 140
   },
   {
+    "id": "reading-sport-02",
+    "topic": "sport",
+    "topicName": "Sports",
+    "title": "Is There Really No Place Like Home?",
+    "cefr": "B2",
+    "paragraphs": [
+      "Ask supporters why their team wins more often at home and they will usually answer without hesitation: we cheered them on. The pattern itself is not in doubt. In most major team sports, the home side wins more than half of the matches that have a winner, although the size of the advantage varies from one sport to another. What is less certain is the cause. The noise of the crowd is only the most popular of several suspects, and like any suspect it deserves a fair hearing before it is convicted.",
+      "The first alternative is travel. Visiting players may have spent hours on a coach or an aeroplane, slept in an unfamiliar bed and eaten at unusual times. Where a journey crosses several time zones, the body may still be half asleep when the match begins. Yet travel cannot be the whole explanation. When two teams from the same city meet, nobody has had a tiring journey, and the host may still have an edge.",
+      "The second is familiarity. A playing surface is rarely identical from one ground to the next. Some football pitches are wider than others, and in baseball even the position of the outer wall changes from stadium to stadium. A team that practises every week in one place learns how the ball bounces and where the light falls in the late afternoon. If this matters, a club that moves to a new stadium should lose part of its advantage for a while. Some researchers have looked for such a drop, but it is difficult to separate from everything else that changes at the same time.",
+      "A third suspect is less obvious, because it wears neither team's colours. Referees are trained to be neutral, and most of them sincerely try to be. But a decision about a foul must be made in an instant, often with an imperfect view, and in such a moment a roar from thousands of people is a kind of information. Studies of football have found signs that officials may lean slightly towards the home side, for example in the amount of extra time they add when it is losing by a single goal. Nobody needs to be dishonest for this to happen. On this view the crowd does matter, but it works on the referee rather than on the players.",
+      "For many years it was hard to test these ideas separately, since crowds, travel and familiar grounds all came together. Then, in 2020, the pandemic closed stadiums to the public, and many professional matches were played in front of empty seats. Players still travelled and hosts still knew their own ground, so any change was likely to involve the missing spectators. In a number of football leagues the home advantage did become smaller, and the gap between the cautions given to visiting and to home players narrowed. But the results differed between leagues, and the advantage did not disappear everywhere.",
+      "That outcome suggests that the search for a single culprit was mistaken from the start. Several small effects, each too weak to decide a match alone, may add up to something that can be measured over a season. Their relative weight probably depends on the sport. Where officials must judge many close calls, the crowd may count for more; where conditions differ greatly between grounds, local knowledge may be what matters.",
+      "There is a practical lesson here for coaches. Nothing can be done about the shape of the opponents' ground, but a team can arrive a day earlier, train on a similar surface or practise with recorded noise. Players can also be warned that some decisions will go against them, so that they do not waste energy on anger. Supporters, for their part, may be pleased to learn that they are not wrong, only less important than they thought. Their shouting probably does help. It may simply be reaching a different pair of ears."
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Why does the writer mention matches between neighbouring teams?",
+        "options": [
+          "To show that even short journeys make players tired",
+          "To explain why some teams share the same ground",
+          "To show that travel is not the only factor",
+          "To suggest that local supporters are the loudest"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 2 says \"travel cannot be the whole explanation\", because in these matches nobody has had a tiring journey.",
+        "evidence": 2
+      },
+      {
+        "type": "mcq",
+        "question": "What does the writer suggest about referees?",
+        "options": [
+          "The crowd may affect them without their intending it.",
+          "They are chosen in a way that favours the hosts.",
+          "They need more training in how to be neutral.",
+          "They watch the visiting players more closely on purpose."
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 4 says most referees \"sincerely try to be\" neutral and that \"Nobody needs to be dishonest for this to happen\".",
+        "evidence": 4
+      },
+      {
+        "type": "mcq",
+        "question": "Why were the matches played in 2020 useful for testing the different explanations?",
+        "options": [
+          "There were more matches than in a normal season.",
+          "One factor was removed while others stayed the same.",
+          "Visiting teams no longer had to travel to matches.",
+          "Referees had been given new instructions about fouls."
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 5 says players still travelled and hosts still knew their ground, so any change \"was likely to involve the missing spectators\".",
+        "evidence": 5
+      },
+      {
+        "type": "mcq",
+        "question": "What does the writer conclude about the home advantage?",
+        "options": [
+          "Crowd noise is its main cause in every sport.",
+          "It is too small to be measured with any accuracy.",
+          "Knowledge of the ground explains most of it.",
+          "A number of minor influences probably combine."
+        ],
+        "answer": 3,
+        "explanation": "Paragraph 6 says \"Several small effects, each too weak to decide a match alone, may add up\".",
+        "evidence": 6
+      },
+      {
+        "type": "tfng",
+        "question": "The home advantage is equally large in all team sports.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 1 says its size \"varies from one sport to another\".",
+        "evidence": 1
+      },
+      {
+        "type": "tfng",
+        "question": "Baseball stadiums differ in where the outer wall stands.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 3 says \"the position of the outer wall changes from stadium to stadium\".",
+        "evidence": 3
+      },
+      {
+        "type": "tfng",
+        "question": "Clubs usually move to a new stadium in order to attract more spectators.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 3 considers what happens after a move but does not say why clubs move.",
+        "evidence": 3
+      },
+      {
+        "type": "tfng",
+        "question": "Playing without spectators had the same effect in every football league.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 5 says \"the results differed between leagues\".",
+        "evidence": 5
+      },
+      {
+        "type": "tfng",
+        "question": "Most professional teams already train with recorded crowd noise.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 7 says a team \"can\" practise with recorded noise but not how many teams do so.",
+        "evidence": 7
+      },
+      {
+        "type": "gap",
+        "question": "A visiting team that has crossed several ____ may not be fully awake at the start of a match.",
+        "accept": [
+          "time zones"
+        ],
+        "explanation": "Paragraph 2 says that after crossing \"several time zones, the body may still be half asleep\".",
+        "evidence": 2
+      },
+      {
+        "type": "gap",
+        "question": "Referees may allow more extra time when the home side is behind by one ____.",
+        "accept": [
+          "goal"
+        ],
+        "explanation": "Paragraph 4 mentions the extra time added when the home side \"is losing by a single goal\".",
+        "evidence": 4
+      },
+      {
+        "type": "gap",
+        "question": "In some leagues with empty stadiums, home and visiting players received a more similar number of ____.",
+        "accept": [
+          "cautions"
+        ],
+        "explanation": "Paragraph 5 says \"the gap between the cautions given to visiting and to home players narrowed\".",
+        "evidence": 5
+      },
+      {
+        "type": "gap",
+        "question": "Players who have been prepared for unfavourable decisions are less likely to waste energy on ____.",
+        "accept": [
+          "anger"
+        ],
+        "explanation": "Paragraph 7 says players can be warned \"so that they do not waste energy on anger\".",
+        "evidence": 7
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "hesitation",
+        "id": "hesitation"
+      },
+      {
+        "word": "pattern",
+        "id": "pattern"
+      },
+      {
+        "word": "doubt",
+        "id": "doubt"
+      },
+      {
+        "word": "advantage",
+        "id": "advantage"
+      },
+      {
+        "word": "explanation",
+        "id": "explanation"
+      },
+      {
+        "word": "tiring",
+        "id": "tiring"
+      },
+      {
+        "word": "host",
+        "id": "host"
+      },
+      {
+        "word": "surface",
+        "id": "surface"
+      },
+      {
+        "word": "identical",
+        "id": "identical"
+      },
+      {
+        "word": "separate",
+        "id": "separate"
+      },
+      {
+        "word": "obvious",
+        "id": "obvious"
+      },
+      {
+        "word": "neutral",
+        "id": "neutral"
+      },
+      {
+        "word": "sincerely",
+        "id": "sincerely"
+      },
+      {
+        "word": "instant",
+        "id": "instant"
+      },
+      {
+        "word": "imperfect",
+        "id": "imperfect"
+      },
+      {
+        "word": "lean",
+        "id": "lean"
+      },
+      {
+        "word": "slightly",
+        "id": "slightly"
+      },
+      {
+        "word": "familiar",
+        "id": "familiar"
+      },
+      {
+        "word": "professional",
+        "id": "professional"
+      },
+      {
+        "word": "involve",
+        "id": "involve"
+      },
+      {
+        "word": "gap",
+        "id": "gap"
+      },
+      {
+        "word": "outcome",
+        "id": "outcome"
+      },
+      {
+        "word": "mistaken",
+        "id": "mistaken"
+      },
+      {
+        "word": "judge",
+        "id": "judge"
+      },
+      {
+        "word": "differ",
+        "id": "differ"
+      },
+      {
+        "word": "practical",
+        "id": "practical"
+      },
+      {
+        "word": "anger",
+        "id": "anger"
+      }
+    ],
+    "wordCount": 653
+  },
+  {
     "id": "reading-technology-01",
     "topic": "technology",
     "topicName": "Technology",
@@ -6195,6 +9132,315 @@
     "wordCount": 162
   },
   {
+    "id": "reading-thinking-02",
+    "topic": "thinking",
+    "topicName": "Mind & Logic",
+    "title": "Borrowed Shapes: How Analogies Work",
+    "cefr": "C1",
+    "paragraphs": [
+      "\"Electricity flows through a wire like water through a pipe.\" Generations of schoolchildren have met this sentence, or one very like it, and for many of them something invisible suddenly became clear. The voltage is the pressure, the current is the flow, and a thin wire, like a narrow pipe, lets less through. Nothing has been proved. The pupils have simply been handed the shape of something they already understood and invited to lay it over something they did not.",
+      "Reasoning of this kind is called analogy, and it is more than a teacher's trick. What is borrowed in a good analogy is not the appearance of a thing but the relations between its parts. Water and electricity look nothing alike. What they share is a pattern: a push, a path and something in the way. This distinction separates a useful comparison from a merely decorative one. To say that a lake is like a mirror is pleasant, but it leads nowhere, because once the shiny surface has been mentioned there is little further to say. The lake and the mirror share a surface; the wire and the pipe share a way of working.",
+      "Science is full of productive borrowing. Early in the twentieth century, physicists pictured the atom as a tiny solar system, with electrons circling a central nucleus as planets circle the sun. The image was wrong in important ways, and it was later replaced by a mathematical description that no one can easily picture. Yet it was a useful mistake. It suggested questions that could be tested, and it was by testing them that researchers discovered where the comparison broke down. An analogy of this kind does not have to be true in every detail, provided that it is wrong in ways that can be discovered.",
+      "Every analogy breaks down somewhere, and this is where the danger lies. A person who has been told that the brain is a computer may go on to assume that memories are stored like files, complete and unchanged, waiting to be opened. In fact, remembering seems to involve rebuilding an event each time, which is one reason why honest witnesses can be mistaken. The comparison has quietly supplied an answer that nobody checked. Because it felt like understanding, it did not feel like a guess.",
+      "Public debate offers more serious examples. A government that calls a social problem a war will tend to look for enemies and expect a victory. If it calls the same problem an epidemic, it is more likely to look for causes and to speak of prevention. Neither word is a lie, and neither is neutral. Each brings a set of solutions with it and pushes others out of sight. Similarly, to compare a nation's budget with that of a household is to suggest that debt is always irresponsible, although a state, unlike a family, may issue its own currency and has no expected age of retirement.",
+      "How, then, can such comparisons be used without our being misled by them? One approach is to ask where the likeness ends. A teacher who uses the water pipe might add that, if a pipe is cut, water spills onto the floor, whereas electricity does not pour out of a broken wire. Another is to try a rival comparison. If the brain is also described as a garden, or as a busy city, the computer loses its air of being the simple truth. Each description hides something, but they do not all hide the same thing. Pictures that disagree with one another remind us that they are pictures.",
+      "It has sometimes been proposed that careful thinkers should avoid analogy altogether and state only what is literally the case. The advice is impossible to follow. Even the words used to give it are borrowed: we grasp an idea, support a claim and follow an argument, as though thoughts were objects, buildings and roads. The mind seems to reach the unfamiliar by way of the familiar, and there may be no other road. What can be improved is not the habit but the attention we pay to it. A borrowed shape should be returned once it no longer fits."
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "According to the writer, what makes an analogy useful?",
+        "options": [
+          "The two things look alike on the surface.",
+          "The two things are organised in a similar way.",
+          "The comparison is expressed in attractive language.",
+          "The comparison has been used for a long time."
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 2 says a good analogy borrows \"not the appearance of a thing but the relations between its parts\".",
+        "evidence": 2
+      },
+      {
+        "type": "mcq",
+        "question": "What does the writer say about the solar-system picture of the atom?",
+        "options": [
+          "It advanced knowledge in spite of its faults.",
+          "It remains the most accurate picture available.",
+          "It was dropped because it could not be tested.",
+          "It was more mathematical than what replaced it."
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 3 calls it \"a useful mistake\" because it \"suggested questions that could be tested\".",
+        "evidence": 3
+      },
+      {
+        "type": "mcq",
+        "question": "Why does the writer discuss the comparison between a brain and a computer?",
+        "options": [
+          "To explain how computers store and open files",
+          "To argue that most witnesses are dishonest",
+          "To prove that machines cannot think as people do",
+          "To show how an analogy can hide an unchecked belief"
+        ],
+        "answer": 3,
+        "explanation": "Paragraph 4 says the comparison \"has quietly supplied an answer that nobody checked\".",
+        "evidence": 4
+      },
+      {
+        "type": "mcq",
+        "question": "What does the writer think of the advice to avoid analogy completely?",
+        "options": [
+          "It is useful only for scientists.",
+          "It would make arguments clearer.",
+          "It cannot be put into practice.",
+          "It is already widely followed."
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 7 says \"The advice is impossible to follow\", because even ordinary words are borrowed.",
+        "evidence": 7
+      },
+      {
+        "type": "tfng",
+        "question": "The comparison with water proves to pupils how electricity behaves.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 1 says \"Nothing has been proved\"; the pupils have only been given a familiar shape.",
+        "evidence": 1
+      },
+      {
+        "type": "tfng",
+        "question": "The solar-system picture was more popular with the public than with physicists.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 3 says physicists used the picture but does not mention what the public thought of it.",
+        "evidence": 3
+      },
+      {
+        "type": "tfng",
+        "question": "Calling a problem an epidemic encourages a government to think about its causes.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 5 says such a government \"is more likely to look for causes and to speak of prevention\".",
+        "evidence": 5
+      },
+      {
+        "type": "tfng",
+        "question": "Governments describe social problems as wars more often than as epidemics.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 5 explains the effect of each word but does not say which one is used more often.",
+        "evidence": 5
+      },
+      {
+        "type": "tfng",
+        "question": "The comparison with water is misleading about what happens when a wire is cut.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 6 says water spills from a cut pipe, \"whereas electricity does not pour out of a broken wire\".",
+        "evidence": 6
+      },
+      {
+        "type": "gap",
+        "question": "When electricity is compared to water, voltage corresponds to ____.",
+        "accept": [
+          "pressure"
+        ],
+        "explanation": "Paragraph 1 says \"The voltage is the pressure\".",
+        "evidence": 1
+      },
+      {
+        "type": "gap",
+        "question": "Comparing a lake to a ____ is agreeable but does not lead to further ideas.",
+        "accept": [
+          "mirror"
+        ],
+        "explanation": "Paragraph 2 says that comparing a lake to a mirror \"is pleasant, but it leads nowhere\".",
+        "evidence": 2
+      },
+      {
+        "type": "gap",
+        "question": "Remembering an event appears to involve ____ it, not simply opening a stored record.",
+        "accept": [
+          "rebuilding"
+        ],
+        "explanation": "Paragraph 4 says remembering \"seems to involve rebuilding an event each time\".",
+        "evidence": 4
+      },
+      {
+        "type": "gap",
+        "question": "One difference between a state and a family is that a state may issue its own ____.",
+        "accept": [
+          "currency"
+        ],
+        "explanation": "Paragraph 5 says a state, \"unlike a family, may issue its own currency\".",
+        "evidence": 5
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "wire",
+        "id": "wire"
+      },
+      {
+        "word": "pipe",
+        "id": "pipe"
+      },
+      {
+        "word": "invisible",
+        "id": "invisible"
+      },
+      {
+        "word": "pressure",
+        "id": "pressure"
+      },
+      {
+        "word": "flow",
+        "id": "flow"
+      },
+      {
+        "word": "analogy",
+        "id": "analogy"
+      },
+      {
+        "word": "appearance",
+        "id": "appearance"
+      },
+      {
+        "word": "alike",
+        "id": "alike"
+      },
+      {
+        "word": "pattern",
+        "id": "pattern"
+      },
+      {
+        "word": "distinction",
+        "id": "distinction"
+      },
+      {
+        "word": "comparison",
+        "id": "comparison"
+      },
+      {
+        "word": "surface",
+        "id": "surface"
+      },
+      {
+        "word": "productive",
+        "id": "productive"
+      },
+      {
+        "word": "solar",
+        "id": "solar"
+      },
+      {
+        "word": "image",
+        "id": "image"
+      },
+      {
+        "word": "mathematical",
+        "id": "mathematical"
+      },
+      {
+        "word": "assume",
+        "id": "assume"
+      },
+      {
+        "word": "involve",
+        "id": "involve"
+      },
+      {
+        "word": "honest",
+        "id": "honest"
+      },
+      {
+        "word": "mistaken",
+        "id": "mistaken"
+      },
+      {
+        "word": "debate",
+        "id": "debate"
+      },
+      {
+        "word": "prevention",
+        "id": "prevention"
+      },
+      {
+        "word": "neutral",
+        "id": "neutral"
+      },
+      {
+        "word": "nation",
+        "id": "nation"
+      },
+      {
+        "word": "budget",
+        "id": "budget"
+      },
+      {
+        "word": "household",
+        "id": "household"
+      },
+      {
+        "word": "debt",
+        "id": "debt"
+      },
+      {
+        "word": "currency",
+        "id": "currency"
+      },
+      {
+        "word": "approach",
+        "id": "approach"
+      },
+      {
+        "word": "truth",
+        "id": "truth"
+      },
+      {
+        "word": "remind",
+        "id": "remind"
+      },
+      {
+        "word": "literally",
+        "id": "literally"
+      },
+      {
+        "word": "grasp",
+        "id": "grasp"
+      },
+      {
+        "word": "claim",
+        "id": "claim"
+      },
+      {
+        "word": "familiar",
+        "id": "familiar"
+      }
+    ],
+    "wordCount": 697
+  },
+  {
     "id": "reading-travel-01",
     "topic": "travel",
     "topicName": "Travel",
@@ -6501,6 +9747,307 @@
       }
     ],
     "wordCount": 165
+  },
+  {
+    "id": "reading-travel-02",
+    "topic": "travel",
+    "topicName": "Travel",
+    "title": "How Guidebooks Taught Us to Look",
+    "cefr": "B2",
+    "paragraphs": [
+      "For most of history, a traveller who arrived in a strange town had to ask somebody what was worth seeing. The answer depended on whom he met: an innkeeper, a priest, a cousin of a friend. Wealthy young men who toured Europe in the eighteenth century often brought a tutor along to explain the ruins. The arrangement was slow, uneven and expensive, and it left the visitor at the mercy of his companions. A bad companion could spoil a month, and a good one was largely a matter of luck.",
+      "Railways and steamships altered this in the nineteenth century. They carried people who had a fortnight rather than a year to spend, and who had neither tutors nor letters of introduction. Publishers such as John Murray in London and Karl Baedeker in Germany produced a new kind of book for them. It was small enough to carry, it was revised regularly, and it was written in a dry, impersonal voice. Many earlier travel writers had described their own feelings. The handbook described opening hours, fares and the proper amount to tip a porter. Readers may have trusted it for exactly that reason, since a book that showed no emotion appeared to have nothing to sell.",
+      "The great attraction of these books was independence. A reader who knew the price of a cab could not easily be cheated, and one who had a map did not need to hire a guide. For women travelling without a male relative, which many families considered improper, a reliable handbook could make a journey easier to plan and to defend. Ordinary members of the middle class began to go where only the rich had gone before, and they did so with a confidence that came largely out of a pocket.",
+      "Freedom from the local guide, however, meant obedience to a new one. To help hurried readers, handbooks marked the most important sights with a star. The intention was modest, but the consequences were not. A church with a star was visited; the church beside it, equally old, was walked past. Some tourists began to judge the success of a day by the number of stars they had collected, and novelists made fun of visitors who looked at the page more carefully than at the painting.",
+      "There was a further effect on the places themselves. Hotels and restaurants discovered that a line of praise could fill their rooms for years, while a line of criticism could empty them. The owner of a small hotel might feel that his living depended on a stranger's single visit. Sights that were listed attracted money for repairs, and those that were not listed often went without. A handbook claimed only to record what was there, yet by recording it the handbook helped to decide what would still be there a generation later.",
+      "Online reviews appear to have swept this world away. Instead of one stern author there are thousands of amateurs, and instead of a new edition every few years there are fresh comments every hour. In one respect this is a real improvement, because a single writer's prejudices no longer settle the matter. The sheer quantity of opinion also allows a reader to notice where visitors disagree. In another respect very little has changed. People still sort places by the number of stars, still follow the list from the top, and still end up standing in the same spot as everybody else. The crowd has replaced the expert, but the habit of obeying remains.",
+      "It would be foolish to conclude that travellers should throw their guides away. Without any advice, a visitor with two days to spare is more likely to see the inside of a shopping centre than a hidden masterpiece. Nor is popularity a proof of dullness, for many famous sights are famous because they are magnificent. A better approach is to treat a guide as the beginning of a conversation. One might follow the list in the morning and then, after lunch, walk in a direction that no list suggests. What is found there may be disappointing. It will at least have been discovered rather than confirmed."
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "How did the new handbooks differ from much of the travel writing that came before them?",
+        "options": [
+          "They were meant for readers with more time to spend.",
+          "They gave a fuller account of the author's emotions.",
+          "They were too large to be carried on a journey.",
+          "They concentrated on practical information."
+        ],
+        "answer": 3,
+        "explanation": "Paragraph 2 contrasts writers who \"described their own feelings\" with a handbook that gave \"opening hours, fares\" and advice on tipping.",
+        "evidence": 2
+      },
+      {
+        "type": "mcq",
+        "question": "What does the writer mean by \"a confidence that came largely out of a pocket\"?",
+        "options": [
+          "Carrying a handbook made people feel able to travel.",
+          "Only people with plenty of money felt safe abroad.",
+          "Travellers took more cash with them than before.",
+          "Local guides had become much cheaper to hire."
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 3 explains that the attraction of these pocket-sized books \"was independence\", which let ordinary people travel with confidence.",
+        "evidence": 3
+      },
+      {
+        "type": "mcq",
+        "question": "What was one result of marking sights with a star?",
+        "options": [
+          "Readers in a hurry stopped using handbooks.",
+          "Novelists began to produce their own guides.",
+          "Places without a star tended to be ignored.",
+          "Visitors looked more closely at paintings."
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 4 says the church without a star, \"equally old, was walked past\".",
+        "evidence": 4
+      },
+      {
+        "type": "mcq",
+        "question": "What does the writer say about online reviews?",
+        "options": [
+          "They are less reliable than printed handbooks.",
+          "They have not ended people's habit of following advice.",
+          "They are mostly written by professional authors.",
+          "They help visitors to stay away from crowds."
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 6 says \"the habit of obeying remains\" even though the crowd has replaced the expert.",
+        "evidence": 6
+      },
+      {
+        "type": "tfng",
+        "question": "Some rich young travellers of the eighteenth century were accompanied by a teacher.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 1 says they \"often brought a tutor along to explain the ruins\".",
+        "evidence": 1
+      },
+      {
+        "type": "tfng",
+        "question": "Murray's handbooks sold more copies than Baedeker's.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 2 names both publishers but does not compare their sales.",
+        "evidence": 2
+      },
+      {
+        "type": "tfng",
+        "question": "Handbooks made it harder for drivers to overcharge visitors.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 3 says a reader who knew the price of a cab \"could not easily be cheated\".",
+        "evidence": 3
+      },
+      {
+        "type": "tfng",
+        "question": "Being left out of a handbook made no difference to the upkeep of a sight.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 5 says listed sights attracted money for repairs, while those not listed \"often went without\".",
+        "evidence": 5
+      },
+      {
+        "type": "tfng",
+        "question": "The writer advises travellers to do without guides altogether.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 7 says it \"would be foolish to conclude that travellers should throw their guides away\".",
+        "evidence": 7
+      },
+      {
+        "type": "gap",
+        "question": "Many families thought it ____ for a woman to travel without a male relative.",
+        "accept": [
+          "improper"
+        ],
+        "explanation": "Paragraph 3 says \"many families considered improper\" such journeys.",
+        "evidence": 3
+      },
+      {
+        "type": "gap",
+        "question": "A single line of ____ in a handbook could leave a hotel without guests.",
+        "accept": [
+          "criticism"
+        ],
+        "explanation": "Paragraph 5 says \"a line of criticism could empty them\".",
+        "evidence": 5
+      },
+      {
+        "type": "gap",
+        "question": "One advantage of online reviews is that the ____ of a single writer no longer decide how a place is seen.",
+        "accept": [
+          "prejudices"
+        ],
+        "explanation": "Paragraph 6 says \"a single writer's prejudices no longer settle the matter\".",
+        "evidence": 6
+      },
+      {
+        "type": "gap",
+        "question": "The writer suggests that a guide should be seen as the start of a ____.",
+        "accept": [
+          "conversation"
+        ],
+        "explanation": "Paragraph 7 recommends treating a guide \"as the beginning of a conversation\".",
+        "evidence": 7
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "priest",
+        "id": "priest"
+      },
+      {
+        "word": "wealthy",
+        "id": "wealthy"
+      },
+      {
+        "word": "tutor",
+        "id": "tutor"
+      },
+      {
+        "word": "arrangement",
+        "id": "arrangement"
+      },
+      {
+        "word": "uneven",
+        "id": "uneven"
+      },
+      {
+        "word": "companion",
+        "id": "companion"
+      },
+      {
+        "word": "spoil",
+        "id": "spoil"
+      },
+      {
+        "word": "fortnight",
+        "id": "fortnight"
+      },
+      {
+        "word": "regularly",
+        "id": "regularly"
+      },
+      {
+        "word": "handbook",
+        "id": "handbook"
+      },
+      {
+        "word": "porter",
+        "id": "porter"
+      },
+      {
+        "word": "emotion",
+        "id": "emotion"
+      },
+      {
+        "word": "attraction",
+        "id": "attraction"
+      },
+      {
+        "word": "independence",
+        "id": "independence"
+      },
+      {
+        "word": "hire",
+        "id": "hire"
+      },
+      {
+        "word": "relative",
+        "id": "relative"
+      },
+      {
+        "word": "reliable",
+        "id": "reliable"
+      },
+      {
+        "word": "confidence",
+        "id": "confidence"
+      },
+      {
+        "word": "freedom",
+        "id": "freedom"
+      },
+      {
+        "word": "intention",
+        "id": "intention"
+      },
+      {
+        "word": "modest",
+        "id": "modest"
+      },
+      {
+        "word": "judge",
+        "id": "judge"
+      },
+      {
+        "word": "praise",
+        "id": "praise"
+      },
+      {
+        "word": "stranger",
+        "id": "stranger"
+      },
+      {
+        "word": "generation",
+        "id": "generation"
+      },
+      {
+        "word": "stern",
+        "id": "stern"
+      },
+      {
+        "word": "edition",
+        "id": "edition"
+      },
+      {
+        "word": "improvement",
+        "id": "improvement"
+      },
+      {
+        "word": "quantity",
+        "id": "quantity"
+      },
+      {
+        "word": "expert",
+        "id": "expert"
+      },
+      {
+        "word": "foolish",
+        "id": "foolish"
+      },
+      {
+        "word": "masterpiece",
+        "id": "masterpiece"
+      },
+      {
+        "word": "magnificent",
+        "id": "magnificent"
+      }
+    ],
+    "wordCount": 691
   },
   {
     "id": "reading-work-01",
@@ -6853,5 +10400,310 @@
       }
     ],
     "wordCount": 178
+  },
+  {
+    "id": "reading-work-02",
+    "topic": "work",
+    "topicName": "Work & Career",
+    "title": "The Knowledge That Walks Out of the Door",
+    "cefr": "B2",
+    "paragraphs": [
+      "On her last day at the factory, a machine operator hands over a folder. It contains manuals, passwords and a neat list of weekly tasks, and her manager files it with relief. Three weeks later a machine begins to stop without warning, and nobody can explain why it never did so before. The folder has no answer, because the departing operator did not know that she had one. For years she had listened to the motor and adjusted the speed slightly whenever the sound changed. She had never mentioned the habit, since it seemed to her too obvious to write down.",
+      "The story is imagined, but most workplaces could supply a real one. Specialists in management divide what employees know into two kinds. Explicit knowledge can be put into words, numbers or diagrams, and so it travels easily from one person to another. Tacit knowledge is different. It is built up through experience, it is often used without conscious thought, and its owner may struggle to describe it. Riding a bicycle is the usual illustration: a skilled cyclist can keep her balance perfectly well and still be unable to tell a beginner exactly how she does it.",
+      "Organisations tend to notice the second kind only when it disappears. Retirement is one cause, but it is at least predictable. Resignations, short contracts and sudden reorganisations can remove a person's experience within days. The cost rarely shows up in the accounts as a separate item. It appears instead as slower work, repeated mistakes and customers who have to explain their problem twice. For this reason, managers who cut staff to save money may believe that the saving was larger than it really was.",
+      "The most common response is to ask people to document everything before they leave. Written records are certainly worth having, particularly for procedures that are rarely needed, such as closing the accounts at the end of a year. Yet there are two weaknesses in relying on them. First, people cannot record what they do not realise they know. Second, documents age. A guide that nobody updates soon describes a system that no longer exists, and a new employee who follows it faithfully may do more harm than one who simply asks for help.",
+      "An older method deals with the problem more directly. In an apprenticeship, a learner works beside an experienced person for months or even years, watching, copying and being corrected. Little of the teaching takes place in formal lessons. The learner absorbs the expert's judgement by seeing it applied to one case after another, including the awkward cases that no manual would mention. Surgeons, carpenters and chefs have all traditionally been trained in this way. The drawback is obvious: the expert works more slowly while teaching, and the employer pays two people to do what looks like one job.",
+      "Few companies can afford to give every newcomer a personal guide, but cheaper arrangements borrow the same principle. Some firms ask employees to exchange roles for a short period, so that no task is understood by only one person. Others bring colleagues together after a difficult project to discuss what surprised them, a question that tends to draw out knowledge which people did not know they had. An overlap between the person leaving and the person arriving, even one of a week or two, allows questions to be asked while somebody can still answer them.",
+      "There is a human obstacle as well as a practical one. Being the only person who understands a system is a form of security, and an employee who fears for her position has little reason to give that advantage away. Asking such a person to share what she knows, without changing anything else, is unlikely to succeed. Employers who want knowledge to circulate have to make sharing safe, for instance by recognising it when they decide on promotions. Otherwise the folder handed over on the last day will be neat, complete and of very little use."
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Why did the operator's folder fail to explain the problem with the machine?",
+        "options": [
+          "Her manager had filed it in the wrong place.",
+          "The machine had been replaced after she left.",
+          "She had not realised that her habit was important.",
+          "She had decided to keep the information secret."
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 1 says the operator \"did not know that she had\" the answer, and that the habit seemed \"too obvious to write down\".",
+        "evidence": 1
+      },
+      {
+        "type": "mcq",
+        "question": "What does the writer suggest about managers who reduce the number of staff?",
+        "options": [
+          "They may overestimate how much money they have saved.",
+          "They usually dismiss the least experienced workers first.",
+          "They record the loss of experience as a separate cost.",
+          "They tend to lose their customers to rival companies."
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 3 says such managers \"may believe that the saving was larger than it really was\".",
+        "evidence": 3
+      },
+      {
+        "type": "mcq",
+        "question": "Which weakness of written records does the writer identify?",
+        "options": [
+          "They take new employees too long to read.",
+          "They are useless for tasks that are seldom done.",
+          "They are usually written by the wrong people.",
+          "They become inaccurate if they are not revised."
+        ],
+        "answer": 3,
+        "explanation": "Paragraph 4 says \"documents age\" and that a guide nobody updates \"soon describes a system that no longer exists\".",
+        "evidence": 4
+      },
+      {
+        "type": "mcq",
+        "question": "Why may an employee be unwilling to share what she knows?",
+        "options": [
+          "She assumes that her colleagues already understand it.",
+          "She feels safer if nobody else has the same knowledge.",
+          "She believes that promotions depend on working alone.",
+          "She would rather write the information down herself."
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 7 says that being the only person who understands a system \"is a form of security\".",
+        "evidence": 7
+      },
+      {
+        "type": "tfng",
+        "question": "People who have tacit knowledge may find it hard to put into words.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 2 says the owner of tacit knowledge \"may struggle to describe it\".",
+        "evidence": 2
+      },
+      {
+        "type": "tfng",
+        "question": "Retirement gives an organisation less warning than a sudden reorganisation does.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 3 calls retirement \"at least predictable\", while sudden reorganisations can remove experience \"within days\".",
+        "evidence": 3
+      },
+      {
+        "type": "tfng",
+        "question": "Formal lessons make up most of the training in an apprenticeship.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 1,
+        "explanation": "Paragraph 5 says \"Little of the teaching takes place in formal lessons\".",
+        "evidence": 5
+      },
+      {
+        "type": "tfng",
+        "question": "Surgeons spend longer in training than carpenters and chefs.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 2,
+        "explanation": "Paragraph 5 lists surgeons, carpenters and chefs together but does not compare the length of their training.",
+        "evidence": 5
+      },
+      {
+        "type": "tfng",
+        "question": "It can be useful for the old and the new employee to work at the same time, even briefly.",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": 0,
+        "explanation": "Paragraph 6 says an overlap, \"even one of a week or two\", allows questions to be answered.",
+        "evidence": 6
+      },
+      {
+        "type": "gap",
+        "question": "Knowledge that can be expressed in words, numbers or diagrams is called ____ knowledge.",
+        "accept": [
+          "explicit"
+        ],
+        "explanation": "Paragraph 2 says \"Explicit knowledge can be put into words, numbers or diagrams\".",
+        "evidence": 2
+      },
+      {
+        "type": "gap",
+        "question": "Closing the ____ at the end of the year is given as an example of a procedure that is rarely needed.",
+        "accept": [
+          "accounts"
+        ],
+        "explanation": "Paragraph 4 gives the example of \"closing the accounts at the end of a year\".",
+        "evidence": 4
+      },
+      {
+        "type": "gap",
+        "question": "One disadvantage of apprenticeship is that the expert has to work more ____ while teaching.",
+        "accept": [
+          "slowly"
+        ],
+        "explanation": "Paragraph 5 says \"the expert works more slowly while teaching\".",
+        "evidence": 5
+      },
+      {
+        "type": "gap",
+        "question": "Talking with colleagues after a difficult ____ can bring hidden knowledge to the surface.",
+        "accept": [
+          "project"
+        ],
+        "explanation": "Paragraph 6 says some firms bring colleagues together \"after a difficult project to discuss what surprised them\".",
+        "evidence": 6
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "operator",
+        "id": "operator"
+      },
+      {
+        "word": "neat",
+        "id": "neat"
+      },
+      {
+        "word": "relief",
+        "id": "relief"
+      },
+      {
+        "word": "warning",
+        "id": "warning"
+      },
+      {
+        "word": "motor",
+        "id": "motor"
+      },
+      {
+        "word": "slightly",
+        "id": "slightly"
+      },
+      {
+        "word": "obvious",
+        "id": "obvious"
+      },
+      {
+        "word": "management",
+        "id": "management"
+      },
+      {
+        "word": "divide",
+        "id": "divide"
+      },
+      {
+        "word": "explicit",
+        "id": "explicit"
+      },
+      {
+        "word": "tacit",
+        "id": "tacit"
+      },
+      {
+        "word": "conscious",
+        "id": "conscious"
+      },
+      {
+        "word": "struggle",
+        "id": "struggle"
+      },
+      {
+        "word": "illustration",
+        "id": "illustration"
+      },
+      {
+        "word": "skilled",
+        "id": "skilled"
+      },
+      {
+        "word": "balance",
+        "id": "balance"
+      },
+      {
+        "word": "predictable",
+        "id": "predictable"
+      },
+      {
+        "word": "sudden",
+        "id": "sudden"
+      },
+      {
+        "word": "remove",
+        "id": "remove"
+      },
+      {
+        "word": "rarely",
+        "id": "rarely"
+      },
+      {
+        "word": "separate",
+        "id": "separate"
+      },
+      {
+        "word": "staff",
+        "id": "staff"
+      },
+      {
+        "word": "faithfully",
+        "id": "faithfully"
+      },
+      {
+        "word": "harm",
+        "id": "harm"
+      },
+      {
+        "word": "formal",
+        "id": "formal"
+      },
+      {
+        "word": "expert",
+        "id": "expert"
+      },
+      {
+        "word": "judgement",
+        "id": "judgement"
+      },
+      {
+        "word": "drawback",
+        "id": "drawback"
+      },
+      {
+        "word": "employer",
+        "id": "employer"
+      },
+      {
+        "word": "afford",
+        "id": "afford"
+      },
+      {
+        "word": "principle",
+        "id": "principle"
+      },
+      {
+        "word": "exchange",
+        "id": "exchange"
+      },
+      {
+        "word": "security",
+        "id": "security"
+      },
+      {
+        "word": "advantage",
+        "id": "advantage"
+      }
+    ],
+    "wordCount": 663
   }
 ]

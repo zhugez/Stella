@@ -1,0 +1,313 @@
+{
+  "id": "reading-government-02",
+  "topic": "government",
+  "topicName": "Law & Politics",
+  "title": "Choosing Leaders by Chance",
+  "cefr": "C1",
+  "paragraphs": [
+    "Suppose that the members of a parliament were chosen not by votes but by drawing names at random, much as winning tickets are drawn in a lottery. To most modern readers the proposal sounds like a joke, or an insult to democracy. To the citizens of ancient Athens it would have sounded perfectly ordinary. They filled many public offices by lot, including the seats on the council that prepared business for the assembly, and they tended to regard elections with some distrust.",
+    "Their reasoning was straightforward. An election, they observed, favours people who are already rich, well known or skilled at speaking, and so it produces a government of the few. A random draw favours nobody. It also makes bribery harder, since there is little point in paying for influence over a post when no one can predict who will hold it. The Athenians did not, however, trust everything to luck. Military commanders, whose work was thought to demand proven ability, were elected. Nor was the system as open as it sounds, for women, slaves and foreign residents had no part in it.",
+    "Traces of the idea survive today in an institution that few people think of as political. In many countries that use juries, ordinary citizens are called at random from a public register and asked to decide whether an accused person is guilty. They need no legal training. The judge explains the law, the evidence is presented by both sides, and the jurors discuss it in private until they reach a verdict. Nobody claims that juries are always right. Their authority comes rather from the belief that a group of equals, with nothing to gain from the result, is likely to judge fairly.",
+    "In recent years several governments have extended the principle to questions of policy. A citizens' assembly usually brings together a group of people, often around a hundred, selected so that its make-up reflects the wider population in age, sex, region and background. The members hear from specialists and campaigners, talk in small groups, and then vote on recommendations. In Ireland, an assembly of this kind considered constitutional questions, including the law on abortion, before the public voted on the matter in a national referendum.",
+    "Supporters point to two advantages. The first is freedom from campaigning. Members of an assembly have no party to please and no seat to defend, so they can change their minds in public without being punished for it. The second is time. Voters in an ordinary election may have only a vague impression of a complicated issue, whereas assembly members spend several weekends studying it. What such a body offers, on this view, is a picture of what the public would think if it had the chance to look closely.",
+    "Critics are not persuaded. Their most serious objection concerns responsibility. A politician who makes a bad decision can be removed at the next election, but members chosen by lot simply go home. A second difficulty is that an invitation can be refused. If those who accept are mainly people with spare time and confidence, the group may be less representative than its designers intended, although organisers try to correct for this. There is also a danger that the officials who choose the experts and write the agenda will steer the outcome without appearing to do so.",
+    "These objections carry weight, yet they are arguments against giving such assemblies the final word rather than against using them at all. Most existing assemblies only advise, and elected representatives remain free to ignore them. That arrangement has a weakness of its own, because citizens who give up their weekends and then hear nothing more are likely to become cynical. A government that asks a random group for its opinion should therefore promise in advance to give a public reply, even if the reply is no. Chance may be a poor master, but used in this limited way it could prove a useful adviser."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "What did the Athenians see as a fault of elections?",
+      "options": [
+        "They took too much time to organise.",
+        "They gave the wealthy and famous an advantage.",
+        "They allowed foreign residents to influence the result.",
+        "They forced every citizen to speak in public."
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 2 says an election \"favours people who are already rich, well known or skilled at speaking\".",
+      "evidence": 2
+    },
+    {
+      "type": "mcq",
+      "question": "According to the writer, what gives juries their authority?",
+      "options": [
+        "The legal training that jurors are given",
+        "The fact that their verdicts are always correct",
+        "The guidance they receive from an experienced judge",
+        "The idea that impartial equals will decide justly"
+      ],
+      "answer": 3,
+      "explanation": "Paragraph 3 says it comes from the belief that \"a group of equals, with nothing to gain from the result, is likely to judge fairly\".",
+      "evidence": 3
+    },
+    {
+      "type": "mcq",
+      "question": "What do supporters say about the members of a citizens' assembly?",
+      "options": [
+        "They understand party politics better than voters do.",
+        "They normally share the opinions of the specialists.",
+        "They can revise their views without paying a price.",
+        "They are likely to stand for election afterwards."
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 5 says members \"can change their minds in public without being punished for it\".",
+      "evidence": 5
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement best expresses the writer's conclusion about assemblies chosen by lot?",
+      "options": [
+        "They are worth using if their role is only to advise.",
+        "They should gradually take over from elected politicians.",
+        "Their recommendations ought to be followed in every case.",
+        "Their weaknesses are too serious for them to be used."
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 7 says the objections are against giving assemblies \"the final word rather than against using them at all\".",
+      "evidence": 7
+    },
+    {
+      "type": "tfng",
+      "question": "Athenian citizens were inclined to be suspicious of elections.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 1 says the Athenians \"tended to regard elections with some distrust\".",
+      "evidence": 1
+    },
+    {
+      "type": "tfng",
+      "question": "In Athens, the leaders of the army were picked at random.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 2 says that military commanders \"were elected\".",
+      "evidence": 2
+    },
+    {
+      "type": "tfng",
+      "question": "Juries reach better verdicts when they discuss a case for longer.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 3 says jurors talk \"until they reach a verdict\" but does not link the length of the discussion to its quality.",
+      "evidence": 3
+    },
+    {
+      "type": "tfng",
+      "question": "Anyone who is invited to join a citizens' assembly is obliged to attend.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 6 says that \"an invitation can be refused\".",
+      "evidence": 6
+    },
+    {
+      "type": "tfng",
+      "question": "Politicians are usually able to reject what an assembly recommends.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 7 says \"elected representatives remain free to ignore them\".",
+      "evidence": 7
+    },
+    {
+      "type": "gap",
+      "question": "Choosing officials by lot discouraged ____, because nobody knew in advance who would hold a post.",
+      "accept": [
+        "bribery"
+      ],
+      "explanation": "Paragraph 2 says a random draw \"makes bribery harder\".",
+      "evidence": 2
+    },
+    {
+      "type": "gap",
+      "question": "The names of possible jurors are taken from a public ____.",
+      "accept": [
+        "register"
+      ],
+      "explanation": "Paragraph 3 says citizens are called \"at random from a public register\".",
+      "evidence": 3
+    },
+    {
+      "type": "gap",
+      "question": "Members of an assembly are under no pressure to satisfy a political ____.",
+      "accept": [
+        "party"
+      ],
+      "explanation": "Paragraph 5 says members \"have no party to please\".",
+      "evidence": 5
+    },
+    {
+      "type": "gap",
+      "question": "Officials may influence the result by selecting the experts and by writing the ____.",
+      "accept": [
+        "agenda"
+      ],
+      "explanation": "Paragraph 6 warns that officials who \"choose the experts and write the agenda\" may steer the outcome.",
+      "evidence": 6
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "parliament",
+      "id": "parliament"
+    },
+    {
+      "word": "random",
+      "id": "random"
+    },
+    {
+      "word": "lottery",
+      "id": "lottery"
+    },
+    {
+      "word": "proposal",
+      "id": "proposal"
+    },
+    {
+      "word": "democracy",
+      "id": "democracy"
+    },
+    {
+      "word": "council",
+      "id": "council"
+    },
+    {
+      "word": "straightforward",
+      "id": "straightforward"
+    },
+    {
+      "word": "election",
+      "id": "election"
+    },
+    {
+      "word": "influence",
+      "id": "influence"
+    },
+    {
+      "word": "predict",
+      "id": "predict"
+    },
+    {
+      "word": "military",
+      "id": "military"
+    },
+    {
+      "word": "survive",
+      "id": "survive"
+    },
+    {
+      "word": "institution",
+      "id": "institution"
+    },
+    {
+      "word": "political",
+      "id": "political"
+    },
+    {
+      "word": "guilty",
+      "id": "guilty"
+    },
+    {
+      "word": "legal",
+      "id": "legal"
+    },
+    {
+      "word": "evidence",
+      "id": "evidence"
+    },
+    {
+      "word": "verdict",
+      "id": "verdict"
+    },
+    {
+      "word": "authority",
+      "id": "authority"
+    },
+    {
+      "word": "belief",
+      "id": "belief"
+    },
+    {
+      "word": "principle",
+      "id": "principle"
+    },
+    {
+      "word": "policy",
+      "id": "policy"
+    },
+    {
+      "word": "population",
+      "id": "population"
+    },
+    {
+      "word": "background",
+      "id": "background"
+    },
+    {
+      "word": "freedom",
+      "id": "freedom"
+    },
+    {
+      "word": "defend",
+      "id": "defend"
+    },
+    {
+      "word": "vague",
+      "id": "vague"
+    },
+    {
+      "word": "impression",
+      "id": "impression"
+    },
+    {
+      "word": "complicated",
+      "id": "complicated"
+    },
+    {
+      "word": "objection",
+      "id": "objection"
+    },
+    {
+      "word": "responsibility",
+      "id": "responsibility"
+    },
+    {
+      "word": "politician",
+      "id": "politician"
+    },
+    {
+      "word": "confidence",
+      "id": "confidence"
+    },
+    {
+      "word": "outcome",
+      "id": "outcome"
+    },
+    {
+      "word": "weakness",
+      "id": "weakness"
+    },
+    {
+      "word": "cynical",
+      "id": "cynical"
+    }
+  ],
+  "wordCount": 659
+}

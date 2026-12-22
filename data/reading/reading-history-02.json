@@ -1,0 +1,293 @@
+{
+  "id": "reading-history-02",
+  "topic": "history",
+  "topicName": "History",
+  "title": "When Every Town Had Its Own Noon",
+  "cefr": "B2",
+  "paragraphs": [
+    "At midday in Bristol, in the early nineteenth century, it was already about ten minutes past twelve in London. Neither city was wrong. Each set its clocks by the sun, and the sun is at its highest over the east of England some minutes before it is at its highest over the west. The same was true everywhere on Earth. Noon was a local event, like a market day, and a traveller who cared about accuracy simply adjusted his watch on arrival.",
+    "For most of history this caused hardly any trouble. News moved at the speed of a horse, and nobody could be in two places quickly enough to notice the difference. A person in one town had no means of knowing what the clock showed in another at that very moment, and no reason to ask. Even a fast coach was likely to arrive late by more than the clocks were apart. Time belonged to the community. The bell in the church tower called people to work and to prayer, and it needed to agree with nothing except the sky.",
+    "The railway destroyed this arrangement. A timetable that crossed a country could not be printed sensibly if every station kept a different hour, and there was a graver problem than inconvenience. Where trains shared a single track, a disagreement of a few minutes between two clocks could put both on the same line at once. In Britain the Great Western Railway adopted London time along its route in 1840, and other companies followed. The electric telegraph, which was spreading during the same period, made it possible to send a time signal to distant stations almost instantly.",
+    "Towns did not all surrender cheerfully. Some public clocks were given two minute hands, one for local time and one for railway time, and visitors can still see an example in Bristol. There were people who felt that a private company had no right to alter the hour at which a city ate its dinner. Others disliked the idea of taking orders from the capital in so personal a matter. For decades the two systems lived side by side, and the law did not recognise a single standard time for the whole of Great Britain until 1880.",
+    "In larger countries one hour could not serve for all. The railway companies of the United States and Canada had been working with dozens of different times, and in November 1883 they reduced them to a handful of broad zones. They did so by agreement among themselves; the American government did not make the zones law until 1918. In 1884, delegates from about twenty-five countries met in Washington and recommended that the line passing through Greenwich should be the starting point for measuring longitude. The choice was practical, since most of the world's ships already used charts based on Greenwich, but it was not universally popular. France, for one, held on to Paris time for years afterwards.",
+    "What had happened was more than a technical adjustment. Noon had once meant that the sun had reached its highest point. Now it meant that an official clock said twelve, and the sun might be half an hour early or late. Time had become an agreement rather than an observation. The change suited factories, schools and stock exchanges, all of which depend on many people beginning at the same instant, and it prepared the way for the punctual, closely scheduled life that most of us now take for granted. A clerk could be blamed for arriving one minute late, a failure that his grandfather would hardly have been able to commit.",
+    "The agreement is still open to argument. Governments set their clocks for political reasons as well as for practical ones. China, which is wide enough for several zones, uses a single official time, so that in its far west the winter sun rises very late by the clock. Many countries continue to debate whether to shift the hour in summer. Such quarrels would have puzzled a villager of 1800, for whom the hour was a fact about the sky. They make sense only in a world that has decided, for the sake of its trains, that the clock comes first."
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Why did clocks in Bristol and London once show different times?",
+      "options": [
+        "The clocks in one of the cities were inaccurate.",
+        "The two cities held their markets on different days.",
+        "Travellers kept forgetting to adjust their watches.",
+        "Each city followed the sun as seen from there."
+      ],
+      "answer": 3,
+      "explanation": "Paragraph 1 says \"Each set its clocks by the sun\", which reaches its highest point earlier in the east.",
+      "evidence": 1
+    },
+    {
+      "type": "mcq",
+      "question": "What was the most serious problem that local time caused for railways?",
+      "options": [
+        "Passengers might miss their connections.",
+        "Trains might crash into each other.",
+        "Timetables would cost too much to print.",
+        "Signals might arrive at the wrong station."
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 3 describes \"a graver problem than inconvenience\": two trains could be put \"on the same line at once\".",
+      "evidence": 3
+    },
+    {
+      "type": "mcq",
+      "question": "Why was Greenwich considered a practical choice?",
+      "options": [
+        "It was close to the place where the delegates met.",
+        "Railway companies in America had asked for it.",
+        "Many sailors were already using it.",
+        "It had the support of the French government."
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 5 says \"most of the world's ships already used charts based on Greenwich\".",
+      "evidence": 5
+    },
+    {
+      "type": "mcq",
+      "question": "What does the writer mean by saying that time had become \"an agreement rather than an observation\"?",
+      "options": [
+        "The hour was now fixed by convention, not by the sky.",
+        "People no longer had any need to look at clocks.",
+        "Factories were free to choose their own hours.",
+        "Clocks had become more accurate than in the past."
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 6 explains that noon now meant \"that an official clock said twelve\", whatever the position of the sun.",
+      "evidence": 6
+    },
+    {
+      "type": "tfng",
+      "question": "Before the railways, differences in local time were a frequent source of difficulty.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 2 says that for most of history \"this caused hardly any trouble\".",
+      "evidence": 2
+    },
+    {
+      "type": "tfng",
+      "question": "Certain public clocks displayed local time and railway time together.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 4 says some clocks \"were given two minute hands\", one for each kind of time.",
+      "evidence": 4
+    },
+    {
+      "type": "tfng",
+      "question": "The strongest opponents of railway time were church leaders.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph 4 mentions people who objected to the change but does not say that church leaders were among them.",
+      "evidence": 4
+    },
+    {
+      "type": "tfng",
+      "question": "The zones introduced in North America in 1883 were created by the American government.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph 5 says the railway companies acted \"by agreement among themselves\", and the government passed its law only in 1918.",
+      "evidence": 5
+    },
+    {
+      "type": "tfng",
+      "question": "China has one official time even though it covers a wide area.",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 7 says China is \"wide enough for several zones\" but \"uses a single official time\".",
+      "evidence": 7
+    },
+    {
+      "type": "gap",
+      "question": "The sound of a church ____ used to tell people when to work and when to pray.",
+      "accept": [
+        "bell"
+      ],
+      "explanation": "Paragraph 2 says \"The bell in the church tower called people to work and to prayer\".",
+      "evidence": 2
+    },
+    {
+      "type": "gap",
+      "question": "Thanks to the electric ____, a time signal could reach faraway stations almost at once.",
+      "accept": [
+        "telegraph"
+      ],
+      "explanation": "Paragraph 3 says \"The electric telegraph\" made it possible to send a time signal almost instantly.",
+      "evidence": 3
+    },
+    {
+      "type": "gap",
+      "question": "The meeting of 1884 recommended Greenwich as the starting point for measuring ____.",
+      "accept": [
+        "longitude"
+      ],
+      "explanation": "Paragraph 5 says the line through Greenwich \"should be the starting point for measuring longitude\".",
+      "evidence": 5
+    },
+    {
+      "type": "gap",
+      "question": "Many countries still discuss whether clocks should be changed in ____.",
+      "accept": [
+        "summer"
+      ],
+      "explanation": "Paragraph 7 says countries debate \"whether to shift the hour in summer\".",
+      "evidence": 7
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "accuracy",
+      "id": "accuracy"
+    },
+    {
+      "word": "arrival",
+      "id": "arrival"
+    },
+    {
+      "word": "community",
+      "id": "community"
+    },
+    {
+      "word": "prayer",
+      "id": "prayer"
+    },
+    {
+      "word": "arrangement",
+      "id": "arrangement"
+    },
+    {
+      "word": "track",
+      "id": "track"
+    },
+    {
+      "word": "disagreement",
+      "id": "disagreement"
+    },
+    {
+      "word": "route",
+      "id": "route"
+    },
+    {
+      "word": "telegraph",
+      "id": "telegraph"
+    },
+    {
+      "word": "signal",
+      "id": "signal"
+    },
+    {
+      "word": "surrender",
+      "id": "surrender"
+    },
+    {
+      "word": "alter",
+      "id": "alter"
+    },
+    {
+      "word": "capital",
+      "id": "capital"
+    },
+    {
+      "word": "recognise",
+      "id": "recognise"
+    },
+    {
+      "word": "standard",
+      "id": "standard"
+    },
+    {
+      "word": "handful",
+      "id": "handful"
+    },
+    {
+      "word": "agreement",
+      "id": "agreement"
+    },
+    {
+      "word": "longitude",
+      "id": "longitude"
+    },
+    {
+      "word": "practical",
+      "id": "practical"
+    },
+    {
+      "word": "universally",
+      "id": "universally"
+    },
+    {
+      "word": "technical",
+      "id": "technical"
+    },
+    {
+      "word": "adjustment",
+      "id": "adjustment"
+    },
+    {
+      "word": "official",
+      "id": "official"
+    },
+    {
+      "word": "observation",
+      "id": "observation"
+    },
+    {
+      "word": "instant",
+      "id": "instant"
+    },
+    {
+      "word": "punctual",
+      "id": "punctual"
+    },
+    {
+      "word": "clerk",
+      "id": "clerk"
+    },
+    {
+      "word": "political",
+      "id": "political"
+    },
+    {
+      "word": "debate",
+      "id": "debate"
+    },
+    {
+      "word": "shift",
+      "id": "shift"
+    },
+    {
+      "word": "sake",
+      "id": "sake"
+    }
+  ],
+  "wordCount": 702
+}

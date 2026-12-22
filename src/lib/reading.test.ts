@@ -13,7 +13,7 @@ const gaps = long.questions.filter((q): q is GapQuestion => q.type === "gap");
 const empty = () => ({ version: 1 as const, attempts: {} });
 
 test("corpus is structurally complete; evidence references stay within passages", () => {
-  assert.equal(corpus.length, 25);
+  assert.equal(corpus.length, 38);
   assert.equal(corpus.filter((p) => p.id.endsWith("-01")).length, 19);
   assert.ok(corpus.every((p) => !p.author));
   for (const p of corpus) p.questions.forEach((_, i) => { const n = evidenceParagraph(p, i); if (n) assert.ok(n >= 1 && n <= p.paragraphs.length); });
@@ -30,6 +30,14 @@ test("long passages keep the IELTS shape and every gap answer is in its evidence
       assert.ok(q.evidence, `${p.id}: ${q.question}`);
       if (q.type === "gap") assert.ok(q.accept.some((a) => p.paragraphs[q.evidence! - 1].toLowerCase().includes(a.toLowerCase())), `${p.id}: ${q.accept[0]}`);
     }
+  }
+});
+
+test("long passage vocabulary is in the atlas and occurs in the text, inflected or not", () => {
+  const ids = new Set((JSON.parse(readFileSync("public/atlas/index.json", "utf8")).words as [string][]).map(([id]) => id));
+  for (const p of corpus.filter((p) => p.id.endsWith("-02"))) for (const v of p.vocabulary) {
+    assert.ok(ids.has(v.id), `${p.id}: ${v.id}`);
+    assert.match(p.paragraphs.join(" "), new RegExp(`\\b${v.word}`, "i"), p.id);
   }
 });
 
