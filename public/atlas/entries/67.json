@@ -8,13 +8,13 @@
       {
         "pos": "n.",
         "zh": "方面；侧面",
-        "vi": "Một phần hoặc một khía cạnh của một chủ đề phức tạp.",
+        "vi": "khía cạnh, phương diện",
         "en": "One part or aspect of a complex subject."
       },
       {
         "pos": "n.",
         "zh": "宝石等的切面",
-        "vi": "Một bề mặt phẳng nhỏ trên một hòn đá đã cắt.",
+        "vi": "mặt cắt (của đá quý)",
         "en": "A small flat surface on a cut stone."
       }
     ],
@@ -57,7 +57,7 @@
     "zh": "方面；侧面",
     "fr_word": "facette",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Rp2160965_audio-by-166438.mp3",
-    "tip_fr": "Souvent, une facette de fait référence à un aspect d’une chose complexe.",
+    "tip_fr": "On emploie souvent a facet of pour désigner un aspect d'une réalité complexe.",
     "col_zh": [
       "生活的一个方面｜một khía cạnh của cuộc sống",
       "每个方面｜mọi khía cạnh",
@@ -78,19 +78,19 @@
       {
         "pos": "v.",
         "zh": "漫步；闲逛",
-        "vi": "đi chơi mà không đi theo con đường đã định",
+        "vi": "đi dạo, đi lang thang",
         "en": "to walk for pleasure without following a fixed route"
       },
       {
         "pos": "v.",
         "zh": "漫无边际地说",
-        "vi": "nói dài dòng mà không tập trung rõ ràng",
+        "vi": "nói lan man",
         "en": "to talk at length without a clear focus"
       },
       {
         "pos": "n.",
         "zh": "漫步；乡间散步",
-        "vi": "đi bộ một quãng đường dài để giải trí, đặc biệt là ở miền quê",
+        "vi": "cuộc đi bộ dạo chơi",
         "en": "a long walk for pleasure, especially in the countryside"
       }
     ],
@@ -153,7 +153,7 @@
       {
         "pos": "n.",
         "zh": "速度；速率",
-        "vi": "Tốc độ di chuyển, bao gồm cả hướng trong vật lý.",
+        "vi": "vận tốc",
         "en": "Speed of movement, including direction in physics."
       }
     ],
@@ -192,7 +192,7 @@
     "zh": "速度；速率",
     "fr_word": "vitesse",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/K4128600_wikipedia-commons-9-9d-Fr-vitesse.ogg.cvrt.mp3",
-    "tip_fr": "En physique, la vitesse inclut la direction, tandis que la vitesse signifie uniquement la vitesse.",
+    "tip_fr": "En physique, velocity inclut la direction, tandis que speed indique seulement la rapidité.",
     "col_zh": [
       "高速｜vận tốc cao",
       "恒定速度｜vận tốc không đổi",
@@ -213,7 +213,7 @@
       {
         "pos": "adj.",
         "zh": "固有的；内在的",
-        "vi": "Thuộc về tự nhiên của một cái gì đó, hơn là đến từ bên ngoài",
+        "vi": "vốn có, nội tại",
         "en": "Belonging naturally to something, rather than coming from outside"
       }
     ],
@@ -257,7 +257,7 @@
     "zh": "固有的；内在的",
     "fr_word": "intrinsèque",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Jg162710_wikipedia-commons-2-25-Fr-Paris-intrinseque.ogg.cvrt.mp3",
-    "tip_fr": "intrinsèque à signifie « intrinsèque à… ».",
+    "tip_fr": "intrinsic to signifie inhérent à quelque chose.",
     "col_zh": [
       "内在价值｜giá trị nội tại",
       "内在动力｜động lực nội tại",
@@ -284,7 +284,7 @@
       {
         "pos": "v.",
         "zh": "使希望等破灭；消除",
-        "vi": "chấm dứt một cảm giác, hy vọng hoặc ý tưởng",
+        "vi": "làm tiêu tan, dập tắt (hy vọng)",
         "en": "to bring a feeling, hope, or idea to an end"
       }
     ],
@@ -328,7 +328,7 @@
     "zh": "熄灭；扑灭",
     "fr_word": "éteindre",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/ob58603_fra-b28bc506.ogg.cvrt.mp3",
-    "tip_fr": "Verbe transitif; éteindre peut également être utilisé pour parler de s'éteindre dans la vie quotidienne.",
+    "tip_fr": "Verbe transitif ; dans la langue courante, on peut aussi dire put out pour éteindre.",
     "col_zh": [
       "扑灭火灾｜dập tắt lửa",
       "熄灭火焰｜dập tắt ngọn lửa",
@@ -349,7 +349,7 @@
       {
         "pos": "v.",
         "zh": "逐渐减少；逐渐缩小",
-        "vi": "Dần dần trở nên nhỏ hơn về số lượng, kích thước hay số lượng.",
+        "vi": "giảm dần, hao mòn",
         "en": "Gradually become smaller in amount, size, or number."
       }
     ],
@@ -414,7 +414,7 @@
       {
         "pos": "n.",
         "zh": "活塞",
-        "vi": "một bộ phận di chuyển bên trong một xi lanh trong động cơ hoặc máy bơm",
+        "vi": "pít-tông",
         "en": "a part that moves inside a cylinder in engines or pumps"
       }
     ],
@@ -451,7 +451,7 @@
     "zh": "活塞",
     "fr_word": "piston",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Tn164114_wikipedia-commons-f-f1-Fr-piston.ogg.cvrt.mp3",
-    "tip_fr": "Le piston effectue un mouvement alternatif à l'intérieur du cylindre.",
+    "tip_fr": "Le piston effectue un va-et-vient dans le cylinder (cylindre).",
     "col_zh": [
       "活塞环｜vòng piston",
       "活塞发动机｜động cơ piston",
@@ -518,7 +518,7 @@
     "zh": "总是；始终如一地",
     "fr_word": "invariablement",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Qn2237800_audio-by-166438.mp3",
-    "tip_fr": "Plus fort que d’habitude, ce qui signifie que cela se produit à chaque fois plutôt que d’habitude.",
+    "tip_fr": "Plus fort que usually : cela se produit à chaque fois, et pas seulement d'habitude.",
     "col_zh": [
       "几乎总是｜hầu như luôn luôn",
       "总是导致｜luôn dẫn đến",
@@ -539,13 +539,13 @@
       {
         "pos": "v.",
         "zh": "垄断",
-        "vi": "kiểm soát toàn bộ thị trường hoặc cung cấp cái gì",
+        "vi": "độc quyền",
         "en": "to control an entire market or supply of something"
       },
       {
         "pos": "v.",
         "zh": "独占；包揽",
-        "vi": "dùng cái gì nhiều đến nỗi người khác không thể chia sẻ được",
+        "vi": "chiếm trọn, giữ rịt",
         "en": "to use something so much that others cannot share it"
       }
     ],
@@ -589,7 +589,7 @@
     "zh": "垄断",
     "fr_word": "monopoliser",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Ck47332_fra-b251cb95.ogg.cvrt.mp3",
-    "tip_fr": "Également souvent orthographié monopoliser sous la forme britannique ; peut faire référence au marché ou à l'attention.",
+    "tip_fr": "L'anglais britannique écrit souvent monopolise ; peut s'appliquer à un marché ou à l'attention.",
     "col_zh": [
       "垄断市场｜độc quyền thị trường",
       "独占话语权｜độc chiếm cuộc trò chuyện",
@@ -616,13 +616,13 @@
       {
         "pos": "adj.",
         "zh": "致命的",
-        "vi": "nguyên nhân hoặc có khả năng gây tử vong",
+        "vi": "chí mạng, gây tử vong",
         "en": "causing or likely to cause death"
       },
       {
         "pos": "n.",
         "zh": "凡人；普通人",
-        "vi": "một con người không thể sống mãi được",
+        "vi": "người phàm, con người",
         "en": "a human being who cannot live forever"
       }
     ],
@@ -687,13 +687,13 @@
       {
         "pos": "n.",
         "zh": "辞职；辞职信",
-        "vi": "Diễn viên hoặc văn bản thông báo tự nguyện nghỉ việc.",
+        "vi": "sự từ chức, đơn từ chức",
         "en": "The act or written notice of leaving a job voluntarily."
       },
       {
         "pos": "n.",
         "zh": "无奈的接受；听任",
-        "vi": "Bình tĩnh chấp nhận một điều khó chịu dường như không thể thay đổi.",
+        "vi": "sự cam chịu",
         "en": "Calm acceptance of something unpleasant that seems impossible to change."
       }
     ],
@@ -735,7 +735,7 @@
     "zh": "辞职；辞职信",
     "fr_word": "démission",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/fA54737_fra-02c52214.ogg.cvrt.mp3",
-    "tip_fr": "La démission sert à démissionner ; l’autre sens est l’acceptation impuissante, et non la résistance.",
+    "tip_fr": "resignation désigne la démission ; dans son autre sens, c'est l'acceptation sans révolte.",
     "col_zh": [
       "提交辞职信｜nộp đơn từ chức của bạn",
       "辞职信｜lá thư từ chức",
@@ -758,7 +758,7 @@
       {
         "pos": "adj.",
         "zh": "得体的；圆通的",
-        "vi": "Cẩn thận để không làm người khác khó chịu hoặc xúc phạm.",
+        "vi": "khéo léo, tế nhị",
         "en": "Careful not to upset or offend people."
       }
     ],
@@ -827,7 +827,7 @@
       {
         "pos": "n.",
         "zh": "安培（电流单位）",
-        "vi": "một đơn vị được sử dụng để đo dòng điện",
+        "vi": "ampe",
         "en": "a unit used to measure electric current"
       }
     ],
@@ -884,7 +884,7 @@
       {
         "pos": "v.",
         "zh": "修订；修改",
-        "vi": "Để thay đổi tài liệu, quy tắc, hoặc kế hoạch cải tiến nó.",
+        "vi": "sửa đổi, bổ sung",
         "en": "To change a document, rule, or plan to improve it."
       }
     ],
@@ -948,7 +948,7 @@
       {
         "pos": "n.",
         "zh": "小农；佃农",
-        "vi": "một nông dân nghèo làm một mảnh đất nhỏ",
+        "vi": "nông dân nghèo, tiểu nông",
         "en": "a poor farmer working a small plot of land"
       }
     ],
@@ -1008,7 +1008,7 @@
       {
         "pos": "adj.",
         "zh": "强制性的；必须的",
-        "vi": "Theo yêu cầu của luật pháp hay luật lệ.",
+        "vi": "bắt buộc",
         "en": "Required by a law or rule."
       }
     ],
@@ -1055,7 +1055,7 @@
     "zh": "强制性的；必须的",
     "fr_word": "obligatoire",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Lu46329_fra-8d33bfbd.ogg.cvrt.mp3",
-    "tip_fr": "Souvent utilisé dans les exigences réglementaires ou institutionnelles ; l'antonyme est facultatif.",
+    "tip_fr": "S'emploie souvent pour une obligation légale ou réglementaire ; le contraire est optional.",
     "col_zh": [
       "强制培训｜đào tạo bắt buộc",
       "强制性要求｜một yêu cầu bắt buộc",
@@ -1076,13 +1076,13 @@
       {
         "pos": "n.",
         "zh": "接任者；继任者",
-        "vi": "Một người tiếp quản công việc hoặc vị trí của người khác.",
+        "vi": "người kế nhiệm",
         "en": "Someone who takes over another person's job or position."
       },
       {
         "pos": "n.",
         "zh": "后继事物；替代产品",
-        "vi": "Một thứ gì đó thay thế cho những thứ trước đây thuộc cùng loại.",
+        "vi": "vật thay thế, thế hệ kế tiếp",
         "en": "Something that replaces an earlier thing of the same kind."
       }
     ],
@@ -1128,7 +1128,7 @@
     "zh": "接任者；继任者",
     "fr_word": "successeur",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/ix51799_fra-9d64bebb.ogg.cvrt.mp3",
-    "tip_fr": "Utiliser le successeur de qn ; il ne fait pas spécifiquement référence à l’héritier des biens.",
+    "tip_fr": "On dit successor to sb ; le mot ne désigne pas uniquement l'héritier de biens.",
     "col_zh": [
       "……的接任者｜người kế nhiệm",
       "任命接班人｜bổ nhiệm người kế nhiệm",
@@ -1151,13 +1151,13 @@
       {
         "pos": "n.",
         "zh": "范围；系列",
-        "vi": "Một loạt các ý tưởng, phẩm chất hoặc khả năng liên quan",
+        "vi": "loạt, phạm vi",
         "en": "A range of related ideas, qualities, or possibilities"
       },
       {
         "pos": "n.",
         "zh": "光谱；频谱",
-        "vi": "Một loạt màu sắc hoặc sóng được sắp xếp theo bước sóng hoặc tần số",
+        "vi": "quang phổ, phổ",
         "en": "A range of colours or waves arranged by wavelength or frequency"
       }
     ],
@@ -1199,7 +1199,7 @@
     "zh": "范围；系列",
     "fr_word": "spectre",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/At56527_fra-40a6f6f6.ogg.cvrt.mp3",
-    "tip_fr": "La forme plurielle peut être spectre ou spectres.",
+    "tip_fr": "Le pluriel peut être spectra ou spectrums.",
     "col_zh": [
       "广泛的各种……｜một phổ rộng của",
       "涵盖整个范围｜trên toàn phổ",
@@ -1222,13 +1222,13 @@
       {
         "pos": "n.",
         "zh": "登记员；注册主任",
-        "vi": "Một viên chức có trách nhiệm lưu hồ sơ chính thức.",
+        "vi": "viên chức hộ tịch, người giữ sổ sách",
         "en": "An official responsible for keeping formal records."
       },
       {
         "pos": "n.",
         "zh": "专科培训医师（英国）",
-        "vi": "Một bác sĩ bệnh viện được đào tạo chuyên gia cao cấp ở anh.",
+        "vi": "bác sĩ đang học chuyên khoa (ở Anh)",
         "en": "A hospital doctor receiving advanced specialist training in Britain."
       }
     ],
@@ -1290,13 +1290,13 @@
       {
         "pos": "n.",
         "zh": "庇护；避难",
-        "vi": "bảo vệ khỏi nguy hiểm, rắc rối, hoặc thời tiết xấu",
+        "vi": "sự che chở, sự ẩn náu",
         "en": "protection from danger, trouble, or bad weather"
       },
       {
         "pos": "n.",
         "zh": "避难所；庇护处",
-        "vi": "một nơi an toàn để bảo vệ khỏi nguy hiểm hoặc khó khăn",
+        "vi": "nơi trú ẩn",
         "en": "a safe place offering protection from danger or difficulty"
       }
     ],
@@ -1338,7 +1338,7 @@
     "zh": "庇护；避难",
     "fr_word": "refuge",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/uu43277_fra-1aca2705.ogg.cvrt.mp3",
-    "tip_fr": "prendre/chercher refuge dans signifie « se réfugier dans... » ; refuge est généralement utilisé comme nom.",
+    "tip_fr": "take/seek refuge in signifie se réfugier quelque part ; refuge s'emploie généralement comme nom.",
     "col_zh": [
       "躲避；寻求庇护｜trú ẩn",
       "寻求庇护｜tìm nơi ẩn náu",
@@ -1359,7 +1359,7 @@
       {
         "pos": "adj.",
         "zh": "俗艳的；花哨的",
-        "vi": "Màu sắc quá sáng hoặc trang trí quá đậm để trông hấp dẫn.",
+        "vi": "lòe loẹt",
         "en": "Too brightly coloured or heavily decorated to look attractive."
       }
     ],
@@ -1426,13 +1426,13 @@
       {
         "pos": "adj.",
         "zh": "多产的；成果丰硕的",
-        "vi": "Tạo ra nhiều công trình, kết quả hoặc thành tích.",
+        "vi": "sáng tác nhiều, năng suất cao",
         "en": "Producing many works, results or achievements."
       },
       {
         "pos": "adj.",
         "zh": "繁殖旺盛的",
-        "vi": "Sản xuất nhiều loại hoa, trái cây hoặc hạt.",
+        "vi": "sinh sản nhiều, sai hoa trái",
         "en": "Producing many young, flowers, fruits or seeds."
       }
     ],
@@ -1499,7 +1499,7 @@
       {
         "pos": "n.",
         "zh": "草地；牧草地",
-        "vi": "cánh đồng cỏ, thường có hoa dại",
+        "vi": "đồng cỏ",
         "en": "a field of grass, often containing wildflowers"
       }
     ],
@@ -1538,7 +1538,7 @@
     "zh": "草地；牧草地",
     "fr_word": "prairie",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/uD44728_fra-5232beb1.ogg.cvrt.mp3",
-    "tip_fr": "Prairie fait principalement référence aux prairies de campagne et non à une pelouse bien entretenue.",
+    "tip_fr": "meadow désigne surtout un pré à la campagne, et non une lawn bien tondue.",
     "col_zh": [
       "野花草地｜đồng cỏ hoa dại",
       "干草生产草地｜đồng cỏ khô",
@@ -1559,19 +1559,19 @@
       {
         "pos": "v.",
         "zh": "赫然耸现；隐约出现",
-        "vi": "Xuất hiện dưới dạng lớn, thường đe dọa hoặc không rõ ràng.",
+        "vi": "hiện ra lù lù, hiện lên lờ mờ",
         "en": "Appear as a large, often threatening or unclear shape."
       },
       {
         "pos": "v.",
         "zh": "逼近；即将发生",
-        "vi": "Có vẻ như sẽ xảy ra sớm, gây lo lắng.",
+        "vi": "sắp xảy đến, lơ lửng đe dọa",
         "en": "Seem likely to happen soon, causing worry."
       },
       {
         "pos": "n.",
         "zh": "织布机",
-        "vi": "Một cái máy hay một khung được dùng để dệt vải.",
+        "vi": "khung cửi, máy dệt",
         "en": "A machine or frame used to weave cloth."
       }
     ],
@@ -1631,7 +1631,7 @@
       {
         "pos": "adj.",
         "zh": "超音速的",
-        "vi": "Đi nhanh hơn âm thanh, hoặc liên quan đến những tốc độ như vậy.",
+        "vi": "siêu thanh",
         "en": "Travelling faster than sound, or involving such speeds."
       }
     ],
@@ -1673,7 +1673,7 @@
     "zh": "超音速的",
     "fr_word": "supersonique",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Om2253169_audio-by-166438.mp3",
-    "tip_fr": "Désigne une vitesse dépassant la vitesse du son ; «ultrasons» est généralement utilisé comme ultrasonique.",
+    "tip_fr": "Désigne une vitesse supérieure à celle du son ; au sens de « relatif aux ultrasons », on emploie généralement ultrasonic.",
     "col_zh": [
       "超音速｜tốc độ siêu âm",
       "超音速飞机｜máy bay siêu thanh",
@@ -1694,19 +1694,19 @@
       {
         "pos": "n.",
         "zh": "法律责任",
-        "vi": "Trách nhiệm pháp lý đối với cái gì, đặc biệt là thiệt hại hoặc mất mát.",
+        "vi": "trách nhiệm pháp lý",
         "en": "Legal responsibility for something, especially damage or loss."
       },
       {
         "pos": "n.",
         "zh": "负债；债务",
-        "vi": "Tiền mà một cá nhân hoặc tổ chức nợ.",
+        "vi": "khoản nợ",
         "en": "Money owed by a person or organisation."
       },
       {
         "pos": "n.",
         "zh": "累赘；不利因素",
-        "vi": "Ai đó hoặc cái gì đó gây ra vấn đề hoặc bất lợi.",
+        "vi": "gánh nặng, điều bất lợi",
         "en": "Someone or something that creates problems or disadvantages."
       }
     ],
@@ -1746,7 +1746,7 @@
     "zh": "法律责任",
     "fr_word": "responsabilité",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Ug53771_fra-16f3f53e.ogg.cvrt.mp3",
-    "tip_fr": "Les responsabilités sont souvent innombrables ; les dettes sont souvent des passifs pluriels.",
+    "tip_fr": "Au sens de responsabilité, le nom est souvent indénombrable ; au sens de dettes, on emploie couramment le pluriel liabilities.",
     "col_zh": [
       "法律责任｜trách nhiệm pháp lý",
       "承担责任｜chấp nhận trách nhiệm pháp lý",
@@ -1769,13 +1769,13 @@
       {
         "pos": "adj.",
         "zh": "哲学的；哲学上的",
-        "vi": "liên quan đến việc nghiên cứu kiến thức, sự tồn tại và giá trị",
+        "vi": "thuộc triết học",
         "en": "relating to the study of knowledge, existence, and values"
       },
       {
         "pos": "adj.",
         "zh": "豁达的；泰然自若的",
-        "vi": "chấp nhận khó khăn một cách bình tĩnh như một phần tự nhiên của cuộc sống",
+        "vi": "bình thản, điềm nhiên chấp nhận",
         "en": "accepting difficulties calmly as a natural part of life"
       }
     ],
@@ -1816,7 +1816,7 @@
     "zh": "哲学的；哲学上的",
     "fr_word": "philosophique",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/hu4303177_audio-by-183135.mp3",
-    "tip_fr": "Être philosophe sur les choses signifie être ouvert d’esprit sur les choses insatisfaisantes.",
+    "tip_fr": "be philosophical about signifie prendre avec philosophie quelque chose de désagréable.",
     "col_zh": [
       "哲学问题｜câu hỏi triết học",
       "哲学辩论｜tranh luận triết học",
@@ -1837,7 +1837,7 @@
       {
         "pos": "n.",
         "zh": "间接后果；衍生影响",
-        "vi": "Một hậu quả bổ sung, thường bất ngờ của một hành động hoặc quyết định.",
+        "vi": "hệ quả, hệ lụy",
         "en": "An additional, often unexpected consequence of an action or decision."
       }
     ],
@@ -1900,7 +1900,7 @@
       {
         "pos": "n.",
         "zh": "放大器；扩音器",
-        "vi": "một thiết bị làm tăng cường độ của âm thanh hoặc tín hiệu điện",
+        "vi": "bộ khuếch đại, ampli",
         "en": "a device that increases the strength of sound or electrical signals"
       }
     ],
@@ -1942,7 +1942,7 @@
     "zh": "放大器；扩音器",
     "fr_word": "amplificateur",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Df59291_fra-cb4f89ed.ogg.cvrt.mp3",
-    "tip_fr": "L'amplificateur amplifie le signal ; Le haut-parleur convertit le signal en son.",
+    "tip_fr": "amplifier désigne l'appareil qui amplifie le signal ; speaker désigne celui qui convertit le signal en son.",
     "col_zh": [
       "吉他扩音器｜một bộ khuếch đại guitar",
       "功率放大器｜một bộ khuếch đại công suất",
@@ -1963,19 +1963,19 @@
       {
         "pos": "v.",
         "zh": "使嵌入；使牢固置入",
-        "vi": "cố định cái gì chắc chắn bên trong một vật liệu chung quanh",
+        "vi": "gắn chặt, cắm sâu",
         "en": "to fix something firmly inside a surrounding material"
       },
       {
         "pos": "v.",
         "zh": "嵌入数字内容",
-        "vi": "đặt nội dung kỹ thuật số vào một trang web hoặc tài liệu",
+        "vi": "nhúng (vào trang web, tài liệu)",
         "en": "to place digital content within a webpage or document"
       },
       {
         "pos": "v.",
         "zh": "使根植；使融入",
-        "vi": "biến cái gì thành một phần đã có của một hệ thống hay một nền văn hoá",
+        "vi": "làm cho ăn sâu, gắn liền",
         "en": "to make something an established part of a system or culture"
       }
     ],
@@ -2018,7 +2018,7 @@
     "zh": "使嵌入；使牢固置入",
     "fr_word": "intégrer",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/zM55858_fra-76c1086b.ogg.cvrt.mp3",
-    "tip_fr": "Le passé incorporé et le participe incorporé s'écrivent tous deux avec un double d.",
+    "tip_fr": "Le prétérit et le participe passé embedded ainsi que la forme embedding doublent le d.",
     "col_zh": [
       "嵌在；根植于｜được nhúng vào",
       "嵌入视频｜nhúng video",
@@ -2039,13 +2039,13 @@
       {
         "pos": "n.",
         "zh": "歪曲；曲解",
-        "vi": "Một sự thay đổi gây hiểu lầm trong cách trình bày sự kiện hay ý tưởng.",
+        "vi": "sự bóp méo, sự xuyên tạc",
         "en": "A misleading change in how facts or ideas are presented."
       },
       {
         "pos": "n.",
         "zh": "变形；失真",
-        "vi": "Một sự thay đổi không mong muốn về hình dạng, âm thanh, hoặc ngoại hình.",
+        "vi": "sự biến dạng, sự méo tiếng",
         "en": "An unwanted change in shape, sound, or appearance."
       }
     ],
@@ -2087,7 +2087,7 @@
     "zh": "歪曲；曲解",
     "fr_word": "distorsion",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/kN4313298_audio-by-183135.mp3",
-    "tip_fr": "Déformer les faits signifie déformer les faits.",
+    "tip_fr": "distortion of the facts signifie une déformation des faits.",
     "col_zh": [
       "对事实的歪曲｜sự bóp méo sự thật",
       "图像失真｜biến dạng hình ảnh",
@@ -2108,19 +2108,19 @@
       {
         "pos": "v.",
         "zh": "猛烈抽打；猛烈冲击",
-        "vi": "Để tấn công mạnh mẽ, đặc biệt là với một cây roi hay như vậy.",
+        "vi": "quất, vụt",
         "en": "To strike forcefully, especially with a whip or like one."
       },
       {
         "pos": "v.",
         "zh": "捆扎；绑牢",
-        "vi": "Buộc chặt mọi thứ lại với nhau bằng dây thừng hoặc dây thừng.",
+        "vi": "buộc chặt, chằng",
         "en": "To fasten things tightly together using rope or cord."
       },
       {
         "pos": "n.",
         "zh": "睫毛；鞭打",
-        "vi": "Lông mi, hay đột quỵ kèm theo roi da.",
+        "vi": "lông mi, cú quất roi",
         "en": "An eyelash, or a stroke delivered with a whip."
       }
     ],
@@ -2157,7 +2157,7 @@
     "zh": "猛烈抽打；猛烈冲击",
     "fr_word": "cil",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/272328999_audio-by-166438.mp3",
-    "tip_fr": "s'en prendre à peut signifier une attaque soudaine ou une attaque violente.",
+    "tip_fr": "lash out at peut désigner une attaque soudaine ou une critique virulente.",
     "col_zh": [
       "猛烈拍打窗户｜đập vào cửa sổ",
       "捆在一起｜xích lại gần nhau",
@@ -2178,7 +2178,7 @@
       {
         "pos": "n.",
         "zh": "消耗；耗竭",
-        "vi": "Giảm bớt số lượng có sẵn cái gì",
+        "vi": "sự suy giảm, sự cạn kiệt",
         "en": "A reduction in the amount of something available"
       }
     ],
@@ -2220,7 +2220,7 @@
     "zh": "消耗；耗竭",
     "fr_word": "épuisement",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Nz4381725_audio-by-183135.mp3",
-    "tip_fr": "Souvent suivi de, cela signifie que les ressources ou les réserves sont réduites, pas nécessairement épuisées.",
+    "tip_fr": "Souvent suivi de of, il indique que des ressources ou des réserves diminuent, sans être forcément épuisées.",
     "col_zh": [
       "资源耗竭｜cạn kiệt tài nguyên",
       "臭氧损耗｜suy giảm tầng ozone",
@@ -2241,7 +2241,7 @@
       {
         "pos": "adj.",
         "zh": "胜利的；得意的",
-        "vi": "thành đạt hoặc thể hiện hạnh phúc lớn lao sau khi chiến thắng",
+        "vi": "đắc thắng, hân hoan chiến thắng",
         "en": "successful or showing great happiness after winning"
       }
     ],
@@ -2307,13 +2307,13 @@
       {
         "pos": "adj.",
         "zh": "适应力强的；能复原的",
-        "vi": "Có thể phục hồi nhanh chóng sau những khó khăn hoặc hư hỏng",
+        "vi": "kiên cường, mau phục hồi",
         "en": "Able to recover quickly after difficulties or damage"
       },
       {
         "pos": "adj.",
         "zh": "有回弹力的",
-        "vi": "Có thể trở lại hình dạng ban đầu sau khi được uốn cong",
+        "vi": "đàn hồi",
         "en": "Able to return to its original shape after being bent"
       }
     ],
@@ -2382,13 +2382,13 @@
       {
         "pos": "v.",
         "zh": "误用；滥用",
-        "vi": "Sử dụng một cái gì đó không chính xác hoặc cho một mục đích có hại.",
+        "vi": "dùng sai, lạm dụng",
         "en": "To use something incorrectly or for a harmful purpose."
       },
       {
         "pos": "n.",
         "zh": "误用；滥用",
-        "vi": "Sự sử dụng sai hoặc có hại của một cái gì đó.",
+        "vi": "sự dùng sai, sự lạm dụng",
         "en": "The incorrect or harmful use of something."
       }
     ],
@@ -2452,13 +2452,13 @@
       {
         "pos": "adj.",
         "zh": "合法的；依法的",
-        "vi": "Được pháp luật cho phép hoặc các quy tắc được chấp nhận.",
+        "vi": "hợp pháp, hợp lệ",
         "en": "Allowed by law or accepted rules."
       },
       {
         "pos": "adj.",
         "zh": "正当的；合理的",
-        "vi": "Công bằng, hợp lý, và được ủng hộ bởi những lý do chính đáng.",
+        "vi": "chính đáng, hợp lý",
         "en": "Fair, reasonable, and supported by good reasons."
       }
     ],
@@ -2529,13 +2529,13 @@
       {
         "pos": "v.",
         "zh": "合作；协作",
-        "vi": "hợp tác với những người khác để tạo ra hoặc đạt được điều gì đó",
+        "vi": "cộng tác, hợp tác",
         "en": "work with others to create or achieve something"
       },
       {
         "pos": "v.",
         "zh": "与敌方勾结",
-        "vi": "giúp kẻ thù kiểm soát đất nước của bạn",
+        "vi": "cộng tác với địch",
         "en": "help an enemy controlling your country"
       }
     ],
@@ -2579,7 +2579,7 @@
     "zh": "合作；协作",
     "fr_word": "collaborer",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/CG55573_fra-2339265e.ogg.cvrt.mp3",
-    "tip_fr": "Pour collaborer avec quelqu'un, utilisez avec ; pour collaborer sur un projet, utilisez-le.",
+    "tip_fr": "Collaborer avec quelqu'un se dit avec la préposition anglaise with ; collaborer à un projet, avec la préposition anglaise on.",
     "col_zh": [
       "与同事合作｜cộng tác với đồng nghiệp",
       "合作开展项目｜cộng tác trong một dự án",
@@ -2600,13 +2600,13 @@
       {
         "pos": "adj.",
         "zh": "雄辩的；有说服力的",
-        "vi": "Thể hiện ý tưởng một cách rõ ràng, mạnh mẽ và đẹp đẽ.",
+        "vi": "hùng hồn, có tài hùng biện",
         "en": "Expressing ideas clearly, powerfully, and beautifully."
       },
       {
         "pos": "adj.",
         "zh": "意味深长的；传神的",
-        "vi": "Thể hiện rõ ràng một cảm xúc hoặc ý nghĩa mà không cần lời nói.",
+        "vi": "biểu cảm, đầy ý nghĩa",
         "en": "Clearly expressing a feeling or meaning without words."
       }
     ],
@@ -2672,7 +2672,7 @@
       {
         "pos": "n.",
         "zh": "食品储藏室；食品柜",
-        "vi": "một căn phòng nhỏ hoặc tủ đựng thức ăn",
+        "vi": "phòng đựng thức ăn, tủ đựng thức ăn",
         "en": "a small room or cupboard for storing food"
       }
     ],
@@ -2711,7 +2711,7 @@
     "zh": "食品储藏室；食品柜",
     "fr_word": "garde-manger",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/4C2289364_audio-by-166438.mp3",
-    "tip_fr": "Principalement utilisé pour stocker des aliments ; pas équivalent à une cuisine pour cuisiner.",
+    "tip_fr": "Sert surtout à ranger les aliments ; ce n'est pas la même chose que kitchen, où l'on cuisine.",
     "col_zh": [
       "储备充足的食品储藏室｜một phòng đựng thức ăn đầy ắp",
       "食品储藏室的架子｜kệ đựng thức ăn",
@@ -2732,13 +2732,13 @@
       {
         "pos": "v.",
         "zh": "激起好奇心；引起兴趣",
-        "vi": "Để làm cho ai đó tò mò và háo hức học hỏi thêm.",
+        "vi": "làm tò mò, gợi sự hứng thú",
         "en": "To make someone curious and eager to learn more."
       },
       {
         "pos": "n.",
         "zh": "阴谋；密谋",
-        "vi": "Kế hoạch bí mật nhằm giành được quyền lực hoặc lợi thế.",
+        "vi": "âm mưu, mưu đồ",
         "en": "Secret planning intended to gain power or an advantage."
       }
     ],
@@ -2783,7 +2783,7 @@
     "zh": "激起好奇心；引起兴趣",
     "fr_word": "intrigue",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Q749403_fra-0688d271.ogg.cvrt.mp3",
-    "tip_fr": "C'est un verbe transitif pour susciter l'intérêt ; il est souvent utilisé pour être intrigué.",
+    "tip_fr": "Au sens de susciter l'intérêt, le verbe est transitif ; on emploie souvent be intrigued by.",
     "col_zh": [
       "对……感到好奇｜bị hấp dẫn bởi",
       "政治阴谋｜mưu đồ chính trị",
@@ -2804,13 +2804,13 @@
       {
         "pos": "n.",
         "zh": "狂热爱好者",
-        "vi": "Một người cực kỳ nhiệt tình với một hoạt động hay sở thích.",
+        "vi": "người say mê, người cuồng",
         "en": "Someone who is extremely enthusiastic about an activity or interest."
       },
       {
         "pos": "n.",
         "zh": "狂热信奉者",
-        "vi": "Một người mà niềm tin mãnh liệt khiến họ từ chối những quan điểm khác.",
+        "vi": "kẻ cuồng tín",
         "en": "Someone whose extreme beliefs make them reject other views."
       }
     ],
@@ -2875,13 +2875,13 @@
       {
         "pos": "n.",
         "zh": "本质；精髓",
-        "vi": "phẩm chất quan trọng nhất tạo nên một cái gì đó đúng như bản chất của nó",
+        "vi": "bản chất, cốt lõi",
         "en": "the most important quality that makes something what it is"
       },
       {
         "pos": "n.",
         "zh": "香精；浓缩精华",
-        "vi": "chất lỏng cô đặc chứa một hương vị hoặc mùi cụ thể",
+        "vi": "tinh chất, tinh dầu",
         "en": "a concentrated liquid containing a particular flavour or scent"
       }
     ],
@@ -2947,13 +2947,13 @@
       {
         "pos": "n.",
         "zh": "朝圣；朝圣之旅",
-        "vi": "Một cuộc hành trình đến một nơi quan trọng đối với tôn giáo của ai đó.",
+        "vi": "cuộc hành hương",
         "en": "A journey to a place important to someone's religion."
       },
       {
         "pos": "n.",
         "zh": "敬仰之地的探访",
-        "vi": "Một chuyến thăm đến một nơi có ý nghĩa cá nhân đặc biệt.",
+        "vi": "chuyến thăm đầy ý nghĩa",
         "en": "A visit to a place with special personal significance."
       }
     ],
@@ -2992,7 +2992,7 @@
     "zh": "朝圣；朝圣之旅",
     "fr_word": "pèlerinage",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Kg4315640_audio-by-183135.mp3",
-    "tip_fr": "Faire souvent un pèlerinage signifie faire un pèlerinage à un certain endroit.",
+    "tip_fr": "On emploie souvent make a pilgrimage to pour dire qu'on part en pèlerinage vers un lieu.",
     "col_zh": [
       "去朝圣｜đi hành hương",
       "朝圣地｜một địa điểm hành hương",
@@ -3013,7 +3013,7 @@
       {
         "pos": "adj.",
         "zh": "令人厌烦的",
-        "vi": "Phiền phức hay chán ngắt, đặc biệt là vì một cái gì đó kéo dài quá lâu.",
+        "vi": "đáng chán, gây bực mình",
         "en": "Annoying or boring, especially because something continues too long."
       }
     ],
@@ -3062,7 +3062,7 @@
     "zh": "令人厌烦的",
     "fr_word": "fatiguant",
     "fr_audio": "",
-    "tip_fr": "fastidieux est fatiguant; fatiguant est fatigant.",
+    "tip_fr": "tiresome signifie agaçant, lassant ; tiring signifie fatigant.",
     "col_zh": [
       "烦人的任务｜một nhiệm vụ mệt mỏi",
       "变得令人厌烦｜trở nên mệt mỏi",
@@ -3083,7 +3083,7 @@
       {
         "pos": "adj.",
         "zh": "符合常识的；明智的",
-        "vi": "Thể hiện khả năng phán đoán thực tế dựa trên kinh nghiệm thông thường.",
+        "vi": "thực tế, hợp lẽ thường",
         "en": "Showing practical judgment based on ordinary experience."
       }
     ],
@@ -3127,7 +3127,7 @@
     "zh": "符合常识的；明智的",
     "fr_word": "bon sens",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/g82126176_audio-by-166438.mp3",
-    "tip_fr": "L'adjectif s'écrit aussi dans le bon sens ; le nom bon sens s'écrit également séparément.",
+    "tip_fr": "L'adjectif s'écrit aussi common-sense ; le nom common sense s'écrit en deux mots.",
     "col_zh": [
       "务实合理的方法｜một cách tiếp cận thông thường",
       "符合常识的建议｜lời khuyên thông thường",
@@ -3148,13 +3148,13 @@
       {
         "pos": "v.",
         "zh": "留意；听从",
-        "vi": "Để chú ý cẩn thận đến lời khuyên hoặc một lời cảnh báo.",
+        "vi": "chú ý, nghe theo",
         "en": "To pay careful attention to advice or a warning."
       },
       {
         "pos": "n.",
         "zh": "注意；留心",
-        "vi": "Chú ý cẩn thận đến điều gì đó, đặc biệt là lời khuyên hoặc cảnh báo.",
+        "vi": "sự chú ý, sự lưu tâm",
         "en": "Careful attention given to something, especially advice or warnings."
       }
     ],
@@ -3198,7 +3198,7 @@
     "zh": "留意；听从",
     "fr_word": "tenir compte",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/i12129852_audio-by-166438.mp3",
-    "tip_fr": "Les verbes prennent directement les objets ; les noms sont souvent utilisés pour y prêter attention.",
+    "tip_fr": "Le verbe prend directement un complément d'objet ; le nom s'emploie souvent dans pay heed to.",
     "col_zh": [
       "听从警告｜chú ý đến một cảnh báo",
       "听取建议｜chú ý lời khuyên",
@@ -3221,7 +3221,7 @@
       {
         "pos": "v.",
         "zh": "否决；驳回",
-        "vi": "Sử dụng quyền hạn để từ chối hoặc đảo ngược quyết định hoặc phản đối.",
+        "vi": "bác bỏ, bãi bỏ",
         "en": "To use authority to reject or reverse a decision or objection."
       }
     ],
@@ -3284,7 +3284,7 @@
       {
         "pos": "v.",
         "zh": "必然涉及；需要",
-        "vi": "Nhất thiết phải lôi kéo hay đòi hỏi cái gì",
+        "vi": "kéo theo, đòi hỏi",
         "en": "To necessarily involve or require something"
       }
     ],
@@ -3326,7 +3326,7 @@
     "zh": "必然涉及；需要",
     "fr_word": "impliquer",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/x545857_fra-7d637ebd.ogg.cvrt.mp3",
-    "tip_fr": "Suivi d'un nom ou d'un gérondif : à l'intérieur faire, ne pas faire.",
+    "tip_fr": "Suivi d'un nom ou d'un gérondif : on dit entail doing, et non entail to do.",
     "col_zh": [
       "需要花费｜kéo theo chi phí",
       "伴随风险｜tiềm ẩn rủi ro",
@@ -3347,13 +3347,13 @@
       {
         "pos": "n.",
         "zh": "典型特征；标志",
-        "vi": "Một phẩm chất đặc trưng cho một ai đó hoặc một cái gì đó",
+        "vi": "nét đặc trưng, dấu ấn",
         "en": "A distinctive quality that characterises someone or something"
       },
       {
         "pos": "n.",
         "zh": "贵金属纯度检验印记",
-        "vi": "Một dấu hiệu chính thức cho thấy sự tinh khiết của kim loại quý",
+        "vi": "dấu kiểm định (kim loại quý)",
         "en": "An official mark showing the purity of a precious metal"
       }
     ],
@@ -3393,7 +3393,7 @@
     "zh": "典型特征；标志",
     "fr_word": "poinçon",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Co4357505_audio-by-183135.mp3",
-    "tip_fr": "Un poinçon de est couramment utilisé pour exprimer les caractéristiques typiques de...",
+    "tip_fr": "On emploie souvent a hallmark of pour désigner un trait typique de quelque chose.",
     "col_zh": [
       "品质的标志｜một dấu hiệu của chất lượng",
       "具有……的典型特征｜mang dấu ấn của",
@@ -3414,13 +3414,13 @@
       {
         "pos": "n.",
         "zh": "轮齿；齿轮",
-        "vi": "Một cái răng trên bánh răng, hay chính cái bánh răng đó",
+        "vi": "răng cưa, bánh răng",
         "en": "A tooth on a gear, or the gear itself"
       },
       {
         "pos": "n.",
         "zh": "大机构中的小角色",
-        "vi": "Một người có vai trò nhỏ trong một tổ chức lớn",
+        "vi": "con ốc nhỏ trong bộ máy",
         "en": "Someone with a small role in a large organisation"
       }
     ],
@@ -3457,7 +3457,7 @@
     "zh": "轮齿；齿轮",
     "fr_word": "rouage",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/0e2176420_audio-by-166438.mp3",
-    "tip_fr": "Un rouage dans la machine est une métaphore d’un petit rôle dans une organisation.",
+    "tip_fr": "a cog in the machine désigne au figuré un petit rouage au sein d'une organisation.",
     "col_zh": [
       "齿轮｜bánh răng cưa",
       "机构中的小角色｜một bánh răng trong máy",
@@ -3478,13 +3478,13 @@
       {
         "pos": "n.",
         "zh": "易感体质；患病倾向",
-        "vi": "Một xu hướng tự nhiên phát triển một bệnh hay tình trạng cụ thể.",
+        "vi": "cơ địa dễ mắc bệnh",
         "en": "A natural tendency to develop a particular illness or condition."
       },
       {
         "pos": "n.",
         "zh": "性情倾向；偏好",
-        "vi": "Một xu hướng tự nhiên để cư xử hay suy nghĩ theo một cách cụ thể.",
+        "vi": "thiên hướng, khuynh hướng",
         "en": "A natural tendency to behave or think in a particular way."
       }
     ],
@@ -3527,7 +3527,7 @@
     "zh": "易感体质；患病倾向",
     "fr_word": "prédisposition",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/XI4349983_audio-by-183135.mp3",
-    "tip_fr": "Souvent suivi de à ; cela signifie que cela est plus susceptible de se produire, mais cela ne signifie pas que cela se produira inévitablement.",
+    "tip_fr": "Souvent suivi de to ; indique que quelque chose est plus probable, sans être inévitable.",
     "col_zh": [
       "遗传易感性｜khuynh hướng di truyền",
       "糖尿病易感体质｜khuynh hướng mắc bệnh tiểu đường",
@@ -3548,13 +3548,13 @@
       {
         "pos": "v.",
         "zh": "悲叹；哀悼",
-        "vi": "Để bày tỏ nỗi buồn hoặc hối hận về điều gì đó.",
+        "vi": "than thở, thương tiếc",
         "en": "To express sadness or regret about something."
       },
       {
         "pos": "n.",
         "zh": "哀叹；挽歌",
-        "vi": "Một biểu hiện của nỗi buồn, đôi khi thông qua một bài hát hoặc một bài thơ.",
+        "vi": "lời than khóc, bài ca ai oán",
         "en": "An expression of grief, sometimes through a song or poem."
       }
     ],
@@ -3598,7 +3598,7 @@
     "zh": "悲叹；哀悼",
     "fr_word": "déplorer",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/3l2329992_audio-by-166438.mp3",
-    "tip_fr": "Plus formel; le verbe peut être directement connecté à l'objet ou à la clause correspondante.",
+    "tip_fr": "Terme assez soutenu ; le verbe prend un complément direct ou une proposition introduite par that.",
     "col_zh": [
       "为失去……而悲叹｜tiếc nuối sự mất mát của",
       "深感惋惜｜than thở sâu sắc",
@@ -3619,7 +3619,7 @@
       {
         "pos": "adj.",
         "zh": "明显的；明确的",
-        "vi": "rõ ràng, dứt khoát và dễ nhận thấy",
+        "vi": "rõ rệt, rõ ràng",
         "en": "clear, definite, and easy to notice"
       }
     ],
@@ -3667,7 +3667,7 @@
     "zh": "明显的；明确的",
     "fr_word": "décidé",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Cs55820_fra-6adafd31.ogg.cvrt.mp3",
-    "tip_fr": "L'adjectif fait souvent référence à « évident » ; « décisif » est généralement utilisé comme décisif.",
+    "tip_fr": "L'adjectif signifie souvent « net, manifeste » ; pour « décidé, résolu », on emploie généralement decisive.",
     "col_zh": [
       "明显的优势｜một lợi thế quyết định",
       "明显的改善｜một sự cải tiến quyết định",
@@ -3688,7 +3688,7 @@
       {
         "pos": "v.",
         "zh": "证明……错误；证伪",
-        "vi": "cho thấy qua bằng chứng rằng một điều gì đó không đúng sự thật",
+        "vi": "bác bỏ, chứng minh là sai",
         "en": "to show through evidence that something is not true"
       }
     ],
@@ -3755,19 +3755,19 @@
       {
         "pos": "adj.",
         "zh": "极其必要的；迫切的",
-        "vi": "Cực kỳ quan trọng và cần phải được thực hiện.",
+        "vi": "cấp thiết, bắt buộc",
         "en": "Extremely important and needing to be done."
       },
       {
         "pos": "n.",
         "zh": "必须做的事；迫切需要",
-        "vi": "Điều gì đó cần phải được thực hiện hoặc chú ý khẩn cấp.",
+        "vi": "việc cấp bách, yêu cầu cấp thiết",
         "en": "Something that must be done or given urgent attention."
       },
       {
         "pos": "adj.",
         "zh": "祈使的",
-        "vi": "Diễn đạt một lệnh hoặc một hướng dẫn trong ngữ pháp.",
+        "vi": "thuộc mệnh lệnh cách",
         "en": "Expressing a command or instruction in grammar."
       }
     ],
@@ -3813,7 +3813,7 @@
     "zh": "极其必要的；迫切的",
     "fr_word": "impératif",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/8d54967_fra-4f7c8259.ogg.cvrt.mp3",
-    "tip_fr": "Couramment utilisé, il est impératif de faire ou cette clause.",
+    "tip_fr": "On emploie souvent It is imperative to do ou une proposition introduite par that.",
     "col_zh": [
       "……至关重要｜điều bắt buộc là",
       "必须采取行动｜bắt buộc phải hành động",
@@ -3836,13 +3836,13 @@
       {
         "pos": "n.",
         "zh": "障碍物；阻塞",
-        "vi": "Thứ gì đó ngăn cản sự di chuyển hoặc đi qua.",
+        "vi": "vật cản, chướng ngại",
         "en": "Something that blocks movement or passage."
       },
       {
         "pos": "n.",
         "zh": "阻挠；妨碍",
-        "vi": "Hành động cố ý ngăn cản tiến bộ hoặc hành động.",
+        "vi": "sự cản trở, sự gây trở ngại",
         "en": "The act of deliberately preventing progress or action."
       }
     ],
@@ -3912,7 +3912,7 @@
       {
         "pos": "v.",
         "zh": "发掘古迹或遗物",
-        "vi": "cẩn thận gỡ đất để phát hiện các đồ vật hoặc công trình cổ",
+        "vi": "khai quật",
         "en": "to uncover ancient objects or buildings by carefully removing earth"
       }
     ],
@@ -3955,7 +3955,7 @@
     "zh": "挖掘；开凿",
     "fr_word": "creuser",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/DR139256_wikipedia-commons-5-5a-Fr-creuser.ogg.cvrt.mp3",
-    "tip_fr": "excaver peut être utilisé pour des fouilles techniques et des fouilles archéologiques.",
+    "tip_fr": "excavate s'emploie aussi bien pour des travaux de terrassement que pour des fouilles archéologiques.",
     "col_zh": [
       "发掘遗址｜khai quật một địa điểm",
       "挖沟｜đào một cái rãnh",
@@ -3976,7 +3976,7 @@
       {
         "pos": "n.",
         "zh": "最后通牒",
-        "vi": "một yêu cầu cuối cùng đe doạ hậu quả nếu nó không được chấp nhận",
+        "vi": "tối hậu thư",
         "en": "a final demand threatening consequences if it is not accepted"
       }
     ],
@@ -4013,7 +4013,7 @@
     "zh": "最后通牒",
     "fr_word": "ultimatum",
     "fr_audio": "",
-    "tip_fr": "Donnez souvent un ultimatum à quelqu'un ; le pluriel est souvent un ultimatum.",
+    "tip_fr": "On emploie souvent give someone an ultimatum ; le pluriel courant est ultimatums.",
     "col_zh": [
       "发出最后通牒｜đưa ra tối hậu thư",
       "向某人下最后通牒｜đưa ra tối hậu thư cho ai đó",
@@ -4034,13 +4034,13 @@
       {
         "pos": "n.",
         "zh": "复原力；抗逆力",
-        "vi": "Khả năng phục hồi hoặc thích nghi sau những khó khăn",
+        "vi": "khả năng phục hồi, sự kiên cường",
         "en": "The ability to recover or adapt after difficulties"
       },
       {
         "pos": "n.",
         "zh": "回弹性",
-        "vi": "Khả năng của một vật liệu để lấy lại hình dạng ban đầu",
+        "vi": "tính đàn hồi",
         "en": "The ability of a material to regain its original shape"
       }
     ],
@@ -4108,7 +4108,7 @@
       {
         "pos": "n.",
         "zh": "战争；作战",
-        "vi": "Hoạt động chiến đấu, bao gồm các phương pháp và vũ khí được sử dụng.",
+        "vi": "chiến tranh, chiến sự",
         "en": "The activity of fighting wars, including methods and weapons used."
       }
     ],
@@ -4148,7 +4148,7 @@
     "zh": "战争；作战",
     "fr_word": "guerre",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/HF45474_fra-6f628e2e.ogg.cvrt.mp3",
-    "tip_fr": "Indénombrable, mettant l'accent sur les activités ou les méthodes de combat ; la guerre peut faire référence à une guerre.",
+    "tip_fr": "Indénombrable, ce nom met l'accent sur les opérations ou les méthodes de combat ; war peut désigner une guerre en particulier.",
     "col_zh": [
       "现代战争｜chiến tranh hiện đại",
       "化学战｜chiến tranh hóa học",
@@ -4169,13 +4169,13 @@
       {
         "pos": "n.",
         "zh": "公开赞誉；高度评价",
-        "vi": "khen ngợi mạnh mẽ của công chúng đối với ai hoặc cái gì đó",
+        "vi": "sự ca ngợi, sự tán dương",
         "en": "strong public praise for someone or something"
       },
       {
         "pos": "v.",
         "zh": "公开称赞；高度赞扬",
-        "vi": "khen ngợi ai hoặc cái gì một cách công khai và nhiệt tình",
+        "vi": "ca ngợi, hoan nghênh",
         "en": "to praise someone or something publicly and enthusiastically"
       }
     ],
@@ -4221,7 +4221,7 @@
     "zh": "公开赞誉；高度评价",
     "fr_word": "acclamer",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/ai131380_wikipedia-commons-2-2c-Fr-acclamer.ogg.cvrt.mp3",
-    "tip_fr": "Les noms sont généralement indénombrables ; les verbes sont souvent loués comme.",
+    "tip_fr": "Le nom est généralement indénombrable ; le verbe s'emploie souvent dans be acclaimed as, être salué comme.",
     "col_zh": [
       "评论界的赞誉｜sự hoan nghênh quan trọng",
       "广泛赞誉｜sự hoan nghênh rộng rãi",
@@ -4244,19 +4244,19 @@
       {
         "pos": "adj.",
         "zh": "即将到来的",
-        "vi": "Được lên kế hoạch hoặc dự kiến sẽ xảy ra hoặc sớm xuất hiện.",
+        "vi": "sắp tới, sắp ra mắt",
         "en": "Planned or expected to happen or appear soon."
       },
       {
         "pos": "adj.",
         "zh": "乐于提供信息的",
-        "vi": "Sẵn sàng cung cấp thông tin hoặc thảo luận điều gì đó công khai.",
+        "vi": "cởi mở, sẵn lòng chia sẻ",
         "en": "Willing to give information or discuss something openly."
       },
       {
         "pos": "adj.",
         "zh": "可得到的；会提供的",
-        "vi": "Có sẵn hoặc được cung cấp khi cần hoặc cần thiết.",
+        "vi": "có sẵn, được cung cấp",
         "en": "Available or provided when wanted or needed."
       }
     ],
@@ -4320,7 +4320,7 @@
       {
         "pos": "v.",
         "zh": "装饰；使增色",
-        "vi": "Để làm cho cái gì đó hấp dẫn hơn bằng cách trang trí nó.",
+        "vi": "trang trí, tô điểm",
         "en": "To make something more attractive by decorating it."
       }
     ],
@@ -4364,7 +4364,7 @@
     "zh": "装饰；使增色",
     "fr_word": "orner",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/mw49175_fra-f8be164e.ogg.cvrt.mp3",
-    "tip_fr": "Utilisez orner A avec B pour signifier « décorer A avec B ».",
+    "tip_fr": "adorn A with B signifie orner A avec B.",
     "col_zh": [
       "用鲜花装饰某物｜trang trí cái gì đó bằng hoa",
       "装饰着｜được trang trí với",
@@ -4385,13 +4385,13 @@
       {
         "pos": "n.",
         "zh": "法令；政令；裁定",
-        "vi": "Lệnh chính thức do nhà cầm quyền, chính phủ hoặc tòa án ban hành.",
+        "vi": "sắc lệnh, phán quyết",
         "en": "An official order issued by a ruler, government, or court."
       },
       {
         "pos": "v.",
         "zh": "颁令；裁定",
-        "vi": "Để chính thức ra lệnh hoặc quyết định rằng điều gì đó phải xảy ra.",
+        "vi": "ra sắc lệnh, ra lệnh",
         "en": "To officially order or decide that something must happen."
       }
     ],
@@ -4431,7 +4431,7 @@
     "zh": "法令；政令；裁定",
     "fr_word": "décret",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/gf55651_fra-39dae861.ogg.cvrt.mp3",
-    "tip_fr": "Les verbes peuvent être suivis de ces clauses ; les noms font référence à des ordres formels faisant autorité.",
+    "tip_fr": "Le verbe peut être suivi d'une proposition introduite par that ; le nom désigne un ordre officiel émanant d'une autorité.",
     "col_zh": [
       "颁布法令｜ban hành nghị định",
       "通过法令｜theo nghị định",
@@ -4452,7 +4452,7 @@
       {
         "pos": "v.",
         "zh": "增加；增强",
-        "vi": "Để tăng một cái gì đó bằng cách thêm vào nó.",
+        "vi": "gia tăng, bổ sung",
         "en": "To increase something by adding to it."
       }
     ],
@@ -4520,7 +4520,7 @@
       {
         "pos": "n.",
         "zh": "压迫；压制",
-        "vi": "Kiểm soát tàn nhẫn hoặc không công bằng phủ nhận tự do và quyền lợi của con người.",
+        "vi": "sự áp bức",
         "en": "Cruel or unfair control that denies people freedom and rights."
       }
     ],
@@ -4566,7 +4566,7 @@
     "zh": "压迫；压制",
     "fr_word": "oppression",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/a051456_fra-74ca64d0.ogg.cvrt.mp3",
-    "tip_fr": "Généralement un nom indénombrable ; le verbe est opprimer.",
+    "tip_fr": "Nom généralement indénombrable ; le verbe est oppress.",
     "col_zh": [
       "政治压迫｜áp bức chính trị",
       "反抗压迫｜chống lại sự áp bức",
@@ -4587,7 +4587,7 @@
       {
         "pos": "n.",
         "zh": "码头；靠岸装卸平台",
-        "vi": "Một nền tảng vững chắc bên bờ biển nơi các tàu thuyền dừng lại để chất hoặc dỡ hàng",
+        "vi": "bến tàu, cầu cảng",
         "en": "A solid waterside platform where boats stop for loading or unloading"
       }
     ],
@@ -4628,7 +4628,7 @@
     "zh": "码头；靠岸装卸平台",
     "fr_word": "quai",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Zb144610_wikipedia-commons-0-04-Fr-quai.ogg.cvrt.mp3",
-    "tip_fr": "La prononciation est la même que celle de la clé ; fait généralement référence au quai physique construit le long de la côte.",
+    "tip_fr": "Se prononce comme key ; désigne généralement un quai en dur construit le long du rivage.",
     "col_zh": [
       "沿着码头｜dọc theo bến cảng",
       "在码头停泊｜neo đậu ở bến cảng",
@@ -4649,13 +4649,13 @@
       {
         "pos": "n.",
         "zh": "狂热；痴迷",
-        "vi": "một niềm đam mê mãnh liệt khác thường đối với một hoạt động hay vật thể",
+        "vi": "sự cuồng nhiệt, cơn sốt",
         "en": "an unusually strong enthusiasm for an activity or object"
       },
       {
         "pos": "n.",
         "zh": "躁狂",
-        "vi": "trạng thái sức khỏe tâm thần liên quan đến năng lượng cực độ và tâm trạng phấn chấn",
+        "vi": "chứng hưng cảm",
         "en": "a mental health state involving extreme energy and elevated mood"
       }
     ],
@@ -4759,7 +4759,7 @@
     "zh": "易燃的",
     "fr_word": "inflammable",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/ln2257593_audio-by-166438.mp3",
-    "tip_fr": "Inflammable signifie inflammable ; ininflammable signifie ininflammable.",
+    "tip_fr": "inflammable signifie facilement combustible ; pour « ininflammable », on emploie non-flammable.",
     "col_zh": [
       "易燃材料｜vật liệu dễ cháy",
       "易燃液体｜chất lỏng dễ cháy",
@@ -4780,19 +4780,19 @@
       {
         "pos": "n.",
         "zh": "代理人；代表",
-        "vi": "ai đó được uỷ quyền hành động hoặc bầu cho người khác",
+        "vi": "người được ủy quyền",
         "en": "someone authorised to act or vote for another person"
       },
       {
         "pos": "n.",
         "zh": "替代指标；替代物",
-        "vi": "cái gì đó được sử dụng để đại diện hoặc đo lường cái gì đó khác một cách gián tiếp",
+        "vi": "chỉ số thay thế, đại lượng đại diện",
         "en": "something used to represent or measure something else indirectly"
       },
       {
         "pos": "n.",
         "zh": "代理服务器",
-        "vi": "một máy chủ truyền yêu cầu giữa người dùng và các máy chủ khác",
+        "vi": "máy chủ proxy, máy chủ ủy nhiệm",
         "en": "a server that passes requests between users and other servers"
       }
     ],
@@ -4833,7 +4833,7 @@
     "zh": "代理人；代表",
     "fr_word": "procuration",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Yo2169940_audio-by-166438.mp3",
-    "tip_fr": "par procuration désigne l'intermédiaire d'un agent ; un proxy pour peut faire référence à des indicateurs alternatifs.",
+    "tip_fr": "by proxy signifie par procuration ; a proxy for peut désigner un indicateur de substitution.",
     "col_zh": [
       "委托代理人投票｜bỏ phiếu bằng proxy",
       "担任代理人｜đóng vai trò là người đại diện",
@@ -4856,13 +4856,13 @@
       {
         "pos": "v.",
         "zh": "制止；限制行动",
-        "vi": "ngăn cản ai hoặc vật gì không được cử động hay hành động tự do",
+        "vi": "ngăn giữ, ngăn cản",
         "en": "to prevent someone or something from moving or acting freely"
       },
       {
         "pos": "v.",
         "zh": "克制；抑制",
-        "vi": "kiềm chế một cảm xúc, phản ứng, hoặc gia tăng",
+        "vi": "kiềm chế, kìm hãm",
         "en": "to control a feeling, reaction, or increase"
       }
     ],
@@ -4908,7 +4908,7 @@
     "zh": "制止；限制行动",
     "fr_word": "retenir",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/NX49114_fra-f675e77f.ogg.cvrt.mp3",
-    "tip_fr": "Souvent utilisé pour empêcher qn de faire, cela signifie empêcher quelqu'un de faire quelque chose.",
+    "tip_fr": "On emploie souvent restrain sb from doing pour dire qu'on empêche quelqu'un de faire quelque chose.",
     "col_zh": [
       "阻止某人做某事｜ngăn cản ai đó làm việc gì",
       "克制愤怒｜kiềm chế sự tức giận",
@@ -4929,7 +4929,7 @@
       {
         "pos": "n.",
         "zh": "软骨",
-        "vi": "Mô cứng, linh hoạt thấy ở các khớp và các bộ phận khác của cơ thể.",
+        "vi": "sụn",
         "en": "Strong, flexible tissue found in joints and other body parts."
       }
     ],
@@ -4989,13 +4989,13 @@
       {
         "pos": "v.",
         "zh": "在脑海中想象",
-        "vi": "Để hình thành một bức tranh rõ ràng về một điều gì đó trong tâm trí bạn.",
+        "vi": "hình dung, tưởng tượng",
         "en": "To form a clear picture of something in your mind."
       },
       {
         "pos": "v.",
         "zh": "使可视化",
-        "vi": "Để thể hiện thông tin bằng cách sử dụng hình ảnh, biểu đồ hoặc biểu đồ.",
+        "vi": "trực quan hóa",
         "en": "To represent information using images, charts, or diagrams."
       }
     ],
@@ -5040,7 +5040,7 @@
     "zh": "在脑海中想象",
     "fr_word": "visualiser",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/132240914_audio-by-166438.mp3",
-    "tip_fr": "Dans le style britannique, il s'écrit également visualize ; il peut être suivi d'un nom ou d'un gérondif.",
+    "tip_fr": "L'orthographe britannique admet aussi visualise ; suivi d'un nom ou d'un gérondif.",
     "col_zh": [
       "想象一个场景｜hình dung một cảnh",
       "将数据可视化｜trực quan hóa dữ liệu",
@@ -5061,13 +5061,13 @@
       {
         "pos": "v.",
         "zh": "歪曲；曲解",
-        "vi": "trình bày thông tin một cách sai lầm hoặc không chính xác",
+        "vi": "bóp méo, xuyên tạc",
         "en": "to present information in a misleading or inaccurate way"
       },
       {
         "pos": "v.",
         "zh": "使变形；使失真",
-        "vi": "thay đổi hình dạng, hình dáng, hay âm thanh tự nhiên của cái gì",
+        "vi": "làm biến dạng, làm méo tiếng",
         "en": "to change the natural shape, appearance, or sound of something"
       }
     ],
@@ -5131,13 +5131,13 @@
       {
         "pos": "v.",
         "zh": "体现；具体表现",
-        "vi": "Để đại diện rõ ràng cho một ý tưởng, chất lượng, hay cảm giác.",
+        "vi": "hiện thân cho, thể hiện",
         "en": "To clearly represent an idea, quality, or feeling."
       },
       {
         "pos": "v.",
         "zh": "包含；收录",
-        "vi": "Bao gồm một cái gì đó như một phần của một tổng thể lớn hơn.",
+        "vi": "bao gồm, hàm chứa",
         "en": "To include something as part of a larger whole."
       }
     ],
@@ -5179,7 +5179,7 @@
     "zh": "体现；具体表现",
     "fr_word": "incarner",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/bZ2273901_audio-by-166438.mp3",
-    "tip_fr": "Incarner est un verbe transitif, faisant directement référence à la qualité ou à l'idée incarnée.",
+    "tip_fr": "embody est un verbe transitif, suivi directement de la qualité ou de l'idée incarnée.",
     "col_zh": [
       "体现一种理想｜hiện thân của một lý tưởng",
       "体现……的精神｜thể hiện tinh thần của",
@@ -5200,13 +5200,13 @@
       {
         "pos": "v.",
         "zh": "使着迷；使陶醉",
-        "vi": "Để làm vui lòng ai đó và thu hút sự chú ý của họ.",
+        "vi": "làm say mê, mê hoặc",
         "en": "To delight someone greatly and hold their attention."
       },
       {
         "pos": "v.",
         "zh": "施魔法于",
-        "vi": "Để đặt ai đó hoặc cái gì đó dưới một câu thần chú.",
+        "vi": "phù phép, bỏ bùa",
         "en": "To put someone or something under a magic spell."
       }
     ],
@@ -5249,7 +5249,7 @@
     "zh": "使着迷；使陶醉",
     "fr_word": "enchanter",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/2a48582_fra-e1b72830.ogg.cvrt.mp3",
-    "tip_fr": "La structure passive couramment utilisée est « être enchanté », ce qui signifie être profondément attiré.",
+    "tip_fr": "On emploie souvent la forme passive be enchanted by pour dire qu'on est sous le charme.",
     "col_zh": [
       "使观众陶醉｜mê hoặc khán giả",
       "被……迷住｜bị mê hoặc bởi"
@@ -5268,7 +5268,7 @@
       {
         "pos": "n.",
         "zh": "全部；整体",
-        "vi": "toàn bộ cái gì đó, không thiếu một phần nào",
+        "vi": "toàn bộ, tổng thể",
         "en": "the whole of something, with no part left out"
       }
     ],
@@ -5310,7 +5310,7 @@
     "zh": "全部；整体",
     "fr_word": "l'intégralité",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/pf4316929_audio-by-183135.mp3",
-    "tip_fr": "Couramment utilisé dans son intégralité, c'est-à-dire complètement et sans omission.",
+    "tip_fr": "On emploie souvent in its entirety, c'est-à-dire intégralement, sans rien omettre.",
     "col_zh": [
       "完整地｜toàn bộ",
       "……的全部｜toàn bộ"
@@ -5329,7 +5329,7 @@
       {
         "pos": "n.",
         "zh": "政治集团；联盟",
-        "vi": "Một nhóm các quốc gia hoặc những người hành động cùng nhau vì mục đích chung.",
+        "vi": "khối, liên minh",
         "en": "A group of countries or people acting together for shared aims."
       }
     ],
@@ -5393,7 +5393,7 @@
       {
         "pos": "adj.",
         "zh": "关乎最终利润的",
-        "vi": "Liên quan đến lợi nhuận hoặc kết quả tài chính cuối cùng.",
+        "vi": "thuộc lợi nhuận cuối cùng",
         "en": "Relating to the final profit or financial outcome."
       }
     ],
@@ -5430,7 +5430,7 @@
     "zh": "关乎最终利润的",
     "fr_word": "résultat net",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/E32165233_audio-by-166438.mp3",
-    "tip_fr": "La forme avec trait d'union est souvent utilisée comme attribut ; le nom est écrit en fin de ligne.",
+    "tip_fr": "La forme avec trait d'union sert souvent d'épithète ; le nom s'écrit bottom line.",
     "col_zh": [
       "最终盈利结果｜kết quả cuối cùng",
       "最终盈利表现｜hiệu suất cuối cùng",
@@ -5451,19 +5451,19 @@
       {
         "pos": "n.",
         "zh": "鼠疫；瘟疫",
-        "vi": "Một bệnh truyền nhiễm nghiêm trọng, đặc biệt do vi khuẩn dịch hạch gây ra.",
+        "vi": "bệnh dịch hạch, dịch bệnh",
         "en": "A serious infectious disease, especially one caused by plague bacteria."
       },
       {
         "pos": "v.",
         "zh": "不断困扰；使受折磨",
-        "vi": "Gây ra nhiều rắc rối hoặc đau khổ.",
+        "vi": "gây khổ sở, quấy nhiễu",
         "en": "To cause repeated trouble or suffering."
       },
       {
         "pos": "n.",
         "zh": "大规模灾害；祸患",
-        "vi": "Một vấn đề lan rộng hoặc một cuộc xâm lược có hại.",
+        "vi": "nạn, tai họa",
         "en": "A widespread problem or harmful invasion."
       }
     ],
@@ -5500,7 +5500,7 @@
     "zh": "鼠疫；瘟疫",
     "fr_word": "peste",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Cd2121862_audio-by-166438.mp3",
-    "tip_fr": "Le verbe être tourmenté par est couramment utilisé, ce qui signifie être troublé à plusieurs reprises pendant une longue période.",
+    "tip_fr": "Le verbe s'emploie souvent dans be plagued by, qui indique des ennuis répétés et durables.",
     "col_zh": [
       "鼠疫暴发｜sự bùng phát của bệnh dịch hạch",
       "饱受问题困扰｜bị cản trở bởi các vấn đề",
@@ -5521,13 +5521,13 @@
       {
         "pos": "v.",
         "zh": "混合；交融",
-        "vi": "trộn với nhau trong khi vẫn còn một phần khác biệt",
+        "vi": "hòa lẫn, trộn lẫn",
         "en": "mix together while remaining partly distinct"
       },
       {
         "pos": "v.",
         "zh": "交际；与人交谈",
-        "vi": "di chuyển xung quanh một nhóm và nói chuyện với những người khác nhau",
+        "vi": "giao lưu, hòa mình",
         "en": "move around a group and talk to different people"
       }
     ],
@@ -5567,7 +5567,7 @@
     "zh": "混合；交融",
     "fr_word": "se mêler",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Uk4280512_audio-by-183135.mp3",
-    "tip_fr": "Se mêler à peut signifier se mêler à quelque chose ou interagir avec des gens.",
+    "tip_fr": "mingle with peut signifier se mêler à quelque chose ou fréquenter des gens.",
     "col_zh": [
       "与……混合；与……交往｜hòa nhập với",
       "与宾客交谈｜hòa nhập với khách",
@@ -5588,7 +5588,7 @@
       {
         "pos": "v.",
         "zh": "渴望；立志",
-        "vi": "Để mạnh mẽ muốn đạt được một cái gì đó quan trọng.",
+        "vi": "khao khát, mong muốn",
         "en": "To strongly want to achieve something important."
       }
     ],
@@ -5631,7 +5631,7 @@
     "zh": "渴望；立志",
     "fr_word": "aspirer",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Ka45572_fra-73138cca.ogg.cvrt.mp3",
-    "tip_fr": "Aspirer à faire signifie être déterminé à faire ; aspirer à peut également être suivi d'un nom.",
+    "tip_fr": "aspire to do signifie avoir l'ambition de faire ; aspire to peut aussi être suivi d'un nom.",
     "col_zh": [
       "立志做某事｜mong muốn làm điều gì đó",
       "追求卓越｜khao khát sự vĩ đại",
@@ -5652,7 +5652,7 @@
       {
         "pos": "adj.",
         "zh": "本土的；原住民的",
-        "vi": "Xuất xứ hoặc sống tự nhiên ở một nơi nào đó, thay vì đến muộn.",
+        "vi": "bản địa, bản xứ",
         "en": "Originating or living naturally in a place, rather than arriving later."
       }
     ],
@@ -5694,7 +5694,7 @@
     "zh": "本土的；原住民的",
     "fr_word": "indigène",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/ru2246313_audio-by-166438.mp3",
-    "tip_fr": "Couramment utilisé localement pour ; lors de la modification de personnes, la première lettre est souvent en majuscule.",
+    "tip_fr": "On emploie souvent indigenous to ; appliqué à des personnes, le mot prend souvent une majuscule.",
     "col_zh": [
       "原住民族｜dân tộc bản địa",
       "原住民语言｜ngôn ngữ bản địa",
@@ -5717,7 +5717,7 @@
       {
         "pos": "adj.",
         "zh": "鲁莽的；不顾后果的",
-        "vi": "Bỏ qua nguy hiểm hoặc các hậu quả có thể gây hại của một hành động",
+        "vi": "liều lĩnh, bất chấp",
         "en": "Ignoring danger or the possible harmful results of an action"
       }
     ],
@@ -5764,7 +5764,7 @@
     "zh": "鲁莽的；不顾后果的",
     "fr_word": "imprudent",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/L653149_fra-90d91ff6.ogg.cvrt.mp3",
-    "tip_fr": "Plus d'emphase que de négligence signifie connaître les risques mais ignorer les conséquences.",
+    "tip_fr": "Plus fort que careless : on connaît le risque mais on agit sans se soucier des conséquences.",
     "col_zh": [
       "鲁莽驾驶｜lái xe liều lĩnh",
       "鲁莽行为｜hành vi liều lĩnh",
@@ -5787,7 +5787,7 @@
       {
         "pos": "n.",
         "zh": "焚化；焚烧",
-        "vi": "Quá trình đốt chất thải cho đến khi nó trở thành tro bụi.",
+        "vi": "sự đốt thành tro, sự thiêu hủy",
         "en": "The process of burning waste until it becomes ash."
       }
     ],
@@ -5848,7 +5848,7 @@
       {
         "pos": "v.",
         "zh": "使文明；使有教养",
-        "vi": "làm cho mọi người cư xử lịch sự hơn hoặc phát triển các xã hội có tổ chức",
+        "vi": "khai hóa, giáo hóa",
         "en": "to make people behave more politely or develop organized societies"
       }
     ],
@@ -5907,7 +5907,7 @@
       {
         "pos": "n.",
         "zh": "闲置；废弃不用",
-        "vi": "tình trạng không còn sử dụng nữa",
+        "vi": "tình trạng bỏ không, sự không còn dùng",
         "en": "the state of no longer being used"
       }
     ],
@@ -6036,13 +6036,13 @@
       {
         "pos": "n.",
         "zh": "簇；群；聚集体",
-        "vi": "một nhóm những điều tương tự được đặt hoặc xảy ra gần nhau",
+        "vi": "cụm, đám",
         "en": "a group of similar things positioned or occurring close together"
       },
       {
         "pos": "v.",
         "zh": "聚集；使聚集",
-        "vi": "tụ tập chặt chẽ lại với nhau hoặc làm cho đồ vật tụ tập lại với nhau",
+        "vi": "tụ lại, tập hợp thành cụm",
         "en": "to gather closely together or make things gather together"
       }
     ],
@@ -6086,7 +6086,7 @@
     "zh": "簇；群；聚集体",
     "fr_word": "grappe",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/zG52332_fra-e2ad39f9.ogg.cvrt.mp3",
-    "tip_fr": "L'accent est mis sur un rassemblement serré ; un groupe de est souvent suivi d'un nom pluriel.",
+    "tip_fr": "Met l'accent sur un regroupement serré ; a cluster of est souvent suivi d'un nom pluriel.",
     "col_zh": [
       "一簇；一群｜một cụm",
       "聚在一起｜tập hợp lại với nhau",
@@ -6109,13 +6109,13 @@
       {
         "pos": "adj.",
         "zh": "可忍受的",
-        "vi": "khó chịu nhưng có thể chịu đựng được",
+        "vi": "chịu đựng được",
         "en": "unpleasant but possible to endure"
       },
       {
         "pos": "adj.",
         "zh": "尚可的；过得去的",
-        "vi": "chấp nhận được về chất lượng, mặc dù không đặc biệt tốt",
+        "vi": "tạm được, tàm tạm",
         "en": "acceptable in quality, though not particularly good"
       }
     ],
@@ -6164,7 +6164,7 @@
     "zh": "可忍受的",
     "fr_word": "tolérable",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/xF2169407_audio-by-166438.mp3",
-    "tip_fr": "Tolérable signifie tolérable ; tolérant signifie tolérant.",
+    "tip_fr": "tolerable signifie supportable ; tolerant qualifie une personne tolérante.",
     "col_zh": [
       "可忍受的疼痛｜nỗi đau có thể chịu đựng được",
       "可接受的程度｜mức độ có thể chấp nhận được",
@@ -6191,7 +6191,7 @@
       {
         "pos": "n.",
         "zh": "淫秽言辞；淫秽内容",
-        "vi": "vật chất tình dục hoặc ngôn ngữ bị coi là cực kỳ xúc phạm",
+        "vi": "nội dung tục tĩu, lời lẽ dâm ô",
         "en": "sexual material or language considered extremely offensive"
       }
     ],
@@ -6236,7 +6236,7 @@
     "zh": "污垢；污物",
     "fr_word": "saleté",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/aR55349_fra-cf5b0b07.ogg.cvrt.mp3",
-    "tip_fr": "Indénombrable, plus fort que la saleté, souvent avec un sentiment de dégoût.",
+    "tip_fr": "Indénombrable et plus fort que dirt, souvent avec une idée de dégoût.",
     "col_zh": [
       "满是污垢｜phủ đầy rác rưởi",
       "生活在污秽环境中｜sống trong bẩn thỉu",
@@ -6257,13 +6257,13 @@
       {
         "pos": "adj.",
         "zh": "勤奋好学的",
-        "vi": "Dành nhiều thời gian để học và tận hưởng việc học.",
+        "vi": "chăm học, ham học",
         "en": "Spending much time studying and enjoying learning."
       },
       {
         "pos": "adj.",
         "zh": "刻意的；认真谨慎的",
-        "vi": "Được thực hiện một cách cẩn trọng và chú tâm.",
+        "vi": "cố ý, cẩn trọng",
         "en": "Done with deliberate care and close attention."
       }
     ],
@@ -6308,7 +6308,7 @@
     "zh": "勤奋好学的",
     "fr_word": "studieux",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Yg52993_fra-6c233522.ogg.cvrt.mp3",
-    "tip_fr": "Décrire les gens, c'est être studieux ; l’évitement studieux signifie éviter délibérément.",
+    "tip_fr": "Pour une personne, signifie généralement appliqué à l'étude ; studious avoidance désigne le fait d'éviter délibérément.",
     "col_zh": [
       "勤奋好学的学生｜một học sinh chăm học",
       "认真专注｜sự chú ý chăm học",
@@ -6329,19 +6329,19 @@
       {
         "pos": "v.",
         "zh": "被罚失去；丧失",
-        "vi": "Thua như một hình phạt cho việc vi phạm quy tắc.",
+        "vi": "bị mất, bị tước (do vi phạm)",
         "en": "To lose something as a penalty for breaking a rule."
       },
       {
         "pos": "n.",
         "zh": "罚金；惩罚",
-        "vi": "Một cái gì đó đã đầu hàng hoặc thực hiện như một hình phạt, đặc biệt là trong các trò chơi.",
+        "vi": "hình phạt, vật bị nộp phạt",
         "en": "Something surrendered or done as a penalty, especially in games."
       },
       {
         "pos": "adj.",
         "zh": "被罚没的；丧失的",
-        "vi": "Thua hoặc bị yêu cầu đầu hàng như một hình phạt.",
+        "vi": "bị tịch thu, bị tước mất",
         "en": "Lost or required to be surrendered as a penalty."
       }
     ],
@@ -6409,13 +6409,13 @@
       {
         "pos": "v.",
         "zh": "盘绕；卷成圈",
-        "vi": "quấn thành một chuỗi vòng tròn hay vòng tròn",
+        "vi": "cuộn lại, quấn",
         "en": "to wind into a series of circles or rings"
       },
       {
         "pos": "n.",
         "zh": "一卷；线圈；盘管",
-        "vi": "một loạt các vòng lặp được kết nối trong dây, dây thừng hoặc ống",
+        "vi": "cuộn (dây, ống)",
         "en": "a series of connected loops in wire, rope, or tubing"
       }
     ],
@@ -6484,13 +6484,13 @@
       {
         "pos": "n.",
         "zh": "起源；词源",
-        "vi": "nguồn gốc của cái gì, đặc biệt là một từ",
+        "vi": "nguồn gốc, từ nguyên",
         "en": "the origin of something, especially a word"
       },
       {
         "pos": "n.",
         "zh": "派生；推导",
-        "vi": "quá trình hình thành cái gì đó từ một nguồn hiện có",
+        "vi": "sự tạo ra từ cái có sẵn, sự phái sinh",
         "en": "the process of forming something from an existing source"
       }
     ],
@@ -6533,7 +6533,7 @@
     "zh": "起源；词源",
     "fr_word": "dérivation",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/zs2316503_audio-by-166438.mp3",
-    "tip_fr": "La collocation verbale dérive A de B, ce qui signifie que A vient de B.",
+    "tip_fr": "La construction verbale correspondante est derive A from B, qui signifie que A provient de B.",
     "col_zh": [
       "一个词的词源｜nguồn gốc của một từ",
       "词的派生｜dẫn xuất từ",
@@ -6554,7 +6554,7 @@
       {
         "pos": "n.",
         "zh": "不忠；背信弃义",
-        "vi": "Thất bại trong việc hỗ trợ ai đó hoặc điều gì đó bạn nên trung thành với",
+        "vi": "sự bất trung, sự phản bội",
         "en": "Failure to support someone or something you should remain faithful to"
       }
     ],
@@ -6601,7 +6601,7 @@
     "zh": "不忠；背信弃义",
     "fr_word": "déloyauté",
     "fr_audio": "",
-    "tip_fr": "C'est un nom ; déloyal est utilisé comme adjectif, souvent suivi de to.",
+    "tip_fr": "C'est un nom ; l'adjectif est disloyal, souvent suivi de to.",
     "col_zh": [
       "背信行为｜một hành động không trung thành",
       "对某人不忠｜không trung thành với ai đó",
@@ -6622,13 +6622,13 @@
       {
         "pos": "adj.",
         "zh": "值得的；配得上的",
-        "vi": "xứng đáng nhận được một phản ứng, phần thưởng hoặc điều trị cụ thể",
+        "vi": "xứng đáng",
         "en": "deserving a particular response, reward, or treatment"
       },
       {
         "pos": "adj.",
         "zh": "值得尊敬的；有价值的",
-        "vi": "tốt bụng và xứng đáng được tôn trọng hoặc hỗ trợ",
+        "vi": "đáng kính, đáng được ủng hộ",
         "en": "good and deserving respect or support"
       }
     ],
@@ -6674,7 +6674,7 @@
     "zh": "值得的；配得上的",
     "fr_word": "digne",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/TF174541_wikipedia-commons-4-45-Fr-digne.ogg.cvrt.mp3",
-    "tip_fr": "Couramment utilisé, il en vaut la peine ; value peut être directement suivi d’un nom ou d’un gérondif.",
+    "tip_fr": "On emploie souvent worthy of ; worth peut être suivi directement d'un nom ou d'un gérondif.",
     "col_zh": [
       "值得关注｜đáng được quan tâm",
       "值得支持的事业｜một lý do xứng đáng",
@@ -6695,7 +6695,7 @@
       {
         "pos": "n.",
         "zh": "接受者；收件人",
-        "vi": "một người hoặc một tổ chức nhận được cái gì đó",
+        "vi": "người nhận, bên nhận",
         "en": "a person or organisation that receives something"
       }
     ],
@@ -6740,7 +6740,7 @@
     "zh": "接受者；收件人",
     "fr_word": "destinataire",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/qJ48895_fra-ee647cac.ogg.cvrt.mp3",
-    "tip_fr": "Destinataire couramment utilisé de qc ; fait généralement référence au destinataire et non au conteneur.",
+    "tip_fr": "On emploie souvent recipient of sth ; désigne généralement la personne qui reçoit, et non un récipient.",
     "col_zh": [
       "预定接收人｜người nhận dự định",
       "奖学金获得者｜người nhận học bổng",
@@ -6763,7 +6763,7 @@
       {
         "pos": "n.",
         "zh": "朗诵；背诵",
-        "vi": "Hành động đọc to một bài thơ hoặc một đoạn thơ trong trí nhớ.",
+        "vi": "sự ngâm thơ, sự đọc thuộc lòng",
         "en": "The act of saying a poem or passage aloud from memory."
       }
     ],
@@ -6802,7 +6802,7 @@
     "zh": "朗诵；背诵",
     "fr_word": "récitation",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/jz54956_fra-4cfd26ec.ogg.cvrt.mp3",
-    "tip_fr": "La récitation fait référence aux activités de récitation ; le verbe réciter est utilisé.",
+    "tip_fr": "recitation désigne l'activité de réciter ; le verbe est recite.",
     "col_zh": [
       "诗歌朗诵｜ngâm thơ",
       "脱稿背诵｜đọc thuộc lòng",
