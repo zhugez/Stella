@@ -90,6 +90,22 @@ export const zh: Partial<Record<keyof typeof en, string>> = {
   best_speed: "最佳速度",
   completed_rounds: "完成轮次",
   wpm_note: "WPM 按标准每 5 个字符计 1 词，只统计正确输入。",
+
+  // Practice: listening round
+  listening_mode: "听力填空",
+  listening_mode_desc: "听较长的雅思例句，填写 2–3 个空",
+  listening_note: "听每个单词的雅思长例句，写出缺少的部分。没有录音的单词由设备语音朗读。不影响复习计划。",
+  listening_prompt: "听句子，填写空格。",
+  listening_blank: "第 {i} 空，共 {n} 空",
+  listening_speed: "播放速度",
+  listening_stop: "停止",
+  listening_device: "设备语音，非录音",
+  listening_help: "Enter：下一个空。Ctrl + 空格：再听一遍。一个空可能不止一个词。",
+  listening_silent: "无法播放这个句子。没有可用的录音，此设备也没有可用的英语语音。请再听一次或继续下一句。",
+  listening_score: "答对 {n}/{m} 个空",
+  listening_done: "你听对并填对的空格数。",
+  listening_none_checked: "本轮没有检查任何句子。",
+
   footer_text: "一词一画，点亮雅思 · 免费开源",
   support_title: "让 Stella 保持免费",
   support_body: "Stella 一直免费、本地优先、无广告。如果它对你的雅思备考有帮助，可以在 Ko-fi 上请我喝杯咖啡。完全自愿 —— 所有功能都会继续免费开放。",

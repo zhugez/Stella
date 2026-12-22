@@ -4656,6 +4656,65 @@ a:hover .mark-needle,
   padding: 0 1px;
 }
 
+/* ---- Practice: listening round ---- */
+.listening-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.listening-controls .segmented button {
+  height: 38px;
+}
+.listening-device {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.listening-silent {
+  max-width: 34em;
+  color: var(--ink-2);
+}
+.listening-form {
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+}
+.listening-sentence {
+  line-height: 1.9;
+}
+.listening-blank {
+  width: 7.5em;
+  max-width: 100%;
+  padding: 2px 8px;
+  font: inherit;
+  font-size: 0.85em;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-bottom: 2px solid var(--ink-3);
+  border-radius: 8px;
+}
+.listening-blank::placeholder {
+  color: var(--ink-3);
+}
+.listening-sentence del {
+  color: var(--ink-3);
+}
+.listening-sentence mark svg {
+  display: inline;
+  vertical-align: -2px;
+  margin-right: 3px;
+}
+.listening-sentence .is-right svg {
+  color: var(--sage-ink);
+}
+.listening-sentence .is-wrong svg {
+  color: var(--terra-ink);
+}
+
 /* ---- Notes: learner-added words ---- */
 .sheet.note-paper {
   --book-pad: clamp(24px, 5vw, 44px);

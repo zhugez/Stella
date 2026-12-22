@@ -47,10 +47,17 @@ async function speak(url: string | null | undefined, text: string, accent: "uk" 
   const voices = speechSynthesis.getVoices().filter((v) => v.lang.replace("_", "-") === u.lang);
   const best = voices.find((v) => /premium|enhanced|natural|google/i.test(v.name)) || voices[0];
   if (best) u.voice = best;
-  await new Promise<void>((r) => {
-    u.onend = () => r();
-    u.onerror = () => r();
+  return new Promise<"device" | "stopped" | "unsupported">((r) => {
+    u.onend = () => r("device");
+    // Browsers report our own cancel() as an error; anything else means nothing was heard.
+    u.onerror = (e) => r(e.error === "canceled" || e.error === "interrupted" ? "stopped" : "unsupported");
     speechSynthesis.speak(u);
   });
-  return "device" as const;
+}
+
+/** Whether the device can read English aloud. Browsers may fill the voice list late, so an empty one gets 1.5 s. */
+export async function hasDeviceVoice() {
+  if (!("speechSynthesis" in window)) return false;
+  for (let n = 0; n < 10 && !speechSynthesis.getVoices().length; n++) await new Promise((r) => setTimeout(r, 150));
+  return speechSynthesis.getVoices().some((v) => /^en/i.test(v.lang));
 }

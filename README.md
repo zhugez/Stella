@@ -105,7 +105,7 @@ Vocabulary, illustration, audio, and spaced repetition are complete. The remaini
 - [x] FSRS review scheduling
 - [x] Typing and dictation practice
 - [x] PWA and edge deployment
-- [ ] Listening — cloze tests with audio speed control and transcripts
+- [x] Listening — gap-fill on single IELTS-style sentences with speed control and transcripts; words without a recording use the device voice
 - [ ] Reading — academic passages with tap-to-inspect vocabulary
 - [ ] Writing — Task 1 and Task 2 prompts with collocation banks
 
