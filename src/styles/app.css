@@ -2640,6 +2640,19 @@ code {
   }
 }
 
+@media (max-width: 720px) {
+  .atlas.is-galaxy .galaxy-full {
+    height: max(420px, calc(100dvh - var(--top) - var(--tab) - 210px));
+  }
+  .atlas.is-galaxy .galaxy-hint {
+    right: 84px;
+    left: 20px;
+    text-align: left;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+}
+
 /* A question is a card on the same paper; showing the meaning turns it over. */
 .learn-top,
 .learn-actions {
