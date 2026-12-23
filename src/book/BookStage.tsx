@@ -3,6 +3,7 @@ import { useAtlas } from "../atlas/context";
 import type { WordRef } from "../atlas/types";
 import { detectQuality } from "../galaxy/engine";
 import { useGalaxyLayout } from "../galaxy/Galaxy";
+import type { GalaxyLayout } from "../galaxy/layout";
 import { useT } from "../i18n";
 import { openWord } from "../lib/router";
 import { store } from "../store/store";
@@ -10,6 +11,20 @@ import { hourFor } from "./light";
 import type { BookScene } from "./scene";
 
 const clock = () => new Date().getHours() + new Date().getMinutes() / 60;
+
+/** A quiet sky: one star in five, and as many of them gold as there are words already met. */
+function sky(g: GalaxyLayout, met: number) {
+  const keep = g.ids.map((_, i) => i).filter((i) => i % 5 === 0).sort((a, b) => g.seeds[a] - g.seeds[b]);
+  const gold = [1, 0.74, 0.3];
+  const rows = keep.map((i, k) => ({ i, gold: k < met }));
+  return {
+    n: rows.length,
+    positions: new Float32Array(rows.flatMap(({ i }) => [...g.positions.subarray(i * 3, i * 3 + 3)])),
+    colors: new Float32Array(rows.flatMap(({ i, gold: lit }) => (lit ? gold : [...g.colors.subarray(i * 3, i * 3 + 3)]))),
+    // Larger seeds draw larger stars.
+    seeds: new Float32Array(rows.map(({ i, gold: lit }) => (lit ? 0.92 + 0.08 * g.seeds[i] : g.seeds[i]))),
+  };
+}
 
 /** The pop-up book, with real buttons laid over its stamps and compass. */
 export function BookStage({ words, dark, onFail }: { words: WordRef[]; dark: boolean; onFail: () => void }) {
@@ -47,7 +62,7 @@ export function BookStage({ words, dark, onFail }: { words: WordRef[]; dark: boo
       const s = new BookScene(cv, {
         art: `${import.meta.env.BASE_URL}brand/book`,
         stamps: shown.map((w) => ({ id: w.id, word: w.word, level: atlas.cefr[w.cefr], img: atlas.img(w) })),
-        stars,
+        stars: sky(stars, Object.keys(store.get().progress.cards).length),
         low: detectQuality() === "low",
         reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
       });

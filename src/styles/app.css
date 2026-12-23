@@ -1793,7 +1793,7 @@ code {
 @media (min-width: 1000px) {
   .journey.is-book {
     display: flex;
-    min-height: clamp(600px, calc(100dvh - 48px), 920px);
+    min-height: clamp(600px, calc(100dvh - 110px), 920px);
   }
   .book-stage {
     position: absolute;

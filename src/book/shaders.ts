@@ -25,6 +25,7 @@ uniform sampler2D uTex;
 uniform highp sampler2DShadow uShadow;
 uniform vec3 uColor, uEye, uSunDir, uSun, uSky, uBounce, uShade, uLamp, uLampPos;
 uniform float uNight, uSoft, uFade;
+uniform vec3 uBeam;      // lighthouse beam: direction on the page (x, z) and strength
 uniform vec4 uFeet[14];  // x, z, half width, strength of each card's contact shadow
 uniform vec4 uGlow;      // lit window in texture space: x, y, radius, strength
 out vec4 o;
@@ -43,7 +44,7 @@ float contact(){
   float s = 1.0;
   for (int i = 0; i < 14; i++){ vec4 f = uFeet[i]; if (f.w <= 0.0) continue;
     vec2 d = vec2(max(0.0, abs(vPos.x - f.x) - f.z), (vPos.z - f.y) * (vPos.z > f.y ? 1.5 : 0.8));
-    s *= 1.0 - f.w * 0.5 * exp(-dot(d, d) * 420.0) - f.w * 0.2 * exp(-dot(d, d) * 45.0); }
+    s *= 1.0 - f.w * 0.62 * exp(-dot(d, d) * 420.0) - f.w * 0.2 * exp(-dot(d, d) * 45.0); }
   return s;
 }
 vec3 tone(vec3 c){ c = max(c, 0.0); vec3 s = c / (1.0 + max(c - 0.72, 0.0) * 0.85); return pow(clamp(s, 0.0, 1.0), vec3(1.0 / 2.2)); }
@@ -54,7 +55,7 @@ void main(){
     float sh = 1.0 - shadow();
     vec2 e = max(abs(vPos.xz) - vec2(1.55, 1.04), 0.0); float d = length(e);
     float ao = exp(-d * d * 60.0) * 0.55 + exp(-d * 3.2) * 0.16;
-    float k = clamp(sh * 0.34 + ao * 0.7, 0.0, 0.62) * smoothstep(3.4, 1.6, length(vPos.xz * vec2(0.8, 1.0))) * uFade;
+    float k = clamp(sh * 0.34 * exp(-d * 2.4) + ao * 0.7, 0.0, 0.62) * smoothstep(3.4, 1.6, length(vPos.xz * vec2(0.8, 1.0))) * uFade;
     o = vec4(uShade * k, k); return;
   }
   if (uMode == 0) {
@@ -86,7 +87,9 @@ void main(){
   float ndl = clamp((dot(N, uSunDir) + wrap) / (1.0 + wrap), 0.0, 1.0);
   vec3 amb = mix(uBounce, uSky, N.y * 0.5 + 0.5);
   vec3 L = uLampPos - vPos; float ld = dot(L, L); L /= sqrt(ld);
-  vec3 lamp = uLamp * uNight * (0.35 + 0.65 * max(dot(N, L), 0.0)) / (1.0 + ld * 3.2);
+  vec3 lamp = uLamp * uNight * (0.35 + 0.65 * max(dot(N, L), 0.0)) / (1.5 + ld * 1.7);
+  vec2 away = vPos.xz - uLampPos.xz;
+  lamp += uLamp * uBeam.z * smoothstep(0.93, 0.992, dot(away / max(length(away), 0.001), uBeam.xy)) * smoothstep(0.1, 0.5, length(away)) / (1.0 + ld * 0.18);
   vec3 c = base * (amb + uSun * ndl * sh + lamp) + glow * uNight;
   if (spec > 0.0) {
     vec3 H = normalize(uSunDir + V); vec3 R = reflect(-V, N);
@@ -125,7 +128,7 @@ uniform mat4 uVP, uModel; uniform float uSize, uTime, uTop; out vec3 vColor; out
 void main(){ vec4 w = uModel * vec4(aPos, 1.0); gl_Position = uVP * w;
   vA = 0.45 + 0.55 * fract(aSeed * 7.3); vA *= 0.75 + 0.25 * sin(uTime * (0.6 + aSeed) + aSeed * 60.0);
   vA *= 1.0 - 0.88 * smoothstep(uTop - 0.12, uTop, gl_Position.y / gl_Position.w); // dim behind the navigation
-  gl_PointSize = uSize * (0.7 + 1.5 * pow(aSeed, 6.0) * 2.0); vColor = mix(aColor, vec3(1.0, 0.95, 0.85), 0.3); }`;
+  gl_PointSize = uSize * (0.7 + 1.5 * pow(aSeed, 6.0) * 2.0); vColor = mix(aColor, vec3(1.0, 0.9, 0.7), 0.5); }`;
 export const STAR_FS = `${COMMON}
 in vec3 vColor; in float vA; uniform float uAlpha; out vec4 o;
 void main(){ vec2 c = gl_PointCoord * 2.0 - 1.0; float d = dot(c, c); if (d > 1.0) discard; float a = exp(-d * 3.5) * vA * uAlpha;

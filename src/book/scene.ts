@@ -92,12 +92,12 @@ async function stampArt(s: Stamp) {
   else g.fillRect(m, m, W - 2 * m, W - 2 * m);
   g.fillStyle = "#1c2940";
   g.textBaseline = "alphabetic";
-  let size = 72;
+  let size = 104;
   const face = (px: number) => `600 ${px}px "Fraunces Variable", Georgia, serif`;
   do g.font = face(--size);
-  while (g.measureText(s.word).width > W - 2 * m - 74);
+  while (g.measureText(s.word).width > W - 2 * m - 84);
   g.fillText(s.word, m, H - 52);
-  g.font = face(34);
+  g.font = face(42);
   g.fillStyle = "#a83b27";
   g.textAlign = "right";
   g.fillText(s.level, W - m, H - 54);
@@ -175,6 +175,9 @@ export class BookScene {
   private hover = -1;
   private last = 0;
   private slow = 0;
+  /** Progress of the beam's one turn across the book after dark. */
+  private sweep = 0;
+  private night = 0;
   private still: boolean;
   private maxDpr: number;
   private vp = new Float32Array(16);
@@ -349,6 +352,11 @@ export class BookScene {
       this.openT = Math.min(1, this.openT + Math.min(0.4, real) / 2.1);
       this.dirty = true;
     }
+    if (this.night < 0.05) this.sweep = 0;
+    else if (this.night > 0.5 && this.openT > 0.85 && this.sweep < 1) {
+      this.sweep = this.still ? 1 : Math.min(1, this.sweep + Math.min(0.4, real) / 2.2);
+      this.dirty = true;
+    }
     const T = this.tilt;
     const k = 1 - Math.exp(-dt * 5);
     if (Math.abs(T.gx - T.x) + Math.abs(T.gy - T.y) > 0.002) {
@@ -424,7 +432,7 @@ export class BookScene {
     const yaw = ((wide ? -13 : -5) + this.tilt.x * 8) * (Math.PI / 180);
     const pitch = ((wide ? 25 : 24) + this.tilt.y * 4) * (Math.PI / 180);
     // Fit the spread: a share of the width on desktop, a little past the edges on phones.
-    const span = 3.34 / (wide ? 0.6 : 1.02);
+    const span = 3.34 / (wide ? 0.6 : 0.97);
     const fit = span / (2 * Math.tan(fov / 2) * aspect);
     const dist = Math.max(fit, 3.3 / (2 * Math.tan(fov / 2) * 0.86));
     const c = [0, wide ? 0.42 : 0.5, 0.05];
@@ -440,6 +448,7 @@ export class BookScene {
   private draw(time: number) {
     const { gl, prog, mesh, tex } = this;
     const L = lightAt(this.hour);
+    this.night = L.night;
     this.onLight?.(L);
     const { eye, wide } = this.camera();
     const rad = Math.PI / 180;
@@ -509,7 +518,7 @@ export class BookScene {
     u = use(prog.star);
     gl.uniformMatrix4fv(u.uVP, false, this.vp);
     gl.uniformMatrix4fv(u.uModel, false, chain(translate(0.3, 2.1, -3.4), rotZ(-0.24), rotX(1.12), rotY(0.5), scale(3.6, 3.6, 3.6)));
-    gl.uniform1f(u.uSize, (this.canvas.width / this.w) * (wide ? 5 : 3.6));
+    gl.uniform1f(u.uSize, (this.canvas.width / this.w) * (wide ? 4.4 : 3.4));
     gl.uniform1f(u.uTime, this.still ? 0 : time);
     gl.uniform1f(u.uAlpha, L.night);
     gl.uniform1f(u.uTop, 1 - (2 * 68) / this.h);
@@ -536,6 +545,13 @@ export class BookScene {
     const lamp = [house.x, geo.pageY(house.x) + house.h * 0.82, house.z + 0.12];
     gl.uniform3fv(u.uLampPos, lamp);
     gl.uniform1f(u.uNight, L.night);
+    // The beam turns from the hills to today's first stamp, then rests there.
+    const goal = STAMP_SPOTS[0];
+    const rest = Math.atan2(goal.z - lamp[2], goal.x - lamp[0]);
+    const swing = this.sweep * this.sweep * (3 - 2 * this.sweep);
+    const aim = rest - (1 - swing) * 1.9;
+    const lit = L.night * clamp((this.openT - 0.6) / 0.3);
+    gl.uniform3f(u.uBeam, Math.cos(aim), Math.sin(aim), lit * (1 - 0.35 * swing));
     gl.uniform1f(u.uSoft, L.night > 0.5 ? 0.0042 : 0.0026);
     gl.uniform1f(u.uFade, 1);
     const feet = new Float32Array(14 * 4);
@@ -562,12 +578,12 @@ export class BookScene {
     bind(tex.map);
     paint(0, left, ["pageL"]);
     paint(0, right, ["pageR"]);
-    paint(5, comp, ["ring"], [0.5, 0.3, 0.09]);
+    paint(5, comp, ["ring"], [0.48, 0.24, 0.055]);
     bind(tex.dial);
     paint(6, comp, ["dial"]);
     const turn = multiply(comp, rotY(-(this.hour / 24) * Math.PI * 2));
     paint(2, turn, ["needle"], [0.46, 0.05, 0.03]);
-    paint(5, comp, ["cap"], [0.5, 0.3, 0.09]);
+    paint(5, comp, ["cap"], [0.48, 0.24, 0.055]);
 
     gl.uniform1i(u.uMode, 3);
     gl.uniform1f(u.uShells, 4);
@@ -606,8 +622,8 @@ export class BookScene {
       };
       const at = translate(lamp[0], lamp[1], lamp[2] + 0.05);
       quad(1, chain(at, translate(0, -0.55, 0), scale(1.1, 1.1)), 0.75);
-      quad(0, chain(at, rotZ(0.16), translate(1.6, -0.6, 0), scale(3.2, 1.2)), 0.62);
-      quad(0, chain(at, rotZ(0.16), scale(-1, 1), translate(0.7, -0.3, 0), scale(1.4, 0.6)), 0.5);
+      quad(0, chain(at, rotY(-aim), rotZ(-0.32), translate(0.95, -0.42, 0), scale(1.9, 0.84)), 0.5);
+      quad(0, chain(at, rotY(-aim), rotZ(-0.32), scale(-1, 1), translate(0.45, -0.2, 0), scale(0.9, 0.4)), 0.3);
       gl.depthMask(true);
     }
     gl.bindVertexArray(null);
