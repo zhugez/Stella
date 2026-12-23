@@ -618,6 +618,9 @@ code {
   transition: border-color 0.3s;
 }
 .topbar-logo {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
   margin-right: 8px;
   border-radius: 10px;
 }
@@ -631,19 +634,18 @@ code {
   flex: none;
 }
 .logo-text {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
+  display: grid;
+  gap: 2px;
 }
 .logo-text b {
-  font: 700 21px/1 "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
-  letter-spacing: 0.06em;
+  font: italic 650 1.75rem/1 var(--serif);
+  font-variation-settings: "opsz" 48;
+  letter-spacing: -0.035em;
 }
 .logo-text small {
-  font: italic 500 14px/1 var(--serif);
-  color: var(--ink-3);
-  letter-spacing: 0.01em;
-  font-variation-settings: "opsz" 24;
+  font: 700 0.625rem/1.2 var(--sans);
+  color: color-mix(in oklab, var(--terra-ink) 75%, var(--ink));
+  letter-spacing: 0.2em;
 }
 .topnav {
   display: none;
@@ -723,14 +725,17 @@ code {
   .hide-sm {
     display: none;
   }
-  /* Phones: keep every tool on screen. The logo drops "IELTS" (the language pill shrinks further down),
-     and on very narrow screens the logo text is clipped before anything overflows. */
-  .topbar .logo-text small {
-    display: none;
+  .topbar {
+    gap: 8px;
   }
   .topbar-logo {
-    min-width: 0;
-    overflow: hidden;
+    margin-right: 0;
+  }
+  .topbar .logo-text b {
+    font-size: 1.5rem;
+  }
+  .topbar .logo-text small {
+    display: none;
   }
 }
 
@@ -790,7 +795,7 @@ code {
   height: 22px;
 }
 .footer .logo-text b {
-  font-size: 17px;
+  font-size: 1.25rem;
 }
 .footer a:hover {
   color: var(--ink);
