@@ -456,7 +456,7 @@ function Recall({ step, session }: { step: QuizStep; session: ActiveSession }) {
   return (
     <div className="quiz quiz-recall">
       <StageLabel step={step} session={session} />
-      <section className="prompt">
+      <section className={`prompt ${shown ? "is-flipped" : ""}`}>
         <div className="prompt-recall">
           <div className="prompt-word">
             <h2 className="headword" lang="en">

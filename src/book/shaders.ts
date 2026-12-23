@@ -5,11 +5,17 @@ precision highp float;
 export const LIT_VS = `${COMMON}
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor; layout(location=2) in vec2 aUv;
 uniform mat4 uVP, uModel, uSunVP;
+uniform float uLeaf, uBend; // a page being turned: 0 lies right, 1 lies left, below 0 is not a leaf
+vec3 leaf(vec3 p){
+  if (uLeaf < 0.0) return p;
+  float t = p.x / 1.5, a = clamp(3.14159 * uLeaf - uBend * sin(3.14159 * uLeaf) * t * t, 0.0, 3.14159), y = p.y * (1.0 - 2.0 * uLeaf);
+  return vec3(cos(a) * p.x - sin(a) * y, sin(a) * p.x + cos(a) * y + 0.004, p.z);
+}
 uniform float uShells;   // sheets stacked behind a card to give it thickness
 out vec3 vPos, vNor; out vec2 vUv; out vec4 vSun; flat out float vShell;
 void main(){
   vShell = uShells - 1.0 - float(gl_InstanceID);
-  vec4 w = uModel * vec4(aPos, 1.0);
+  vec4 w = uModel * vec4(leaf(aPos), 1.0);
   vNor = normalize(mat3(uModel) * aNor);
   w.xyz -= vNor * vShell * 0.0035;
   vPos = w.xyz; vUv = aUv;
@@ -20,7 +26,7 @@ void main(){
 /* uMode: 0 page, 1 paper block, 2 solid, 3 card, 4 table shadow, 5 brass, 6 dial */
 export const LIT_FS = `${COMMON}
 in vec3 vPos, vNor; in vec2 vUv; in vec4 vSun; flat in float vShell;
-uniform int uMode; uniform bool uBoth;
+uniform int uMode; uniform bool uBoth, uMirror; uniform float uLeaf, uSheet; // uSheet: where the map gives way to squared paper
 uniform sampler2D uTex;
 uniform highp sampler2DShadow uShadow;
 uniform vec3 uColor, uEye, uSunDir, uSun, uSky, uBounce, uShade, uLamp, uLampPos;
@@ -59,16 +65,19 @@ void main(){
     o = vec4(uShade * k, k); return;
   }
   if (uMode == 0) {
-    vec3 art = texture(uTex, vUv).rgb;
-    // The front of the spread is squared school paper; the painted sea runs into it.
-    vec2 g = vPos.xz / 0.05; vec2 w = fwidth(g); vec2 q = abs(fract(g - 0.5) - 0.5) / w; float line = 1.0 - min(min(q.x, q.y), 1.0);
+    vec2 uv = uMirror ? vec2(1.0 - vUv.x, vUv.y) : vUv; vec2 at = vec2((uv.x - 0.5) * 3.0, uv.y * 2.0 - 1.0);
+    if (uLeaf >= 0.0) { N = normalize(cross(dFdx(vPos), dFdy(vPos))); if (dot(N, V) < 0.0) N = -N; }
+    vec3 art = texture(uTex, uv).rgb;
+    // Squared school paper; the painted sea runs into it.
+    vec2 g = at / 0.05; vec2 w = fwidth(g); vec2 q = abs(fract(g - 0.5) - 0.5) / w; float line = 1.0 - min(min(q.x, q.y), 1.0);
     vec2 g4 = g / 4.0; vec2 q4 = abs(fract(g4 - 0.5) - 0.5) / fwidth(g4); float bold = 1.0 - min(min(q4.x, q4.y), 1.0);
     vec3 sheet = mix(lin(vec3(1.0, 0.975, 0.92)), lin(vec3(0.42, 0.56, 0.78)), line * 0.16 + bold * 0.3);
-    float edge = vPos.z + (n(vPos.xz * 5.0) - 0.5) * 0.34 + (n(vPos.xz * 23.0) - 0.5) * 0.09 - vPos.x * 0.1;
-    base = mix(art, sheet, smoothstep(0.42, 0.47, edge));
-    base *= 0.965 + 0.06 * n(vPos.xz * 160.0);
-    base *= contact(); wrap = 0.2;
-    base *= mix(0.42, 1.0, smoothstep(0.0, 0.2, abs(vPos.x)));
+    float edge = at.y + (n(at * 5.0) - 0.5) * 0.34 + (n(at * 23.0) - 0.5) * 0.09 - at.x * 0.1;
+    base = mix(art, sheet, smoothstep(uSheet, uSheet + 0.05, edge));
+    base *= 0.965 + 0.06 * n(at * 160.0);
+    if (uLeaf < 0.0) base *= contact();
+    wrap = 0.2;
+    base *= mix(0.42, 1.0, smoothstep(0.0, 0.2, abs(at.x)));
   } else if (uMode == 1) {
     float sheets = vUv.y * 34.0; float f = fwidth(sheets);
     base = lin(vec3(0.93, 0.87, 0.76)) * mix(0.62 + 0.38 * smoothstep(0.0, 0.5, abs(fract(sheets) - 0.5) * 2.0), 0.84, clamp(f, 0.0, 1.0));
@@ -103,7 +112,13 @@ void main(){
 export const DEPTH_VS = `${COMMON}
 layout(location=0) in vec3 aPos; layout(location=2) in vec2 aUv;
 uniform mat4 uVP, uModel; out vec2 vUv;
-void main(){ vUv = aUv; gl_Position = uVP * uModel * vec4(aPos, 1.0); }`;
+uniform float uLeaf, uBend; // a page being turned: 0 lies right, 1 lies left, below 0 is not a leaf
+vec3 leaf(vec3 p){
+  if (uLeaf < 0.0) return p;
+  float t = p.x / 1.5, a = clamp(3.14159 * uLeaf - uBend * sin(3.14159 * uLeaf) * t * t, 0.0, 3.14159), y = p.y * (1.0 - 2.0 * uLeaf);
+  return vec3(cos(a) * p.x - sin(a) * y, sin(a) * p.x + cos(a) * y + 0.004, p.z);
+}
+void main(){ vUv = aUv; gl_Position = uVP * uModel * vec4(leaf(aPos), 1.0); }`;
 export const DEPTH_FS = `${COMMON}
 in vec2 vUv; uniform sampler2D uTex; uniform bool uCut;
 void main(){ if (uCut && texture(uTex, vUv).a < 0.5) discard; }`;

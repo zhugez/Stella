@@ -85,6 +85,7 @@ export function Me() {
   return (
     <div className="page me">
       <header className="page-head">
+        <div className="book-spot" data-book="" />
         <p className="eyebrow">{t("me")}</p>
         {naming ? (
           <form

@@ -8,7 +8,7 @@ import { hashSeed } from "../lib/text";
 import { buildSession, isDayActive, masteredCount, rememberedCount, streakOf, todayPlan } from "../store/session";
 import { formatInterval, isMastered } from "../store/srs";
 import { dayKey, store, useStore } from "../store/store";
-import { BookStage } from "../book/BookStage";
+import { useBookFailed, useBookStamps } from "../book/BookWorld";
 import { Galaxy } from "../galaxy/Galaxy";
 import { Highlight, Pronounce } from "../ui/EntryView";
 import { Illustration } from "../ui/Illustration";
@@ -32,8 +32,7 @@ export function Today() {
   const lang = useLang();
   const [, setTick] = useState(0);
   // Without WebGL the painted hero takes the book's place.
-  const [flat, setFlat] = useState(false);
-  const dark = settings.theme === "dark" || (settings.theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  const flat = useBookFailed();
   const plan = useMemo(() => todayPlan(atlas, progress, settings), [atlas, progress, settings]);
   // Warm the first cards of today's journey so the session opens instantly.
   const firstIds = [...plan.due.slice(0, 4), ...plan.fresh.slice(0, 6)].join(",");
@@ -86,6 +85,7 @@ export function Today() {
   const mastered = masteredCount(progress);
   const remembered = rememberedCount(progress, now, settings.retention);
   const teaser = [...(active ? active.newIds : plan.fresh), ...plan.due].slice(0, 5).map((id) => atlas.byId.get(id)!).filter(Boolean);
+  useBookStamps(teaser);
 
   const dateHeader = new Date(now).toLocaleDateString(LOCALE[lang], { weekday: "long", month: "long", day: "numeric" });
 
@@ -100,7 +100,7 @@ export function Today() {
           alt=""
           fetchPriority="high"
           decoding="async"
-        /> : <BookStage words={teaser} dark={dark} onFail={() => setFlat(true)} />}
+        /> : <div className="book-stage" data-book="" />}
         <div className="journey-body">
           <header className="greet">
             <p className="eyebrow">{dateHeader}</p>

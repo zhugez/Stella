@@ -93,6 +93,7 @@ export function Practice() {
   return (
     <div className="page practice">
       <header className="page-head">
+        <div className="book-spot" data-book="" />
         <p className="eyebrow">{t("practice_title")}</p>
         <h1 className="display">{t("practice_subtitle")}</h1>
         <p className="lede">{t("practice_lede")}</p>
