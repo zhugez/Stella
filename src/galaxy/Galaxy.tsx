@@ -81,6 +81,7 @@ export function Galaxy({
   const atlas = useAtlas();
   const layout = useGalaxyLayout();
   const cards = useStore((s) => s.progress.cards);
+  const theme = useStore((s) => s.settings.theme);
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<GalaxyEngine | null>(null);
   const labels = useRef<HTMLDivElement>(null);
@@ -146,7 +147,7 @@ export function Galaxy({
             // Slide a label in from the edge, unless its topic is off screen.
             const x = p ? Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, p.x)) : 0;
             const free = p && p.x > 0 && p.x < W && clear(x, p.y, w) && placed.every((q) => Math.abs(q.x - x) > (q.w + w) / 2 + 10 || Math.abs(q.y - p.y) > 26);
-            el.style.opacity = free ? String(Math.max(0, Math.min(1, eng.baseDist() + 1.2 - p.depth))) : "0";
+            el.style.opacity = free ? "1" : "0";
             el.style.visibility = free ? "visible" : "hidden";
             if (!p) return;
             el.style.transform = `translate(${x}px, ${p.y}px) translate(-50%, -50%)`;
@@ -162,6 +163,17 @@ export function Galaxy({
       engine.current = null;
     };
   }, [layout, mode, ignite]);
+
+  useEffect(() => {
+    const eng = engine.current;
+    if (!eng) return;
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    const sync = () => (eng.paper = theme === "light" || (theme === "system" && !system.matches));
+    sync();
+    if (theme !== "system") return;
+    system.addEventListener("change", sync);
+    return () => system.removeEventListener("change", sync);
+  }, [theme, layout, mode, ignite]);
 
   // Brightness follows memory state; in ignite mode today's stars start dark.
   useEffect(() => {
@@ -437,7 +449,7 @@ export function Galaxy({
         >
           <Crosshair size={17} />
         </button>
-        <button className="icon-btn" onClick={() => canvas.current && shareGalaxy(canvas.current, lit, layout.n)} aria-label={t("share_my_galaxy")}>
+        <button className="icon-btn" onClick={() => canvas.current && shareGalaxy(canvas.current, lit, layout.n, engine.current?.paper ?? false)} aria-label={t("share_my_galaxy")}>
           <Share2 size={17} />
         </button>
       </div>
