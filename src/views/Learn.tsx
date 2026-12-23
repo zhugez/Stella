@@ -255,7 +255,7 @@ function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
     <div className={`quiz quiz-${step.kind} ${pending ? (pending.correct ? "is-right" : "is-wrong") : ""}`}>
       <section className={`prompt ${turned ? "is-flipped" : ""}`}>
         {pictured || turned ? (
-          <Illustration src={atlas.img(entry)} word={entry.w} topic={ref.topic} eager />
+          <Illustration src={atlas.img(entry)} word={pending ? entry.w : ""} topic={ref.topic} eager />
         ) : step.kind === "meaning" ? (
           <div className="prompt-word">
             <h2 className="headword" lang="en" style={{ "--n": Math.max(...entry.w.split(/[\s/-]/).map((part) => part.length)) } as React.CSSProperties}>
