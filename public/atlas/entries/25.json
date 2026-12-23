@@ -100,7 +100,7 @@
     "id": "turtle",
     "m": 15,
     "tip_vi": "Trong tiếng Anh Anh, turtle thường chỉ rùa biển. Rùa cạn thường gọi là tortoise.",
-    "vi_word": "rùa biển",
+    "vi_word": "rùa",
     "zh_word": "海龟",
     "zh": "海龟；龟（美）",
     "fr_word": "tortue",
@@ -126,7 +126,7 @@
         "pos": "prep.",
         "zh": "在……更远处；在另一边",
         "en": "on the farther side of something",
-        "vi": "on the farther side of something"
+        "vi": "ở bên kia"
       },
       {
         "pos": "prep.",
@@ -328,13 +328,13 @@
         "pos": "adj.",
         "zh": "合理的；通情达理的",
         "en": "Fair and sensible, showing good judgement.",
-        "vi": "Fair and sensible, showing good judgement."
+        "vi": "hợp lý, biết điều"
       },
       {
         "pos": "adj.",
         "zh": "价格公道的",
         "en": "Not too expensive.",
-        "vi": "Not too expensive."
+        "vi": "phải chăng, không đắt"
       },
       {
         "pos": "adj.",
@@ -656,7 +656,7 @@
         "pos": "n.",
         "zh": "乘飞机的人",
         "en": "A person who travels by plane.",
-        "vi": "A person who travels by plane."
+        "vi": "người đi máy bay"
       }
     ],
     "ex": [
@@ -986,7 +986,7 @@
         "pos": "adj.",
         "zh": "突然的；意外的",
         "en": "Happening quickly and unexpectedly",
-        "vi": "Happening quickly and unexpectedly"
+        "vi": "đột ngột, bất ngờ"
       }
     ],
     "ex": [
@@ -1335,7 +1335,7 @@
         "pos": "n.",
         "zh": "到达；到来",
         "en": "The act of reaching a place.",
-        "vi": "The act of reaching a place."
+        "vi": "sự đến nơi"
       },
       {
         "pos": "n.",
@@ -1472,7 +1472,7 @@
         "pos": "adj.",
         "zh": "各种各样的",
         "en": "Of several different kinds.",
-        "vi": "Of several different kinds."
+        "vi": "đa dạng, nhiều loại"
       }
     ],
     "ex": [
@@ -1674,13 +1674,13 @@
         "pos": "adj.",
         "zh": "频繁的；经常发生的",
         "en": "Happening often or at short intervals",
-        "vi": "Happening often or at short intervals"
+        "vi": "thường xuyên"
       },
       {
         "pos": "v.",
         "zh": "常去；常到访",
         "en": "Visit a particular place regularly",
-        "vi": "Visit a particular place regularly"
+        "vi": "hay lui tới"
       }
     ],
     "ex": [
@@ -1896,7 +1896,7 @@
         "pos": "adv.",
         "zh": "直接地；径直地",
         "en": "Without anyone or anything coming between",
-        "vi": "Without anyone or anything coming between"
+        "vi": "trực tiếp, thẳng"
       },
       {
         "pos": "adv.",
@@ -1908,7 +1908,7 @@
         "pos": "adv.",
         "zh": "正好；恰好",
         "en": "Exactly in a particular position",
-        "vi": "Exactly in a particular position"
+        "vi": "ngay, đúng ngay (vị trí)"
       }
     ],
     "ex": [
@@ -2173,13 +2173,13 @@
         "pos": "adj.",
         "zh": "失明的",
         "en": "Unable to see.",
-        "vi": "Unable to see."
+        "vi": "mù"
       },
       {
         "pos": "adj.",
         "zh": "盲目的；未察觉的",
         "en": "Unwilling or unable to recognize facts or problems.",
-        "vi": "mù quáng, làm ngơ"
+        "vi": "mù quáng, không nhận ra"
       },
       {
         "pos": "n.",
@@ -2309,7 +2309,7 @@
         "pos": "adj.",
         "zh": "休闲的；非正式的",
         "en": "relaxed and not formal",
-        "vi": "relaxed and not formal"
+        "vi": "thoải mái, không trang trọng"
       },
       {
         "pos": "adj.",
@@ -2423,7 +2423,7 @@
     "id": "cattle",
     "m": 15,
     "tip_vi": "cattle là danh từ tập hợp số nhiều, dùng với are. Một con bò không nói a cattle.",
-    "vi_word": "gia súc, bò",
+    "vi_word": "trâu bò, gia súc",
     "zh_word": "牛",
     "zh": "牛；牛群",
     "fr_word": "bétail",
@@ -2451,13 +2451,13 @@
         "pos": "adj.",
         "zh": "固定的；不变的",
         "en": "set and not changing or adjustable",
-        "vi": "set and not changing or adjustable"
+        "vi": "cố định, không đổi"
       },
       {
         "pos": "adj.",
         "zh": "牢固安装的",
         "en": "securely attached in one position",
-        "vi": "securely attached in one position"
+        "vi": "được gắn chặt"
       }
     ],
     "ex": [
@@ -2533,13 +2533,13 @@
         "pos": "v.",
         "zh": "给……加香料",
         "en": "To add spices to food.",
-        "vi": "To add spices to food."
+        "vi": "thêm gia vị, nêm gia vị"
       },
       {
         "pos": "n.",
         "zh": "趣味；刺激",
         "en": "Something that makes an experience more interesting or exciting.",
-        "vi": "điều làm tăng thú vị"
+        "vi": "gia vị (làm thêm thú vị)"
       }
     ],
     "ex": [
@@ -2604,13 +2604,13 @@
         "pos": "n.",
         "zh": "离婚",
         "en": "the legal ending of a marriage",
-        "vi": "the legal ending of a marriage"
+        "vi": "sự ly hôn"
       },
       {
         "pos": "v.",
         "zh": "与…离婚；离婚",
         "en": "to legally end a marriage",
-        "vi": "to legally end a marriage"
+        "vi": "ly hôn, ly dị"
       },
       {
         "pos": "v.",
@@ -2745,13 +2745,13 @@
         "pos": "n.",
         "zh": "污垢；灰尘",
         "en": "Unwanted material that makes something unclean",
-        "vi": "Unwanted material that makes something unclean"
+        "vi": "bụi bẩn, chất bẩn"
       },
       {
         "pos": "n.",
         "zh": "泥土",
         "en": "Loose earth, especially on the ground",
-        "vi": "Loose earth, especially on the ground"
+        "vi": "đất, đất cát"
       }
     ],
     "ex": [
@@ -3024,7 +3024,7 @@
         "pos": "v.",
         "zh": "坚决要求；坚持主张",
         "en": "to demand something firmly despite disagreement",
-        "vi": "to demand something firmly despite disagreement"
+        "vi": "khăng khăng đòi, nhất quyết đòi"
       },
       {
         "pos": "v.",
@@ -3101,7 +3101,7 @@
         "pos": "v.",
         "zh": "擦去灰尘；掸灰",
         "en": "To remove dust from a surface.",
-        "vi": "To remove dust from a surface."
+        "vi": "phủi bụi, lau bụi"
       },
       {
         "pos": "v.",
@@ -3660,7 +3660,7 @@
         "pos": "adj.",
         "zh": "实用的；可行的",
         "en": "useful or suitable for real situations",
-        "vi": "useful or suitable for real situations"
+        "vi": "thiết thực, khả thi"
       },
       {
         "pos": "adj.",
@@ -3798,19 +3798,19 @@
         "pos": "n.",
         "zh": "阴凉处；背阴",
         "en": "an area protected from direct sunlight",
-        "vi": "an area protected from direct sunlight"
+        "vi": "bóng râm, chỗ mát"
       },
       {
         "pos": "n.",
         "zh": "色调；颜色深浅",
         "en": "a particular form of a colour",
-        "vi": "a particular form of a colour"
+        "vi": "sắc độ, sắc thái (màu)"
       },
       {
         "pos": "v.",
         "zh": "遮阳；遮蔽",
         "en": "to protect something from direct light",
-        "vi": "to protect something from direct light"
+        "vi": "che nắng, che bóng"
       }
     ],
     "ex": [
@@ -4411,13 +4411,13 @@
         "pos": "adj.",
         "zh": "苗条的；纤细的",
         "en": "having a thin, often attractive shape",
-        "vi": "having a thin, often attractive shape"
+        "vi": "thon thả, mảnh mai"
       },
       {
         "pos": "adj.",
         "zh": "微小的；渺茫的",
         "en": "very small in amount or likelihood",
-        "vi": "very small in amount or likelihood"
+        "vi": "mong manh, ít ỏi"
       },
       {
         "pos": "v.",
@@ -4550,7 +4550,7 @@
         "pos": "adj.",
         "zh": "计划好的；预先安排的",
         "en": "arranged or decided before it happens",
-        "vi": "arranged or decided before it happens"
+        "vi": "được định trước, có kế hoạch"
       },
       {
         "pos": "v.",
@@ -5927,7 +5927,7 @@
         "pos": "adj.",
         "zh": "令人紧张的；压力大的",
         "en": "Causing worry or mental strain",
-        "vi": "Causing worry or mental strain"
+        "vi": "gây căng thẳng, áp lực"
       }
     ],
     "ex": [
@@ -6417,7 +6417,7 @@
         "pos": "n.",
         "zh": "马尼拉（菲律宾首都）",
         "en": "The capital city of the Philippines.",
-        "vi": "The capital city of the Philippines."
+        "vi": "Ma-ni-la (thủ đô Philippines)"
       }
     ],
     "ex": [
@@ -6474,7 +6474,7 @@
         "pos": "adj.",
         "zh": "非法的；违法的",
         "en": "Not allowed by law",
-        "vi": "Not allowed by law"
+        "vi": "bất hợp pháp, phạm pháp"
       }
     ],
     "ex": [
@@ -6610,19 +6610,19 @@
         "pos": "n.",
         "zh": "某次；场合",
         "en": "a particular time when something happens",
-        "vi": "a particular time when something happens"
+        "vi": "dịp, lần"
       },
       {
         "pos": "n.",
         "zh": "特殊活动；盛会",
         "en": "an important or special event",
-        "vi": "an important or special event"
+        "vi": "sự kiện đặc biệt, dịp trọng đại"
       },
       {
         "pos": "n.",
         "zh": "机会；时机",
         "en": "a suitable opportunity to do something",
-        "vi": "a suitable opportunity to do something"
+        "vi": "cơ hội, thời cơ"
       }
     ],
     "ex": [
@@ -6754,7 +6754,7 @@
         "pos": "adj.",
         "zh": "高效的；节省资源的",
         "en": "Working well without wasting time, energy, or resources.",
-        "vi": "hiệu suất cao, năng suất"
+        "vi": "hiệu quả, hiệu suất cao"
       }
     ],
     "ex": [
@@ -6794,7 +6794,7 @@
     "id": "efficient",
     "m": 15,
     "tip_vi": "efficient nhấn mạnh ít lãng phí, còn effective nhấn mạnh đạt được kết quả mong muốn.",
-    "vi_word": "hiệu quả, tiết kiệm",
+    "vi_word": "hiệu quả, hiệu suất cao",
     "zh_word": "高效的",
     "zh": "高效的；节省资源的",
     "fr_word": "efficace",
@@ -6822,7 +6822,7 @@
         "pos": "n.",
         "zh": "外貌；外观",
         "en": "the way someone or something looks",
-        "vi": "the way someone or something looks"
+        "vi": "vẻ ngoài, diện mạo"
       },
       {
         "pos": "n.",
