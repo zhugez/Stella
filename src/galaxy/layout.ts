@@ -26,15 +26,23 @@ export interface GalaxyLayout {
   positions: Float32Array;
   colors: Float32Array;
   seeds: Float32Array;
+  /** Topic of every star. */
+  topics: Float32Array;
   ids: string[];
   index: Map<string, number>;
   /** Centre of each topic cluster, for floating labels. */
   topicCenters: [number, number, number][];
 }
 
+/** How tightly the arms wind, in radians per unit of radius. */
+export const WIND = 3.4;
+/** Gathers an even ring of angles into four arms, keeping their order. */
+const gather = (a: number) => a + 0.17 * Math.sin(4 * a);
+
 /**
- * A spiral galaxy: each IELTS topic owns an arm, easy words sit near the core and
- * the hardest at the rim, so learning visibly travels outward.
+ * A spiral galaxy: each IELTS topic owns a slice as wide as its word count, and the
+ * slices gather into four arms. Easy words sit near the core and the hardest at the
+ * rim, so learning visibly travels outward.
  */
 export function layoutGalaxy(atlas: Atlas): GalaxyLayout {
   const words = atlas.words;
@@ -43,18 +51,22 @@ export function layoutGalaxy(atlas: Atlas): GalaxyLayout {
   const colors = new Float32Array(n * 3);
   const seeds = new Float32Array(n);
   const arms = atlas.topics.length;
-  // Big topics get a wider arm so every arm has a similar star density.
   const counts = Array.from({ length: arms }, () => 0);
   words.forEach((w) => counts[w.topic]++);
-  const avg = n / arms;
+  const topics = Float32Array.from(words, (w) => w.topic);
+  let before = 0;
+  const slices = counts.map((c) => {
+    const width = (c / n) * Math.PI * 2;
+    before += width;
+    return { mid: before - width / 2, width };
+  });
   words.forEach((w, i) => {
     const r = rand(hashSeed(w.id));
     const gauss = () => (r() + r() + r() - 1.5) / 1.5;
     const radius = 0.1 + (w.cefr / 5) * 0.72 + r() * 0.16;
-    const arm = (w.topic / arms) * Math.PI * 2;
-    const spread = Math.sqrt(Math.max(0.6, counts[w.topic] / avg));
-    const angle = arm + radius * 3.4 + gauss() * (0.05 + 0.03 / radius) * spread;
-    const thick = 0.05 * (1 - radius * 0.6) * spread;
+    const { mid, width } = slices[w.topic];
+    const angle = gather(mid + gauss() * width * 0.62) + radius * WIND + gauss() * 0.03;
+    const thick = 0.05 * (1 - radius * 0.6);
     positions[i * 3] = Math.cos(angle) * radius;
     positions[i * 3 + 1] = gauss() * thick;
     positions[i * 3 + 2] = Math.sin(angle) * radius;
@@ -69,10 +81,11 @@ export function layoutGalaxy(atlas: Atlas): GalaxyLayout {
     positions,
     colors,
     seeds,
+    topics,
     ids: words.map((w) => w.id),
     index: new Map(words.map((w, i) => [w.id, i])),
     topicCenters: atlas.topics.map((_, t) => {
-      const a = (t / arms) * Math.PI * 2 + mid * 3.4;
+      const a = gather(slices[t].mid) + mid * WIND;
       return [Math.cos(a) * mid, 0, Math.sin(a) * mid] as [number, number, number];
     }),
   };

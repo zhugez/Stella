@@ -2608,6 +2608,38 @@ code {
   }
 }
 
+/* The galaxy view fills the window from edge to edge. */
+.atlas.is-galaxy {
+  padding-top: 18px;
+  padding-bottom: 0;
+}
+.app .atlas.is-galaxy .atlas-head {
+  margin-bottom: 12px;
+}
+.app .atlas.is-galaxy .atlas-head > * {
+  max-width: none;
+}
+.atlas.is-galaxy .atlas-head :is(.eyebrow, .lede) {
+  display: none;
+}
+.atlas.is-galaxy .atlas-head .display {
+  font-size: clamp(24px, 2.6vw, 36px);
+}
+.atlas.is-galaxy .filters {
+  margin-bottom: 14px;
+}
+.atlas.is-galaxy .galaxy-full {
+  width: 100vw;
+  height: max(460px, calc(100dvh - var(--top) - var(--tab) - 156px));
+  margin: 0 calc(50% - 50vw);
+  border-radius: 0;
+}
+@media (min-width: 900px) {
+  .atlas.is-galaxy :is(.galaxy-hud, .galaxy-controls) {
+    margin-inline: max(0px, calc((100vw - 1180px) / 2));
+  }
+}
+
 /* A question is a card on the same paper; showing the meaning turns it over. */
 .learn-top,
 .learn-actions {
@@ -4409,18 +4441,27 @@ a:hover .mark-needle,
   inset: 0;
   pointer-events: none;
 }
-.galaxy-labels span {
+.galaxy-labels button {
   position: absolute;
   left: 0;
   top: 0;
   font: 600 12px/1 var(--sans);
-  letter-spacing: 0.24em;
-  color: var(--c);
-  text-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.02em;
+  padding: 7px 11px;
+  border-radius: 999px;
+  color: color-mix(in oklab, var(--c) 72%, #fff);
+  background: rgba(7, 10, 22, 0.5);
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.4s;
-  will-change: transform;
+  visibility: hidden;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.3s, background-color 0.2s;
+}
+.galaxy-labels button:hover,
+.galaxy-labels button.is-on {
+  background: var(--c);
+  color: #0b1020;
 }
 .galaxy-tip {
   position: absolute;
