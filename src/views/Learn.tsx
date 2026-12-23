@@ -7,6 +7,8 @@ import { useT, type TranslationKey } from "../i18n";
 import { play, stopAudio } from "../lib/audio";
 import { burst } from "../lib/burst";
 import { cue } from "../lib/sound";
+import { cheer } from "../book/BookWorld";
+import { isNoel } from "../lib/noel";
 import { isNoteId, noteAllowedInSession } from "../lib/notes";
 import { go } from "../lib/router";
 import { accepts } from "../lib/spelling";
@@ -64,6 +66,7 @@ function Runner({ session }: { session: ActiveSession }) {
   const t = useT();
   const step = session.steps[session.index];
   const total = session.steps.length;
+  const noel = isNoel();
   const exit = () => {
     stopAudio();
     go({ page: "today" });
@@ -74,8 +77,8 @@ function Runner({ session }: { session: ActiveSession }) {
         <button className="icon-btn" onClick={exit} aria-label={t("pause_return")}>
           <X size={22} />
         </button>
-        <div className="learn-progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={session.index}>
-          <span style={{ transform: `scaleX(${Math.max(0.01, session.index / total)})` }} />
+        <div className={`learn-progress ${noel ? "is-lights" : ""}`} role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={session.index}>
+          <span style={noel ? { clipPath: `inset(0 ${100 - (session.index / total) * 100}% 0 0)` } : { transform: `scaleX(${Math.max(0.01, session.index / total)})` }} />
         </div>
         <span className="learn-count">
           {session.index + 1}
@@ -204,6 +207,7 @@ function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
         const el = document.querySelector<HTMLElement>(typed ? ".slots" : `[data-option="${value}"]`);
         const r = el?.getBoundingClientRect();
         if (r) burst(r.left + r.width / 2, r.top + r.height / 2);
+        cheer();
       }
       if (settings.sfx) void cue(ok ? "correct" : "wrong");
       answer(atlas, step, ok, gradeFor(step.kind, ok, ms, hints), value, ms);
@@ -234,7 +238,7 @@ function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
   const meanings = step.kind === "meaning" || step.kind === "listen";
   const pictured = !step.plain && ((step.kind === "picture" && idx === 0) || step.kind === "spell");
   // The answer turns the card over to its picture, unless the prompt is a sentence that is now complete.
-  const turned = !!pending && !pictured && (meanings || step.kind === "spell");
+  const turned = !!pending && !pictured && (meanings || typed);
   const cloze = (
     <div className="cloze-block">
       <p className="cloze" lang="en">
@@ -278,7 +282,7 @@ function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
 
       <div className="quiz-side">
         <StageLabel step={step} session={session} />
-        {step.kind === "picture" && pictured && cloze}
+        {((step.kind === "picture" && pictured) || (step.kind === "dictation" && turned && sentence)) && cloze}
         {step.kind === "spell" && (
           <div className="cloze-block">
             {pictured && <SpellMeaning entry={entry} refw={ref} />}
@@ -321,13 +325,14 @@ function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
         )}
       </div>
 
+      {pending?.correct && <Postmark />}
+      {!pending && <div className="ruled" aria-hidden="true" />}
       {pending && (
         <Feedback
           entry={entry}
           refw={ref}
           correct={pending.correct}
           hinted={typed && !pending.correct && accepts(pending.value, target)}
-          art={!pictured && !turned}
           example={example}
           inPrompt={!!sentence && !meanings}
           onNext={next}
@@ -456,6 +461,7 @@ function Recall({ step, session }: { step: QuizStep; session: ActiveSession }) {
     if (!shown || done.current) return;
     done.current = true;
     const seconds = elapsed();
+    if (remembered) cheer();
     if (settings.sfx) void cue(remembered ? "correct" : "wrong");
     answer(atlas, step, remembered, remembered ? Rating.Good : Rating.Again, remembered ? "remembered" : "forgot", seconds * 1000);
     stopAudio();
@@ -508,6 +514,33 @@ function Recall({ step, session }: { step: QuizStep; session: ActiveSession }) {
   );
 }
 
+/** Cancels the stamp of a word that was remembered, with today's date. */
+function Postmark() {
+  const d = new Date();
+  const ring = `STELLA ✦ ${isNoel(d) ? "NOEL" : "IELTS"} ✦ `;
+  return (
+    <svg className="postmark" viewBox="0 0 210 112" aria-hidden="true">
+      <circle cx="56" cy="56" r="52" />
+      <circle cx="56" cy="56" r="34" />
+      <path id="postmark-ring" d="M56 15.5a40.5 40.5 0 1 1-.01 0" stroke="none" />
+      <text className="postmark-ring">
+        <textPath href="#postmark-ring" textLength="250">
+          {ring + ring}
+        </textPath>
+      </text>
+      <text x="56" y="60" className="postmark-day">
+        {d.getDate()}.{d.getMonth() + 1}
+      </text>
+      <text x="56" y="75" className="postmark-year">
+        {d.getFullYear()}
+      </text>
+      {[26, 41, 56, 71, 86].map((y) => (
+        <path key={y} d={`M112 ${y}q12-9 24 0t24 0 24 0 22-3`} />
+      ))}
+    </svg>
+  );
+}
+
 /** The word with its sound, meaning and example, shown once the learner has answered. `translated`: the prompt already shows the sentence, so give its translation instead. */
 function Answer({ entry, refw, example, translated = false }: { entry: Entry; refw: WordRef; example?: Example; translated?: boolean }) {
   const atlas = useAtlas();
@@ -534,9 +567,8 @@ function Answer({ entry, refw, example, translated = false }: { entry: Entry; re
   );
 }
 
-function Feedback({ entry, refw, correct, hinted, art, example, inPrompt, onNext }: { entry: Entry; refw: WordRef; correct: boolean; hinted: boolean; art: boolean; example?: Example; inPrompt: boolean; onNext: () => void }) {
+function Feedback({ entry, refw, correct, hinted, example, inPrompt, onNext }: { entry: Entry; refw: WordRef; correct: boolean; hinted: boolean; example?: Example; inPrompt: boolean; onNext: () => void }) {
   const t = useT();
-  const atlas = useAtlas();
   const btn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     btn.current?.focus({ preventScroll: true });
@@ -546,7 +578,6 @@ function Feedback({ entry, refw, correct, hinted, art, example, inPrompt, onNext
   }, []);
   return (
     <div className={`feedback ${correct ? "is-right" : "is-wrong"}`} role="status">
-      {art && <Illustration src={atlas.img(entry, "thumb")} word={entry.w} topic={refw.topic} className="feedback-art" />}
       <div className="feedback-text">
         <p className="feedback-verdict">{correct ? t("feedback_correct") : hinted ? t("feedback_hinted") : t("feedback_wrong")}</p>
         <Answer entry={entry} refw={refw} example={example} translated={inPrompt} />

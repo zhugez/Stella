@@ -78,7 +78,7 @@ void main(){
     base *= 0.965 + 0.06 * n(at * 160.0);
     // Drifts gather toward the back of the book.
     float drift = n(at * 2.3 + 7.0) * 0.6 + n(at * 6.0) * 0.28 + n(at * 19.0) * 0.12 - at.y * 0.2;
-    base = mix(base, lin(vec3(0.95, 0.97, 1.0)) * (0.93 + 0.07 * n(at * 90.0)), uSnow * smoothstep(0.4, 0.56, drift) * 0.94);
+    base = mix(base, lin(vec3(0.95, 0.97, 1.0)) * (0.93 + 0.07 * n(at * 90.0)), min(uSnow, 1.0) * smoothstep(0.4, 0.56, drift + (uSnow - 1.0) * 0.5) * 0.94);
     if (uLeaf < 0.0) base *= contact();
     wrap = 0.2;
     base *= mix(0.42, 1.0, smoothstep(0.0, 0.2, abs(at.x)));
