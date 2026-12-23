@@ -1,5 +1,5 @@
 import { lookAt, multiply, perspective, program } from "../galaxy/engine";
-import { depthOf, drawRelief, SPILL } from "../ui/relief";
+import { depthOf, drawRelief } from "../ui/relief";
 import * as geo from "./geometry";
 import { lightAt, type Light } from "./light";
 import { BEAM_FS, BEAM_VS, DEPTH_FS, DEPTH_VS, LIT_FS, LIT_VS, SKY_FS, SKY_VS, STAR_FS, STAR_VS } from "./shaders";
@@ -158,9 +158,9 @@ async function stampArt(s: Stamp, i: number) {
   const side = W - 2 * m;
   const far = depthOf(s.img);
   const depth = pic && far && (await load(far).catch(() => null));
-  const deep = Object.assign(document.createElement("canvas"), { width: side * SPILL, height: side * SPILL });
+  const deep = Object.assign(document.createElement("canvas"), { width: side, height: side });
   // Printed in relief as the camera will see it: from the left and above, less the stamp's own turn.
-  if (pic && depth && drawRelief(deep, pic, depth, -0.23 - STAMP_SPOTS[i].yaw, -0.3, 0)) g.drawImage(deep, m - (side * (SPILL - 1)) / 2, m - (side * (SPILL - 1)) / 2);
+  if (pic && depth && drawRelief(deep, pic, depth, clamp(-0.23 - STAMP_SPOTS[i].yaw, -0.32, 0.32), -0.24)) g.drawImage(deep, m, m);
   else if (pic) g.drawImage(pic, m, m, side, side);
   else g.fillRect(m, m, W - 2 * m, W - 2 * m);
   g.fillStyle = "#1c2940";
@@ -543,6 +543,12 @@ export class BookScene {
     return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
   }
 
+  /** On phones the other chapters have their title where the compass would lie. */
+  private compassSize(): [number, number, number] {
+    const k = this.w >= WIDE || this.chapter === "today" ? 1 : 1e-4;
+    return [k, k, k];
+  }
+
   private compassX() {
     return this.w >= WIDE ? COMPASS.x : -0.92;
   }
@@ -631,7 +637,7 @@ export class BookScene {
     const leaf = this.dir > 0 ? flip : 1 - flip;
     const [bx, by, bz] = now.balloon.map((v, i) => (turning ? was.balloon[i] + (v - was.balloon[i]) * flip : v));
     const balloon = (k: number) => chain(translate(bx, by - 0.42 * (1 - settle(clamp((this.openT - 0.5) / 0.5))), bz), rotY(0.5 + (k * Math.PI) / 3), scale(0.48 * (395 / 560), 0.48));
-    const comp = translate(this.compassX(), 0, COMPASS.z);
+    const comp = chain(translate(this.compassX(), 0, COMPASS.z), scale(...this.compassSize()));
     const cards = this.standing();
 
     const use = (p: { p: WebGLProgram; u: Uniforms }) => (gl.useProgram(p.p), p.u);

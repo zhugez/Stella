@@ -72,8 +72,9 @@ export function Galaxy({
     const cv = canvas.current;
     if (!cv) return;
     const eng = new GalaxyEngine(cv, layout, {
-      // The mini panel is decorative: low quality tier (DPR capped at 1.25, 3 nebula octaves) and 30fps.
-      quality: mode === "mini" ? "low" : detectQuality(),
+      quality: detectQuality(),
+      // Beside the text in the wide panel on Today.
+      shift: mode === "mini" && !ignite && cv.clientWidth > 760 ? 0.36 : 0,
       reducedMotion: reduced(),
       preserve: mode === "full",
       autoRotate: mode === "mini" ? 0.06 : 0.025,
@@ -82,7 +83,7 @@ export function Galaxy({
     engine.current = eng;
     setFallback(!eng.webgl);
     eng.resize();
-    if (mode === "mini") eng.cam.dist = eng.baseDist() * 1.1;
+    if (mode === "mini") eng.cam.dist = eng.baseDist() * 0.92;
     const ro = new ResizeObserver(() => eng.resize());
     ro.observe(cv);
     // Only animate while the canvas is on screen and the tab is visible.
@@ -94,22 +95,26 @@ export function Galaxy({
     });
     io.observe(cv);
     document.addEventListener("visibilitychange", sync);
+    const widths: Record<string, number> = {};
     if (mode === "full") {
       eng.onFrame = () => {
         const box = labels.current;
         if (!box) return;
         const kids = box.children as HTMLCollectionOf<HTMLElement>;
-        layout.topicCenters.forEach(([x, y, z], t) => {
-          const el = kids[t];
-          const p = eng.toScreen(x, y, z);
-          if (!el) return;
-          if (!p) {
-            el.style.opacity = "0";
-            return;
-          }
-          el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
-          el.style.opacity = String(Math.max(0, Math.min(0.9, 3.4 - p.depth)));
-        });
+        // Nearest first; a label that would cover one already placed stays hidden.
+        const placed: { x: number; y: number; w: number }[] = [];
+        layout.topicCenters
+          .map(([x, y, z], t) => ({ el: kids[t], p: eng.toScreen(x, y, z) }))
+          .sort((a, b) => (a.p?.depth ?? 99) - (b.p?.depth ?? 99))
+          .forEach(({ el, p }) => {
+            if (!el) return;
+            const w = (widths[el.textContent ?? ""] ??= el.offsetWidth);
+            const free = p && placed.every((q) => Math.abs(q.x - p.x) > (q.w + w) / 2 + 10 || Math.abs(q.y - p.y) > 26);
+            el.style.opacity = free ? String(Math.max(0, Math.min(1, 3.2 - p.depth))) : "0";
+            if (!p) return;
+            el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
+            if (free) placed.push({ x: p.x, y: p.y, w });
+          });
       };
     }
     return () => {
@@ -119,7 +124,7 @@ export function Galaxy({
       eng.destroy();
       engine.current = null;
     };
-  }, [layout, mode]);
+  }, [layout, mode, ignite]);
 
   // Brightness follows memory state; in ignite mode today's stars start dark.
   useEffect(() => {

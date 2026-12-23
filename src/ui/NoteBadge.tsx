@@ -105,7 +105,7 @@ export function NoteBadge({ page, compact = false, disabled = false }: { page: s
         grabbed.current = null;
       }}
     >
-      <NotebookPen className="note-badge-icon" size={22} aria-hidden="true" />
+      {compact ? <NotebookPen size={22} aria-hidden="true" /> : <span className="note-badge-cover" aria-hidden="true"><NotebookPen size={21} /></span>}
       {count > 0 && (
         <span className="note-badge-count" aria-hidden="true">
           {count > 99 ? "99+" : count}

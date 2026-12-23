@@ -77,10 +77,10 @@ void main(){
   gl_Position = clip;
   float tw = mix(1.0, 0.7 + 0.3 * sin(uTime * (1.0 + aSeed * 2.5) + aSeed * 50.0), uMotion);
   // Unlearned words are coloured stardust; learning brightens them, mastery makes them blaze.
-  float size = 3.4 + aSeed * 1.6; float alpha = 0.78; vec3 col = mix(aColor, vec3(0.8, 0.84, 1.0), 0.28);
-  if (aState > 0.5) { size = 7.5; alpha = 1.0; col = mix(aColor, vec3(1.0, 0.85, 0.5), 0.35); }
-  if (aState > 1.5) { size = 10.0; alpha = 1.0; col = mix(aColor, vec3(1.0, 0.97, 0.9), 0.6); }
-  if (aState > 2.5) { size = 13.0; alpha = 1.0; col = vec3(1.0, 0.74, 0.34); }
+  float size = 4.0 + 8.0 * pow(aSeed, 7.0); float alpha = 0.6 + 0.4 * aSeed; vec3 col = mix(aColor, vec3(0.9, 0.92, 1.0), 0.22);
+  if (aState > 0.5) { size = 11.0; alpha = 1.0; col = mix(aColor, vec3(1.0, 0.85, 0.5), 0.35); }
+  if (aState > 1.5) { size = 14.0; alpha = 1.0; col = mix(aColor, vec3(1.0, 0.97, 0.9), 0.6); }
+  if (aState > 2.5) { size = 15.0; alpha = 1.0; col = vec3(1.0, 0.74, 0.34); }
   if (abs(float(gl_VertexID) - uHover) < 0.5) { size *= 2.4; alpha = 1.0; col = vec3(1.0); }
   gl_PointSize = max(1.2, size * uScale / clip.w) * (aState > 0.5 ? 1.0 : tw);
   vColor = col;
@@ -98,10 +98,52 @@ void main(){
   vec2 c = gl_PointCoord * 2.0 - 1.0;
   float d = dot(c, c);
   if (d > 1.0) discard;
-  float core = mix(9.0, 40.0, vGold);
+  float core = mix(8.0, 40.0, vGold);
   float a = (exp(-d * core) + exp(-d * mix(2.5, 3.5, vGold)) * mix(0.28, 0.55, vGold)) * vAlpha;
   o = vec4(vColor * a, a);
 }`;
+
+/** Everything that is not a word: dust along the arms, glowing gas, the bright bulge and far-away stars. */
+const DUST_VS = `#version 300 es
+in vec3 aPos; in vec3 aColor; in float aSize; uniform mat4 uVP; uniform float uScale, uIntro; out vec3 vColor;
+void main(){
+  float e = 1.0 - pow(1.0 - uIntro, 3.0), r = length(aPos), a = r > 3.0 ? 0.0 : (1.0 - e) * 2.6, c = cos(a), s = sin(a);
+  vec4 p = uVP * vec4(c * aPos.x - s * aPos.z, aPos.y, s * aPos.x + c * aPos.z, 1.0); gl_Position = p;
+  gl_PointSize = clamp(aSize * uScale / p.w, 1.0, 900.0);
+  // A cloud disappears at once when its middle leaves the view, so it fades out before that.
+  float cloud = step(40.0, aSize); vec2 n = abs(p.xy / p.w);
+  vColor = aColor * e * mix(1.0, (1.0 - smoothstep(0.75, 1.0, max(n.x, n.y))) * smoothstep(0.2, 0.9, p.w), cloud);
+}`;
+const DUST_FS = `#version 300 es
+precision mediump float; in vec3 vColor; out vec4 o;
+void main(){ vec2 c = gl_PointCoord * 2.0 - 1.0; float d = dot(c, c); if (d > 1.0) discard; float a = exp(-d * 3.5) - 0.03; o = vec4(vColor * max(a, 0.0), 1.0); }`;
+
+function dust(L: GalaxyLayout, rich: boolean) {
+  let seed = 7;
+  const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const g = () => (r() + r() + r() - 1.5) / 1.5;
+  const out: number[] = [];
+  const near = (spread: number, size: number, light: number, inner = 0) => {
+    let i = 0;
+    do i = Math.floor(r() * L.n) * 3;
+    while (Math.hypot(L.positions[i], L.positions[i + 2]) < inner);
+    out.push(L.positions[i] + g() * spread, L.positions[i + 1] + g() * spread * 0.5, L.positions[i + 2] + g() * spread, L.colors[i] * light, L.colors[i + 1] * light, L.colors[i + 2] * light, size);
+  };
+  for (let k = rich ? 11000 : 4000; k--; ) near(0.09, 1.6 + r() * 2, 0.25 + r() * 0.45);
+  for (let k = rich ? 200 : 90; k--; ) near(0.24, 120 + r() * 150, rich ? 0.028 : 0.055, 0.22);
+  for (let k = rich ? 4500 : 1800; k--; ) {
+    const [x, y, z] = [g() * g() * 0.42, g() * 0.09, g() * g() * 0.42];
+    const w = 0.3 + r() * 0.6;
+    out.push(x, y, z, w, w * 0.78, w * 0.5, 1.8 + r() * 2.2);
+  }
+  for (const [size, light] of [[620, 0.1], [300, 0.2], [110, 0.5]]) out.push(0, 0, 0, light, light * 0.72, light * 0.42, size);
+  for (let k = rich ? 1500 : 600; k--; ) {
+    const [a, h, w] = [r() * 6.283, r() * 2 - 1, 0.25 + 0.75 * r() ** 4];
+    const q = Math.sqrt(1 - h * h) * 7;
+    out.push(Math.cos(a) * q, h * 7, Math.sin(a) * q, w * 0.85, w * 0.9, w, 9 + 14 * r() ** 5);
+  }
+  return new Float32Array(out);
+}
 
 const NEBULA_VS = `#version 300 es
 const vec2 P[3] = vec2[3](vec2(-1.0,-1.0), vec2(3.0,-1.0), vec2(-1.0,3.0));
@@ -126,10 +168,10 @@ void main(){
   vec3 c1 = vec3(0.23, 0.16, 0.42);   // plum
   vec3 c2 = vec3(0.08, 0.27, 0.36);   // teal
   vec3 c3 = vec3(0.55, 0.32, 0.18);   // ochre dust
-  vec3 col = base + c1 * smoothstep(0.45, 0.95, f) * 0.55 + c2 * smoothstep(0.55, 1.0, fbm(q * 0.8 - 3.0)) * 0.45;
+  vec3 col = base + c1 * smoothstep(0.4, 1.0, f) * 0.34 + c2 * smoothstep(0.55, 1.0, fbm(q * 0.8 - 3.0)) * 0.3;
   vec2 cd = (vUv - uCore); cd.x *= uAspect;
   float core = exp(-dot(cd, cd) * 9.0);
-  col += c3 * core * 0.55 + vec3(1.0, 0.85, 0.6) * exp(-dot(cd, cd) * 60.0) * 0.18;
+  col += c3 * core * 0.1;
   float vig = smoothstep(1.25, 0.25, length((vUv - 0.5) * vec2(uAspect, 1.0)));
   o = vec4(col * mix(0.55, 1.0, vig) * (0.35 + 0.65 * uIntro), 1.0);
 }`;
@@ -155,6 +197,8 @@ export interface EngineOptions {
   reducedMotion: boolean;
   preserve?: boolean;
   autoRotate?: number;
+  /** Move the picture sideways, as a share of half the width. */
+  shift?: number;
   /** Skip rAF frames above this rate. Decorative canvases don't need the display's refresh rate. */
   maxFps?: number;
 }
@@ -168,7 +212,7 @@ export function detectQuality(): "high" | "low" {
 }
 
 export class GalaxyEngine {
-  readonly cam: Camera = { yaw: 0.6, pitch: 1.12, dist: 1.8, tx: 0, ty: 0, tz: 0 };
+  readonly cam: Camera = { yaw: 0.6, pitch: 0.66, dist: 1.6, tx: 0, ty: 0, tz: 0 };
   private goal: Partial<Camera> | null = null;
   private gl: WebGL2RenderingContext | null = null;
   private ctx2d: CanvasRenderingContext2D | null = null;
@@ -176,6 +220,7 @@ export class GalaxyEngine {
   private neb?: WebGLProgram;
   private vao?: WebGLVertexArrayObject;
   private stateBuf?: WebGLBuffer;
+  private dust?: { p: WebGLProgram; vao: WebGLVertexArrayObject; n: number };
   private states: Float32Array;
   private vp = new Float32Array(16);
   private screen: Float32Array;
@@ -235,7 +280,19 @@ export class GalaxyEngine {
     attr("aColor", L.colors, 3);
     attr("aSeed", L.seeds, 1);
     this.stateBuf = attr("aState", this.states, 1, gl.DYNAMIC_DRAW);
+    const data = dust(L, this.opts.quality === "high");
+    const p = program(gl, DUST_VS, DUST_FS);
+    const vao = gl.createVertexArray()!;
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    ([["aPos", 3, 0], ["aColor", 3, 12], ["aSize", 1, 24]] as const).forEach(([name, size, at]) => {
+      const loc = gl.getAttribLocation(p, name);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 28, at);
+    });
     gl.bindVertexArray(null);
+    this.dust = { p, vao, n: data.length / 7 };
   }
 
   setStates(states: Float32Array) {
@@ -259,7 +316,7 @@ export class GalaxyEngine {
   /** Default viewing distance: portrait screens need to stand further back. */
   baseDist() {
     const aspect = this.w / this.h;
-    return aspect < 1 ? 1.8 / Math.max(0.55, aspect) * 0.82 : 1.8;
+    return aspect < 1 ? (1.8 / Math.max(0.55, aspect)) * 0.82 : 1.6;
   }
 
   resize() {
@@ -296,7 +353,7 @@ export class GalaxyEngine {
   }
 
   reset() {
-    this.goal = { tx: 0, ty: 0, tz: 0, dist: this.baseDist(), pitch: 1.12 };
+    this.goal = { tx: 0, ty: 0, tz: 0, dist: this.baseDist(), pitch: 0.66 };
   }
 
   replayIntro() {
@@ -337,6 +394,7 @@ export class GalaxyEngine {
     const ey = c.ty + c.dist * Math.sin(c.pitch);
     const ez = c.tz + c.dist * Math.cos(c.pitch) * Math.cos(c.yaw);
     const proj = perspective(0.75, this.w / this.h, 0.02, 20);
+    proj[8] = -(this.opts.shift ?? 0);
     this.vp = multiply(proj, lookAt(ex, ey, ez, c.tx, c.ty, c.tz));
   }
 
@@ -435,11 +493,19 @@ export class GalaxyEngine {
 
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
+    const scale = (this.dpr * Math.min(this.w, this.h)) / 520;
+    const d = this.dust!;
+    gl.useProgram(d.p);
+    gl.uniformMatrix4fv(gl.getUniformLocation(d.p, "uVP"), false, this.vp);
+    gl.uniform1f(gl.getUniformLocation(d.p, "uScale"), scale);
+    gl.uniform1f(gl.getUniformLocation(d.p, "uIntro"), intro);
+    gl.bindVertexArray(d.vao);
+    gl.drawArrays(gl.POINTS, 0, d.n);
     gl.useProgram(this.star!);
     gl.uniformMatrix4fv(gl.getUniformLocation(this.star!, "uVP"), false, this.vp);
     gl.uniform1f(gl.getUniformLocation(this.star!, "uTime"), t);
     gl.uniform1f(gl.getUniformLocation(this.star!, "uIntro"), intro);
-    gl.uniform1f(gl.getUniformLocation(this.star!, "uScale"), this.dpr * Math.min(this.w, this.h) / 520);
+    gl.uniform1f(gl.getUniformLocation(this.star!, "uScale"), scale);
     gl.uniform1f(gl.getUniformLocation(this.star!, "uHover"), this.hover);
     gl.uniform1f(gl.getUniformLocation(this.star!, "uMotion"), this.opts.reducedMotion ? 0 : 1);
     gl.bindVertexArray(this.vao!);
