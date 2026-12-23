@@ -178,7 +178,6 @@ function StageLabel({ step, session }: { step: QuizStep; session: ActiveSession 
 }
 
 function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
-  const t = useT();
   const atlas = useAtlas();
   const ref = atlas.byId.get(step.id)!;
   const { entry } = useEntry(step.id);
@@ -233,131 +232,147 @@ function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
 
   if (!entry) return <span className="spinner" />;
   const meanings = step.kind === "meaning" || step.kind === "listen";
+  const pictured = !step.plain && ((step.kind === "picture" && idx === 0) || step.kind === "spell");
+  // The answer turns the card over to its picture, unless the prompt is a sentence that is now complete.
+  const turned = !!pending && !pictured && (meanings || step.kind === "spell");
+  const cloze = (
+    <div className="cloze-block">
+      <p className="cloze" lang="en">
+        {sentence ? (
+          <>
+            {sentence.before}
+            <span className="blank">{pending ? sentence.hidden : "　　　"}</span>
+            {sentence.after}
+          </>
+        ) : (
+          senseText(entry, entry.senses[0])
+        )}
+      </p>
+    </div>
+  );
 
   return (
     <div className={`quiz quiz-${step.kind} ${pending ? (pending.correct ? "is-right" : "is-wrong") : ""}`}>
-      <StageLabel step={step} session={session} />
-
-      <section className="prompt">
-        {step.kind === "meaning" && (
+      <section className={`prompt ${turned ? "is-flipped" : ""}`}>
+        {pictured || turned ? (
+          <Illustration src={atlas.img(entry)} word={entry.w} topic={ref.topic} eager />
+        ) : step.kind === "meaning" ? (
           <div className="prompt-word">
-            <h2 className="headword" lang="en">
+            <h2 className="headword" lang="en" style={{ "--n": Math.max(...entry.w.split(/[\s/-]/).map((part) => part.length)) } as React.CSSProperties}>
               {entry.w}
             </h2>
             <Speak url={atlas.audio(entry, settings.accent)} text={entry.w} accent={settings.accent} label={<span className="ipa">{settings.accent === "us" ? entry.us || entry.uk : entry.uk || entry.us}</span>} />
           </div>
+        ) : step.kind === "listen" ? (
+          <ListenOrb play={(rate) => play(atlas.audio(entry, settings.accent), entry.w, settings.accent, rate)} />
+        ) : step.kind === "dictation" ? (
+          <DictationPrompt url={atlas.audio(entry, idx === 1 ? "ex2" : "ex")} text={example?.en ?? entry.w} accent={settings.accent}>
+            {sentence && cloze}
+          </DictationPrompt>
+        ) : step.kind === "spell" ? (
+          <SpellMeaning entry={entry} refw={ref} />
+        ) : (
+          cloze
         )}
-        {step.kind === "picture" && (
-          <div className="prompt-picture">
-            {!step.plain && idx === 0 && <Illustration src={atlas.img(entry)} word={entry.w} topic={ref.topic} eager />}
-            <p className="cloze" lang="en">
-              {sentence ? (
-                <>
-                  {sentence.before}
-                  <span className="blank">{pending ? sentence.hidden : "　　　"}</span>
-                  {sentence.after}
-                </>
-              ) : (
-                senseText(entry, entry.senses[0])
-              )}
-            </p>
-            {sentence && pending && viText(example!) && <p className="cloze-zh">{viText(example!)}</p>}
-          </div>
-        )}
-        {step.kind === "listen" && (
-          <div className="prompt-listen">
-            <button className="listen-orb" onClick={() => play(atlas.audio(entry, settings.accent), entry.w, settings.accent)} aria-label={t("listen_again")}>
-              <Volume2 size={40} strokeWidth={1.6} />
-              <span />
-            </button>
-            <button className="link" onClick={() => play(atlas.audio(entry, settings.accent), entry.w, settings.accent, 0.7)}>
-              {t("listen_slower")}
-            </button>
-          </div>
-        )}
-        {step.kind === "spell" && <SpellPrompt entry={entry} refw={ref} sentence={sentence} plain={!!step.plain} />}
-        {step.kind === "dictation" && <DictationPrompt url={atlas.audio(entry, idx === 1 ? "ex2" : "ex")} text={example?.en ?? entry.w} accent={settings.accent} sentence={sentence} revealed={!!pending} />}
       </section>
 
-      {typed ? (
-        <SpellInput target={target} pending={pending} hints={hints} onHint={() => setHints((h) => Math.min(target.split("/")[0].length - 1, h + 1))} onSubmit={(v) => submit(v, accepts(v, target))} />
-      ) : (
-        <ul className={`options ${meanings ? "options-zh" : "options-en"}`}>
-          {options.map((o, i) => {
-            const isAnswer = o.id === ref.id;
-            const chosen = pending?.value === o.id;
-            const cls = pending ? (isAnswer ? "is-answer" : chosen ? "is-chosen" : "is-dim") : "";
-            const langPair = settings.langPair || "en-vi";
-            let optionLabel = o.word;
-            if (meanings) {
-              if (langPair === "vi-zh") optionLabel = o.zh_word || o.word;
-              else if (langPair === "vi-fr") optionLabel = o.fr_word || o.word;
-              else optionLabel = o.vi || (!hasCjk(o.zh) ? o.zh : o.word);
-            }
-            return (
-              <li key={o.id}>
-                <button className={`option ${cls}`} data-option={o.id} onClick={() => submit(o.id, isAnswer)} disabled={!!pending}>
-                  <kbd>{i + 1}</kbd>
-                  <span lang={meanings ? "vi" : "en"}>{optionLabel}</span>
-                  {pending && isAnswer && <Check size={20} className="option-mark" />}
-                  {pending && chosen && !isAnswer && <X size={20} className="option-mark" />}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <div className="quiz-side">
+        <StageLabel step={step} session={session} />
+        {step.kind === "picture" && pictured && cloze}
+        {step.kind === "spell" && (
+          <div className="cloze-block">
+            {pictured && <SpellMeaning entry={entry} refw={ref} />}
+            {sentence && (
+              <p className="cloze cloze-sm" lang="en">
+                {sentence.before}
+                <span className="blank">{pending ? sentence.hidden : "　　　"}</span>
+                {sentence.after}
+              </p>
+            )}
+          </div>
+        )}
+        {typed ? (
+          <SpellInput target={target} pending={pending} hints={hints} onHint={() => setHints((h) => Math.min(target.split("/")[0].length - 1, h + 1))} onSubmit={(v) => submit(v, accepts(v, target))} />
+        ) : (
+          <ul className={`options ${meanings ? "options-zh" : "options-en"}`}>
+            {options.map((o, i) => {
+              const isAnswer = o.id === ref.id;
+              const chosen = pending?.value === o.id;
+              const cls = pending ? (isAnswer ? "is-answer" : chosen ? "is-chosen" : "is-dim") : "";
+              const langPair = settings.langPair || "en-vi";
+              let optionLabel = o.word;
+              if (meanings) {
+                if (langPair === "vi-zh") optionLabel = o.zh_word || o.word;
+                else if (langPair === "vi-fr") optionLabel = o.fr_word || o.word;
+                else optionLabel = o.vi || (!hasCjk(o.zh) ? o.zh : o.word);
+              }
+              return (
+                <li key={o.id}>
+                  <button className={`option ${cls}`} data-option={o.id} onClick={() => submit(o.id, isAnswer)} disabled={!!pending}>
+                    <kbd>{i + 1}</kbd>
+                    <span lang={meanings ? "vi" : "en"}>{optionLabel}</span>
+                    {pending && isAnswer && <Check size={20} className="option-mark" />}
+                    {pending && chosen && !isAnswer && <X size={20} className="option-mark" />}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
 
-      {pending && <Feedback entry={entry} refw={ref} correct={pending.correct} hinted={typed && !pending.correct && accepts(pending.value, target)} example={example} onNext={next} />}
+      {pending && (
+        <Feedback
+          entry={entry}
+          refw={ref}
+          correct={pending.correct}
+          hinted={typed && !pending.correct && accepts(pending.value, target)}
+          art={!pictured && !turned}
+          example={example}
+          inPrompt={!!sentence && !meanings}
+          onNext={next}
+        />
+      )}
     </div>
   );
 }
 
-function SpellPrompt({ entry, refw, sentence, plain }: { entry: Entry; refw: WordRef; sentence: ReturnType<typeof gap>; plain: boolean }) {
-  const atlas = useAtlas();
+function SpellMeaning({ entry, refw }: { entry: Entry; refw: WordRef }) {
   const { pos, text } = glossParts(shortGloss(refw));
   const definition = senseText(entry, entry.senses[0]);
   return (
-    <div className={`prompt-spell ${plain ? "is-plain" : ""}`}>
-      {!plain && <Illustration src={atlas.img(entry)} word={entry.w} topic={refw.topic} eager className="spell-art" />}
-      <div>
-        <p className="spell-zh">
-          <span className="pos">{pos || entry.senses[0].pos}</span> {text || definition}
-        </p>
-        {text && definition && definition !== text && <p className="spell-sub">{definition}</p>}
-        {sentence && (
-          <p className="cloze cloze-sm" lang="en">
-            {sentence.before}
-            <span className="blank">　　　</span>
-            {sentence.after}
-          </p>
-        )}
-      </div>
+    <div>
+      <p className="spell-zh">
+        <span className="pos">{pos || entry.senses[0].pos}</span> {text || definition}
+      </p>
+      {text && definition && definition !== text && <p className="spell-sub">{definition}</p>}
     </div>
   );
 }
 
-function DictationPrompt({ url, text, accent, sentence, revealed }: { url: string | null; text: string; accent: "uk" | "us"; sentence: ReturnType<typeof gap>; revealed: boolean }) {
+function ListenOrb({ play }: { play: (rate?: number) => void }) {
   const t = useT();
+  return (
+    <div className="prompt-listen">
+      <button className="listen-orb" onClick={() => play()} aria-label={t("listen_again")}>
+        <Volume2 size={36} strokeWidth={1.6} />
+        <span />
+      </button>
+      <button className="link" onClick={() => play(0.7)}>
+        {t("listen_slower")}
+      </button>
+    </div>
+  );
+}
+
+function DictationPrompt({ url, text, accent, children }: { url: string | null; text: string; accent: "uk" | "us"; children: React.ReactNode }) {
   useEffect(() => {
     void play(url, text, accent);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div className="prompt-listen prompt-dictation">
-      <button className="listen-orb" onClick={() => play(url, text, accent)} aria-label={t("listen_again")}>
-        <Volume2 size={40} strokeWidth={1.6} />
-        <span />
-      </button>
-      <button className="link" onClick={() => play(url, text, accent, 0.7)}>
-        {t("listen_slower")}
-      </button>
-      {sentence && (
-        <p className="cloze" lang="en">
-          {sentence.before}
-          <span className="blank">{revealed ? sentence.hidden : "　　　"}</span>
-          {sentence.after}
-        </p>
-      )}
+    <div className="prompt-dictation">
+      <ListenOrb play={(rate) => play(url, text, accent, rate)} />
+      {children}
     </div>
   );
 }
@@ -383,7 +398,7 @@ function SpellInput({ target, pending, hints, onHint, onSubmit }: { target: stri
         if (!pending && value.trim()) onSubmit(value);
       }}
     >
-      <div className="slots" aria-hidden="true" onClick={() => input.current?.focus()}>
+      <div className="slots" style={{ "--n": shape.length } as React.CSSProperties} aria-hidden="true" onClick={() => input.current?.focus()}>
         {Array.from(shape).map((ch, i) => {
           const typed = shown[i];
           const ok = accepted || (typed !== undefined && typed.toLowerCase() === ch.toLowerCase());
@@ -451,57 +466,75 @@ function Recall({ step, session }: { step: QuizStep; session: ActiveSession }) {
   useKeys(shown ? { "1": () => choose(false), "2": () => choose(true) } : { Enter: reveal, " ": reveal });
 
   if (!entry) return <span className="spinner" />;
-  const note = isNoteId(entry.id);
   const ipa = settings.accent === "us" ? entry.us || entry.uk : entry.uk || entry.us;
   return (
     <div className="quiz quiz-recall">
-      <StageLabel step={step} session={session} />
       <section className={`prompt ${shown ? "is-flipped" : ""}`}>
-        <div className="prompt-recall">
+        {shown ? (
+          <Illustration src={atlas.img(entry)} word={entry.w} topic={ref.topic} eager />
+        ) : (
           <div className="prompt-word">
-            <h2 className="headword" lang="en">
+            <h2 className="headword" lang="en" style={{ "--n": Math.max(...entry.w.split(/[\s/-]/).map((part) => part.length)) } as React.CSSProperties}>
               {entry.w}
             </h2>
             <Speak url={atlas.audio(entry, settings.accent)} text={entry.w} accent={settings.accent} label={ipa ? <span className="ipa">{ipa}</span> : undefined} />
           </div>
-          {shown ? (
-            <div className="recall-answer">
-              <Illustration src={atlas.img(entry, "thumb")} word={entry.w} topic={ref.topic} className="recall-art" />
-              <div>
-                <p className="recall-gloss">{shortGloss(ref)}</p>
-                {!note && senseLine(entry, ref) && <p className="feedback-zh">{senseLine(entry, ref)}</p>}
-                {entry.ex[0] && (
-                  <p className="recall-ex" lang="en">
-                    <Highlight text={entry.ex[0].en} word={entry.w} />
-                  </p>
-                )}
-              </div>
-            </div>
-          ) : (
-            <>
-              <button className="btn btn-primary btn-xl" onClick={reveal} autoFocus>
-                {t("reveal_meaning")} <kbd>Space</kbd>
-              </button>
-              <p className="recall-hint">{t("recall_hint")}</p>
-            </>
-          )}
-        </div>
+        )}
       </section>
-      {shown && (
-        <footer className="learn-actions">
-          <button className="btn btn-terra btn-xl" onClick={() => choose(false)}>
-            {t("recall_forgot")} <kbd>1</kbd>
-          </button>
-          <button className="btn btn-sage btn-xl" onClick={() => choose(true)}>
-            {t("recall_remembered")} <kbd>2</kbd>
-          </button>
-        </footer>
-      )}
+      <div className="quiz-side">
+        <StageLabel step={step} session={session} />
+        {shown ? (
+          <>
+            <Answer entry={entry} refw={ref} example={entry.ex[0]} />
+            <footer className="recall-actions">
+              <button className="btn btn-terra btn-xl" onClick={() => choose(false)}>
+                {t("recall_forgot")} <kbd>1</kbd>
+              </button>
+              <button className="btn btn-sage btn-xl" onClick={() => choose(true)}>
+                {t("recall_remembered")} <kbd>2</kbd>
+              </button>
+            </footer>
+          </>
+        ) : (
+          <div className="recall-ask">
+            <p className="recall-hint">{t("recall_hint")}</p>
+            <button className="btn btn-primary btn-xl" onClick={reveal} autoFocus>
+              {t("reveal_meaning")} <kbd>Space</kbd>
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
 
-function Feedback({ entry, refw, correct, hinted, example, onNext }: { entry: Entry; refw: WordRef; correct: boolean; hinted: boolean; example?: Example; onNext: () => void }) {
+/** The word with its sound, meaning and example, shown once the learner has answered. `translated`: the prompt already shows the sentence, so give its translation instead. */
+function Answer({ entry, refw, example, translated = false }: { entry: Entry; refw: WordRef; example?: Example; translated?: boolean }) {
+  const atlas = useAtlas();
+  const accent = useStore((s) => s.settings.accent);
+  const senses = isNoteId(entry.id) ? "" : senseLine(entry, refw);
+  return (
+    <div className="answer">
+      <p className="answer-word">
+        <b lang="en">{entry.w}</b>
+        <span className="ipa">{accent === "us" ? entry.us || entry.uk : entry.uk || entry.us}</span>
+        <Speak url={atlas.audio(entry, accent)} text={entry.w} accent={accent} size="sm" />
+      </p>
+      <div>
+        <p className="answer-gloss">{shortGloss(refw)}</p>
+        {senses && <p className="answer-senses">{senses}</p>}
+        {example && translated && viText(example) && <p className="answer-senses">{viText(example)}</p>}
+        {example && !translated && (
+          <p className="answer-ex" lang="en">
+            <Highlight text={example.en} word={entry.w} />
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Feedback({ entry, refw, correct, hinted, art, example, inPrompt, onNext }: { entry: Entry; refw: WordRef; correct: boolean; hinted: boolean; art: boolean; example?: Example; inPrompt: boolean; onNext: () => void }) {
   const t = useT();
   const atlas = useAtlas();
   const btn = useRef<HTMLButtonElement>(null);
@@ -511,30 +544,16 @@ function Feedback({ entry, refw, correct, hinted, example, onNext }: { entry: En
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduce ? "auto" : "smooth" });
   }, []);
-  const note = isNoteId(entry.id);
-  const senses = senseLine(entry, refw);
   return (
     <div className={`feedback ${correct ? "is-right" : "is-wrong"}`} role="status">
-      <div className="feedback-inner">
-        <Illustration src={atlas.img(entry, "thumb")} word={entry.w} topic={refw.topic} className="feedback-art" />
-        <div className="feedback-text">
-          <p className="feedback-verdict">{correct ? t("feedback_correct") : hinted ? t("feedback_hinted") : t("feedback_wrong")}</p>
-          <p className="feedback-word">
-            <b lang="en">{entry.w}</b>
-            <span className="ipa">{entry.uk || entry.us}</span>
-          </p>
-          <p className="feedback-gloss">{shortGloss(refw)}</p>
-          {!note && senses && <p className="feedback-zh">{senses}</p>}
-          {example && (
-            <p className="feedback-ex" lang="en">
-              <Highlight text={example.en} word={entry.w} />
-            </p>
-          )}
-        </div>
-        <button ref={btn} className={`btn btn-xl ${correct ? "btn-sage" : "btn-terra"}`} onClick={onNext}>
-          {t("continue_label")} <ArrowRight size={20} />
-        </button>
+      {art && <Illustration src={atlas.img(entry, "thumb")} word={entry.w} topic={refw.topic} className="feedback-art" />}
+      <div className="feedback-text">
+        <p className="feedback-verdict">{correct ? t("feedback_correct") : hinted ? t("feedback_hinted") : t("feedback_wrong")}</p>
+        <Answer entry={entry} refw={refw} example={example} translated={inPrompt} />
       </div>
+      <button ref={btn} className={`btn btn-xl ${correct ? "btn-sage" : "btn-terra"}`} onClick={onNext}>
+        {t("continue_label")} <ArrowRight size={20} />
+      </button>
     </div>
   );
 }
