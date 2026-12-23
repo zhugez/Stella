@@ -1280,6 +1280,89 @@ code {
   }
 }
 
+/* A word that has a real model: a small stage in the picture's place. */
+.word-model {
+  position: relative;
+}
+.word-model-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.word-model.is-ready .word-model-stage {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: radial-gradient(85% 60% at 50% 88%, #f6e9cf, transparent), linear-gradient(#a9d6ea, #dcece6 60%, #efe0c2);
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+}
+.word-model-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  cursor: grab;
+  touch-action: pan-y;
+  opacity: 0;
+}
+.word-model.is-ready canvas {
+  opacity: 1;
+}
+.word-model-stage canvas:active {
+  cursor: grabbing;
+}
+.word-model-stage canvas:focus-visible {
+  outline-offset: -3px;
+}
+.word-model-switch {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: #fffaf0;
+  color: #1c2940;
+  font: 600 13px/1 var(--sans);
+  box-shadow: 0 6px 16px -8px rgba(20, 26, 46, 0.6);
+}
+.word-model-hint {
+  position: absolute;
+  z-index: 1;
+  left: 14px;
+  bottom: 19px;
+  color: #434b60;
+  font: 600 12.5px/1.4 var(--sans);
+  pointer-events: none;
+}
+.sheet .word-model,
+.intro .word-model {
+  max-width: 440px;
+  margin: 0 auto;
+}
+.tile-3d {
+  position: absolute;
+  z-index: 3;
+  left: 20px;
+  top: 20px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #1d3557;
+  color: #ffe2a8;
+  font: 700 10.5px/1 var(--mono);
+}
+@media (min-width: 760px) {
+  .sheet .word-model {
+    max-width: none;
+  }
+}
+
 /* ---------- sheet ---------- */
 
 .sheet-root {

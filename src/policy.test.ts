@@ -11,9 +11,9 @@ const tracked = (...globs: string[]) =>
   execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", ...globs], { encoding: "utf8" }).split("\0").filter((f) => f && existsSync(f));
 const source = tracked("src/*.ts", "src/*.tsx", "worker/*.ts").filter((f) => !f.endsWith(".test.ts"));
 
-test("no new runtime dependency: state and UI stay on plain React", () => {
+test("no new runtime dependency: state and UI stay on plain React, word models on three.js", () => {
   assert.deepEqual(Object.keys(JSON.parse(read("package.json")).dependencies).sort(), [
-    "@fontsource-variable/fraunces", "@vinext/cloudflare", "lucide-react", "react", "react-dom", "ts-fsrs",
+    "@fontsource-variable/fraunces", "@vinext/cloudflare", "lucide-react", "react", "react-dom", "three", "ts-fsrs",
   ]);
 });
 
