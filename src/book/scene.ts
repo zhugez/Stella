@@ -765,6 +765,7 @@ export class BookScene {
     const house = now.pieces.find((p) => p.tex === "lighthouse");
     const lamp = house ? [house.x, geo.pageY(house.x) + house.h * 0.82, house.z + 0.12] : [0, 40, 0];
     gl.uniform3fv(u.uLampPos, lamp);
+    gl.uniform1f(u.uDark, L.night);
     gl.uniform1f(u.uNight, Math.max(L.night, this.flare * 0.7));
     // The beam turns from the hills to today's first stamp, then rests there.
     const goal = STAMP_SPOTS[0];

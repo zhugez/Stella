@@ -30,7 +30,7 @@ uniform int uMode; uniform bool uBoth, uMirror; uniform float uLeaf, uSheet; // 
 uniform sampler2D uTex;
 uniform highp sampler2DShadow uShadow;
 uniform vec3 uColor, uEye, uSunDir, uSun, uSky, uBounce, uShade, uLamp, uLampPos;
-uniform float uNight, uSoft, uFade;
+uniform float uNight, uDark, uSoft, uFade; // uNight also rises when the lamps flare; uDark is the hour alone
 uniform vec3 uBeam;      // lighthouse beam: direction on the page (x, z) and strength
 uniform vec4 uFeet[14];  // x, z, half width, strength of each card's contact shadow
 uniform float uSnow;      // on a page how much snow lies, on a card how deep it lies on its top edges (share of its height)
@@ -100,6 +100,7 @@ void main(){
     glow = t.rgb * uLamp * uGlow.w * smoothstep(1.0, 0.3, d) * smoothstep(0.25, 0.7, t.r) * step(vShell, 0.5);
   } else if (uMode == 5) { spec = 1.0; }
   else if (uMode == 6) { base = texture(uTex, vUv).rgb; spec = 0.12; }
+  if (uMode == 0 || uMode == 1) base *= mix(vec3(1.0), vec3(0.13, 0.21, 0.36), uDark); // pages and snow are night-blue after dark
   float sh = shadow();
   float ndl = clamp((dot(N, uSunDir) + wrap) / (1.0 + wrap), 0.0, 1.0);
   vec3 amb = mix(uBounce, uSky, N.y * 0.5 + 0.5);

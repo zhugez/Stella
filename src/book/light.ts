@@ -21,7 +21,7 @@ const key = (hour: number, az: number, el: number, sun: RGB, sky: RGB, bounce: R
 ];
 
 /** The day as a reader sees it: one row per moment, blended in between. */
-const NIGHT = [lin("#c6c6da", 0.6), lin("#66729c", 0.68), lin("#4c4a68", 0.64), "#04081a", "#0b1426", "#16294e", "#33497f", 1] as const;
+const NIGHT = [lin("#b4c4ea", 0.58), lin("#5f74a8", 0.66), lin("#43507a", 0.6), "#04081a", "#0b1426", "#16294e", "#33497f", 1] as const;
 const KEYS = [
   key(0, 48, 46, ...NIGHT),
   key(5, 62, 34, ...NIGHT),
@@ -37,7 +37,8 @@ const KEYS = [
 
 /** The real hour when it suits the theme, otherwise a typical day or night one. */
 export function hourFor(dark: boolean, hour: number) {
-  if (dark) return hour >= 19.4 || hour < 5 ? hour : 22;
+  // Dusk is pink and lights the paper up, so the dark theme waits for full night.
+  if (dark) return hour >= 21 || hour < 5 ? hour : 22;
   return hour >= 7 && hour <= 18 ? hour : 10;
 }
 
