@@ -21,7 +21,7 @@ const key = (hour: number, az: number, el: number, sun: RGB, sky: RGB, bounce: R
 ];
 
 /** The day as a reader sees it: one row per moment, blended in between. */
-const NIGHT = [lin("#a9bdea", 0.62), lin("#5470b4", 0.72), lin("#3b4676", 0.66), "#04081a", "#0b1426", "#16294e", "#33497f", 1] as const;
+const NIGHT = [lin("#c6c6da", 0.6), lin("#66729c", 0.68), lin("#4c4a68", 0.64), "#04081a", "#0b1426", "#16294e", "#33497f", 1] as const;
 const KEYS = [
   key(0, 48, 46, ...NIGHT),
   key(5, 62, 34, ...NIGHT),
