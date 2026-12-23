@@ -5,6 +5,7 @@ import { detectQuality } from "../galaxy/engine";
 import { useGalaxyLayout } from "../galaxy/Galaxy";
 import type { GalaxyLayout } from "../galaxy/layout";
 import { useT } from "../i18n";
+import { setTheme } from "../lib/motion";
 import { isNoel } from "../lib/noel";
 import { openWord, type Route } from "../lib/router";
 import { store } from "../store/store";
@@ -197,7 +198,7 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
             lang="en"
           />
         ))}
-      {page === "today" && <button ref={compass} className="book-compass" onClick={() => store.settings({ theme: dark ? "light" : "dark" })} aria-label={theme} title={theme} />}
+      {page === "today" && <button ref={compass} className="book-compass" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={theme} title={theme} />}
     </div>
   );
 }

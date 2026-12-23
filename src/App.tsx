@@ -11,6 +11,7 @@ import type { Atlas } from "./atlas/types";
 import { REPO_URL, SUPPORT_URL } from "./config";
 import { isNoteId, withNotes } from "./lib/notes";
 import { isNoel } from "./lib/noel";
+import { setTheme } from "./lib/motion";
 import { closeWord, currentLocation, go, openWord, useLocation, useRouterBridge, type Route } from "./lib/router";
 
 import { Onboarding } from "./views/Onboarding";
@@ -198,7 +199,7 @@ function Shell({ children }: { children: ReactNode }) {
             >
               {lang.toUpperCase()}
             </button>
-            <button className="icon-btn hide-sm" onClick={() => store.settings({ theme: dark ? "light" : "dark" })} aria-label={dark ? t("toggle_theme_light") : t("toggle_theme_dark")}>
+            <button className="icon-btn hide-sm" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? t("toggle_theme_light") : t("toggle_theme_dark")}>
               {dark ? <Sun size={19} /> : <Moon size={19} />}
             </button>
             <Link className="icon-btn hide-sm" href="/about" aria-label={t("about_open_source")} title={t("about_open_source")}>
