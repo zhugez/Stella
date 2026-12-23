@@ -46,6 +46,14 @@
   --r-xl: 18px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+  --shade: 28 41 64;
+  --rule: 66 108 150;
+  --slip: #fffdf6;
+  --edge: #fffdf6;
+  --dim: transparent;
+  --dye-share: 100%;
+  --postmark: #1b2f57;
+  --halo: #fffdf6;
   --top: 68px;
   --tab: 0px;
   --gutter: 20px;
@@ -54,6 +62,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --shade: 3 6 16;
+    --rule: 150 178 232;
+    --slip: #313b5c;
+    --edge: #b3a994;
+    --dim: rgb(13 17 32 / 0.58);
+    --dye-share: 42%;
+    --postmark: #f6e6c2;
+    --halo: #10162a;
     --paper: #0d1120;
     --galaxy-stock: #090c18;
     --keyline: rgba(232, 182, 90, 0.2);
@@ -91,6 +107,14 @@
   }
 }
 :root[data-theme="dark"] {
+  --shade: 3 6 16;
+  --rule: 150 178 232;
+  --slip: #313b5c;
+  --edge: #b3a994;
+  --dim: rgb(13 17 32 / 0.58);
+  --dye-share: 42%;
+  --postmark: #f6e6c2;
+  --halo: #10162a;
   --paper: #0d1120;
   --galaxy-stock: #090c18;
   --keyline: rgba(232, 182, 90, 0.2);
@@ -1498,7 +1522,7 @@ code {
   cursor: pointer;
 }
 .palette-list li.is-sel {
-  background: var(--card);
+  background: var(--slip);
   box-shadow: var(--shadow-sm);
 }
 .palette-thumb {
@@ -1991,7 +2015,7 @@ code {
   border: 11px solid transparent;
   background:
     linear-gradient(var(--card), var(--card)) padding-box,
-    repeating-linear-gradient(-52deg, #b9452e 0 15px, #fffaf0 15px 29px, #2f5f8c 29px 44px, #fffaf0 44px 58px) border-box;
+    repeating-linear-gradient(-52deg, #b9452e 0 15px, var(--edge) 15px 29px, #2f5f8c 29px 44px, var(--edge) 44px 58px) border-box;
   cursor: pointer;
   transition: rotate 0.35s var(--ease), translate 0.35s var(--ease);
 }
@@ -2039,7 +2063,7 @@ code {
   margin-top: 10px;
   font: italic 400 18px/32px var(--serif);
   color: var(--ink-2);
-  background: repeating-linear-gradient(transparent 0 31px, rgb(66 108 150 / 0.32) 31px 32px);
+  background: repeating-linear-gradient(transparent 0 31px, rgb(var(--rule) / 0.32) 31px 32px);
 }
 @media (min-width: 560px) {
   .panel.wotd {
@@ -2223,8 +2247,8 @@ code {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   border-radius: 2px;
-  background: url("/brand/book/map.webp") 50% 58% / cover;
-  box-shadow: inset 0 0 0 1px rgb(28 41 64 / 0.25), inset 0 0 50px rgb(28 41 64 / 0.3);
+  background: linear-gradient(var(--dim), var(--dim)), url("/brand/book/map.webp") 50% 58% / cover;
+  box-shadow: inset 0 0 0 1px rgb(var(--shade) / 0.25), inset 0 0 50px rgb(var(--shade) / 0.3);
 }
 .route > svg {
   position: absolute;
@@ -2238,7 +2262,7 @@ code {
   stroke-dasharray: 3 13;
   stroke-linecap: round;
   overflow: visible;
-  filter: drop-shadow(0 1px 1px rgb(28 41 64 / 0.7));
+  filter: drop-shadow(0 1px 1px rgb(var(--shade) / 0.7));
 }
 .route > svg path {
   vector-effect: non-scaling-stroke;
@@ -2273,7 +2297,7 @@ code {
   place-items: center;
   background:
     radial-gradient(circle, var(--card) 0 56%, transparent 57%),
-    conic-gradient(var(--sage) calc(var(--done) * 360deg), var(--ochre) 0 calc(var(--seen) * 360deg), #cdbf9f 0);
+    conic-gradient(var(--sage) calc(var(--done) * 360deg), var(--ochre) 0 calc(var(--seen) * 360deg), var(--paper-3) 0);
   box-shadow: 0 0 0 5px var(--card), 0 10px 14px -2px rgb(8 12 28 / 0.55);
   transition: transform 0.35s var(--ease);
 }
@@ -2287,7 +2311,7 @@ code {
 .route li.is-start .station {
   background:
     radial-gradient(circle, var(--terra-fill) 0 56%, transparent 57%),
-    conic-gradient(var(--sage) calc(var(--done) * 360deg), var(--ochre) 0 calc(var(--seen) * 360deg), #cdbf9f 0);
+    conic-gradient(var(--sage) calc(var(--done) * 360deg), var(--ochre) 0 calc(var(--seen) * 360deg), var(--paper-3) 0);
 }
 .route li.is-start .station b {
   color: #fffaf0;
@@ -2327,7 +2351,7 @@ code {
   white-space: nowrap;
   font-size: 11.5px;
   font-weight: 700;
-  color: #fffaf0;
+  color: var(--paper);
   background: var(--ink);
   clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
 }
@@ -2401,7 +2425,7 @@ code {
   border-radius: 3px 7px 7px 3px;
   /* The pages inside. */
   background: repeating-linear-gradient(90deg, #f3ead8 0 3px, #dccfb2 3px 4px);
-  box-shadow: 0 0 0 1px rgb(28 41 64 / 0.2), 8px 0 12px -5px rgb(8 12 28 / 0.6);
+  box-shadow: 0 0 0 1px rgb(var(--shade) / 0.2), 8px 0 12px -5px rgb(8 12 28 / 0.6);
   text-align: left;
 }
 .topic-tiles li:nth-child(3n + 2) button {
@@ -2741,9 +2765,6 @@ code {
   box-shadow: none;
 }
 .tile-in {
-  --card: #fffaf0;
-  --ink: #1c2940;
-  --ink-3: #5d6070;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -2979,7 +3000,7 @@ code {
 .prompt:has(> .illo),
 .intro .entry-art {
   position: relative;
-  filter: drop-shadow(0 1px 1px rgb(28 41 64 / 0.35)) drop-shadow(0 12px 12px rgb(28 41 64 / 0.28));
+  filter: drop-shadow(0 1px 1px rgb(var(--shade) / 0.35)) drop-shadow(0 12px 12px rgb(var(--shade) / 0.28));
   rotate: -1.4deg;
 }
 .prompt:has(> .illo)::before,
@@ -2987,7 +3008,7 @@ code {
   content: "";
   position: absolute;
   inset: 0;
-  background: #fffdf6;
+  background: var(--edge);
   mask:
     radial-gradient(circle closest-side, #000 94%, #0000) 0 0 / 14px 14px round,
     linear-gradient(#000 0 0) center / calc(100% - 14px) calc(100% - 14px) no-repeat;
@@ -3051,7 +3072,7 @@ code {
   aspect-ratio: 1;
   margin: var(--pad) auto 0;
   padding: 16px;
-  border: 2px dashed rgb(28 41 64 / 0.24);
+  border: 2px dashed var(--line-strong);
   border-radius: 4px;
   text-align: center;
   container-type: inline-size;
@@ -3089,9 +3110,9 @@ code {
   top: calc(var(--pad) - 10px);
   right: 12px;
   width: 170px;
-  color: #1b2f57;
+  color: var(--postmark);
   /* A thin edge of paper keeps the ink readable over a dark picture. */
-  filter: drop-shadow(0 0 1px #fffdf6) drop-shadow(0 0 2px rgb(255 253 246 / 0.9));
+  filter: drop-shadow(0 0 1px var(--halo)) drop-shadow(0 0 2px var(--halo));
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -3147,7 +3168,7 @@ code {
   .album {
     --book: clamp(430px, 69dvh, 720px);
     --note: 156px;
-    --leaf: linear-gradient(90deg, transparent calc(50% - 110px), rgb(28 41 64 / 0.05) calc(50% - 50px), rgb(28 41 64 / 0.34) 50%, rgb(28 41 64 / 0.24) 50%, rgb(28 41 64 / 0.04) calc(50% + 48px), transparent calc(50% + 110px));
+    --leaf: linear-gradient(90deg, transparent calc(50% - 110px), rgb(var(--shade) / 0.05) calc(50% - 50px), rgb(var(--shade) / 0.34) 50%, rgb(var(--shade) / 0.24) 50%, rgb(var(--shade) / 0.04) calc(50% + 48px), transparent calc(50% + 110px));
     display: grid;
     grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr);
     min-height: var(--book);
@@ -3345,13 +3366,13 @@ code {
 /* In a lesson the answers are slips of paper laid on the page. */
 .quiz .option {
   border-radius: 3px;
-  border-color: rgb(28 41 64 / 0.08);
-  background: #fffdf6;
-  box-shadow: 0 1px 2px rgb(28 41 64 / 0.2), 0 8px 12px -9px rgb(28 41 64 / 0.45);
+  border-color: var(--line);
+  background: var(--slip);
+  box-shadow: 0 1px 2px rgb(var(--shade) / 0.2), 0 8px 12px -9px rgb(var(--shade) / 0.45);
 }
 .quiz .option:hover:not(:disabled) {
   translate: 0 -3px;
-  box-shadow: 0 1px 2px rgb(28 41 64 / 0.2), 0 16px 18px -10px rgb(28 41 64 / 0.5);
+  box-shadow: 0 1px 2px rgb(var(--shade) / 0.2), 0 16px 18px -10px rgb(var(--shade) / 0.5);
 }
 .quiz .option kbd {
   width: 28px;
@@ -3684,7 +3705,7 @@ code {
 .summary-words li {
   position: relative;
   min-width: 0;
-  filter: drop-shadow(0 1px 1px rgb(28 41 64 / 0.3)) drop-shadow(0 6px 6px rgb(28 41 64 / 0.22));
+  filter: drop-shadow(0 1px 1px rgb(var(--shade) / 0.3)) drop-shadow(0 6px 6px rgb(var(--shade) / 0.22));
 }
 .summary-words li:nth-child(3n + 1) {
   rotate: -1.6deg;
@@ -3697,7 +3718,7 @@ code {
   height: 100%;
   align-content: start;
   padding: 9px 9px 10px;
-  background: #fffdf6;
+  background: var(--slip);
   mask:
     radial-gradient(circle closest-side, #000 94%, #0000) 0 0 / 8px 8px round,
     linear-gradient(#000 0 0) center / calc(100% - 8px) calc(100% - 8px) no-repeat;
@@ -3725,7 +3746,7 @@ code {
   right: -5px;
   padding: 5px;
   border-radius: 50%;
-  background: var(--terra-ink);
+  background: var(--terra-fill);
   color: #fffdf6;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -3815,7 +3836,7 @@ code {
 .mode-card {
   position: relative;
   text-align: left;
-  filter: drop-shadow(0 1px 1px rgb(28 41 64 / 0.3)) drop-shadow(0 7px 7px rgb(28 41 64 / 0.2));
+  filter: drop-shadow(0 1px 1px rgb(var(--shade) / 0.3)) drop-shadow(0 7px 7px rgb(var(--shade) / 0.2));
   transition: translate 0.3s var(--ease), rotate 0.3s var(--ease);
 }
 .ticket {
@@ -3825,7 +3846,7 @@ code {
   height: 100%;
   padding-bottom: 13px;
   border-radius: 5px;
-  background: linear-gradient(90deg, rgb(28 41 64 / 0.32) 55%, transparent 0) 10px var(--stub) / 9px 1.5px repeat-x, #fffdf6;
+  background: linear-gradient(90deg, var(--ink-4) 55%, transparent 0) 10px var(--stub) / 9px 1.5px repeat-x, var(--slip);
   mask:
     radial-gradient(circle 8px at 0 var(--stub), transparent 97%, #000) 0 0 / 51% 100% no-repeat,
     radial-gradient(circle 8px at 100% var(--stub), transparent 97%, #000) 100% 0 / 51% 100% no-repeat;
@@ -3876,7 +3897,7 @@ code {
   padding: 7px;
   border-radius: 50%;
   background: var(--ink);
-  color: #fffaf0;
+  color: var(--paper);
 }
 .mode-card:focus-visible {
   outline: 2px solid var(--terra);
@@ -4056,10 +4077,10 @@ code {
 .typing-cue .illo {
   width: clamp(180px, 26dvh, 270px);
   overflow: visible;
-  border: 10px solid #fffdf6;
+  border: 10px solid var(--edge);
   border-radius: 2px;
   rotate: -1.4deg;
-  box-shadow: 0 1px 2px rgb(28 41 64 / 0.35), 0 14px 16px -8px rgb(28 41 64 / 0.45);
+  box-shadow: 0 1px 2px rgb(var(--shade) / 0.35), 0 14px 16px -8px rgb(var(--shade) / 0.45);
 }
 
 /* ---------- me ---------- */
@@ -4106,7 +4127,7 @@ code {
   font: 600 42px/1 var(--serif);
   font-variation-settings: "opsz" 96;
   font-variant-numeric: tabular-nums;
-  color: var(--dye);
+  color: color-mix(in oklab, var(--dye) var(--dye-share), #fff0d4);
 }
 .stat-strip dd small {
   font: 500 12px var(--sans);
@@ -4166,7 +4187,7 @@ code {
 .heatmap span {
   aspect-ratio: 1;
   border-radius: 4px;
-  background: rgb(28 41 64 / 0.09);
+  background: var(--line);
 }
 .heatmap .h1 {
   background: color-mix(in oklab, var(--sage) 35%, var(--paper-2));
@@ -5124,7 +5145,7 @@ a:hover .mark-needle,
   position: relative;
   min-height: 380px;
   margin-top: 18px;
-  border: 13px solid #fffdf6;
+  border: 13px solid var(--slip);
   border-bottom-width: 30px;
   border-radius: 3px;
   background: var(--galaxy-stock);
@@ -5193,11 +5214,11 @@ a:hover .mark-needle,
   min-height: 110px;
   max-height: 340px;
   margin: 18px 0 20px;
-  border: 7px solid #fffdf6;
+  border: 7px solid var(--edge);
   border-radius: 2px;
   overflow: hidden;
   rotate: -0.8deg;
-  box-shadow: 0 1px 2px rgb(28 41 64 / 0.3), 0 14px 18px -10px rgb(28 41 64 / 0.45);
+  box-shadow: 0 1px 2px rgb(var(--shade) / 0.3), 0 14px 18px -10px rgb(var(--shade) / 0.45);
   background: var(--galaxy-stock);
 }
 .summary-sky p {
@@ -5715,8 +5736,9 @@ a:hover .mark-needle,
 .onboard-card,
 .quiz,
 .intro,
-.album {
-  /* Paper stays paper after dark, only dimmer, like the pages of the 3D book. */
+.album,
+.tile-in {
+  /* By day the paper is warm and white; after dark it is night-blue stock with cream ink (below). */
   --paper: #f3ead8;
   --paper-2: #eadfc9;
   --paper-3: #d9cbb0;
@@ -5725,12 +5747,12 @@ a:hover .mark-needle,
   --ink: #1c2940;
   --ink-2: #434b60;
   --ink-3: #5f6273;
-  --line: rgba(28, 41, 64, 0.1);
-  --line-strong: rgba(28, 41, 64, 0.2);
+  --line: rgb(var(--shade) / 0.1);
+  --line-strong: rgb(var(--shade) / 0.2);
   --terra-ink: #a83b27;
   --mark: rgba(211, 154, 47, 0.34);
   --book-pad: clamp(24px, 5vw, 44px);
-  --book-rule: rgba(66, 108, 150, 0.26);
+  --book-rule: rgb(var(--rule) / 0.26);
   --book-gold: #e8b65a;
   --leather: #1d3557;
   --terra: #c4573a;
@@ -5746,7 +5768,7 @@ a:hover .mark-needle,
   --sky-ink: #3b6485;
   --sky-soft: #dde8f0;
   --plum: #9a6283;
-  --grid: repeating-linear-gradient(transparent 0 23px, rgba(66, 108, 150, 0.09) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(66, 108, 150, 0.09) 23px 24px);
+  --grid: repeating-linear-gradient(transparent 0 23px, rgb(var(--rule) / 0.09) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, rgb(var(--rule) / 0.09) 23px 24px);
   /* The shadow of a sheet lying on the book. */
   --lie: 0 1px 2px rgb(8 12 28 / 0.28), 0 3px 5px rgb(8 12 28 / 0.12), 0 22px 30px -16px rgb(8 12 28 / 0.5);
   color-scheme: light;
@@ -5758,19 +5780,67 @@ a:hover .mark-needle,
   border: solid var(--leather);
   border-width: 9px 9px 0;
   background:
-    linear-gradient(90deg, rgba(28, 41, 64, 0.16), transparent 22px),
+    linear-gradient(90deg, rgb(var(--shade) / 0.16), transparent 22px),
     linear-gradient(90deg, transparent 17px, rgba(196, 87, 58, 0.34) 17px 18px, transparent 18px),
-    repeating-linear-gradient(transparent 0 31px, rgba(66, 108, 150, 0.13) 31px 32px),
+    repeating-linear-gradient(transparent 0 31px, rgb(var(--rule) / 0.13) 31px 32px),
     var(--card);
 }
-:root[data-theme="dark"] :is(.panel, .stat-strip, .typing-stage, .sheet, .palette, .onboard-card, .quiz, .intro, .album) {
-  --card: #ebe1cc;
-  --card-2: #e2d6bd;
+:root[data-theme="dark"] :is(.panel, .stat-strip, .typing-stage, .sheet, .palette, .onboard-card, .quiz, .intro, .album, .tile-in) {
+  --paper: #171e34;
+  --paper-2: #1c243c;
+  --paper-3: #3d4764;
+  --card: #232c48;
+  --card-2: #2a3454;
+  --ink: #f3ebda;
+  --ink-2: #d0c9bb;
+  --ink-3: #aaa9b3;
+  --ink-4: #727892;
+  --line: rgba(242, 235, 221, 0.1);
+  --line-strong: rgba(242, 235, 221, 0.2);
+  --mark: rgba(232, 182, 90, 0.3);
+  --leather: #5b2c22;
+  --terra: #e57c5a;
+  --terra-ink: #f4a286;
+  --terra-soft: #4c2f39;
+  --ochre: #e8b65a;
+  --ochre-soft: #463d38;
+  --sage: #8fb386;
+  --sage-ink: #b5d1ac;
+  --sage-soft: #2d4643;
+  --sky: #8fb2cc;
+  --sky-ink: #a5c4da;
+  --sky-soft: #2b425b;
+  --plum: #cf9dbb;
+  color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) :is(.panel, .stat-strip, .typing-stage, .sheet, .palette, .onboard-card, .quiz, .intro, .album) {
-    --card: #ebe1cc;
-    --card-2: #e2d6bd;
+  :root:not([data-theme="light"]) :is(.panel, .stat-strip, .typing-stage, .sheet, .palette, .onboard-card, .quiz, .intro, .album, .tile-in) {
+    --paper: #171e34;
+    --paper-2: #1c243c;
+    --paper-3: #3d4764;
+    --card: #232c48;
+    --card-2: #2a3454;
+    --ink: #f3ebda;
+    --ink-2: #d0c9bb;
+    --ink-3: #aaa9b3;
+    --ink-4: #727892;
+    --line: rgba(242, 235, 221, 0.1);
+    --line-strong: rgba(242, 235, 221, 0.2);
+    --mark: rgba(232, 182, 90, 0.3);
+    --leather: #5b2c22;
+    --terra: #e57c5a;
+    --terra-ink: #f4a286;
+    --terra-soft: #4c2f39;
+    --ochre: #e8b65a;
+    --ochre-soft: #463d38;
+    --sage: #8fb386;
+    --sage-ink: #b5d1ac;
+    --sage-soft: #2d4643;
+    --sky: #8fb2cc;
+    --sky-ink: #a5c4da;
+    --sky-soft: #2b425b;
+    --plum: #cf9dbb;
+    color-scheme: dark;
   }
 }
 @media (min-width: 760px) {
@@ -5825,8 +5895,8 @@ a:hover .mark-needle,
   border-width: 9px 9px 0;
   border-radius: 18px 18px 0 0;
   background:
-    repeating-linear-gradient(transparent 0 21px, rgba(66, 108, 150, 0.13) 21px 22px),
-    repeating-linear-gradient(90deg, transparent 0 21px, rgba(66, 108, 150, 0.13) 21px 22px),
+    repeating-linear-gradient(transparent 0 21px, rgb(var(--rule) / 0.13) 21px 22px),
+    repeating-linear-gradient(90deg, transparent 0 21px, rgb(var(--rule) / 0.13) 21px 22px),
     var(--card);
 }
 .nb-left .book-ribbon {
@@ -5842,7 +5912,7 @@ a:hover .mark-needle,
   right: 26px;
   bottom: 14px;
   height: min(150px, 78%);
-  filter: drop-shadow(-10px 8px 6px rgba(28, 41, 64, 0.28));
+  filter: drop-shadow(-10px 8px 6px rgb(var(--shade) / 0.28));
   transform-origin: 50% 100%;
 }
 .nb-right {
@@ -5910,7 +5980,7 @@ a:hover .mark-needle,
   content: "";
   position: absolute;
   inset: 23px;
-  background: linear-gradient(135deg, #26446d, var(--leather) 60%);
+  background: linear-gradient(135deg, color-mix(in oklab, var(--leather) 85%, #fff), var(--leather) 60%);
 }
 .nb-cover svg {
   position: relative;
@@ -5943,7 +6013,7 @@ a:hover .mark-needle,
     z-index: 1;
     inset: 0 0 0 auto;
     width: 70px;
-    background: linear-gradient(270deg, rgba(28, 41, 64, 0.3), rgba(28, 41, 64, 0.08) 34%, transparent);
+    background: linear-gradient(270deg, rgb(var(--shade) / 0.3), rgb(var(--shade) / 0.08) 34%, transparent);
     pointer-events: none;
     backface-visibility: hidden;
   }
@@ -5955,7 +6025,7 @@ a:hover .mark-needle,
     left: 0;
     height: 100%;
     margin-right: -70px;
-    background: linear-gradient(90deg, rgba(28, 41, 64, 0.24), rgba(28, 41, 64, 0.06) 34%, transparent);
+    background: linear-gradient(90deg, rgb(var(--shade) / 0.24), rgb(var(--shade) / 0.06) 34%, transparent);
   }
   .nb-right {
     border-width: 11px 11px 11px 0;
@@ -6328,7 +6398,7 @@ a:hover .mark-needle,
   rotate: -5deg;
   perspective: 340px;
   background:
-    repeating-linear-gradient(transparent 0 8px, rgba(66, 108, 150, 0.3) 8px 9px) 9px 6px / 32px 44px no-repeat,
+    repeating-linear-gradient(transparent 0 8px, rgb(var(--rule) / 0.3) 8px 9px) 9px 6px / 32px 44px no-repeat,
     #fffaf0;
   box-shadow: 1px 1px 0 #d9cbb0, 2px 2px 0 #fffaf0, 3px 3px 0 #d9cbb0, 4px 4px 0 #fffaf0, 5px 5px 0 #1d3557, 10px 18px 22px -8px rgba(10, 14, 28, 0.6);
   transition: transform 0.3s var(--ease);
@@ -6738,7 +6808,7 @@ a:hover .mark-needle,
     position: absolute;
     z-index: 6;
     inset: 0 9px 0 50%;
-    background: linear-gradient(90deg, rgb(28 41 64 / 0.22), transparent 24%), var(--grid), var(--card);
+    background: linear-gradient(90deg, rgb(var(--shade) / 0.22), transparent 24%), var(--grid), var(--card);
     transform-origin: 0 50%;
     visibility: hidden;
     pointer-events: none;
@@ -6769,7 +6839,7 @@ a:hover .mark-needle,
 .sheet:not(.note-paper) {
   background: var(--grid), var(--card);
   border: 0;
-  box-shadow: 0 0 0 8px #1d3557, 0 0 0 9px rgb(232 182 90 / 0.4), 0 40px 70px -14px rgb(6 9 22 / 0.8);
+  box-shadow: 0 0 0 8px var(--leather), 0 0 0 9px rgb(232 182 90 / 0.4), 0 40px 70px -14px rgb(6 9 22 / 0.8);
 }
 .palette,
 .onboard-card {
@@ -6777,24 +6847,24 @@ a:hover .mark-needle,
 }
 .palette-list li.is-sel {
   border-radius: 3px;
-  background: #fffdf6;
+  background: var(--slip);
 }
 .reading .passage {
   padding: clamp(24px, 5vw, 60px) clamp(20px, 6vw, 84px);
-  background: linear-gradient(90deg, rgb(28 41 64 / 0.2), rgb(28 41 64 / 0.05) 26px, transparent 60px), var(--card);
+  background: linear-gradient(90deg, rgb(var(--shade) / 0.2), rgb(var(--shade) / 0.05) 26px, transparent 60px), var(--card);
   box-shadow: 2px 2px 0 var(--card-2), 3px 3px 0 var(--line-strong), 5px 5px 0 var(--card-2), 6px 6px 0 var(--line-strong), 8px 8px 0 var(--card-2), 9px 9px 0 var(--line-strong), var(--lie);
 }
 /* The picture of a word is a stamp here too. */
 .entry-detail .entry-art {
   padding: 16px;
-  filter: drop-shadow(0 1px 1px rgb(28 41 64 / 0.35)) drop-shadow(0 12px 12px rgb(28 41 64 / 0.28));
+  filter: drop-shadow(0 1px 1px rgb(var(--shade) / 0.35)) drop-shadow(0 12px 12px rgb(var(--shade) / 0.28));
   rotate: -1.2deg;
 }
 .entry-detail .entry-art::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: #fffdf6;
+  background: var(--edge);
   mask:
     radial-gradient(circle closest-side, #000 94%, #0000) 0 0 / 14px 14px round,
     linear-gradient(#000 0 0) center / calc(100% - 14px) calc(100% - 14px) no-repeat;
@@ -6814,12 +6884,32 @@ a:hover .mark-needle,
   .sheet-wide:not(.note-paper) {
     padding: 44px;
     background:
-      linear-gradient(90deg, transparent calc(50% - 110px), rgb(28 41 64 / 0.05) calc(50% - 50px), rgb(28 41 64 / 0.32) 50%, rgb(28 41 64 / 0.22) 50%, rgb(28 41 64 / 0.04) calc(50% + 48px), transparent calc(50% + 110px)),
+      linear-gradient(90deg, transparent calc(50% - 110px), rgb(var(--shade) / 0.05) calc(50% - 50px), rgb(var(--shade) / 0.32) 50%, rgb(var(--shade) / 0.22) 50%, rgb(var(--shade) / 0.04) calc(50% + 48px), transparent calc(50% + 110px)),
       var(--grid),
       var(--card);
   }
   .entry-detail {
     grid-template-columns: 1fr 1fr;
     gap: 96px;
+  }
+}
+
+/* ---------- after dark ---------- */
+
+.illo::after {
+  z-index: 2;
+  background: var(--veil, transparent);
+}
+:is(.practice-side, .ticket, .book-cover) img {
+  filter: brightness(var(--lit, 1));
+}
+:root[data-theme="dark"] {
+  --lit: 0.84;
+  --veil: rgb(13 17 32 / 0.16);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --lit: 0.84;
+    --veil: rgb(13 17 32 / 0.16);
   }
 }
