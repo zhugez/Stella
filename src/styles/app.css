@@ -2809,7 +2809,8 @@ code {
 }
 /* A step is an open book lying in front of the scene: stamp on one page, question on the other. */
 .quiz,
-.intro {
+.intro,
+.album {
   --pad: clamp(18px, 2.4vw, 34px);
   --grid: repeating-linear-gradient(transparent 0 23px, rgba(66, 108, 150, 0.09) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(66, 108, 150, 0.09) 23px 24px);
   position: relative;
@@ -2989,7 +2990,8 @@ code {
     padding-bottom: 44px;
   }
   .quiz,
-  .intro {
+  .intro,
+  .album {
     --book: clamp(430px, 69dvh, 720px);
     --note: 156px;
     --leaf: linear-gradient(90deg, transparent calc(50% - 110px), rgb(28 41 64 / 0.05) calc(50% - 50px), rgb(28 41 64 / 0.34) 50%, rgb(28 41 64 / 0.24) 50%, rgb(28 41 64 / 0.04) calc(50% + 48px), transparent calc(50% + 110px));
@@ -3006,7 +3008,8 @@ code {
   }
   /* The ribbon lies in the fold and hangs out below. */
   .quiz::after,
-  .intro::after {
+  .intro::after,
+  .album::after {
     content: "";
     position: absolute;
     z-index: 1;
@@ -3449,48 +3452,37 @@ code {
   }
 }
 
-.summary {
-  padding: 24px var(--gutter) 48px;
-  display: block;
+/* The last spread: the result on one page, today's stamps on the other. */
+.album {
+  display: grid;
+  gap: 24px;
+  padding: var(--pad);
 }
-.summary-card {
-  max-width: 760px;
-  margin: 0 auto;
-  text-align: center;
-  animation: page-in 0.6s var(--ease) both;
+.album-result {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
-.summary-art {
-  width: 180px;
-  margin: 0 auto 18px;
-  border-radius: 18px;
-  box-shadow: var(--shadow-lg);
-  animation: float 6s ease-in-out infinite;
+.album-result .eyebrow {
+  margin-bottom: 6px;
 }
-@keyframes float {
-  50% {
-    transform: translateY(-8px) rotate(-1.5deg);
-  }
-}
-.summary-card .eyebrow {
-  margin-bottom: 10px;
+.album-result .display {
+  font-size: clamp(32px, 3.4vw, 50px);
 }
 .summary-stats {
-  margin: 28px auto;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 32px;
+  gap: clamp(16px, 2vw, 28px);
   flex-wrap: wrap;
 }
 .summary-stats dl {
   display: grid;
   grid-template-columns: repeat(3, auto);
-  gap: 28px;
+  gap: clamp(14px, 2vw, 26px);
   margin: 0;
-  text-align: left;
 }
 .summary-stats dt {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--ink-3);
 }
 .summary-stats dd {
@@ -3503,66 +3495,140 @@ code {
   color: var(--ink-3);
   margin-left: 3px;
 }
+@media (max-width: 859px) {
+  .summary-sky {
+    flex-basis: 220px;
+  }
+}
+.album-stamps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
 .summary-split {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 6px 20px;
-  margin: -12px 0 24px;
+  gap: 4px 20px;
   font-size: 14px;
+  font-weight: 600;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
 .summary-words {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 6px 4px 14px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-  gap: 12px;
-  text-align: left;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  align-content: start;
+  gap: 14px 12px;
+}
+/* A short session gets larger stamps. */
+.summary-words:not(:has(> :nth-child(7))) {
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
 }
 .summary-words li {
-  display: grid;
-  gap: 2px;
+  position: relative;
   min-width: 0;
-  animation: page-in 0.5s var(--ease) both;
+  filter: drop-shadow(0 1px 1px rgb(28 41 64 / 0.3)) drop-shadow(0 6px 6px rgb(28 41 64 / 0.22));
 }
-.summary-words li:nth-child(n) {
-  animation-delay: calc(var(--i, 0) * 30ms);
+.summary-words li:nth-child(3n + 1) {
+  rotate: -1.6deg;
+}
+.summary-words li:nth-child(3n) {
+  rotate: 1.3deg;
+}
+.summary-words li > div {
+  display: grid;
+  height: 100%;
+  align-content: start;
+  padding: 9px 9px 10px;
+  background: #fffdf6;
+  mask:
+    radial-gradient(circle closest-side, #000 94%, #0000) 0 0 / 8px 8px round,
+    linear-gradient(#000 0 0) center / calc(100% - 8px) calc(100% - 8px) no-repeat;
 }
 .summary-words .illo {
-  border-radius: 10px;
+  border-radius: 2px;
   margin-bottom: 6px;
 }
-.summary-words span {
-  font: 600 15px var(--serif);
+.summary-words span,
+.summary-words small {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.summary-words span {
+  font: 600 15px/1.3 var(--serif);
 }
 .summary-words small {
   font-size: 11.5px;
   color: var(--ink-3);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
-.summary-words li.is-wrong .illo {
-  box-shadow: 0 0 0 2.5px var(--terra);
+.summary-words li > svg {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--terra-ink);
+  color: #fffdf6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .summary-words li {
+    animation: stick 0.36s calc(0.45s + var(--i) * 80ms) cubic-bezier(0.3, 0, 0.6, 1) both;
+  }
+}
+@keyframes stick {
+  from {
+    opacity: 0;
+    transform: translateY(-26px) scale(1.5);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(0.97);
+  }
 }
 .summary-note {
-  margin: 24px auto 0;
   color: var(--ink-3);
   font-size: 13px;
-  max-width: 48ch;
 }
 .summary-actions {
   display: flex;
-  justify-content: center;
+  align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-top: 26px;
+}
+@media (min-width: 860px) {
+  .album {
+    /* On a low screen the result page sets the height; the stamps scroll inside whatever it gives them. */
+    grid-template-rows: minmax(min-content, 1fr) auto;
+    gap: 0;
+    padding: 0 9px;
+  }
+  .album-result {
+    grid-area: 1 / 1;
+    padding: 34px 58px 0 46px;
+  }
+  .album-stamps {
+    grid-area: 1 / 2 / 3 / 3;
+    contain: size;
+    padding: 34px 34px 24px 54px;
+  }
+  .album-stamps .summary-words {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: 10px 12px 24px 4px;
+    mask-image: linear-gradient(transparent, #000 10px calc(100% - 24px), transparent);
+  }
+  .summary-actions {
+    grid-area: 2 / 1;
+    padding: 18px 58px 30px 46px;
+  }
 }
 
 /* ---------- practice ---------- */
@@ -4884,22 +4950,27 @@ a:hover .mark-needle,
 }
 .summary-sky {
   position: relative;
-  height: 280px;
-  margin: 0 auto 22px;
-  border-radius: 16px;
+  flex: 1 1 110px;
+  min-height: 110px;
+  max-height: 340px;
+  margin: 18px 0 20px;
+  border: 7px solid #fffdf6;
+  border-radius: 2px;
   overflow: hidden;
-  box-shadow: var(--galaxy-shadow, var(--shadow));
+  rotate: -0.8deg;
+  box-shadow: 0 1px 2px rgb(28 41 64 / 0.3), 0 14px 18px -10px rgb(28 41 64 / 0.45);
   background: var(--galaxy-stock);
 }
 .summary-sky p {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 18px;
+  bottom: 12px;
   z-index: 2;
-  font: 600 18px var(--serif);
+  text-align: center;
+  font: 600 17px var(--serif);
   color: var(--galaxy-accent);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   animation: page-in 1s 1.2s var(--ease) both;
 }
 .burst-layer {
@@ -5395,7 +5466,8 @@ a:hover .mark-needle,
 /* ---- Notes: learner-added words ---- */
 .sheet.note-paper,
 .quiz,
-.intro {
+.intro,
+.album {
   /* Paper stays paper after dark, only dimmer, like the pages of the 3D book. */
   --paper: #f3ead8;
   --paper-2: #eadfc9;
@@ -5434,12 +5506,12 @@ a:hover .mark-needle,
     repeating-linear-gradient(transparent 0 31px, rgba(66, 108, 150, 0.13) 31px 32px),
     var(--card);
 }
-:root[data-theme="dark"] :is(.sheet.note-paper, .quiz, .intro) {
+:root[data-theme="dark"] :is(.sheet.note-paper, .quiz, .intro, .album) {
   --card: #ebe1cc;
   --card-2: #e2d6bd;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) :is(.sheet.note-paper, .quiz, .intro) {
+  :root:not([data-theme="light"]) :is(.sheet.note-paper, .quiz, .intro, .album) {
     --card: #ebe1cc;
     --card-2: #e2d6bd;
   }
@@ -6403,7 +6475,8 @@ a:hover .mark-needle,
 @media (min-width: 860px) and (prefers-reduced-motion: no-preference) {
   /* A blank leaf turns over from right to left and lands where the stamp is. */
   .quiz::before,
-  .intro::before {
+  .intro::before,
+  .album::before {
     content: "";
     position: absolute;
     z-index: 6;

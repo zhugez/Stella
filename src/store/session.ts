@@ -241,8 +241,10 @@ export function advance(seconds: number, step: Step) {
     if (!s || s.finished || s.steps[s.index] !== step || (step.kind !== "intro" && !s.pending)) return p;
     const index = s.index + 1;
     const finished = index >= s.steps.length ? Date.now() : undefined;
-    const next = bumpDay(p, { t: Math.max(0, Math.min(90, Math.round(seconds))), s: finished ? 1 : 0 });
-    return { ...next, session: { ...s, index, pending: undefined, finished } };
+    const t = Math.max(0, Math.min(90, Math.round(seconds)));
+    const secs = s.index === 0 ? t : s.secs === undefined ? undefined : s.secs + t;
+    const next = bumpDay(p, { t, s: finished ? 1 : 0 });
+    return { ...next, session: { ...s, index, pending: undefined, finished, secs } };
   });
 }
 

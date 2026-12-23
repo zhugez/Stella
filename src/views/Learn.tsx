@@ -594,11 +594,12 @@ function Summary({ session }: { session: ActiveSession }) {
   const atlas = useAtlas();
   useEffect(() => {
     if (store.get().settings.sfx) void cue("complete");
+    cheer();
   }, []);
   const stats = sessionStats(session);
   const words = [...new Set(session.steps.map((s) => s.id))].map((id) => atlas.byId.get(id)!).filter(Boolean);
   const wrong = words.filter((w) => session.graded[w.id] === Rating.Again);
-  const minutes = Math.max(1, Math.round(((session.finished ?? Date.now()) - session.started) / 60000));
+  const minutes = session.secs === undefined ? null : Math.max(1, Math.round(session.secs / 60));
   const done = () => {
     store.progress((p) => ({ ...p, session: null }));
     go({ page: "today" });
@@ -608,68 +609,79 @@ function Summary({ session }: { session: ActiveSession }) {
     store.progress((p) => ({ ...p, session: buildSession(atlas, progress, settings, { ids: wrong.map((w) => w.id) }) }));
   };
   return (
-    <div className="learn summary">
-      <div className="summary-card">
-        <div className="summary-sky">
-          <Galaxy mode="mini" highlight={words.map((w) => w.id)} ignite />
-          <p>{t("lit_up_today").replace("{n}", String(words.length))}</p>
-        </div>
-        <p className="eyebrow">{t("session_complete")}</p>
-        <h1 className="display">{stats.accuracy >= 90 ? t("summary_excellent") : stats.accuracy >= 60 ? t("summary_steady") : t("summary_missed")}</h1>
-        <div className="summary-stats">
-          <Ring value={stats.accuracy / 100} size={128} tone={stats.accuracy >= 60 ? "sage" : "terra"}>
-            <b>{stats.accuracy}%</b>
-            <small>{t("first_try")}</small>
-          </Ring>
-          <dl>
-            <div>
-              <dt>{t("new_label")}</dt>
-              <dd>{session.newIds.length}</dd>
+    <div className="learn">
+      <main className="learn-stage">
+        <div className="album">
+          <section className="album-result">
+            <p className="eyebrow">{t("session_complete")}</p>
+            <h1 className="display">{stats.accuracy >= 90 ? t("summary_excellent") : stats.accuracy >= 60 ? t("summary_steady") : t("summary_missed")}</h1>
+            <div className="summary-sky">
+              <Galaxy mode="mini" highlight={words.map((w) => w.id)} ignite />
+              <p>{t("lit_up_today").replace("{n}", String(words.length))}</p>
             </div>
-            <div>
-              <dt>{t("review_label")}</dt>
-              <dd>{session.reviewIds.length}</dd>
+            <div className="summary-stats">
+              <Ring value={stats.accuracy / 100} size={104} tone={stats.accuracy >= 60 ? "sage" : "terra"}>
+                <b>{stats.accuracy}%</b>
+                <small>{t("first_try")}</small>
+              </Ring>
+              <dl>
+                <div>
+                  <dt>{t("new_label")}</dt>
+                  <dd>{session.newIds.length}</dd>
+                </div>
+                <div>
+                  <dt>{t("review_label")}</dt>
+                  <dd>{session.reviewIds.length}</dd>
+                </div>
+                {minutes !== null && (
+                  <div>
+                    <dt>{t("time_label")}</dt>
+                    <dd>
+                      {minutes}
+                      <small>{t("mins")}</small>
+                    </dd>
+                  </div>
+                )}
+              </dl>
             </div>
-            <div>
-              <dt>{t("time_label")}</dt>
-              <dd>
-                {minutes}
-                <small>{t("mins")}</small>
-              </dd>
-            </div>
-          </dl>
-        </div>
-        {(stats.recall.n > 0 || stats.choice.n > 0) && (
-          <p className="summary-split">
-            {stats.recall.n > 0 && <span>{t("summary_recall").replace("{ok}", String(stats.recall.ok)).replace("{n}", String(stats.recall.n))}</span>}
-            {stats.choice.n > 0 && <span>{t("summary_choice").replace("{ok}", String(stats.choice.ok)).replace("{n}", String(stats.choice.n))}</span>}
-          </p>
-        )}
-        <ul className="summary-words">
-          {words.map((w) => (
-            <li key={w.id} className={session.graded[w.id] === Rating.Again ? "is-wrong" : ""}>
-              <Illustration src={atlas.img(w, "thumb")} word={w.word} topic={w.topic} />
-              <span lang="en">{w.word}</span>
-              <small>{w.vi || (!/[\u4e00-\u9fff]/.test(w.zh) ? w.zh : "")}</small>
-            </li>
-          ))}
-        </ul>
-        <p className="summary-note">{t("summary_note")}</p>
-        <div className="summary-actions">
-          <NoteBadge compact page={t("note_src_session")} />
-          {wrong.length > 0 && (
-            <button className="btn btn-ghost" onClick={again}>
-              <RotateCcw size={18} /> {t("practice_mistakes").replace("{n}", String(wrong.length))}
+          </section>
+          <section className="album-stamps">
+            {(stats.recall.n > 0 || stats.choice.n > 0) && (
+              <p className="summary-split">
+                {stats.recall.n > 0 && <span>{t("summary_recall").replace("{ok}", String(stats.recall.ok)).replace("{n}", String(stats.recall.n))}</span>}
+                {stats.choice.n > 0 && <span>{t("summary_choice").replace("{ok}", String(stats.choice.ok)).replace("{n}", String(stats.choice.n))}</span>}
+              </p>
+            )}
+            <ul className="summary-words">
+              {words.map((w, i) => (
+                <li key={w.id} className={session.graded[w.id] === Rating.Again ? "is-wrong" : ""} style={{ "--i": Math.min(i, 24) } as React.CSSProperties}>
+                  <div>
+                    <Illustration src={atlas.img(w, "thumb")} word={w.word} topic={w.topic} />
+                    <span lang="en">{w.word}</span>
+                    <small>{w.vi || (!/[\u4e00-\u9fff]/.test(w.zh) ? w.zh : "")}</small>
+                  </div>
+                  {session.graded[w.id] === Rating.Again && <RotateCcw size={24} aria-label={t("review_again")} />}
+                </li>
+              ))}
+            </ul>
+            <p className="summary-note">{t("summary_note")}</p>
+          </section>
+          <div className="summary-actions">
+            <button className="btn btn-primary btn-xl" onClick={done} ref={(b) => b?.focus({ preventScroll: true })}>
+              {t("finish")} <ArrowRight size={20} />
             </button>
-          )}
-          <button className="btn btn-ghost" onClick={() => shareSession(atlas, session)}>
-            <Share2 size={18} /> {t("share_card")}
-          </button>
-          <button className="btn btn-primary btn-xl" onClick={done} ref={(b) => b?.focus({ preventScroll: true })}>
-            {t("finish")} <ArrowRight size={20} />
-          </button>
+            {wrong.length > 0 && (
+              <button className="btn btn-ghost" onClick={again}>
+                <RotateCcw size={18} /> {t("practice_mistakes").replace("{n}", String(wrong.length))}
+              </button>
+            )}
+            <button className="btn btn-ghost" onClick={() => shareSession(atlas, session)}>
+              <Share2 size={18} /> {t("share_card")}
+            </button>
+            <NoteBadge compact page={t("note_src_session")} />
+          </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
