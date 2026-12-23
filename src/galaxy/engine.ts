@@ -14,13 +14,13 @@ export interface Camera {
 
 /* ---------- tiny matrix helpers (column-major, like WebGL) ---------- */
 
-function perspective(fovy: number, aspect: number, near: number, far: number) {
+export function perspective(fovy: number, aspect: number, near: number, far: number) {
   const f = 1 / Math.tan(fovy / 2);
   const nf = 1 / (near - far);
   return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
 }
 
-function lookAt(ex: number, ey: number, ez: number, cx: number, cy: number, cz: number) {
+export function lookAt(ex: number, ey: number, ez: number, cx: number, cy: number, cz: number) {
   let zx = ex - cx;
   let zy = ey - cy;
   let zz = ez - cz;
@@ -47,7 +47,7 @@ function lookAt(ex: number, ey: number, ez: number, cx: number, cy: number, cz: 
   ]);
 }
 
-function multiply(a: Float32Array, b: Float32Array) {
+export function multiply(a: Float32Array, b: Float32Array) {
   const o = new Float32Array(16);
   for (let c = 0; c < 4; c++)
     for (let r = 0; r < 4; r++) {
@@ -141,7 +141,7 @@ function shader(gl: WebGL2RenderingContext, type: number, src: string) {
   if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || "shader");
   return s;
 }
-function program(gl: WebGL2RenderingContext, vs: string, fs: string) {
+export function program(gl: WebGL2RenderingContext, vs: string, fs: string) {
   const p = gl.createProgram()!;
   gl.attachShader(p, shader(gl, gl.VERTEX_SHADER, vs));
   gl.attachShader(p, shader(gl, gl.FRAGMENT_SHADER, fs));
