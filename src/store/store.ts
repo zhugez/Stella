@@ -45,6 +45,8 @@ export interface ActiveSession {
   /** Answer shown but not yet continued; survives reload without double counting. */
   pending?: { correct: boolean; value: string };
   finished?: number;
+  /** Active seconds so far, time away left out; missing in sessions begun before it was counted. */
+  secs?: number;
 }
 
 export interface DayStat {

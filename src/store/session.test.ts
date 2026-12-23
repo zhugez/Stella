@@ -69,6 +69,7 @@ test("serialized sessions resume through intro, practice, recall and completion"
   advance(2, recall);
   const after = store.get().progress;
   assert.ok(after.session!.finished);
+  assert.equal(after.session!.secs, 6, "active time only, not the time since it began");
   assert.equal(sessionStats(after.session!).accuracy, 100);
   assert.equal(Object.values(after.days)[0].s, 1);
 });
