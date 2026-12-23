@@ -257,7 +257,7 @@
     "col": [
       "play the violin｜kéo đàn vĩ cầm, chơi vi-ô-lông",
       "violin lessons｜buổi học đàn vĩ cầm",
-      "a violin concerto｜bản hòa tấu vĩ cầm"
+      "a violin concerto｜bản concerto cho vĩ cầm"
     ],
     "fam": [
       "violinist (n.)"
@@ -280,12 +280,12 @@
     "col_zh": [
       "拉小提琴｜kéo đàn vĩ cầm, chơi vi-ô-lông",
       "小提琴课｜buổi học đàn vĩ cầm",
-      "小提琴协奏曲｜bản hòa tấu vĩ cầm"
+      "小提琴协奏曲｜bản concerto cho vĩ cầm"
     ],
     "col_fr": [
       "jouer du violon｜kéo đàn vĩ cầm, chơi vi-ô-lông",
       "cours de violon｜buổi học đàn vĩ cầm",
-      "un concerto pour violon｜bản hòa tấu vĩ cầm"
+      "un concerto pour violon｜bản concerto cho vĩ cầm"
     ]
   },
   {
@@ -446,7 +446,7 @@
       {
         "en": "I completed the puzzle just before dinner was ready.",
         "zh": "我刚拼好拼图，晚饭就做好了。",
-        "vi": "Tôi vừa hoàn thành mảnh ghép cuối cùng thì bữa tối đã nấu xong.",
+        "vi": "Tôi ghép xong bộ xếp hình ngay trước khi bữa tối nấu xong.",
         "fr": "J'ai terminé le puzzle juste avant que le dîner ne soit prêt."
       },
       {
@@ -1022,7 +1022,7 @@
       {
         "en": "Students who missed lessons due to illness should receive additional support to catch up with their classmates.",
         "zh": "因病缺课的学生应获得额外帮助，以跟上同学的学习进度。",
-        "vi": "Những học sinh phải nghỉ học vì ốm đau nên được hỗ trợ thêm để kịp theo kịp bài vở của bạn cùng lớp.",
+        "vi": "Những học sinh phải nghỉ học vì ốm đau nên được hỗ trợ thêm để theo kịp bạn cùng lớp.",
         "fr": "Les étudiants qui ont manqué les cours pour cause de maladie devraient bénéficier d’un soutien supplémentaire pour rattraper leurs camarades de classe."
       }
     ],
@@ -1223,7 +1223,7 @@
       {
         "en": "My first day of training involved helping customers.",
         "zh": "培训第一天，我就参与了为顾客提供帮助的工作。",
-        "vi": "Ngày đầu tiên đi tập huấn, tôi đã được hướng dẫn cách giải đáp thắc mắc cho khách hàng.",
+        "vi": "Ngay trong ngày tập huấn đầu tiên, tôi đã phải hỗ trợ khách hàng.",
         "fr": "Mon premier jour de formation consistait à aider les clients."
       },
       {
@@ -1668,7 +1668,7 @@
       "broken glass｜thủy tinh vỡ, mảnh kính vỡ",
       "a broken bone｜xương bị gãy",
       "broken English｜tiếng Anh bập bõm",
-      "a broken promise｜lời hứa suông, lời hứa bị thất hứa"
+      "a broken promise｜lời hứa không được giữ"
     ],
     "fam": [
       "break (v.)",
@@ -1698,13 +1698,13 @@
       "碎玻璃｜thủy tinh vỡ, mảnh kính vỡ",
       "骨折｜xương bị gãy",
       "不流利的英语｜tiếng Anh bập bõm",
-      "未兑现的承诺｜lời hứa suông, lời hứa bị thất hứa"
+      "未兑现的承诺｜lời hứa không được giữ"
     ],
     "col_fr": [
       "verre brisé｜thủy tinh vỡ, mảnh kính vỡ",
       "un os cassé｜xương bị gãy",
       "anglais cassé｜tiếng Anh bập bõm",
-      "une promesse non tenue｜lời hứa suông, lời hứa bị thất hứa"
+      "une promesse non tenue｜lời hứa không được giữ"
     ]
   },
   {
@@ -1937,7 +1937,7 @@
     "col": [
       "a pack donkey｜chú lừa thồ hàng",
       "ride a donkey｜cưỡi lừa",
-      "a donkey brays｜tiếng lừa kêu be be"
+      "a donkey brays｜con lừa kêu"
     ],
     "fam": [],
     "syn": [
@@ -1960,12 +1960,12 @@
     "col_zh": [
       "驮货的驴｜chú lừa thồ hàng",
       "骑驴｜cưỡi lừa",
-      "驴叫｜tiếng lừa kêu be be"
+      "驴叫｜con lừa kêu"
     ],
     "col_fr": [
       "un âne de bât｜chú lừa thồ hàng",
       "monter un âne｜cưỡi lừa",
-      "un âne braie｜tiếng lừa kêu be be"
+      "un âne braie｜con lừa kêu"
     ]
   },
   {
@@ -2002,7 +2002,7 @@
       {
         "en": "Protecting wild animals requires governments to preserve habitats and reduce illegal trade across national borders.",
         "zh": "保护野生动物需要各国政府保护栖息地，并减少跨境非法贸易。",
-        "vi": "Bảo vệ động vật hoang dã đòi hỏi chính phủ các nước phải giữ gìn môi trường sống tự nhiên và siết chặt các đường dây buôn lậu qua biên giới.",
+        "vi": "Bảo vệ động vật hoang dã đòi hỏi chính phủ các nước phải giữ gìn môi trường sống và hạn chế nạn buôn bán trái phép xuyên biên giới.",
         "fr": "La protection des animaux sauvages exige que les gouvernements préservent les habitats et réduisent le commerce illégal au-delà des frontières nationales."
       }
     ],
@@ -2491,7 +2491,7 @@
       {
         "en": "He felt proud of the cake he baked himself.",
         "zh": "他为自己亲手烤出的蛋糕感到自豪。",
-        "vi": "Cậu ấy cảm thấy rất tự hào về chiếc bánh sinh nhật do chính tay mình nướng.",
+        "vi": "Cậu ấy cảm thấy rất tự hào về chiếc bánh do chính tay mình nướng.",
         "fr": "Il était fier du gâteau qu’il avait lui-même préparé."
       },
       {
@@ -3150,7 +3150,7 @@
     ],
     "col": [
       "youngest grandson｜cháu trai út",
-      "eldest grandson｜cháu trai đích tôn, cháu trai cả"
+      "eldest grandson｜cháu trai cả, cháu trai lớn nhất"
     ],
     "fam": [
       "granddaughter (n.)",
@@ -3174,11 +3174,11 @@
     "tip_fr": "Il n’y a pas de distinction entre les lignées paternelles et maternelles, et cela fait référence à la fois au petit-fils et au petit-fils.",
     "col_zh": [
       "最小的孙子或外孙｜cháu trai út",
-      "最大的孙子或外孙｜cháu trai đích tôn, cháu trai cả"
+      "最大的孙子或外孙｜cháu trai cả, cháu trai lớn nhất"
     ],
     "col_fr": [
       "le plus jeune petit-fils｜cháu trai út",
-      "petit-fils aîné｜cháu trai đích tôn, cháu trai cả"
+      "petit-fils aîné｜cháu trai cả, cháu trai lớn nhất"
     ]
   },
   {
@@ -3497,7 +3497,7 @@
       {
         "en": "Protecting natural habitats is essential for maintaining biodiversity and supporting communities that depend on local ecosystems.",
         "zh": "保护自然栖息地对于维持生物多样性、支持依赖当地生态系统的社区至关重要。",
-        "vi": "Bảo tồn các môi trường sống tự nhiên là việc sống còn để duy trì sự đa dạng sinh học và tương trợ những cộng đồng sinh sống phụ thuộc vào hệ sinh thái bản địa.",
+        "vi": "Bảo tồn các môi trường sống tự nhiên là việc sống còn để duy trì sự đa dạng sinh học và hỗ trợ những cộng đồng sống dựa vào hệ sinh thái địa phương.",
         "fr": "La protection des habitats naturels est essentielle pour maintenir la biodiversité et soutenir les communautés qui dépendent des écosystèmes locaux."
       }
     ],
@@ -3901,7 +3901,7 @@
       {
         "en": "Traditional jewellery can reflect cultural identity while providing income for skilled craftspeople in rural communities.",
         "zh": "传统首饰既能体现文化认同，也能为农村社区的熟练手工艺人带来收入。",
-        "vi": "Nghề chế tác trang sức truyền thống vừa phản ánh bản sắc văn hóa dân tộc, vừa tạo ra nguồn sinh kế ổn định cho những người thợ lành nghề tại các làng quê.",
+        "vi": "Trang sức truyền thống có thể phản ánh bản sắc văn hóa, đồng thời mang lại thu nhập cho những người thợ lành nghề ở các vùng nông thôn.",
         "fr": "Les bijoux traditionnels peuvent refléter une identité culturelle tout en fournissant un revenu aux artisans qualifiés des communautés rurales."
       }
     ],
@@ -4250,7 +4250,7 @@
       {
         "en": "Customs that seem strange to visitors may reflect important social values within the local community.",
         "zh": "在游客看来奇怪的习俗，可能体现了当地社区重要的社会价值观。",
-        "vi": "Những phong tục tập quán thoạt trông có vẻ kỳ lạ với du khách phương xa thực chất lại phản ánh những chuẩn mực đạo đức cốt lõi của cộng đồng bản xứ.",
+        "vi": "Những phong tục thoạt trông có vẻ kỳ lạ với du khách có thể phản ánh các giá trị xã hội quan trọng của cộng đồng địa phương.",
         "fr": "Les coutumes qui semblent étranges aux visiteurs peuvent refléter des valeurs sociales importantes au sein de la communauté locale."
       }
     ],
@@ -4401,7 +4401,7 @@
       {
         "en": "Although snakes often cause fear, they help maintain ecological balance by controlling populations of rodents and other animals.",
         "zh": "虽然蛇常令人恐惧，但它们通过控制啮齿动物及其他动物的数量，帮助维持生态平衡。",
-        "vi": "Dù loài rắn thường gieo rắc nỗi sợ hãi cho con người, chúng lại giữ vai trò giữ cân bằng sinh thái nhờ kiểm soát số lượng loài gặm nhấm và các sinh vật khác.",
+        "vi": "Dù loài rắn thường khiến con người sợ hãi, chúng lại góp phần duy trì cân bằng sinh thái nhờ kiểm soát số lượng loài gặm nhấm và các động vật khác.",
         "fr": "Bien que les serpents suscitent souvent la peur, ils contribuent à maintenir l’équilibre écologique en contrôlant les populations de rongeurs et d’autres animaux."
       }
     ],
@@ -4992,7 +4992,7 @@
       {
         "en": "The polite child held the door open for us.",
         "zh": "那个有礼貌的孩子为我们扶着门。",
-        "vi": "Đứa bé ngoan ngoãn giữ cửa mở cho chúng tôi bước vào.",
+        "vi": "Đứa bé lễ phép giữ cửa cho chúng tôi.",
         "fr": "L'enfant poli nous a tenu la porte ouverte."
       },
       {
@@ -5083,7 +5083,7 @@
       "full of energy｜tràn đầy năng lượng, dồi dào sinh lực",
       "renewable energy｜năng lượng tái tạo",
       "energy consumption｜mức tiêu thụ năng lượng",
-      "save energy｜tiết kiệm điện năng"
+      "save energy｜tiết kiệm năng lượng"
     ],
     "fam": [
       "energetic (adj.)",
@@ -5112,13 +5112,13 @@
       "精力充沛｜tràn đầy năng lượng, dồi dào sinh lực",
       "可再生能源｜năng lượng tái tạo",
       "能源消耗｜mức tiêu thụ năng lượng",
-      "节约能源｜tiết kiệm điện năng"
+      "节约能源｜tiết kiệm năng lượng"
     ],
     "col_fr": [
       "plein d'énergie｜tràn đầy năng lượng, dồi dào sinh lực",
       "énergie renouvelable｜năng lượng tái tạo",
       "consommation d'énergie｜mức tiêu thụ năng lượng",
-      "économiser de l'énergie｜tiết kiệm điện năng"
+      "économiser de l'énergie｜tiết kiệm năng lượng"
     ]
   },
   {
@@ -5143,7 +5143,7 @@
       {
         "en": "The government plans to build a new hospital nearby.",
         "zh": "政府计划在附近建一所新医院。",
-        "vi": "Chính phủ vừa thông qua kế hoạch xây dựng một bệnh viện đa khoa mới ở khu vực này.",
+        "vi": "Chính phủ dự định xây một bệnh viện mới ở gần đây.",
         "fr": "Le gouvernement envisage de construire un nouvel hôpital à proximité."
       },
       {
@@ -5446,7 +5446,7 @@
       {
         "en": "We spent our summer vacation camping beside a lake.",
         "zh": "我们暑假在湖边露营。",
-        "vi": "Kỳ nghỉ hè năm ngoái, gia đình chúng tôi đã cùng nhau cắm trại bên bờ hồ.",
+        "vi": "Chúng tôi đã dành kỳ nghỉ hè để cắm trại bên bờ hồ.",
         "fr": "Nous avons passé nos vacances d’été en camping au bord d’un lac."
       },
       {
@@ -5511,7 +5511,7 @@
       {
         "en": "A tired traveler asked me where the station was.",
         "zh": "一位疲惫的旅客问我车站在哪里。",
-        "vi": "Một du khách thấm mệt ghé lại hỏi tôi lối ra nhà ga xe lửa.",
+        "vi": "Một du khách thấm mệt hỏi tôi nhà ga ở đâu.",
         "fr": "Un voyageur fatigué m'a demandé où se trouvait la gare."
       },
       {
@@ -5976,7 +5976,7 @@
       }
     ],
     "col": [
-      "live alone｜sống một mình, sống độc thân",
+      "live alone｜sống một mình",
       "travel alone｜đi du lịch một mình",
       "leave someone alone｜để ai đó được yên tĩnh, không làm phiền",
       "go it alone｜tự thân vận động, tự lập nghiệp một mình"
@@ -6000,13 +6000,13 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/nI128705_wikipedia-commons-0-02-Fr-seul.ogg.cvrt.mp3",
     "tip_fr": "Le mot alone signifie seul, sans forcément souffrir de solitude ; lonely insiste sur le sentiment de solitude.",
     "col_zh": [
-      "独居｜sống một mình, sống độc thân",
+      "独居｜sống một mình",
       "独自旅行｜đi du lịch một mình",
       "不打扰某人｜để ai đó được yên tĩnh, không làm phiền",
       "独自干｜tự thân vận động, tự lập nghiệp một mình"
     ],
     "col_fr": [
-      "vivre seul｜sống một mình, sống độc thân",
+      "vivre seul｜sống một mình",
       "voyager seul｜đi du lịch một mình",
       "laisser quelqu'un tranquille｜để ai đó được yên tĩnh, không làm phiền",
       "faire cavalier seul｜tự thân vận động, tự lập nghiệp một mình"
@@ -6111,7 +6111,7 @@
       {
         "en": "Reducing beef consumption could lower greenhouse gas emissions because raising cattle requires substantial land and resources.",
         "zh": "减少牛肉消费可能降低温室气体排放，因为养牛需要大量土地和资源。",
-        "vi": "Cắt giảm lượng tiêu thụ thịt bò có thể kéo giảm đáng kể lượng phát thải khí nhà kính, bởi việc chăn nuôi bò tiêu tốn diện tích đồng cỏ và nguồn nước khổng lồ.",
+        "vi": "Cắt giảm lượng tiêu thụ thịt bò có thể làm giảm phát thải khí nhà kính, bởi việc chăn nuôi bò đòi hỏi rất nhiều đất đai và tài nguyên.",
         "fr": "Réduire la consommation de bœuf pourrait réduire les émissions de gaz à effet de serre, car l’élevage du bétail nécessite des terres et des ressources considérables."
       }
     ],
@@ -6178,7 +6178,7 @@
       {
         "en": "Students should discuss different solutions before deciding how to reduce waste on their campus.",
         "zh": "学生应先讨论不同的解决办法，再决定如何减少校园垃圾。",
-        "vi": "Sinh viên nên cùng nhau thảo luận nhiều hướng giải quyết khác nhau trước khi chốt phương án cắt giảm rác thải trong khuôn viên ký túc xá.",
+        "vi": "Sinh viên nên thảo luận nhiều giải pháp khác nhau trước khi quyết định cách cắt giảm rác thải trong khuôn viên trường.",
         "fr": "Les étudiants devraient discuter de différentes solutions avant de décider comment réduire les déchets sur leur campus."
       }
     ],
@@ -6306,7 +6306,7 @@
       {
         "en": "Reducing added sugar in everyday products such as ketchup could help consumers make healthier dietary choices.",
         "zh": "减少番茄酱等日常食品中的添加糖，有助于消费者作出更健康的饮食选择。",
-        "vi": "Giảm bớt hàm lượng đường nhân tạo trong các loại gia vị quen thuộc như tương cà sẽ giúp người tiêu dùng đưa ra những lựa chọn ẩm thực tốt hơn cho sức khỏe.",
+        "vi": "Giảm lượng đường bổ sung trong các sản phẩm quen thuộc như tương cà có thể giúp người tiêu dùng lựa chọn chế độ ăn lành mạnh hơn.",
         "fr": "Réduire le sucre ajouté dans les produits du quotidien tels que le ketchup pourrait aider les consommateurs à faire des choix alimentaires plus sains."
       }
     ],
@@ -6788,7 +6788,7 @@
       {
         "en": "The designer showed us a model of our kitchen.",
         "zh": "设计师给我们看了我们厨房的模型。",
-        "vi": "Người thiết kế đã cho chúng tôi xem bản vẽ mô hình 3D của căn bếp mới.",
+        "vi": "Nhà thiết kế đã cho chúng tôi xem mô hình căn bếp nhà mình.",
         "fr": "Le designer nous a montré une maquette de notre cuisine."
       },
       {

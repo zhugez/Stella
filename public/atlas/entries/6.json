@@ -599,7 +599,7 @@
       {
         "en": "In some workplaces, employees with beards must use special coverings to maintain food hygiene standards.",
         "zh": "在一些工作场所，蓄胡须的员工必须佩戴专用罩具，以符合食品卫生标准。",
-        "vi": "Ở một số nơi làm việc, nhân viên để râu bắt buộc phải dùng màng bọc chuyên dụng để bảo đảm tiêu chuẩn vệ sinh an toàn thực phẩm.",
+        "vi": "Ở một số nơi làm việc, nhân viên để râu phải đeo đồ che râu chuyên dụng để đảm bảo tiêu chuẩn vệ sinh an toàn thực phẩm.",
         "fr": "Dans certains lieux de travail, les employés barbus doivent utiliser des revêtements spéciaux pour maintenir les normes d'hygiène alimentaire."
       }
     ],
@@ -665,7 +665,7 @@
       {
         "en": "My socks got wet when I stepped in a puddle.",
         "zh": "我踩进水坑，把袜子弄湿了。",
-        "vi": "Tất của tôi bị ướt sũng khi vô tình dẫm phải vũng nước.",
+        "vi": "Tất của tôi bị ướt khi tôi giẫm phải vũng nước.",
         "fr": "Mes chaussettes étaient mouillées quand je marchais dans une flaque d'eau."
       },
       {
@@ -1120,13 +1120,13 @@
       {
         "en": "Local councils should hear residents' concerns before making decisions about major changes to public transport.",
         "zh": "地方议会在对公共交通作出重大调整前，应听取居民的顾虑。",
-        "vi": "Chính quyền địa phương nên lắng nghe ý kiến đóng góp của người dân trước khi đưa ra các quyết định thay đổi lớn về mạng lưới xe buýt.",
+        "vi": "Chính quyền địa phương nên lắng nghe những băn khoăn của người dân trước khi quyết định những thay đổi lớn đối với giao thông công cộng.",
         "fr": "Les conseils locaux devraient entendre les préoccupations des résidents avant de prendre des décisions concernant des changements majeurs dans les transports publics."
       }
     ],
     "col": [
       "hear from someone｜nhận được tin tức, liên lạc từ ai",
-      "hear about something｜nghe ngóng, biết tin về chuyện gì",
+      "hear about something｜nghe nói, biết tin về chuyện gì",
       "hear a case｜xét xử một vụ án",
       "hear both sides｜lắng nghe từ cả hai phía"
     ],
@@ -1151,13 +1151,13 @@
     "tip_fr": "hear insiste sur le fait d'entendre, listen to sur l'écoute volontaire ; prétérit heard.",
     "col_zh": [
       "收到某人的消息｜nhận được tin tức, liên lạc từ ai",
-      "听说某事｜nghe ngóng, biết tin về chuyện gì",
+      "听说某事｜nghe nói, biết tin về chuyện gì",
       "审理案件｜xét xử một vụ án",
       "听取双方意见｜lắng nghe từ cả hai phía"
     ],
     "col_fr": [
       "entendre quelqu'un｜nhận được tin tức, liên lạc từ ai",
-      "entendre parler de quelque chose｜nghe ngóng, biết tin về chuyện gì",
+      "entendre parler de quelque chose｜nghe nói, biết tin về chuyện gì",
       "entendre une affaire｜xét xử một vụ án",
       "entendre les deux côtés｜lắng nghe từ cả hai phía"
     ]
@@ -1295,7 +1295,7 @@
     "id": "hard",
     "m": 31,
     "tip_vi": "hard có thể là trạng từ nghĩa là “chăm chỉ”. hardly nghĩa là “hầu như không”.",
-    "vi_word": "cứng",
+    "vi_word": "cứng, khó",
     "zh_word": "坚硬的",
     "zh": "坚硬的",
     "fr_word": "dur",
@@ -1634,7 +1634,7 @@
       {
         "en": "As housing costs continue to climb, many young adults struggle to live independently in major cities.",
         "zh": "随着住房成本持续上涨，许多年轻人难以在大城市独立生活。",
-        "vi": "Khi chi phí thuê nhà tiếp tục leo thang, nhiều người trẻ phải chật vật mới có thể sống tự lập tại các thành phố lớn.",
+        "vi": "Khi chi phí nhà ở tiếp tục leo thang, nhiều người trẻ phải chật vật mới có thể sống tự lập tại các thành phố lớn.",
         "fr": "Alors que les coûts du logement continuent de grimper, de nombreux jeunes adultes ont du mal à vivre de manière indépendante dans les grandes villes."
       }
     ],
@@ -1854,7 +1854,7 @@
       {
         "en": "No single policy can solve urban congestion without improvements to public transport and local planning.",
         "zh": "如果不改善公共交通和地方规划，任何单一政策都无法解决城市拥堵。",
-        "vi": "Không một chính sách riêng lẻ nào có thể giải quyết dứt điểm ùn tắc đô thị nếu thiếu đi sự nâng cấp giao thông công cộng và quy hoạch cục bộ hợp lý.",
+        "vi": "Không một chính sách riêng lẻ nào có thể giải quyết được ùn tắc đô thị nếu không cải thiện giao thông công cộng và quy hoạch địa phương.",
         "fr": "Aucune politique ne peut à elle seule résoudre la congestion urbaine sans améliorer les transports publics et la planification locale."
       }
     ],
@@ -2560,7 +2560,7 @@
       {
         "en": "Learning Chinese can help international students develop a deeper understanding of cultural traditions in China.",
         "zh": "学习汉语可以帮助国际学生更深入地了解中国的文化传统。",
-        "vi": "Học tiếng Trung giúp sinh viên quốc tế có điều kiện tìm hiểu sâu sắc hơn về các truyền thống văn hóa của đất nước này.",
+        "vi": "Học tiếng Trung có thể giúp sinh viên quốc tế hiểu sâu hơn về các truyền thống văn hóa của Trung Quốc.",
         "fr": "Apprendre le chinois peut aider les étudiants internationaux à développer une compréhension plus profonde des traditions culturelles chinoises."
       }
     ],
@@ -3260,7 +3260,7 @@
     "col": [
       "include someone in｜cho ai tham gia vào cùng",
       "include a range of｜bao gồm nhiều loại đa dạng",
-      "price includes｜mức giá đã bao gồm trọn gói"
+      "price includes｜giá đã bao gồm"
     ],
     "fam": [
       "inclusion (n.)",
@@ -3290,12 +3290,12 @@
     "col_zh": [
       "让某人参与｜cho ai tham gia vào cùng",
       "包含一系列｜bao gồm nhiều loại đa dạng",
-      "价格包含｜mức giá đã bao gồm trọn gói"
+      "价格包含｜giá đã bao gồm"
     ],
     "col_fr": [
       "inclure quelqu'un dans｜cho ai tham gia vào cùng",
       "inclure une gamme de｜bao gồm nhiều loại đa dạng",
-      "le prix comprend｜mức giá đã bao gồm trọn gói"
+      "le prix comprend｜giá đã bao gồm"
     ]
   },
   {
@@ -4217,7 +4217,7 @@
         "pos": "v.",
         "zh": "到来；发生",
         "en": "Arrive in time or happen.",
-        "vi": "xảy đến, diễn ra đúng lúc"
+        "vi": "xảy đến, diễn ra"
       },
       {
         "pos": "v.",
@@ -4309,7 +4309,7 @@
       "eat breakfast｜ăn bữa sáng",
       "eat out｜đi ăn tiệm, ăn ở ngoài",
       "eat a balanced diet｜ăn uống điều độ, cân đối dinh dưỡng",
-      "eat well｜ăn uống tẩm bổ, lành mạnh"
+      "eat well｜ăn uống đầy đủ, lành mạnh"
     ],
     "fam": [
       "eater (n.)",
@@ -4337,13 +4337,13 @@
       "吃早饭｜ăn bữa sáng",
       "外出就餐｜đi ăn tiệm, ăn ở ngoài",
       "均衡饮食｜ăn uống điều độ, cân đối dinh dưỡng",
-      "吃得健康｜ăn uống tẩm bổ, lành mạnh"
+      "吃得健康｜ăn uống đầy đủ, lành mạnh"
     ],
     "col_fr": [
       "prendre le petit déjeuner｜ăn bữa sáng",
       "manger dehors｜đi ăn tiệm, ăn ở ngoài",
       "avoir une alimentation équilibrée｜ăn uống điều độ, cân đối dinh dưỡng",
-      "bien manger｜ăn uống tẩm bổ, lành mạnh"
+      "bien manger｜ăn uống đầy đủ, lành mạnh"
     ]
   },
   {
@@ -4425,7 +4425,7 @@
         "pos": "adv.",
         "zh": "在附近；临近",
         "en": "at or towards a short distance away in space or time",
-        "vi": "ở cự ly gần, sát gần"
+        "vi": "ở gần, lại gần"
       },
       {
         "pos": "adj.",
@@ -5041,7 +5041,7 @@
       "turn off｜tắt nguồn (thiết bị)",
       "take off｜cất cánh (máy bay); cởi đồ ra",
       "off duty｜hết ca làm việc",
-      "day off｜ngày nghỉ phép"
+      "day off｜ngày nghỉ"
     ],
     "fam": [],
     "syn": [],
@@ -5065,13 +5065,13 @@
       "关掉｜tắt nguồn (thiết bị)",
       "起飞；脱下｜cất cánh (máy bay); cởi đồ ra",
       "不值班｜hết ca làm việc",
-      "休息日｜ngày nghỉ phép"
+      "休息日｜ngày nghỉ"
     ],
     "col_fr": [
       "éteindre｜tắt nguồn (thiết bị)",
       "décoller｜cất cánh (máy bay); cởi đồ ra",
       "hors service｜hết ca làm việc",
-      "jour de congé｜ngày nghỉ phép"
+      "jour de congé｜ngày nghỉ"
     ]
   },
   {
@@ -5256,7 +5256,7 @@
       {
         "en": "We cooked Italian pasta with tomatoes and fresh basil.",
         "zh": "我们用番茄和新鲜罗勒做了意大利面。",
-        "vi": "Tối qua tụi mình nấu món mỳ Ý với sốt cà chua và lá húng quế tươi.",
+        "vi": "Tụi mình đã nấu món mì Ý với cà chua và húng quế tươi.",
         "fr": "Nous avons cuisiné des pâtes italiennes avec des tomates et du basilic frais."
       },
       {
@@ -5490,7 +5490,7 @@
     "col": [
       "as soon as possible｜càng sớm càng tốt",
       "possible explanation｜lời giải thích hợp lý",
-      "make it possible｜tạo điều kiện khả thi, biến điều gì thành hiện thực"
+      "make it possible｜làm cho khả thi, tạo điều kiện"
     ],
     "fam": [
       "possibility (n.)",
@@ -5519,12 +5519,12 @@
     "col_zh": [
       "尽快｜càng sớm càng tốt",
       "可能的解释｜lời giải thích hợp lý",
-      "使之成为可能｜tạo điều kiện khả thi, biến điều gì thành hiện thực"
+      "使之成为可能｜làm cho khả thi, tạo điều kiện"
     ],
     "col_fr": [
       "le plus tôt possible｜càng sớm càng tốt",
       "explication possible｜lời giải thích hợp lý",
-      "rendre possible｜tạo điều kiện khả thi, biến điều gì thành hiện thực"
+      "rendre possible｜làm cho khả thi, tạo điều kiện"
     ]
   },
   {
@@ -5555,13 +5555,13 @@
       {
         "en": "For households with limited incomes, every cent saved on essential goods can contribute to greater financial security.",
         "zh": "对收入有限的家庭而言，购买必需品时省下的每一分钱都能增强经济保障。",
-        "vi": "Đối với các gia đình có mức thu nhập eo hẹp, từng đồng cắc chắt chiu từ đồ dùng thiết yếu đều góp phần đảm bảo tài chính ổn định hơn.",
+        "vi": "Đối với các hộ gia đình có thu nhập eo hẹp, mỗi xu tiết kiệm được khi mua hàng thiết yếu đều góp phần giúp tài chính vững vàng hơn.",
         "fr": "Pour les ménages aux revenus limités, chaque centime économisé sur les biens essentiels peut contribuer à une plus grande sécurité financière."
       }
     ],
     "col": [
       "every cent｜từng đồng từng cắc",
-      "not a cent｜không một xu dính túi",
+      "not a cent｜không một xu nào",
       "a fifty-cent coin｜đồng xu mệnh giá 50 xu"
     ],
     "fam": [],
@@ -5582,12 +5582,12 @@
     "tip_fr": "cent est un nom dénombrable ; au-delà d'un cent, on emploie généralement cents.",
     "col_zh": [
       "每一分钱｜từng đồng từng cắc",
-      "一分钱也没有｜không một xu dính túi",
+      "一分钱也没有｜không một xu nào",
       "一枚五十分硬币｜đồng xu mệnh giá 50 xu"
     ],
     "col_fr": [
       "chaque centime｜từng đồng từng cắc",
-      "pas un centime｜không một xu dính túi",
+      "pas un centime｜không một xu nào",
       "une pièce de cinquante cents｜đồng xu mệnh giá 50 xu"
     ]
   },
@@ -5977,7 +5977,7 @@
       "sorry for being late｜xin lỗi vì đã đến muộn",
       "sorry about the mistake｜xin lỗi về sai sót vừa rồi",
       "feel sorry for someone｜thấy thương hại, cảm thông cho ai",
-      "sorry to hear that｜nghe tin đó tôi rất buồn và chia sẻ"
+      "sorry to hear that｜rất tiếc khi nghe tin đó"
     ],
     "fam": [],
     "syn": [
@@ -6002,13 +6002,13 @@
       "为迟到感到抱歉｜xin lỗi vì đã đến muộn",
       "为错误感到抱歉｜xin lỗi về sai sót vừa rồi",
       "同情某人｜thấy thương hại, cảm thông cho ai",
-      "听到那件事很难过｜nghe tin đó tôi rất buồn và chia sẻ"
+      "听到那件事很难过｜rất tiếc khi nghe tin đó"
     ],
     "col_fr": [
       "désolé d'être en retard｜xin lỗi vì đã đến muộn",
       "désolé pour l'erreur｜xin lỗi về sai sót vừa rồi",
       "avoir pitié de quelqu'un｜thấy thương hại, cảm thông cho ai",
-      "désolé d'entendre ça｜nghe tin đó tôi rất buồn và chia sẻ"
+      "désolé d'entendre ça｜rất tiếc khi nghe tin đó"
     ]
   },
   {
@@ -6045,7 +6045,7 @@
       {
         "en": "Regular exposure to loud music can damage the ears and lead to permanent hearing loss.",
         "zh": "经常接触高音量音乐可能损伤耳朵，并导致永久性听力损失。",
-        "vi": "Thường xuyên tiếp xúc với âm nhạc có âm lượng quá lớn có thể làm tổn thương màng nhĩ và dẫn tới suy giảm thính lực vĩnh viễn.",
+        "vi": "Thường xuyên nghe nhạc lớn có thể làm tổn thương tai và dẫn đến mất thính lực vĩnh viễn.",
         "fr": "Une exposition régulière à de la musique forte peut endommager les oreilles et entraîner une perte auditive permanente."
       }
     ],
@@ -6502,7 +6502,7 @@
       {
         "en": "She works as a guide at the local museum.",
         "zh": "她在当地博物馆担任讲解员。",
-        "vi": "Cô ấy làm việc với tư cách là hướng dẫn viên tại bảo tàng địa phương.",
+        "vi": "Cô ấy làm hướng dẫn viên tại bảo tàng địa phương.",
         "fr": "Elle travaille comme guide au musée local."
       },
       {
@@ -6513,7 +6513,7 @@
       }
     ],
     "col": [
-      "work as｜làm việc với cương vị là",
+      "work as｜làm nghề, làm công việc",
       "as a result｜kết quả là, do đó",
       "as soon as｜ngay khi",
       "as well as｜cũng như, đi kèm với"
@@ -6535,13 +6535,13 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/SS134786_wikipedia-commons-7-7c-Fr-comme.ogg.cvrt.mp3",
     "tip_fr": "Le mot anglais as indique un rôle réel, alors que like indique une ressemblance. En position accentuée, as se prononce /æz/.",
     "col_zh": [
-      "担任｜làm việc với cương vị là",
+      "担任｜làm nghề, làm công việc",
       "因此｜kết quả là, do đó",
       "一……就……｜ngay khi",
       "除……之外还｜cũng như, đi kèm với"
     ],
     "col_fr": [
-      "travailler comme｜làm việc với cương vị là",
+      "travailler comme｜làm nghề, làm công việc",
       "en conséquence｜kết quả là, do đó",
       "dès que｜ngay khi",
       "ainsi que｜cũng như, đi kèm với"
@@ -6877,7 +6877,7 @@
       }
     ],
     "col": [
-      "too expensive｜quá đắt đỏ",
+      "too expensive｜quá đắt",
       "increasingly expensive｜ngày càng trở nên đắt đỏ",
       "expensive to maintain｜chi phí bảo trì tốn kém",
       "an expensive mistake｜sai lầm phải trả giá đắt"
@@ -6909,13 +6909,13 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Nm133973_wikipedia-commons-2-26-Fr-cher.ogg.cvrt.mp3",
     "tip_fr": "Pour un objet cher, on emploie expensive ; pour un prix élevé, on emploie high.",
     "col_zh": [
-      "太贵｜quá đắt đỏ",
+      "太贵｜quá đắt",
       "日益昂贵｜ngày càng trở nên đắt đỏ",
       "维护费用高｜chi phí bảo trì tốn kém",
       "代价高昂的错误｜sai lầm phải trả giá đắt"
     ],
     "col_fr": [
-      "trop cher｜quá đắt đỏ",
+      "trop cher｜quá đắt",
       "de plus en plus cher｜ngày càng trở nên đắt đỏ",
       "cher à entretenir｜chi phí bảo trì tốn kém",
       "une erreur coûteuse｜sai lầm phải trả giá đắt"
@@ -6943,7 +6943,7 @@
       {
         "en": "My neighbour teaches me a little of her language.",
         "zh": "邻居教我一点她的语言。",
-        "vi": "Bác hàng xóm đang dạy tôi một vài câu chào trong ngôn ngữ của bác ấy.",
+        "vi": "Bác hàng xóm dạy tôi một chút tiếng của bác ấy.",
         "fr": "Ma voisine m'apprend un peu sa langue."
       },
       {
@@ -7098,7 +7098,7 @@
       {
         "en": "Please write your address on this small card.",
         "zh": "请把你的地址写在这张小卡片上。",
-        "vi": "Bạn vui lòng viết địa chỉ của mình lên tấm bưu thiếp nhỏ này nhé.",
+        "vi": "Bạn vui lòng viết địa chỉ của mình lên tấm thẻ nhỏ này nhé.",
         "fr": "Merci d'écrire votre adresse sur cette petite carte."
       },
       {

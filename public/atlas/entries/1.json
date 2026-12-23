@@ -225,7 +225,7 @@
         "pos": "adj.",
         "zh": "东部的；向东的",
         "en": "in the east or facing towards it",
-        "vi": "ở phía đông, thuộc phương đông"
+        "vi": "ở phía đông, hướng về phía đông"
       },
       {
         "pos": "adv.",
@@ -491,7 +491,7 @@
       {
         "en": "The girl carefully carried her kitten into the house.",
         "zh": "那个女孩小心翼翼地把小猫抱进屋里。",
-        "vi": "Bé gái ôm chú mèo con cẩn thận từng bước bước vào nhà.",
+        "vi": "Bé gái cẩn thận bế chú mèo con vào nhà.",
         "fr": "La jeune fille a soigneusement transporté son chaton dans la maison."
       },
       {
@@ -894,7 +894,7 @@
       {
         "en": "The university begins its annual community research programme in October, giving students opportunities to investigate local environmental issues.",
         "zh": "这所大学每年十月启动社区研究项目，让学生有机会调查当地环境问题。",
-        "vi": "Trường đại học bắt đầu chương trình nghiên cứu thực địa vào tháng Mười, tạo điều kiện cho sinh viên tìm hiểu các vấn đề môi trường tại địa phương.",
+        "vi": "Vào tháng Mười, trường đại học bắt đầu chương trình nghiên cứu cộng đồng thường niên, tạo cơ hội cho sinh viên tìm hiểu các vấn đề môi trường tại địa phương.",
         "fr": "L'université débute son programme annuel de recherche communautaire en octobre, donnant aux étudiants la possibilité d'étudier les problèmes environnementaux locaux."
       }
     ],
@@ -1164,7 +1164,7 @@
       {
         "en": "Students who watch educational programmes may gain useful knowledge, but active discussion helps deepen their understanding.",
         "zh": "观看教育节目的学生可能获得实用知识，但积极讨论有助于加深理解。",
-        "vi": "Học sinh xem các chương trình khoa học có thể tích lũy thêm kiến thức, song việc thảo luận chủ động mới giúp các em khắc sâu bài học.",
+        "vi": "Học sinh xem các chương trình giáo dục có thể tích lũy thêm kiến thức hữu ích, nhưng việc thảo luận chủ động giúp các em hiểu sâu hơn.",
         "fr": "Les étudiants qui regardent des programmes éducatifs peuvent acquérir des connaissances utiles, mais une discussion active contribue à approfondir leur compréhension."
       }
     ],
@@ -1636,7 +1636,7 @@
       {
         "en": "I tapped my card to pay for the groceries.",
         "zh": "我刷卡支付了买食品杂货的钱。",
-        "vi": "Tôi chạm thẻ thanh toán một chạm để trả tiền mua đồ ăn.",
+        "vi": "Tôi chạm thẻ để thanh toán tiền mua thực phẩm.",
         "fr": "J'ai utilisé ma carte pour payer les courses."
       },
       {
@@ -2077,14 +2077,14 @@
       {
         "en": "A specialist magazine can provide practical career advice that general news websites may not offer.",
         "zh": "专业杂志可以提供综合新闻网站未必能提供的实用职业建议。",
-        "vi": "Một cuốn tạp chí chuyên ngành có thể chia sẻ những kinh nghiệm nghề nghiệp thực tế mà các trang tin tức chung khó lòng có được.",
+        "vi": "Một tạp chí chuyên ngành có thể đưa ra những lời khuyên nghề nghiệp thiết thực mà các trang tin tức tổng hợp có thể không có.",
         "fr": "Un magazine spécialisé peut fournir des conseils pratiques en matière de carrière que les sites d'information générale ne proposent pas."
       }
     ],
     "col": [
       "monthly magazine｜tạp chí phát hành hằng tháng",
       "fashion magazine｜tạp chí thời trang",
-      "magazine subscription｜gói đăng ký dài hạn tạp chí",
+      "magazine subscription｜gói đặt mua tạp chí dài hạn",
       "magazine article｜bài viết trên tạp chí"
     ],
     "fam": [],
@@ -2108,13 +2108,13 @@
     "col_zh": [
       "月刊｜tạp chí phát hành hằng tháng",
       "时尚杂志｜tạp chí thời trang",
-      "杂志订阅｜gói đăng ký dài hạn tạp chí",
+      "杂志订阅｜gói đặt mua tạp chí dài hạn",
       "杂志文章｜bài viết trên tạp chí"
     ],
     "col_fr": [
       "magazine mensuel｜tạp chí phát hành hằng tháng",
       "magazine de mode｜tạp chí thời trang",
-      "abonnement à un magazine｜gói đăng ký dài hạn tạp chí",
+      "abonnement à un magazine｜gói đặt mua tạp chí dài hạn",
       "article de magazine｜bài viết trên tạp chí"
     ]
   },
@@ -2637,7 +2637,7 @@
       {
         "en": "Local authorities should station trained staff at busy transport hubs to assist passengers with limited mobility.",
         "zh": "地方政府应在繁忙的交通枢纽安排受过培训的工作人员，帮助行动不便的乘客。",
-        "vi": "Chính quyền địa phương nên bố trí nhân viên túc trực tại các điểm trung chuyển đông đúc để hỗ trợ người khuyết tật di chuyển.",
+        "vi": "Chính quyền địa phương nên bố trí nhân viên đã qua đào tạo tại các đầu mối giao thông đông đúc để hỗ trợ hành khách đi lại khó khăn.",
         "fr": "Les autorités locales devraient déployer du personnel qualifié dans les centres de transport très fréquentés pour aider les passagers à mobilité réduite."
       }
     ],
@@ -2836,7 +2836,7 @@
       {
         "en": "Let's eat outside today while the weather is warm.",
         "zh": "今天天气暖和，我们到外面吃饭吧。",
-        "vi": "Hôm nay trời ấm áp, chúng mình ra ngoài ăn trưa cho thoáng đãng nhé.",
+        "vi": "Hôm nay trời ấm, chúng mình ăn ở ngoài trời đi.",
         "fr": "Mangeons dehors aujourd'hui pendant qu'il fait chaud."
       },
       {
@@ -3395,7 +3395,7 @@
     "col": [
       "her husband｜chồng của cô ấy",
       "husband and wife｜vợ chồng",
-      "husband resources｜sử dụng dè xẻn nguồn tài nguyên"
+      "husband resources｜sử dụng dè sẻn tài nguyên"
     ],
     "fam": [],
     "syn": [
@@ -3418,12 +3418,12 @@
     "col_zh": [
       "她的丈夫｜chồng của cô ấy",
       "夫妻｜vợ chồng",
-      "节约使用资源｜sử dụng dè xẻn nguồn tài nguyên"
+      "节约使用资源｜sử dụng dè sẻn tài nguyên"
     ],
     "col_fr": [
       "son mari｜chồng của cô ấy",
       "mari et femme｜vợ chồng",
-      "ressources du mari｜sử dụng dè xẻn nguồn tài nguyên"
+      "ressources du mari｜sử dụng dè sẻn tài nguyên"
     ]
   },
   {
@@ -3688,7 +3688,7 @@
       "ballpoint pen｜bút bi",
       "fountain pen｜bút máy",
       "a sheep pen｜chuồng nhốt cừu",
-      "pen a letter｜chắp bút viết một bức thư"
+      "pen a letter｜viết một bức thư"
     ],
     "fam": [],
     "syn": [],
@@ -3710,13 +3710,13 @@
       "圆珠笔｜bút bi",
       "钢笔｜bút máy",
       "羊圈｜chuồng nhốt cừu",
-      "写一封信｜chắp bút viết một bức thư"
+      "写一封信｜viết một bức thư"
     ],
     "col_fr": [
       "stylo à bille｜bút bi",
       "stylo plume｜bút máy",
       "une bergerie｜chuồng nhốt cừu",
-      "écrire une lettre｜chắp bút viết một bức thư"
+      "écrire une lettre｜viết một bức thư"
     ]
   },
   {
@@ -3753,7 +3753,7 @@
       {
         "en": "Paid parental leave allows new parents to care for their children without immediately returning to work.",
         "zh": "带薪育儿假让新手父母能够照顾孩子，而不必立即重返工作岗位。",
-        "vi": "Chế độ nghỉ thai sản có hưởng lương giúp các ông bố bà mẹ chăm sóc con nhỏ chu đáo mà không phải lo ngay ngáy chuyện đi làm lại.",
+        "vi": "Chế độ nghỉ chăm con có hưởng lương cho phép những người mới làm cha mẹ chăm sóc con mà không phải đi làm lại ngay.",
         "fr": "Le congé parental payé permet aux nouveaux parents de s'occuper de leurs enfants sans retourner immédiatement au travail."
       }
     ],
@@ -3958,7 +3958,7 @@
         "pos": "n.",
         "zh": "家具的腿；支脚",
         "en": "a support beneath a table, chair, or similar object",
-        "vi": "chân chống, chân bàn, chân ghế"
+        "vi": "chân (bàn, ghế)"
       },
       {
         "pos": "n.",
@@ -4549,7 +4549,7 @@
     "tip_vi": "Luôn viết hoa chữ cái đầu. the French chỉ người Pháp nói chung.",
     "fr_word": "français",
     "fr_audio": "https://glosbe.com/fb_aud/mp3/jO277979_Fr-fran-C3-A7ais.ogg.cvrt.mp3",
-    "vi_word": "thuộc Pháp",
+    "vi_word": "(thuộc) Pháp, tiếng Pháp",
     "zh_word": "法国的",
     "tip_fr": "L'initiale est toujours en majuscule ; the French désigne les Français dans leur ensemble.",
     "col_zh": [
@@ -5290,7 +5290,7 @@
       {
         "en": "Converting unused upper floors into apartments could help cities address housing shortages without expanding outwards.",
         "zh": "把闲置的较高楼层改建成公寓，有助于城市在不向外扩张的情况下缓解住房短缺。",
-        "vi": "Cải tạo các tầng trên bị bỏ hoang thành căn hộ mini có thể giúp các đô thị giải quyết cơn khát nhà ở mà không cần cơi nới diện tích đất.",
+        "vi": "Cải tạo các tầng trên đang bỏ trống thành căn hộ có thể giúp các đô thị giải quyết tình trạng thiếu nhà ở mà không cần mở rộng ra ngoại vi.",
         "fr": "La conversion des étages supérieurs inutilisés en appartements pourrait aider les villes à faire face à la pénurie de logements sans s’étendre vers l’extérieur."
       }
     ],
@@ -5430,7 +5430,7 @@
       {
         "en": "The low shelf is easy for children to reach.",
         "zh": "这个低矮的架子很方便孩子们取东西。",
-        "vi": "Chiếc kệ đóng thấp vừa tầm với giúp các bé tự lấy đồ chơi dễ dàng.",
+        "vi": "Chiếc kệ thấp giúp trẻ em dễ dàng với tới.",
         "fr": "L'étagère basse est facile à atteindre pour les enfants."
       },
       {
@@ -5514,7 +5514,7 @@
       {
         "en": "Public galleries make important paintings accessible to everyone, regardless of their income or educational background.",
         "zh": "公共美术馆让所有人都能欣赏重要画作，不受收入或教育背景的限制。",
-        "vi": "Các phòng triển lãm mở cửa tự do giúp công chúng được chiêm ngưỡng những tuyệt tác hội họa mà không bị rào cản về thu nhập cản trở.",
+        "vi": "Các phòng trưng bày công cộng giúp mọi người đều được tiếp cận những bức họa quan trọng, bất kể thu nhập hay trình độ học vấn.",
         "fr": "Les galeries publiques rendent les peintures importantes accessibles à tous, quels que soient leurs revenus ou leur formation."
       }
     ],
@@ -6001,7 +6001,7 @@
       {
         "en": "We stayed at a small hotel beside the lake.",
         "zh": "我们住在湖边的一家小旅馆里。",
-        "vi": "Chúng tôi đã thuê một khách sạn nhỏ xinh ven hồ để dừng chân nghỉ dưỡng.",
+        "vi": "Chúng tôi đã nghỉ tại một khách sạn nhỏ bên hồ.",
         "fr": "Nous avons séjourné dans un petit hôtel au bord du lac."
       },
       {
@@ -6141,7 +6141,7 @@
       {
         "en": "Learning music at school can develop children's creativity and provide opportunities for cooperation through group performances.",
         "zh": "在学校学习音乐可以培养儿童的创造力，并通过集体表演提供合作机会。",
-        "vi": "Được học nhạc từ sớm tại trường giúp nuôi dưỡng sức sáng tạo của trẻ nhỏ và tạo sân chơi học cách hòa nhập qua các màn biểu diễn nhóm.",
+        "vi": "Học nhạc ở trường có thể phát triển óc sáng tạo của trẻ và tạo cơ hội hợp tác qua các tiết mục biểu diễn theo nhóm.",
         "fr": "Apprendre la musique à l'école peut développer la créativité des enfants et offrir des opportunités de coopération grâce à des performances de groupe."
       }
     ],
@@ -6466,7 +6466,7 @@
       {
         "en": "I raised my hand to ask the teacher a question.",
         "zh": "我举手向老师提了一个问题。",
-        "vi": "Tôi giơ tay xin phép hỏi thầy giáo một câu hỏi.",
+        "vi": "Tôi giơ tay để hỏi thầy giáo một câu.",
         "fr": "J'ai levé la main pour poser une question au professeur."
       },
       {
@@ -6545,7 +6545,7 @@
       {
         "en": "Reliable public transport can help village residents access employment, education, and healthcare in nearby towns.",
         "zh": "可靠的公共交通可以帮助村民前往附近城镇就业、求学和就医。",
-        "vi": "Mạng lưới xe buýt đi lại ổn định sẽ giúp bà con dân làng dễ dàng tới thị trấn lân cận để tìm việc làm, đi học và khám chữa bệnh.",
+        "vi": "Giao thông công cộng ổn định có thể giúp dân làng tiếp cận việc làm, giáo dục và dịch vụ y tế ở các thị trấn lân cận.",
         "fr": "Des transports publics fiables peuvent aider les habitants du village à accéder à l’emploi, à l’éducation et aux soins de santé dans les villes voisines."
       }
     ],

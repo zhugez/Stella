@@ -525,7 +525,7 @@
     ],
     "col": [
       "a herd of zebras｜đàn ngựa vằn",
-      "zebra stripes｜sọc vằn trên mình ngựa",
+      "zebra stripes｜sọc của ngựa vằn",
       "zebra crossing｜vạch kẻ đường cho người đi bộ"
     ],
     "fam": [],
@@ -546,12 +546,12 @@
     "tip_fr": "Zebra Crossing est un passage piéton en anglais britannique.",
     "col_zh": [
       "一群斑马｜đàn ngựa vằn",
-      "斑马条纹｜sọc vằn trên mình ngựa",
+      "斑马条纹｜sọc của ngựa vằn",
       "斑马线｜vạch kẻ đường cho người đi bộ"
     ],
     "col_fr": [
       "un troupeau de zèbres｜đàn ngựa vằn",
-      "rayures zébrées｜sọc vằn trên mình ngựa",
+      "rayures zébrées｜sọc của ngựa vằn",
       "passage piéton｜vạch kẻ đường cho người đi bộ"
     ]
   },
@@ -908,7 +908,7 @@
       {
         "en": "The store near our house sells fresh bread.",
         "zh": "我们家附近的商店卖新鲜面包。",
-        "vi": "Cửa hàng gần nhà tôi bán bánh mì mới ra lò mỗi ngày.",
+        "vi": "Cửa hàng gần nhà chúng tôi có bán bánh mì tươi.",
         "fr": "Le magasin près de chez nous vend du pain frais."
       },
       {
@@ -1259,7 +1259,7 @@
       {
         "en": "We had a fantastic view of the mountains from our balcony.",
         "zh": "从阳台望去，山景美极了。",
-        "vi": "Từ ban công phòng mình ngắm ra dãy núi với khung cảnh đẹp tuyệt vời.",
+        "vi": "Từ ban công, chúng tôi được ngắm khung cảnh núi non tuyệt đẹp.",
         "fr": "Nous avions une vue fantastique sur les montagnes depuis notre balcon."
       },
       {
@@ -1919,7 +1919,7 @@
       "agricultural land｜đất nông nghiệp",
       "by land｜bằng đường bộ",
       "land safely｜hạ cánh an toàn",
-      "land a job｜tìm được việc làm thành công"
+      "land a job｜kiếm được việc làm"
     ],
     "fam": [
       "landing (n.)",
@@ -1945,13 +1945,13 @@
       "农业用地｜đất nông nghiệp",
       "经陆路｜bằng đường bộ",
       "安全着陆｜hạ cánh an toàn",
-      "成功找到工作｜tìm được việc làm thành công"
+      "成功找到工作｜kiếm được việc làm"
     ],
     "col_fr": [
       "terres agricoles｜đất nông nghiệp",
       "par voie terrestre｜bằng đường bộ",
       "atterrir en toute sécurité｜hạ cánh an toàn",
-      "décrocher un emploi｜tìm được việc làm thành công"
+      "décrocher un emploi｜kiếm được việc làm"
     ]
   },
   {
@@ -2244,7 +2244,7 @@
       {
         "en": "On my day off, I cycled to the lake.",
         "zh": "休息那天，我骑车去了湖边。",
-        "vi": "Vào ngày nghỉ của mình, tôi đạp xe dạo quanh bờ hồ.",
+        "vi": "Vào ngày nghỉ, tôi đạp xe ra hồ.",
         "fr": "Pendant mon jour de congé, je suis allé au lac à vélo."
       },
       {
@@ -2699,7 +2699,7 @@
       {
         "en": "The kids built a tiny bridge across the stream.",
         "zh": "孩子们在小溪上搭了一座小桥。",
-        "vi": "Mấy đứa nhỏ tự dựng một cây cầu gỗ tí hon bắc ngang qua con suối.",
+        "vi": "Mấy đứa nhỏ đã dựng một cây cầu tí hon bắc qua con suối.",
         "fr": "Les enfants ont construit un petit pont sur le ruisseau."
       },
       {
@@ -2847,7 +2847,7 @@
       {
         "en": "Modern circus performances can preserve traditional entertainment skills while creating opportunities for artists from diverse backgrounds.",
         "zh": "现代马戏表演既能保留传统娱乐技艺，也能为不同背景的艺术工作者创造机会。",
-        "vi": "Các buổi diễn xiếc đương đại có thể lưu giữ những kỹ nghệ biểu diễn truyền thống mà vẫn tạo ra đất diễn cho các nghệ sĩ đến từ nhiều lĩnh vực nghệ thuật khác nhau.",
+        "vi": "Các buổi diễn xiếc đương đại có thể lưu giữ những kỹ năng giải trí truyền thống, đồng thời tạo cơ hội cho các nghệ sĩ có xuất thân đa dạng.",
         "fr": "Les spectacles de cirque modernes peuvent préserver les compétences traditionnelles en matière de divertissement tout en créant des opportunités pour les artistes d’horizons divers."
       }
     ],
@@ -3204,7 +3204,7 @@
       }
     ],
     "col": [
-      "go to the barber's｜đi cắt tóc ở tiệm thợ nam",
+      "go to the barber's｜đến tiệm cắt tóc nam",
       "a barber shop｜tiệm cắt tóc nam",
       "a barber's chair｜ghế ngồi cắt tóc"
     ],
@@ -3229,12 +3229,12 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Nj50219_fra-c323a4f5.ogg.cvrt.mp3",
     "tip_fr": "Un barber coupe surtout les cheveux et rase la barbe des hommes ; barber's peut désigner le salon de coiffure pour hommes.",
     "col_zh": [
-      "去理发店｜đi cắt tóc ở tiệm thợ nam",
+      "去理发店｜đến tiệm cắt tóc nam",
       "男士理发店｜tiệm cắt tóc nam",
       "理发椅｜ghế ngồi cắt tóc"
     ],
     "col_fr": [
-      "aller chez le coiffeur｜đi cắt tóc ở tiệm thợ nam",
+      "aller chez le coiffeur｜đến tiệm cắt tóc nam",
       "un salon de coiffure｜tiệm cắt tóc nam",
       "un fauteuil de barbier｜ghế ngồi cắt tóc"
     ]
@@ -3268,7 +3268,7 @@
     "col": [
       "fall asleep｜chìm vào giấc ngủ, ngủ thiếp đi",
       "fast asleep｜ngủ say sưa, ngủ say như chết",
-      "stay asleep｜duy trì giấc ngủ sâu"
+      "stay asleep｜ngủ liền giấc, không tỉnh giấc"
     ],
     "fam": [
       "sleep (v.)",
@@ -3298,12 +3298,12 @@
     "col_zh": [
       "入睡｜chìm vào giấc ngủ, ngủ thiếp đi",
       "熟睡的｜ngủ say sưa, ngủ say như chết",
-      "保持睡眠状态｜duy trì giấc ngủ sâu"
+      "保持睡眠状态｜ngủ liền giấc, không tỉnh giấc"
     ],
     "col_fr": [
       "s'endormir｜chìm vào giấc ngủ, ngủ thiếp đi",
       "je dors profondément｜ngủ say sưa, ngủ say như chết",
-      "reste endormi｜duy trì giấc ngủ sâu"
+      "reste endormi｜ngủ liền giấc, không tỉnh giấc"
     ]
   },
   {
@@ -3947,7 +3947,7 @@
       {
         "en": "Providing reusable mugs in offices can reduce the waste generated by disposable cups each day.",
         "zh": "在办公室提供可重复使用的杯子，可以减少每天由一次性杯子产生的垃圾。",
-        "vi": "Việc dùng cốc sứ uống nước nhiều lần tại văn phòng giúp cắt giảm lượng rác thải từ những chiếc cốc nhựa dùng một lần mỗi ngày.",
+        "vi": "Cung cấp cốc có quai dùng nhiều lần tại văn phòng có thể giảm lượng rác thải từ cốc dùng một lần mỗi ngày.",
         "fr": "Fournir des tasses réutilisables dans les bureaux peut réduire les déchets générés chaque jour par les gobelets jetables."
       }
     ],
@@ -4777,7 +4777,7 @@
       {
         "en": "Many European countries have invested in railway networks to reduce dependence on short domestic flights.",
         "zh": "许多欧洲国家投资建设铁路网，以减少对短途国内航班的依赖。",
-        "vi": "Nhiều quốc gia châu Âu đã đầu tư mạnh vào mạng lưới đường sắt cao tốc để giảm bớt sự phụ thuộc vào các chuyến bay nội địa chặng ngắn.",
+        "vi": "Nhiều quốc gia châu Âu đã đầu tư vào mạng lưới đường sắt để giảm bớt sự phụ thuộc vào các chuyến bay nội địa chặng ngắn.",
         "fr": "De nombreux pays européens ont investi dans les réseaux ferroviaires pour réduire leur dépendance aux vols intérieurs courts."
       }
     ],
@@ -5590,7 +5590,7 @@
       {
         "en": "Public consultations give local residents a voice in decisions that directly affect their communities.",
         "zh": "公众咨询让当地居民有机会参与直接影响其社区的决策。",
-        "vi": "Các buổi tham vấn ý kiến cộng đồng trao cho người dân địa phương tiếng nói trong những quyết định ảnh hưởng trực tiếp đến nơi ở của họ.",
+        "vi": "Các buổi tham vấn ý kiến cộng đồng trao cho người dân địa phương tiếng nói trong những quyết định ảnh hưởng trực tiếp đến cộng đồng của họ.",
         "fr": "Les consultations publiques donnent aux résidents locaux une voix dans les décisions qui affectent directement leurs communautés."
       }
     ],
@@ -5880,7 +5880,7 @@
       {
         "en": "Our guide led us through the narrow market streets.",
         "zh": "导游带我们穿过市场里狭窄的街道。",
-        "vi": "Người hướng dẫn viên dẫn đoàn chúng tôi len qua những con ngõ hẹp trong khu chợ.",
+        "vi": "Hướng dẫn viên dẫn đoàn chúng tôi len qua những con ngõ hẹp trong khu chợ.",
         "fr": "Notre guide nous a conduits à travers les rues étroites du marché."
       },
       {
@@ -6084,7 +6084,7 @@
       {
         "en": "Extending library opening hours on weekdays would benefit students who work during the day.",
         "zh": "延长图书馆工作日的开放时间，将有利于白天工作的学生。",
-        "vi": "Kéo dài giờ mở cửa thư viện vào các ngày làm việc trong tuần sẽ giúp ích cho những học sinh bận đi làm vào ban ngày.",
+        "vi": "Kéo dài giờ mở cửa thư viện vào các ngày trong tuần sẽ giúp ích cho những người học phải đi làm vào ban ngày.",
         "fr": "L'extension des heures d'ouverture des bibliothèques en semaine profiterait aux étudiants qui travaillent pendant la journée."
       }
     ],
@@ -6217,7 +6217,7 @@
       {
         "en": "A new shopping mall may create jobs, but it can also threaten small independent retailers.",
         "zh": "新的购物中心可能创造就业机会，但也可能威胁独立小零售商的生存。",
-        "vi": "Một trung tâm thương mại mới mở có thể tạo thêm việc làm, nhưng cũng có nguy cơ chèn ép những cửa hàng bán lẻ truyền thống nhỏ lẻ.",
+        "vi": "Một trung tâm thương mại mới mở có thể tạo thêm việc làm, nhưng cũng có nguy cơ chèn ép những cửa hàng bán lẻ nhỏ độc lập.",
         "fr": "Un nouveau centre commercial peut créer des emplois, mais il peut aussi menacer les petits détaillants indépendants."
       }
     ],
@@ -6708,7 +6708,7 @@
     ],
     "col": [
       "double garage｜nhà để xe hai chỗ",
-      "garage door｜cửa cuốn gara",
+      "garage door｜cửa gara",
       "local garage｜tiệm sửa xe ô tô gần nhà"
     ],
     "fam": [],
@@ -6729,12 +6729,12 @@
     "tip_fr": "L'anglais britannique utilise également couramment garage pour désigner un atelier de réparation automobile.",
     "col_zh": [
       "双车位车库｜nhà để xe hai chỗ",
-      "车库门｜cửa cuốn gara",
+      "车库门｜cửa gara",
       "当地汽车修理厂｜tiệm sửa xe ô tô gần nhà"
     ],
     "col_fr": [
       "garage double｜nhà để xe hai chỗ",
-      "porte de garage｜cửa cuốn gara",
+      "porte de garage｜cửa gara",
       "garage local｜tiệm sửa xe ô tô gần nhà"
     ]
   },

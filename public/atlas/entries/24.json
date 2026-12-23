@@ -38,7 +38,7 @@
       }
     ],
     "col": [
-      "write a review｜viết bình luận",
+      "write a review｜viết bài đánh giá",
       "a thorough review｜một sự xem xét kỹ lưỡng",
       "review a policy｜xem xét một chính sách",
       "review your notes｜xem lại ghi chú của bạn"
@@ -65,13 +65,13 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/CZ47435_fra-b66f376e.ogg.cvrt.mp3",
     "tip_fr": "Au sens de réviser, l'anglais américain emploie souvent review et l'anglais britannique revise.",
     "col_zh": [
-      "写评论｜viết bình luận",
+      "写评论｜viết bài đánh giá",
       "全面审查｜một sự xem xét kỹ lưỡng",
       "审查政策｜xem xét một chính sách",
       "复习笔记｜xem lại ghi chú của bạn"
     ],
     "col_fr": [
-      "écrire une critique｜viết bình luận",
+      "écrire une critique｜viết bài đánh giá",
       "un examen approfondi｜một sự xem xét kỹ lưỡng",
       "revoir une politique｜xem xét một chính sách",
       "révisez vos notes｜xem lại ghi chú của bạn"
@@ -303,7 +303,7 @@
       {
         "en": "His cheerful attitude makes even rainy mornings feel brighter.",
         "zh": "他乐观的态度让下雨的早晨也显得明朗起来。",
-        "vi": "Thái độ vui vẻ của anh ấy khiến ngay cả những buổi sáng mưa cũng cảm thấy tươi sáng hơn.",
+        "vi": "Thái độ vui vẻ của anh ấy khiến ngay cả những buổi sáng mưa cũng trở nên tươi sáng hơn.",
         "fr": "Son attitude joyeuse rend même les matins pluvieux plus lumineux."
       },
       {
@@ -385,7 +385,7 @@
     ],
     "col": [
       "tend to do something｜có xu hướng làm điều gì đó",
-      "tend towards｜có xu hướng hướng tới",
+      "tend towards｜thiên về",
       "tend a garden｜chăm sóc một khu vườn",
       "tend to the injured｜chăm sóc người bị thương"
     ],
@@ -409,13 +409,13 @@
     "tip_fr": "tend to do signifie avoir tendance à faire ; tend to someone signifie s'occuper de quelqu'un.",
     "col_zh": [
       "往往会做某事｜có xu hướng làm điều gì đó",
-      "趋向于｜có xu hướng hướng tới",
+      "趋向于｜thiên về",
       "照料花园｜chăm sóc một khu vườn",
       "照料伤者｜có xu hướng chăm sóc người bị thương"
     ],
     "col_fr": [
       "tendance à faire quelque chose｜có xu hướng làm điều gì đó",
-      "tendre vers｜có xu hướng hướng tới",
+      "tendre vers｜thiên về",
       "entretenir un jardin｜chăm sóc một khu vườn",
       "soigner les blessés｜có xu hướng chăm sóc người bị thương"
     ]
@@ -576,19 +576,19 @@
       {
         "en": "Long walks tire my grandfather, so we stop often.",
         "zh": "长时间走路会让爷爷疲倦，所以我们经常停下来。",
-        "vi": "Ông tôi đi đường dài mệt mỏi nên chúng tôi thường xuyên dừng lại.",
+        "vi": "Đi bộ đường dài khiến ông tôi mệt, nên chúng tôi thường xuyên dừng lại.",
         "fr": "Les longues promenades fatiguent mon grand-père, alors nous nous arrêtons souvent."
       },
       {
         "en": "Students may tire of repetitive exercises unless teachers introduce varied activities that encourage active participation.",
         "zh": "学生可能会厌倦重复的练习，除非教师引入多样化活动，鼓励他们积极参与。",
-        "vi": "Học sinh có thể mệt mỏi với những bài tập lặp đi lặp lại trừ khi giáo viên đưa ra những hoạt động đa dạng khuyến khích sự tham gia tích cực.",
+        "vi": "Học sinh có thể chán những bài tập lặp đi lặp lại trừ khi giáo viên đưa ra những hoạt động đa dạng khuyến khích sự tham gia tích cực.",
         "fr": "Les élèves peuvent se lasser des exercices répétitifs à moins que les enseignants ne proposent des activités variées qui encouragent la participation active."
       }
     ],
     "col": [
       "tire easily｜dễ mệt",
-      "tire of something｜mệt mỏi vì cái gì đó",
+      "tire of something｜chán cái gì đó",
       "a flat tire｜lốp xẹp"
     ],
     "fam": [
@@ -614,12 +614,12 @@
     "tip_fr": "Pour le verbe, on écrit tire en anglais britannique comme en anglais américain ; le pneu s'écrit tyre en anglais britannique.",
     "col_zh": [
       "容易疲倦｜dễ dàng lốp xe",
-      "厌倦某事｜mệt mỏi vì cái gì đó",
+      "厌倦某事｜chán cái gì đó",
       "瘪了的轮胎｜một chiếc lốp phẳng"
     ],
     "col_fr": [
       "se pneu facilement｜dễ dàng lốp xe",
-      "fatigué de quelque chose｜mệt mỏi vì cái gì đó",
+      "fatigué de quelque chose｜chán cái gì đó",
       "un pneu crevé｜một chiếc lốp phẳng"
     ]
   },
@@ -857,7 +857,7 @@
       "mother tongue｜tiếng mẹ đẻ",
       "stick out your tongue｜thè lưỡi ra",
       "bite your tongue｜kìm lại không nói",
-      "on the tip of your tongue｜trên đầu lưỡi của bạn"
+      "on the tip of your tongue｜ngay đầu lưỡi mà chưa nhớ ra"
     ],
     "fam": [],
     "syn": [
@@ -881,13 +881,13 @@
       "母语｜tiếng mẹ đẻ",
       "伸出舌头｜thè lưỡi ra",
       "忍住不说｜cắn lưỡi của bạn",
-      "话到嘴边却想不起来｜trên đầu lưỡi của bạn"
+      "话到嘴边却想不起来｜ngay đầu lưỡi mà chưa nhớ ra"
     ],
     "col_fr": [
       "langue maternelle｜tiếng mẹ đẻ",
       "tire la langue｜thè lưỡi ra",
       "mordre ta langue｜cắn lưỡi của bạn",
-      "sur le bout de ta langue｜trên đầu lưỡi của bạn"
+      "sur le bout de ta langue｜ngay đầu lưỡi mà chưa nhớ ra"
     ]
   },
   {
@@ -1294,7 +1294,7 @@
       }
     ],
     "col": [
-      "regret doing something｜hối tiếc khi làm điều gì đó",
+      "regret doing something｜hối tiếc vì đã làm gì đó",
       "deep regret｜hối tiếc sâu sắc",
       "express regret｜bày tỏ sự hối tiếc",
       "regret to inform｜rất tiếc phải thông báo"
@@ -1322,13 +1322,13 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/FI147878_wikipedia-commons-e-e7-Fr-regretter.ogg.cvrt.mp3",
     "tip_fr": "regret doing signifie regretter d'avoir fait quelque chose ; regret to say signifie être au regret d'annoncer quelque chose.",
     "col_zh": [
-      "后悔做过某事｜hối tiếc khi làm điều gì đó",
+      "后悔做过某事｜hối tiếc vì đã làm gì đó",
       "深深的遗憾｜hối tiếc sâu sắc",
       "表示遗憾｜bày tỏ sự hối tiếc",
       "遗憾地告知｜rất tiếc phải thông báo"
     ],
     "col_fr": [
-      "regretter d'avoir fait quelque chose｜hối tiếc khi làm điều gì đó",
+      "regretter d'avoir fait quelque chose｜hối tiếc vì đã làm gì đó",
       "profond regret｜hối tiếc sâu sắc",
       "exprimer ses regrets｜bày tỏ sự hối tiếc",
       "j'ai le regret de vous informer｜rất tiếc phải thông báo"
@@ -1762,7 +1762,7 @@
     "col": [
       "apply for a visa｜xin thị thực",
       "student visa｜thị thực du học",
-      "visa application｜xin thị thực",
+      "visa application｜đơn xin thị thực",
       "visa requirements｜yêu cầu thị thực"
     ],
     "fam": [],
@@ -1784,13 +1784,13 @@
     "col_zh": [
       "申请签证｜xin thị thực",
       "学生签证｜thị thực du học",
-      "签证申请｜xin thị thực",
+      "签证申请｜đơn xin thị thực",
       "签证要求｜yêu cầu thị thực"
     ],
     "col_fr": [
       "demander un visa｜xin thị thực",
       "visa étudiant｜thị thực du học",
-      "demande de visa｜xin thị thực",
+      "demande de visa｜đơn xin thị thực",
       "conditions de visa｜yêu cầu thị thực"
     ]
   },
@@ -1816,7 +1816,7 @@
       {
         "en": "Schools offering rugby should provide suitable coaching and safety equipment to reduce the risk of injuries.",
         "zh": "开设英式橄榄球课程的学校应提供适当的指导和安全装备，以降低受伤风险。",
-        "vi": "Các trường cung cấp môn bóng bầu dục nên cung cấp thiết bị huấn luyện và an toàn phù hợp để giảm nguy cơ chấn thương.",
+        "vi": "Các trường có dạy bóng bầu dục nên bảo đảm việc huấn luyện và thiết bị bảo hộ phù hợp để giảm nguy cơ chấn thương.",
         "fr": "Les écoles proposant le rugby doivent fournir des équipements d'entraînement et de sécurité adaptés pour réduire le risque de blessures."
       }
     ],
@@ -2398,7 +2398,7 @@
       {
         "en": "We enjoyed our walk despite the cold wind.",
         "zh": "尽管寒风吹拂，我们还是散步散得很开心。",
-        "vi": "Chúng tôi rất thích đi bộ bất chấp gió lạnh.",
+        "vi": "Chúng tôi đã có một buổi đi dạo thú vị dù gió lạnh.",
         "fr": "Nous avons apprécié notre promenade malgré le vent froid."
       },
       {
@@ -2541,7 +2541,7 @@
     "col": [
       "interrupt a conversation｜làm gián đoạn cuộc trò chuyện",
       "interrupt someone｜ngắt lời ai đó",
-      "interrupt the flow｜làm gián đoạn dòng chảy"
+      "interrupt the flow｜làm đứt mạch"
     ],
     "fam": [
       "interruption (n.)",
@@ -2565,12 +2565,12 @@
     "col_zh": [
       "打断谈话｜làm gián đoạn cuộc trò chuyện",
       "打断某人｜ngắt lời ai đó",
-      "打断连贯过程｜làm gián đoạn dòng chảy"
+      "打断连贯过程｜làm đứt mạch"
     ],
     "col_fr": [
       "interrompre une conversation｜làm gián đoạn cuộc trò chuyện",
       "interrompre quelqu'un｜ngắt lời ai đó",
-      "interrompre le flux｜làm gián đoạn dòng chảy"
+      "interrompre le flux｜làm đứt mạch"
     ]
   },
   {
@@ -2664,7 +2664,7 @@
       {
         "en": "The lake froze solid during the bitterly cold night.",
         "zh": "在那个严寒的夜晚，湖面完全冻住了。",
-        "vi": "Mặt hồ đóng băng trong đêm lạnh thấu xương.",
+        "vi": "Mặt hồ đóng băng cứng trong đêm lạnh thấu xương.",
         "fr": "Le lac a gelé pendant la nuit glaciale."
       },
       {
@@ -2970,10 +2970,10 @@
       }
     ],
     "col": [
-      "reach a conclusion｜đạt được kết luận",
+      "reach a conclusion｜đi đến kết luận",
       "draw a conclusion｜rút ra kết luận",
-      "jump to conclusions｜đi đến kết luận",
-      "in conclusion｜Tóm lại"
+      "jump to conclusions｜vội vàng kết luận",
+      "in conclusion｜tóm lại"
     ],
     "fam": [
       "conclude (v.)",
@@ -2997,16 +2997,16 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/GE55550_fra-1d5819f5.ogg.cvrt.mp3",
     "tip_fr": "Pour arriver à une conclusion, on dit reach a conclusion ou draw a conclusion, sans employer make.",
     "col_zh": [
-      "得出结论｜đạt được kết luận",
+      "得出结论｜đi đến kết luận",
       "作出推断｜rút ra kết luận",
-      "贸然下结论｜đi đến kết luận",
-      "总而言之｜Tóm lại"
+      "贸然下结论｜vội vàng kết luận",
+      "总而言之｜tóm lại"
     ],
     "col_fr": [
-      "arriver à une conclusion｜đạt được kết luận",
+      "arriver à une conclusion｜đi đến kết luận",
       "tirer une conclusion｜rút ra kết luận",
-      "sauter aux conclusions｜đi đến kết luận",
-      "en conclusion｜Tóm lại"
+      "sauter aux conclusions｜vội vàng kết luận",
+      "en conclusion｜tóm lại"
     ]
   },
   {
@@ -3299,7 +3299,7 @@
     ],
     "col": [
       "enter a profession｜bước vào một nghề",
-      "by profession｜theo nghề nghiệp",
+      "by profession｜về nghề nghiệp",
       "the medical profession｜nghề y",
       "a profession of faith｜một lời tuyên xưng đức tin"
     ],
@@ -3328,13 +3328,13 @@
     "tip_fr": "profession désigne généralement un métier exigeant une formation spécialisée, dans un sens plus restreint que job.",
     "col_zh": [
       "进入某职业领域｜bước vào một nghề",
-      "就职业而言｜theo nghề nghiệp",
+      "就职业而言｜về nghề nghiệp",
       "医学界｜nghề y",
       "信仰的公开表白｜một lời tuyên xưng đức tin"
     ],
     "col_fr": [
       "entrer dans un métier｜bước vào một nghề",
-      "par métier｜theo nghề nghiệp",
+      "par métier｜về nghề nghiệp",
       "le corps médical｜nghề y",
       "une profession de foi｜một lời tuyên xưng đức tin"
     ]
@@ -3361,7 +3361,7 @@
       {
         "en": "Offering yoga classes in community centres may help residents manage stress and maintain flexibility.",
         "zh": "在社区中心开设瑜伽课可能有助于居民缓解压力并保持身体柔韧。",
-        "vi": "Cung cấp các lớp học yoga tại các trung tâm cộng đồng có thể giúp người dân quản lý căng thẳng và duy trì sự linh hoạt.",
+        "vi": "Cung cấp các lớp học yoga tại các trung tâm cộng đồng có thể giúp người dân kiểm soát căng thẳng và duy trì sự dẻo dai.",
         "fr": "Proposer des cours de yoga dans les centres communautaires peut aider les résidents à gérer leur stress et à conserver leur flexibilité."
       }
     ],
@@ -3438,7 +3438,7 @@
     "col": [
       "at the roundabout｜ở bùng binh",
       "take a roundabout route｜đi đường vòng",
-      "in a roundabout way｜theo đường vòng"
+      "in a roundabout way｜một cách vòng vo"
     ],
     "fam": [],
     "syn": [],
@@ -3459,12 +3459,12 @@
     "col_zh": [
       "在环岛处｜ở bùng binh",
       "走迂回路线｜đi đường vòng",
-      "以迂回的方式｜theo đường vòng"
+      "以迂回的方式｜một cách vòng vo"
     ],
     "col_fr": [
       "au rond point｜ở bùng binh",
       "prendre un détour｜đi đường vòng",
-      "de manière détournée｜theo đường vòng"
+      "de manière détournée｜một cách vòng vo"
     ]
   },
   {
@@ -3502,7 +3502,7 @@
     "col": [
       "sheltered bay｜vịnh kín gió",
       "sandy bay｜vịnh cát",
-      "parking bay｜bãi đậu xe",
+      "parking bay｜ô đỗ xe",
       "loading bay｜khu bốc dỡ hàng"
     ],
     "fam": [],
@@ -3524,13 +3524,13 @@
     "col_zh": [
       "避风海湾｜vịnh có mái che",
       "沙质海湾｜vịnh cát",
-      "停车位｜bãi đậu xe",
+      "停车位｜ô đỗ xe",
       "装卸区｜khoang tải"
     ],
     "col_fr": [
       "baie abritée｜vịnh có mái che",
       "baie de sable｜vịnh cát",
-      "aire de stationnement｜bãi đậu xe",
+      "aire de stationnement｜ô đỗ xe",
       "quai de chargement｜khoang tải"
     ]
   },
@@ -3632,7 +3632,7 @@
       {
         "en": "Installing a simple hook beside each desk can keep school bags off classroom floors and reduce accidents.",
         "zh": "在每张课桌旁安装一个简单的挂钩，可以避免书包堆在教室地上，减少意外。",
-        "vi": "Lắp một chiếc móc đơn giản bên cạnh mỗi bàn học có thể giữ cặp sách khỏi sàn lớp học và giảm thiểu tai nạn.",
+        "vi": "Lắp một chiếc móc đơn giản bên cạnh mỗi bàn học có thể giúp cặp sách không phải để dưới sàn lớp học và giảm thiểu tai nạn.",
         "fr": "L'installation d'un simple crochet à côté de chaque bureau peut éloigner les cartables du sol de la classe et réduire les accidents."
       }
     ],
@@ -3782,7 +3782,7 @@
     "col": [
       "incorrect information｜thông tin không chính xác",
       "incorrect answer｜câu trả lời sai",
-      "factually incorrect｜thực tế không chính xác"
+      "factually incorrect｜sai sự thật"
     ],
     "fam": [
       "correct (adj.)",
@@ -3815,12 +3815,12 @@
     "col_zh": [
       "错误信息｜thông tin không chính xác",
       "错误答案｜câu trả lời sai",
-      "事实有误的｜thực tế không chính xác"
+      "事实有误的｜sai sự thật"
     ],
     "col_fr": [
       "informations incorrectes｜thông tin không chính xác",
       "réponse incorrecte｜câu trả lời sai",
-      "factuellement incorrect｜thực tế không chính xác"
+      "factuellement incorrect｜sai sự thật"
     ]
   },
   {
@@ -3845,13 +3845,13 @@
       {
         "en": "After moving those boxes, I felt physically exhausted.",
         "zh": "搬完那些箱子后，我感觉身体疲惫不堪。",
-        "vi": "Sau khi di chuyển những chiếc hộp đó, tôi cảm thấy kiệt sức.",
+        "vi": "Sau khi di chuyển những chiếc hộp đó, tôi cảm thấy cơ thể mệt rã rời.",
         "fr": "Après avoir déplacé ces cartons, je me sentais physiquement épuisé."
       },
       {
         "en": "Physically active children often develop healthier habits that continue into adulthood, reducing their risk of chronic disease.",
         "zh": "经常运动的儿童通常会养成更健康的习惯，并延续至成年，从而降低患慢性病的风险。",
-        "vi": "Trẻ em năng động thể chất thường phát triển những thói quen lành mạnh hơn cho đến tuổi trưởng thành, giảm nguy cơ mắc bệnh mãn tính.",
+        "vi": "Trẻ em năng vận động thường hình thành những thói quen lành mạnh hơn và duy trì đến khi trưởng thành, nhờ đó giảm nguy cơ mắc bệnh mãn tính.",
         "fr": "Les enfants physiquement actifs développent souvent des habitudes plus saines qui perdurent jusqu’à l’âge adulte, réduisant ainsi leur risque de maladie chronique."
       }
     ],
@@ -4133,7 +4133,7 @@
     "col": [
       "terrific job｜công việc tuyệt vời",
       "terrific opportunity｜cơ hội tuyệt vời",
-      "terrific speed｜tốc độ tuyệt vời",
+      "terrific speed｜tốc độ cực nhanh",
       "terrific noise｜tiếng ồn khủng khiếp"
     ],
     "fam": [
@@ -4162,13 +4162,13 @@
     "col_zh": [
       "出色的工作｜công việc tuyệt vời",
       "极好的机会｜cơ hội tuyệt vời",
-      "极快的速度｜tốc độ tuyệt vời",
+      "极快的速度｜tốc độ cực nhanh",
       "巨大的响声｜tiếng ồn khủng khiếp"
     ],
     "col_fr": [
       "travail formidable｜công việc tuyệt vời",
       "formidable opportunité｜cơ hội tuyệt vời",
-      "vitesse formidable｜tốc độ tuyệt vời",
+      "vitesse formidable｜tốc độ cực nhanh",
       "bruit formidable｜tiếng ồn khủng khiếp"
     ]
   },
@@ -4275,7 +4275,7 @@
       "realise that｜nhận ra rằng",
       "realise the importance of｜nhận ra tầm quan trọng của",
       "realise an ambition｜thực hiện một tham vọng",
-      "realise your potential｜nhận ra tiềm năng của bạn"
+      "realise your potential｜phát huy tiềm năng của bạn"
     ],
     "fam": [
       "realisation (n.)",
@@ -4300,13 +4300,13 @@
       "意识到……｜nhận ra rằng",
       "认识到……的重要性｜nhận ra tầm quan trọng của",
       "实现志向｜thực hiện một tham vọng",
-      "发挥你的潜能｜nhận ra tiềm năng của bạn"
+      "发挥你的潜能｜phát huy tiềm năng của bạn"
     ],
     "col_fr": [
       "réaliser que｜nhận ra rằng",
       "prendre conscience de l'importance de｜nhận ra tầm quan trọng của",
       "réaliser une ambition｜thực hiện một tham vọng",
-      "Réalisez votre potentiel｜nhận ra tiềm năng của bạn"
+      "Réalisez votre potentiel｜phát huy tiềm năng của bạn"
     ]
   },
   {
@@ -4331,7 +4331,7 @@
       {
         "en": "The hotel staff helped us carry our heavy bags.",
         "zh": "酒店的工作人员帮我们搬了沉重的行李。",
-        "vi": "Nhân viên khách sạn đã giúp chúng tôi mang những chiếc túi nặng nề.",
+        "vi": "Nhân viên khách sạn đã giúp chúng tôi mang những chiếc túi nặng.",
         "fr": "Le personnel de l'hôtel nous a aidés à porter nos lourds sacs."
       },
       {
@@ -4404,7 +4404,7 @@
       {
         "en": "Traditional tea sets, including matching cups and saucers, can reflect local craftsmanship and cultural preferences.",
         "zh": "传统茶具，包括配套的茶杯和茶碟，可以体现当地的手工艺和文化偏好。",
-        "vi": "Bộ ấm trà truyền thống, bao gồm cả tách và đĩa phù hợp, có thể phản ánh nghề thủ công và sở thích văn hóa của địa phương.",
+        "vi": "Bộ ấm trà truyền thống, bao gồm cả tách và đĩa lót cùng bộ, có thể phản ánh nghề thủ công và sở thích văn hóa của địa phương.",
         "fr": "Les services à thé traditionnels, y compris les tasses et soucoupes assorties, peuvent refléter l'artisanat local et les préférences culturelles."
       }
     ],
@@ -4462,7 +4462,7 @@
       {
         "en": "We helped ourselves to fresh fruit at the breakfast buffet.",
         "zh": "我们在自助早餐处自行取用了新鲜水果。",
-        "vi": "Chúng tôi đã tự thưởng thức trái cây tươi trong bữa sáng tự chọn.",
+        "vi": "Chúng tôi tự lấy trái cây tươi ở quầy ăn sáng tự chọn.",
         "fr": "Nous nous sommes servis de fruits frais au buffet du petit-déjeuner."
       },
       {
@@ -4599,7 +4599,7 @@
       {
         "en": "A well-researched documentary can raise public awareness of environmental problems without oversimplifying their causes.",
         "zh": "一部经过充分调研的纪录片能够提高公众对环境问题的认识，同时避免过度简化其成因。",
-        "vi": "Một bộ phim tài liệu được nghiên cứu kỹ lưỡng có thể nâng cao nhận thức của công chúng về các vấn đề môi trường mà không cần đơn giản hóa quá mức nguyên nhân của chúng.",
+        "vi": "Một bộ phim tài liệu được nghiên cứu kỹ lưỡng có thể nâng cao nhận thức của công chúng về các vấn đề môi trường mà không đơn giản hóa quá mức nguyên nhân của chúng.",
         "fr": "Un documentaire bien documenté peut sensibiliser le public aux problèmes environnementaux sans trop simplifier leurs causes."
       }
     ],
@@ -4745,7 +4745,7 @@
       "copper wire｜dây đồng",
       "electrical wire｜dây điện",
       "wire fence｜hàng rào dây thép",
-      "wire up a house｜nối dây cho một ngôi nhà"
+      "wire up a house｜lắp dây điện cho một ngôi nhà"
     ],
     "fam": [
       "wiring (n.)",
@@ -4771,13 +4771,13 @@
       "铜线｜dây đồng",
       "电线｜dây điện",
       "铁丝围栏｜hàng rào dây thép",
-      "给房屋安装电线｜nối dây cho một ngôi nhà"
+      "给房屋安装电线｜lắp dây điện cho một ngôi nhà"
     ],
     "col_fr": [
       "fil de cuivre｜dây đồng",
       "fil électrique｜dây điện",
       "grillage｜hàng rào dây thép",
-      "câbler une maison｜nối dây cho một ngôi nhà"
+      "câbler une maison｜lắp dây điện cho một ngôi nhà"
     ]
   },
   {
@@ -4807,9 +4807,9 @@
       }
     ],
     "col": [
-      "strongly recommend｜khuyến khích mạnh mẽ",
+      "strongly recommend｜hết lòng khuyên",
       "strongly oppose｜phản đối mạnh mẽ",
-      "strongly believe｜tin tưởng mạnh mẽ",
+      "strongly believe｜tin chắc",
       "strongly associated with｜liên kết chặt chẽ với"
     ],
     "fam": [
@@ -4838,15 +4838,15 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/yg161860_wikipedia-commons-a-ab-Fr-fortement.ogg.cvrt.mp3",
     "tip_fr": "S'emploie souvent avec recommend, oppose ou believe pour souligner la prise de position.",
     "col_zh": [
-      "强烈建议｜khuyến khích mạnh mẽ",
+      "强烈建议｜hết lòng khuyên",
       "坚决反对｜phản đối mạnh mẽ",
-      "坚信｜tin tưởng mạnh mẽ",
+      "坚信｜tin chắc",
       "与……密切相关｜liên kết chặt chẽ với"
     ],
     "col_fr": [
-      "recommande fortement｜khuyến khích mạnh mẽ",
+      "recommande fortement｜hết lòng khuyên",
       "s'opposer fortement｜phản đối mạnh mẽ",
-      "crois fermement｜tin tưởng mạnh mẽ",
+      "crois fermement｜tin chắc",
       "fortement associé à｜liên kết chặt chẽ với"
     ]
   },
@@ -5667,7 +5667,7 @@
     ],
     "col": [
       "measure the width｜đo chiều rộng",
-      "in width｜chiều rộng",
+      "in width｜về chiều rộng",
       "full width｜toàn bộ chiều rộng"
     ],
     "fam": [
@@ -5694,12 +5694,12 @@
     "tip_fr": "L'adjectif est wide, le nom width et le verbe widen.",
     "col_zh": [
       "测量宽度｜đo chiều rộng",
-      "在宽度上｜chiều rộng",
+      "在宽度上｜về chiều rộng",
       "整个宽度｜toàn bộ chiều rộng"
     ],
     "col_fr": [
       "mesurer la largeur｜đo chiều rộng",
-      "en largeur｜chiều rộng",
+      "en largeur｜về chiều rộng",
       "pleine largeur｜toàn bộ chiều rộng"
     ]
   },
@@ -6020,7 +6020,7 @@
       }
     ],
     "col": [
-      "invest in property｜đầu tư vào tài sản",
+      "invest in property｜đầu tư vào bất động sản",
       "invest heavily in｜đầu tư mạnh vào",
       "invest time in｜đầu tư thời gian vào",
       "invest wisely｜đầu tư khôn ngoan"
@@ -6047,13 +6047,13 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/31133583_wikipedia-commons-f-f9-Fr-investir.ogg.cvrt.mp3",
     "tip_fr": "On emploie souvent invest in ; pour consacrer du temps à une activité, on peut dire invest time in doing.",
     "col_zh": [
-      "投资房地产｜đầu tư vào tài sản",
+      "投资房地产｜đầu tư vào bất động sản",
       "大量投资于｜invest heavily in",
       "投入时间于｜đầu tư thời gian vào",
       "明智地投资｜đầu tư khôn ngoan"
     ],
     "col_fr": [
-      "investir dans l'immobilier｜đầu tư vào tài sản",
+      "investir dans l'immobilier｜đầu tư vào bất động sản",
       "investir massivement dans｜invest heavily in",
       "investir du temps dans｜đầu tư thời gian vào",
       "investir judicieusement｜đầu tư khôn ngoan"
@@ -6572,7 +6572,7 @@
     ],
     "col": [
       "dull routine｜thói quen buồn tẻ",
-      "dull weather｜thời tiết buồn tẻ",
+      "dull weather｜thời tiết âm u",
       "dull blade｜lưỡi cùn",
       "dull ache｜đau âm ỉ"
     ],
@@ -6603,13 +6603,13 @@
     "tip_fr": "Lorsqu'il décrit la lame, cela signifie « terne », et lorsqu'il décrit l'activité, cela signifie « ennuyeux ».",
     "col_zh": [
       "乏味的日常安排｜thói quen buồn tẻ",
-      "阴沉的天气｜thời tiết buồn tẻ",
+      "阴沉的天气｜thời tiết âm u",
       "钝刀刃｜lưỡi cùn",
       "隐痛｜đau âm ỉ"
     ],
     "col_fr": [
       "routine ennuyeuse｜thói quen buồn tẻ",
-      "temps maussade｜thời tiết buồn tẻ",
+      "temps maussade｜thời tiết âm u",
       "lame émoussée｜lưỡi cùn",
       "douleur sourde｜đau âm ỉ"
     ]
@@ -6643,7 +6643,7 @@
     "col": [
       "electrical equipment｜thiết bị điện",
       "electrical engineering｜kỹ thuật điện",
-      "electrical fault｜lỗi điện",
+      "electrical fault｜sự cố điện",
       "electrical wiring｜hệ thống dây điện"
     ],
     "fam": [
@@ -6670,13 +6670,13 @@
     "col_zh": [
       "电气设备｜thiết bị điện",
       "电气工程｜kỹ thuật điện",
-      "电路故障｜lỗi điện",
+      "电路故障｜sự cố điện",
       "电气线路｜hệ thống dây điện"
     ],
     "col_fr": [
       "équipement électrique｜thiết bị điện",
       "génie électrique｜kỹ thuật điện",
-      "défaut électrique｜lỗi điện",
+      "défaut électrique｜sự cố điện",
       "câblage électrique｜hệ thống dây điện"
     ]
   },
@@ -6708,7 +6708,7 @@
       {
         "en": "One possible explanation for declining car ownership is the growing availability of reliable public transport.",
         "zh": "汽车拥有率下降的一个可能原因，是可靠的公共交通越来越普及。",
-        "vi": "Một lời giải thích khả dĩ cho việc giảm tỷ lệ sở hữu ô tô là do sự sẵn có ngày càng tăng của phương tiện giao thông công cộng đáng tin cậy.",
+        "vi": "Một cách lý giải khả dĩ cho việc tỷ lệ sở hữu ô tô giảm là phương tiện công cộng đáng tin cậy ngày càng sẵn có.",
         "fr": "Une explication possible du déclin du nombre de propriétaires de voitures est la disponibilité croissante de transports publics fiables."
       }
     ],
@@ -6775,7 +6775,7 @@
       {
         "en": "Publishing consultation dates well in advance allows more residents to participate in local planning decisions.",
         "zh": "早早公布咨询会日期，可以让更多居民参与地方规划决策。",
-        "vi": "Việc xuất bản ngày tham vấn trước cho phép nhiều người dân tham gia vào các quyết định quy hoạch địa phương hơn.",
+        "vi": "Việc công bố ngày tham vấn từ sớm giúp nhiều người dân hơn có thể tham gia vào các quyết định quy hoạch địa phương.",
         "fr": "La publication des dates de consultation bien à l'avance permet à un plus grand nombre de résidents de participer aux décisions de planification locale."
       }
     ],

@@ -804,7 +804,7 @@
       {
         "en": "Even a minute of regular classroom discussion can encourage students to reflect on what they have learned.",
         "zh": "即使每次只进行一分钟的常规课堂讨论，也能鼓励学生反思所学内容。",
-        "vi": "Chỉ cần một vài phút thảo luận đều đặn trên lớp cũng giúp học sinh suy ngẫm sâu hơn về những gì vừa học.",
+        "vi": "Chỉ cần một phút thảo luận đều đặn trên lớp cũng có thể khuyến khích học sinh suy ngẫm về những gì đã học.",
         "fr": "Même une minute de discussion régulière en classe peut encourager les élèves à réfléchir à ce qu’ils ont appris."
       }
     ],
@@ -3652,7 +3652,7 @@
       {
         "en": "Reliable public transport helps employees arrive at work on time and reduces dependence on private cars.",
         "zh": "可靠的公共交通有助于员工准时上班，并减少对私家车的依赖。",
-        "vi": "Xe buýt và tàu điện đúng giờ giúp người lao động đi làm đúng giờ và bớt phụ thuộc vào xe cá nhân.",
+        "vi": "Giao thông công cộng đáng tin cậy giúp người lao động đến chỗ làm đúng giờ và bớt phụ thuộc vào xe cá nhân.",
         "fr": "Des transports publics fiables aident les employés à arriver à l'heure au travail et réduisent la dépendance à l'égard des voitures privées."
       }
     ],
@@ -4337,7 +4337,7 @@
       {
         "en": "I do most of my writing before breakfast.",
         "zh": "我的写作大多在早餐前完成。",
-        "vi": "Tôi thường dành trọn thời gian viết lách trước bữa sáng.",
+        "vi": "Phần lớn việc viết lách tôi đều làm trước bữa sáng.",
         "fr": "J'écris la plupart de mes écrits avant le petit-déjeuner."
       },
       {
@@ -4808,7 +4808,7 @@
       {
         "en": "Learning something new every day can help adults remain curious and adapt to changes in the workplace.",
         "zh": "每天学习一点新东西，有助于成年人保持好奇心并适应职场变化。",
-        "vi": "Học thêm một điều mới mỗi ngày giúp người lớn tuổi duy trì sự tò mò và dễ thích nghi với những đổi thay xung quanh.",
+        "vi": "Mỗi ngày học thêm một điều mới có thể giúp người trưởng thành duy trì sự tò mò và thích nghi với những thay đổi ở nơi làm việc.",
         "fr": "Apprendre quelque chose de nouveau chaque jour peut aider les adultes à rester curieux et à s’adapter aux changements sur le lieu de travail."
       }
     ],
@@ -5182,9 +5182,9 @@
     ],
     "col": [
       "front door｜cửa trước, cửa chính",
-      "at the front of｜ở vị trí hàng đầu của (bên trong)",
+      "at the front of｜ở phần đầu của (bên trong)",
       "in front of｜ở phía đằng trước (bên ngoài)",
-      "cold front｜khối không khí lạnh"
+      "cold front｜frông lạnh"
     ],
     "fam": [],
     "syn": [],
@@ -5207,15 +5207,15 @@
     "tip_fr": "in front of signifie devant, à l'extérieur de quelque chose ; at the front of désigne la partie avant.",
     "col_zh": [
       "前门｜cửa trước, cửa chính",
-      "在……的前部｜ở vị trí hàng đầu của (bên trong)",
+      "在……的前部｜ở phần đầu của (bên trong)",
       "在……前面｜ở phía đằng trước (bên ngoài)",
-      "冷锋｜khối không khí lạnh"
+      "冷锋｜frông lạnh"
     ],
     "col_fr": [
       "porte d'entrée｜cửa trước, cửa chính",
-      "à l'avant de｜ở vị trí hàng đầu của (bên trong)",
+      "à l'avant de｜ở phần đầu của (bên trong)",
       "devant｜ở phía đằng trước (bên ngoài)",
-      "front froid｜khối không khí lạnh"
+      "front froid｜frông lạnh"
     ]
   },
   {
@@ -5397,7 +5397,7 @@
     ],
     "col": [
       "a waterproof jacket｜áo khoác chống thấm nước",
-      "a suit jacket｜áo khoác vét, âu phục",
+      "a suit jacket｜áo vét, áo khoác com lê",
       "a book jacket｜bìa áo bọc sách"
     ],
     "fam": [],
@@ -5418,12 +5418,12 @@
     "tip_fr": "jacket désigne généralement une veste ou un blouson court, et pas spécialement une doudoune.",
     "col_zh": [
       "防水夹克｜áo khoác chống thấm nước",
-      "西装上衣｜áo khoác vét, âu phục",
+      "西装上衣｜áo vét, áo khoác com lê",
       "书籍护封｜bìa áo bọc sách"
     ],
     "col_fr": [
       "une veste imperméable｜áo khoác chống thấm nước",
-      "une veste de costume｜áo khoác vét, âu phục",
+      "une veste de costume｜áo vét, áo khoác com lê",
       "une jaquette de livre｜bìa áo bọc sách"
     ]
   },
@@ -5736,7 +5736,7 @@
       {
         "en": "We wear thick coats when winter brings cold winds.",
         "zh": "冬天寒风来袭时，我们会穿上厚外套。",
-        "vi": "Khi mùa đông mang theo những cơn gió lạnh buốt, tụi mình lại khoác lên những chiếc áo choàng thật dày.",
+        "vi": "Khi mùa đông mang theo những cơn gió lạnh, chúng tôi mặc những chiếc áo khoác dày.",
         "fr": "Nous portons des manteaux épais lorsque l’hiver apporte des vents froids."
       },
       {
