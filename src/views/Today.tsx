@@ -13,6 +13,7 @@ import { useBookFailed, useBookStamps } from "../book/BookWorld";
 import { Galaxy } from "../galaxy/Galaxy";
 import { Highlight, Pronounce } from "../ui/EntryView";
 import { Illustration } from "../ui/Illustration";
+import { Postmark } from "../ui/Postmark";
 import { Ring } from "../ui/Ring";
 import { LOCALE, topicLabel, useLang, useT, type TranslationKey } from "../i18n";
 
@@ -186,7 +187,7 @@ export function Today() {
             </span>
           </div>
           <div className="streak-body">
-            <Ring value={goal ? doneToday / goal : 0} size={112} stroke={8} tone="terra">
+            <Ring value={goal ? doneToday / goal : 0} size={136} stroke={11} tone="terra">
               <b>{doneToday}</b>
               <small>{t("answered")}</small>
             </Ring>
@@ -266,6 +267,7 @@ function WordOfDay() {
     <div className="panel wotd" onClick={() => openWord(pick.id)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && openWord(pick.id)} aria-label={t("word_of_day_aria").replace("{word}", pick.word)}>
       <Illustration src={atlas.img(pick)} word={pick.word} topic={pick.topic} className="wotd-art" />
       <div className="wotd-body">
+        <Postmark />
         <h3 className="eyebrow">{t("today_word")}</h3>
         <p className="wotd-word" lang="en">
           {pick.word}
@@ -315,6 +317,9 @@ function LevelPath() {
         </span>
       </div>
       <ol className="route">
+        <svg viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M100 42C200 42 200 90 300 90S400 42 500 42 600 90 700 90 800 42 900 42 1000 90 1100 90" />
+        </svg>
         {levels.map((l, i) => {
           const seen = l.seen / Math.max(1, l.total);
           const done = l.mastered / Math.max(1, l.total);
@@ -339,6 +344,9 @@ function LevelPath() {
   );
 }
 
+/** Book cloths; cream lettering is readable on each. */
+const CLOTH = ["#24507a", "#9c3825", "#44633e", "#855a12", "#1d3557", "#6f3f5d", "#255f60"];
+
 function Topics() {
   const t = useT();
   const atlas = useAtlas();
@@ -358,11 +366,13 @@ function Topics() {
       <ul className="topic-tiles">
         {atlas.topics.map(([key, name], i) => (
           <li key={key}>
-            <button onClick={() => go({ page: "atlas", topic: key })}>
-              <img src={`${BRAND}/topic-${key}.webp`} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
-              <span>
+            <button onClick={() => go({ page: "atlas", topic: key })} style={{ "--cloth": CLOTH[i % CLOTH.length] } as React.CSSProperties}>
+              <span className="book-cover">
+                <img src={`${BRAND}/topic-${key}.webp`} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
                 <b>{topicLabel(t, name)}</b>
-                <small>{counts[i]} {t("words_count")}</small>
+                <small>
+                  {counts[i]} {t("words_count")}
+                </small>
               </span>
             </button>
           </li>

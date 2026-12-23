@@ -1,8 +1,9 @@
 "use client";
-import { ArrowRight, AudioLines, Blocks, Check, Ear, GitBranch, Headphones, Keyboard, PenLine, Repeat, RotateCcw, Square, Type, Volume2, X } from "lucide-react";
+import { ArrowRight, Check, RotateCcw, Square, Volume2, X } from "lucide-react";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { prefetch, useAtlas } from "../atlas/context";
 import type { Entry } from "../atlas/types";
+import { cheer, useLessonScene } from "../book/BookWorld";
 import { clozeTarget, collocationQuestion, familyQuestion, gapCorrect, listeningGaps, paraphraseQuestion, parseFamily, sentenceCheck, type FamilyMember, type ListeningGaps, type Pos, type SentenceCheck } from "../lib/drills";
 import { hasDeviceVoice, play, stopAudio } from "../lib/audio";
 import { useT, type TranslationKey } from "../i18n";
@@ -19,16 +20,18 @@ type Mode = "word" | "sentence" | "dictation" | "cloze" | "listening" | "write" 
 type Source = "recent" | "mistakes" | "saved" | "path";
 type TypeMode = Exclude<Mode, ChoiceMode | "listening" | "write">;
 
-const MODES: [Mode, TranslationKey, TranslationKey, typeof Type][] = [
-  ["word", "mode_word", "mode_word_desc", Type],
-  ["dictation", "mode_dictation", "mode_dictation_desc", Headphones],
-  ["cloze", "mode_cloze", "mode_cloze_desc", Ear],
-  ["listening", "listening_mode", "listening_mode_desc", AudioLines],
-  ["collocation", "mode_collocation", "mode_collocation_desc", Blocks],
-  ["paraphrase", "mode_paraphrase", "mode_paraphrase_desc", Repeat],
-  ["family", "mode_family", "mode_family_desc", GitBranch],
-  ["write", "mode_write", "mode_write_desc", PenLine],
-  ["sentence", "mode_sentence", "mode_sentence_desc", Keyboard],
+const BASE = import.meta.env.BASE_URL + "atlas/img/";
+/** Mode, name, description, and the atlas word whose picture is on its ticket. */
+const MODES: [Mode, TranslationKey, TranslationKey, string][] = [
+  ["word", "mode_word", "mode_word_desc", "word"],
+  ["dictation", "mode_dictation", "mode_dictation_desc", "dictate"],
+  ["cloze", "mode_cloze", "mode_cloze_desc", "blank"],
+  ["listening", "listening_mode", "listening_mode_desc", "radio"],
+  ["collocation", "mode_collocation", "mode_collocation_desc", "puzzle"],
+  ["paraphrase", "mode_paraphrase", "mode_paraphrase_desc", "similar"],
+  ["family", "mode_family", "mode_family_desc", "root"],
+  ["write", "mode_write", "mode_write_desc", "handwriting"],
+  ["sentence", "mode_sentence", "mode_sentence_desc", "typewriter"],
 ];
 /** Modes that grade nothing by typing speed: the side panel shows the pool size and a note instead of WPM. */
 const NOTES: Partial<Record<Mode, TranslationKey>> = {
@@ -53,6 +56,8 @@ export function Practice() {
   const [mode, setMode] = useState<Mode>("word");
   const [source, setSource] = useState<Source>(() => (Object.keys(progress.cards).length ? "recent" : "path"));
   const [round, setRound] = useState<{ entries: Entry[]; key: number } | null>(null);
+
+  useLessonScene(!!round);
 
   const pool = useMemo(() => {
     const learned = Object.entries(progress.cards)
@@ -102,11 +107,14 @@ export function Practice() {
         <section className="panel">
           <h3 className="eyebrow">{t("practice_mode")}</h3>
           <div className="mode-cards">
-            {MODES.map(([k, name, desc, Icon]) => (
+            {MODES.map(([k, name, desc, art]) => (
               <button key={k} className={`mode-card ${mode === k ? "is-on" : ""}`} onClick={() => setMode(k)} aria-pressed={mode === k}>
-                <Icon size={22} strokeWidth={1.7} />
-                <b>{t(name)}</b>
-                <small>{t(desc)}</small>
+                <span className="ticket">
+                  <img src={BASE + art + ".webp"} alt="" loading="lazy" />
+                  <b>{t(name)}</b>
+                  <small>{t(desc)}</small>
+                </span>
+                {mode === k && <Check size={18} strokeWidth={3} />}
               </button>
             ))}
           </div>
@@ -203,6 +211,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: { mode: TypeMode; entri
   const finishItem = (final: string) => {
     const ms = started.current ? performance.now() - started.current : 0;
     const accepted = correctCharacterCount(final, target);
+    cheer();
     if (settings.sfx) void cue("correct");
     const cur = totalsRef.current;
     const nt = { ...cur, accepted: cur.accepted + accepted, ms: cur.ms + ms };
@@ -381,7 +390,9 @@ function ChoiceRound({ mode, entries, onExit, onAgain }: { mode: ChoiceMode; ent
     if (picked || !q) return;
     setPicked(option);
     if (settings.sfx) void cue(option === q.answer ? "correct" : "wrong");
-    if (option === q.answer) setScore((n) => n + 1);
+    if (option !== q.answer) return;
+    cheer();
+    setScore((n) => n + 1);
   };
   const next = () => {
     if (i + 1 >= questions.length) setDone(true);
