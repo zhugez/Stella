@@ -929,16 +929,13 @@ code {
   opacity: 1;
   transform: none;
 }
-/* The picture in relief, drawn over the flat one; near things lean out past the frame. */
-.illo.is-deep {
-  overflow: visible;
-}
+/* The picture in relief, drawn over the flat one. */
 .illo canvas {
   position: absolute;
   z-index: 1;
-  inset: -12.5%;
-  width: 125%;
-  height: 125%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 .illo.is-deep img {
@@ -5110,48 +5107,50 @@ a:hover .mark-needle,
 
 /* ---- Notes: learner-added words ---- */
 .sheet.note-paper {
+  /* Paper stays paper after dark, only dimmer, like the pages of the 3D book. */
+  --paper: #f3ead8;
+  --paper-2: #eadfc9;
+  --paper-3: #d9cbb0;
+  --card: #fffaf0;
+  --card-2: #f7efdf;
+  --ink: #1c2940;
+  --ink-2: #434b60;
+  --ink-3: #5f6273;
+  --line: rgba(28, 41, 64, 0.1);
+  --line-strong: rgba(28, 41, 64, 0.2);
+  --terra-ink: #a83b27;
+  --mark: rgba(211, 154, 47, 0.34);
   --book-pad: clamp(24px, 5vw, 44px);
-  --book-rule: color-mix(in oklab, var(--line-strong) 76%, var(--ochre) 24%);
+  --book-rule: rgba(66, 108, 150, 0.26);
   --book-gold: #e8b65a;
+  --leather: #1d3557;
+  color-scheme: light;
+  color: var(--ink);
   max-width: 640px;
   padding: 0 0 env(safe-area-inset-bottom);
-  background: linear-gradient(90deg, var(--paper-3), var(--line) 7px, transparent 14px), var(--card);
+  border: solid var(--leather);
+  border-width: 9px 9px 0;
+  background:
+    linear-gradient(90deg, rgba(28, 41, 64, 0.16), transparent 22px),
+    linear-gradient(90deg, transparent 17px, rgba(196, 87, 58, 0.34) 17px 18px, transparent 18px),
+    repeating-linear-gradient(transparent 0 31px, rgba(66, 108, 150, 0.13) 31px 32px),
+    var(--card);
 }
-.sheet.notebook-sheet {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+:root[data-theme="dark"] .sheet.note-paper {
+  --card: #ebe1cc;
+  --card-2: #e2d6bd;
 }
-.notebook {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sheet.note-paper {
+    --card: #ebe1cc;
+    --card-2: #e2d6bd;
+  }
 }
-.notebook-head {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  flex: none;
-  align-items: flex-end;
-  gap: 18px;
-  min-height: clamp(124px, 19vw, 188px);
-  padding: 36px 54px 24px var(--book-pad);
-  color: #f2ebdd;
-  background: linear-gradient(90deg, #0d1120, #151b2d 10px, transparent 18px), #1a2035;
-}
-.notebook-head::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: repeating-radial-gradient(ellipse 42% 130% at 95% 106%, transparent 0 18px, #e8b65a40 19px 20px, transparent 21px 32px);
-  mask-image: linear-gradient(90deg, transparent 35%, black);
-}
-.notebook-head .book-ribbon {
-  position: absolute;
-  top: 0;
-  left: var(--book-pad);
+@media (min-width: 760px) {
+  .sheet.note-paper {
+    border-width: 10px;
+    border-radius: 10px 16px 16px 10px;
+  }
 }
 .book-ribbon {
   display: inline-grid;
@@ -5164,64 +5163,250 @@ a:hover .mark-needle,
   color: #1a2035;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
 }
-.notebook-title {
-  min-width: 0;
-  padding-top: 22px;
-}
-.notebook-head h2,
+.nb-left h2,
 .note-page h2 {
   margin: 0;
   font: 600 clamp(2rem, 1.45rem + 3vw, 3.625rem) / 1.03 var(--serif);
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
-.notebook-head p {
-  margin: 8px 0 0;
-  color: #e8d9bd;
-  font-size: 0.875rem;
+
+/* The notebook is a book: two pages in a leather cover, opened when it appears. */
+.sheet.notebook-sheet {
+  overflow: visible;
+  max-width: 1020px;
+  border: 0;
+  background: none;
+  box-shadow: none;
 }
-.notebook-sheet .sheet-grip {
-  z-index: 1;
-  background: #e8b65a55;
+.notebook {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: min(86dvh, 720px);
+  perspective: 2200px;
 }
-.notebook-sheet .sheet-close {
-  background: #1a2035;
-  color: #f2ebdd;
-  border: 1px solid #e8b65a40;
+.nb-left,
+.nb-right {
+  position: relative;
+  border: solid var(--leather);
+  background: var(--card);
 }
-.notebook-sheet .sheet-close:focus-visible {
-  outline-color: var(--book-gold);
+.nb-left {
+  flex: none;
+  padding: 0 var(--book-pad) 22px;
+  border-width: 9px 9px 0;
+  border-radius: 18px 18px 0 0;
+  background:
+    repeating-linear-gradient(transparent 0 21px, rgba(66, 108, 150, 0.13) 21px 22px),
+    repeating-linear-gradient(90deg, transparent 0 21px, rgba(66, 108, 150, 0.13) 21px 22px),
+    var(--card);
 }
-.notebook-list {
+.nb-left .book-ribbon {
+  margin-bottom: 14px;
+}
+.nb-left p {
+  margin: 8px 0 16px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.nb-popup {
+  position: absolute;
+  right: 26px;
+  bottom: 14px;
+  height: min(150px, 78%);
+  filter: drop-shadow(-10px 8px 6px rgba(28, 41, 64, 0.28));
+  transform-origin: 50% 100%;
+}
+.nb-right {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  list-style: none;
-  margin: 0;
-  padding: 0 var(--book-pad);
+  border-width: 0 9px;
 }
-.notebook-list li + li {
-  border-top: 1px solid var(--book-rule);
+/* The ruling scrolls with the words, one line under each. */
+.notebook-list {
+  list-style: none;
+  min-height: 100%;
+  margin: 0;
+  padding: 0 calc(var(--book-pad) - 8px);
+  background: repeating-linear-gradient(transparent 0 71px, var(--book-rule) 71px 72px);
 }
 .notebook-list button {
   display: flex;
   width: 100%;
-  min-height: 64px;
+  height: 72px;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 12px 4px;
+  padding: 0 8px;
   text-align: start;
-}
-.notebook-list button:hover,
-.notebook-list button:focus-visible {
-  background: color-mix(in oklab, var(--ochre) 9%, transparent);
-}
-.notebook-list button:focus-visible {
-  outline-offset: -3px;
 }
 .notebook-list button > svg {
   flex: none;
   color: var(--ink-3);
+  transition: transform 0.25s var(--ease);
+}
+.notebook-list button:hover > svg {
+  transform: translateX(4px);
+}
+.notebook-list button:hover,
+.notebook-list button:focus-visible {
+  background: linear-gradient(90deg, transparent, var(--mark) 12%, transparent 92%);
+}
+.notebook-list button:focus-visible {
+  outline-offset: -3px;
+}
+.notebook-word b,
+.notebook-word small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nb-cover {
+  position: absolute;
+  inset: -9px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  color: var(--book-gold);
+  background:
+    linear-gradient(var(--book-gold), var(--book-gold)) center / calc(100% - 44px) calc(100% - 44px) no-repeat,
+    var(--leather);
+  background-clip: border-box;
+  visibility: hidden;
+  pointer-events: none;
+}
+.nb-cover::before {
+  content: "";
+  position: absolute;
+  inset: 23px;
+  background: linear-gradient(135deg, #26446d, var(--leather) 60%);
+}
+.nb-cover svg {
+  position: relative;
+}
+.notebook-sheet .sheet-grip {
+  z-index: 4;
+}
+.notebook-sheet .sheet-close {
+  z-index: 5;
+}
+@media (min-width: 760px) {
+  .notebook {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: min(640px, calc(100dvh - 72px));
+    filter: drop-shadow(0 34px 40px rgba(10, 14, 28, 0.45));
+  }
+  .nb-left {
+    padding: 0 40px 36px;
+    border-width: 11px 0 11px 11px;
+    border-radius: 14px 0 0 14px;
+    transform-origin: 100% 50%;
+    transform-style: preserve-3d;
+  }
+  .nb-left::after,
+  .nb-right::before {
+    /* The pages curve down into the spine. */
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 0 auto;
+    width: 70px;
+    background: linear-gradient(270deg, rgba(28, 41, 64, 0.3), rgba(28, 41, 64, 0.08) 34%, transparent);
+    pointer-events: none;
+    backface-visibility: hidden;
+  }
+  .nb-right::before {
+    position: sticky;
+    display: block;
+    float: left;
+    top: 0;
+    left: 0;
+    height: 100%;
+    margin-right: -70px;
+    background: linear-gradient(90deg, rgba(28, 41, 64, 0.24), rgba(28, 41, 64, 0.06) 34%, transparent);
+  }
+  .nb-right {
+    border-width: 11px 11px 11px 0;
+    border-radius: 0 14px 14px 0;
+    /* The stack of sheets underneath. */
+    box-shadow: inset -2px 0 0 var(--paper-3), inset -4px 0 0 var(--card), inset -6px 0 0 var(--paper-3), inset -8px 0 0 var(--card), inset -9px 0 0 var(--paper-3);
+  }
+  .nb-left .book-ribbon {
+    margin-bottom: 44px;
+  }
+  .nb-popup {
+    right: 50%;
+    bottom: 34px;
+    height: 46%;
+    translate: 50% 0;
+  }
+  .nb-cover {
+    inset: -11px 0 -11px -11px;
+    border-radius: 14px 0 0 14px;
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+    visibility: visible;
+  }
+  .notebook-list {
+    padding: 0 30px 0 44px;
+  }
+  .notebook-list li:first-child button {
+    padding-right: 34px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .notebook-list li {
+    animation: nb-row 0.4s var(--ease) calc(0.45s + var(--i) * 0.04s) backwards;
+  }
+  .nb-popup {
+    animation: nb-rise 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) 0.6s backwards;
+  }
+  @media (min-width: 760px) {
+    .sheet.notebook-sheet {
+      animation: nb-centre 0.95s cubic-bezier(0.4, 0.1, 0.2, 1);
+    }
+    .nb-left {
+      animation: nb-open 0.95s cubic-bezier(0.4, 0.1, 0.2, 1);
+    }
+  }
+  @media (max-width: 759px) {
+    .nb-left {
+      transform-origin: 50% 100%;
+      animation: nb-lift 0.6s var(--ease) 0.1s backwards;
+    }
+  }
+}
+@keyframes nb-open {
+  from {
+    transform: rotateY(180deg);
+  }
+}
+@keyframes nb-centre {
+  from {
+    transform: translateX(-25%);
+  }
+}
+@keyframes nb-lift {
+  from {
+    transform: rotateX(-80deg);
+  }
+}
+@keyframes nb-row {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateX(-50deg);
+  }
+}
+@keyframes nb-rise {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateX(-88deg);
+  }
 }
 .notebook-word {
   display: grid;
@@ -5232,8 +5417,7 @@ a:hover .mark-needle,
 .notebook-word b {
   font: 600 1.25rem / 1.16 var(--serif);
 }
-.notebook-word small,
-.notebook-empty {
+.notebook-word small {
   color: var(--ink-2);
   font-size: 0.875rem;
 }
@@ -5242,11 +5426,6 @@ a:hover .mark-needle,
   margin-inline-end: 0.4em;
   color: var(--ink-2);
 }
-.notebook-empty {
-  margin: 0;
-  padding: 32px var(--book-pad);
-}
-.notebook-foot,
 .note-page-foot {
   display: flex;
   flex: none;
@@ -5256,9 +5435,6 @@ a:hover .mark-needle,
   padding: 14px var(--book-pad);
   border-top: 1px solid var(--book-rule);
   background: color-mix(in oklab, var(--card-2) 82%, transparent);
-}
-.notebook-foot .btn {
-  width: 100%;
 }
 .note-page {
   overflow-wrap: anywhere;
@@ -5333,11 +5509,6 @@ a:hover .mark-needle,
   padding: 0;
   border: 0;
 }
-@media (min-width: 760px) {
-  .notebook-foot .btn {
-    width: auto;
-  }
-}
 .note-editor-head {
   display: flex;
   align-items: center;
@@ -5392,10 +5563,13 @@ a:hover .mark-needle,
 .note-field textarea,
 .note-field select {
   width: 100%;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid var(--line-strong);
-  background: var(--card);
+  padding: 8px 6px;
+  border: 0;
+  border-bottom: 1.5px solid var(--line-strong);
+  border-radius: 6px 6px 0 0;
+  background: color-mix(in oklab, var(--card-2) 62%, transparent);
+  color: var(--ink);
+  font: 500 1.0625rem / 1.5 var(--serif);
 }
 .note-field textarea {
   resize: vertical;
@@ -5515,36 +5689,35 @@ a:hover .mark-needle,
 }
 
 /* ---- Note badge ---- */
-/* A glass orb lit from the top-left by a gold rim, like the star marks on the atlas. */
+/* A small book whose cover opens under the pointer. */
 .note-badge {
-  --note-badge-face: color-mix(in oklab, var(--card-2) 84%, transparent);
-  --note-badge-glow: color-mix(in oklab, var(--ochre) 45%, transparent);
   position: fixed;
   z-index: 40;
-  right: calc(16px + env(safe-area-inset-right));
-  bottom: calc(max(var(--tab), env(safe-area-inset-bottom)) + 16px);
-  width: 52px;
-  height: 52px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  display: grid;
-  place-items: center;
+  right: calc(18px + env(safe-area-inset-right));
+  bottom: calc(max(var(--tab), env(safe-area-inset-bottom)) + 18px);
+  width: 48px;
+  height: 56px;
+  border-radius: 4px 7px 7px 4px;
+  rotate: -5deg;
+  perspective: 340px;
   background:
-    radial-gradient(90% 70% at 30% 10%, color-mix(in oklab, var(--ochre) 16%, transparent), transparent 70%) padding-box,
-    linear-gradient(var(--note-badge-face), var(--note-badge-face)) padding-box,
-    linear-gradient(150deg, var(--ochre) 12%, var(--line-strong) 55%) border-box;
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
-  color: var(--terra);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.14) inset,
-    0 14px 30px -14px rgba(14, 18, 30, 0.6),
-    0 0 24px -6px var(--note-badge-glow);
-  transition: transform 0.3s var(--spring), box-shadow 0.3s var(--ease);
+    repeating-linear-gradient(transparent 0 8px, rgba(66, 108, 150, 0.3) 8px 9px) 9px 6px / 32px 44px no-repeat,
+    #fffaf0;
+  box-shadow: 1px 1px 0 #d9cbb0, 2px 2px 0 #fffaf0, 3px 3px 0 #d9cbb0, 4px 4px 0 #fffaf0, 5px 5px 0 #1d3557, 10px 18px 22px -8px rgba(10, 14, 28, 0.6);
+  transition: transform 0.3s var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
-.note-badge-icon {
-  transition: transform 0.35s var(--spring);
+.note-badge-cover {
+  position: absolute;
+  inset: -1px;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  color: #e8b65a;
+  background: linear-gradient(90deg, #13253f 7px, #2b4c78 8px, #1d3557 60%);
+  box-shadow: inset 0 0 0 1px rgba(232, 182, 90, 0.35);
+  transform-origin: 0 50%;
+  transition: transform 0.45s cubic-bezier(0.3, 0.8, 0.3, 1);
 }
 /* The label pill reads the button's own aria-label, so it needs no extra string. */
 .note-badge::after {
@@ -5552,6 +5725,7 @@ a:hover .mark-needle,
   position: absolute;
   right: calc(100% + 10px);
   top: 50%;
+  rotate: 5deg;
   padding: 7px 13px;
   border-radius: 999px;
   background: var(--ink);
@@ -5566,14 +5740,10 @@ a:hover .mark-needle,
 }
 @media (hover: hover) {
   .note-badge:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.14) inset,
-      0 18px 34px -14px rgba(14, 18, 30, 0.65),
-      0 0 30px -4px var(--note-badge-glow);
+    transform: translateY(-3px);
   }
-  .note-badge:hover .note-badge-icon {
-    transform: rotate(-10deg);
+  .note-badge:hover .note-badge-cover {
+    transform: rotateY(-52deg);
   }
   .note-badge:hover::after {
     opacity: 1;
@@ -5589,6 +5759,7 @@ a:hover .mark-needle,
 }
 .note-badge-count {
   position: absolute;
+  z-index: 1;
   top: -3px;
   right: -3px;
   min-width: 20px;
@@ -5619,7 +5790,7 @@ a:hover .mark-needle,
 @media (prefers-reduced-motion: reduce) {
   .note-badge:hover,
   .note-badge:active,
-  .note-badge:hover .note-badge-icon {
+  .note-badge:hover .note-badge-cover {
     transform: none;
   }
 }

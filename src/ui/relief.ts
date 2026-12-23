@@ -3,58 +3,100 @@ import { program } from "../galaxy/engine";
 /** Where the depth map of an atlas picture lives; null for any other picture. */
 export const depthOf = (src: string | null) => (src && /\/atlas\/(img|thumb)\//.test(src) ? src.replace(/\/atlas\/(img|thumb)\//, "/atlas/depth/") : null);
 
-/** The canvas reaches past the picture by this factor, so near things can lean out over the frame. */
-export const SPILL = 1.25;
-
+const HEAD = "#version 300 es\nprecision highp float; in vec2 q; ";
 const VS = "#version 300 es\nconst vec2 P[4] = vec2[4](vec2(0, 0), vec2(1, 0), vec2(0, 1), vec2(1, 1)); out vec2 q; void main(){ q = P[gl_VertexID]; gl_Position = vec4(q * 2.0 - 1.0, 0, 1); }";
-/** Marches a ray into the picture's depth map (white is near) from the angle uView. */
-const FS = `#version 300 es
-precision highp float; in vec2 q; out vec4 o;
-uniform sampler2D uImg, uDepth; uniform vec2 uView; uniform float uRound, uPx;
-const float DEEP = 0.33, FRAME = 0.42; // depth of the relief, and where the picture's frame sits in it
-float H(vec2 p){ return textureLod(uDepth, p, 0.0).r; }
-float soft(vec2 p){ return textureLod(uDepth, p, 2.5).r; }
+
+/* A picture is prepared once, in three steps, then drawn from any angle. */
+
+/** 1. The small depth map redrawn at full size, its edges snapped to the edges of the paint. */
+const EDGE_FS = `${HEAD}out vec4 o; uniform sampler2D uImg, uDepth;
 void main(){
-  vec2 uv = (vec2(q.x, 1.0 - q.y) - 0.5) * 1.25 + 0.5, e = abs(uv - 0.5) - 0.5 + uRound;
-  float win = clamp(0.5 - (length(max(e, 0.0)) + min(max(e.x, e.y), 0.0) - uRound) / uPx, 0.0, 1.0);
-  vec2 dir = uView * DEEP, back = dir / max(length(dir), 1e-4), p; const int S = 56; float z = 1.0, b = 1.0;
+  vec3 c = textureLod(uImg, q, 0.5).rgb; float s = 0.0, w = 0.0, lo = 1.0, hi = 0.0;
+  for (int y = -3; y <= 3; y++) for (int x = -3; x <= 3; x++) {
+    vec2 p = q + vec2(x, y) / 256.0; float d = textureLod(uDepth, p, 0.0).r; vec3 e = textureLod(uImg, p, 0.5).rgb - c;
+    float k = exp(-dot(e, e) * 60.0 - float(x * x + y * y) * 0.14); s += d * k; w += k; lo = min(lo, d); hi = max(hi, d);
+  }
+  s /= w; if (hi - lo > 0.08) s = mix(s, mix(lo, hi, smoothstep(0.12, 0.38, (s - lo) / (hi - lo))), smoothstep(0.08, 0.14, hi - lo));
+  o = vec4(s);
+}`;
+/** 2. Keep only paint that nothing nearby stands in front of. */
+const CLEAR_FS = `${HEAD}layout(location=0) out vec4 o; layout(location=1) out vec4 od; uniform sampler2D uImg, uDepth;
+float H(vec2 p){ return textureLod(uDepth, clamp(p, 0.0, 1.0), 0.0).r; }
+void main(){
+  float d = H(q), lo = d, hi = d;
+  for (int i = 0; i < 16; i++) { float a = float(i) * 0.3927; vec2 r = vec2(cos(a), sin(a));
+    lo = min(lo, min(H(q + r * 0.055), min(H(q + r * 0.03), H(q + r * 0.012)))); hi = max(hi, max(H(q + r * 0.006), H(q + r * 0.013))); }
+  float w = (1.0 - smoothstep(0.07, 0.13, d - lo)) * (1.0 - smoothstep(0.03, 0.07, hi - d));
+  o = vec4(texture(uImg, q).rgb * w, w); od = vec4(d * w, 0.0, 0.0, w);
+}`;
+/** 3. Fill the gaps from their surroundings: this is the scenery behind everything. */
+const FILL_FS = `${HEAD}out vec4 o; uniform sampler2D uImg, uDepth;
+void main(){
+  vec4 e = textureLod(uImg, q, 9.0), c = vec4(e.rgb / max(e.a, 0.004), textureLod(uDepth, q, 9.0).r / max(e.a, 0.004));
+  for (int l = 8; l >= 0; l--) { vec4 t = textureLod(uImg, q, float(l)), d = textureLod(uDepth, q, float(l));
+    c = mix(c, vec4(t.rgb / max(t.a, 0.004), d.r / max(d.a, 0.004)), smoothstep(l == 0 ? 0.3 : 0.02, l == 0 ? 0.95 : 0.3, t.a)); }
+  o = c;
+}`;
+/** Marches a ray into the picture (white depth is near) from the angle uView. */
+const FS = `${HEAD}out vec4 o;
+uniform sampler2D uImg, uDepth, uBack; uniform vec2 uView; uniform float uLod;
+const float DEEP = 0.3, FRAME = 0.42; // depth of the relief, and where the picture's frame sits in it
+float H(vec2 p){ return textureLod(uDepth, p, 0.0).r; }
+float soft(vec2 p){ return textureLod(uDepth, p, 3.5).r; }
+void main(){
+  vec2 uv = (vec2(q.x, 1.0 - q.y) - 0.5) * 0.93 + 0.5, dir = uView * DEEP, back = dir / max(length(dir), 1e-4), p;
+  const int S = 48; float z = 1.0, b = 1.0;
   for (int i = 0; i <= S; i++) { z = 1.0 - float(i) / float(S); p = uv + dir * (z - FRAME); if (H(p) >= z) break; b = z; }
   float a = z; for (int i = 0; i < 6; i++) { float m = (a + b) * 0.5; if (H(uv + dir * (m - FRAME)) >= m) a = m; else b = m; }
   z = a; p = uv + dir * (z - FRAME);
-  bool inside = all(greaterThanEqual(p, vec2(0.0))) && all(lessThanEqual(p, vec2(1.0)));
-  float alpha = z > FRAME && inside ? 1.0 : win;
-  if (alpha <= 0.0) { o = vec4(0.0); return; }
-  vec2 s = p; float shade = 1.0, behind = H(p + back * 0.02);
-  // The ray met the side of something: show the scenery behind it, mirrored from just beside the edge.
-  if (z - behind > 0.045) { vec2 at = uv + dir * (behind - FRAME); s = p + back * 0.016 + (p - at); z = behind; shade = 0.93; }
-  // Just past an edge the paint still belongs to the thing in front.
-  else if (H(p - back * 0.014) - z > 0.045) { s = p + back * 0.016; shade = 0.93; }
-  vec3 t = pow(texture(uImg, s).rgb, vec3(2.2));
+  vec3 t = textureLod(uImg, p, uLod).rgb;
+  // The ray slipped in behind an edge: what shows there is the scenery, not the side of the thing.
+  float gap = length(dir) < 1e-3 ? 0.0 : smoothstep(0.04, 0.08, max(H(p - back * 0.005) - z, z - H(p + back * 0.004)));
+  if (gap > 0.0) {
+    // The scenery is smooth, so a few corrections land on it without steps.
+    float y = z; vec2 r = p;
+    for (int i = 0; i < 8; i++) { r = uv + dir * (y - FRAME); y = mix(y, min(z, textureLod(uBack, r, 1.0).a), 0.7); }
+    t = mix(t, textureLod(uBack, r, uLod).rgb, gap); z = mix(z, max(y, 0.0), gap); p = mix(p, r, gap);
+  }
+  t = pow(t, vec3(2.2));
+  // Revealed scenery lies under the thing in the depth map, so it must not count as fully in its shadow.
   vec2 L = vec2(-0.5, -0.75) * DEEP; float sh = 0.0;
-  for (int i = 1; i <= 14; i++) { float k = float(i) / 14.0 * 0.5; sh = max(sh, smoothstep(0.02, 0.16, H(s + L * k) - z - k) * (1.0 - k * 1.4)); }
-  float ao = clamp((textureLod(uDepth, s, 4.0).r - H(s)) * 1.3, 0.0, 0.35), px = 3.0 / 256.0;
-  // Slopes come from a blurred map: the fine one carries compression noise that would show as ripples.
-  vec2 g = vec2(soft(s + vec2(px, 0)) - soft(s - vec2(px, 0)), soft(s + vec2(0, px)) - soft(s - vec2(0, px))) / (2.0 * px) * DEEP;
-  float lit = 0.62 + 0.5 * max(dot(normalize(vec3(-clamp(g, -0.9, 0.9), 1.0)), normalize(vec3(-0.45, -0.65, 1.1))), 0.0);
-  o = vec4(pow(t * lit * shade * (1.0 - 0.45 * sh) * (1.0 - ao), vec3(1.0 / 2.2)) * alpha, alpha);
+  for (int i = 1; i <= 12; i++) { float k = float(i) / 12.0 * 0.45; sh = max(sh, smoothstep(0.03, 0.2, textureLod(uDepth, p + L * k, 1.5).r - z - k) * (1.0 - k * 1.8)); }
+  float px = 5.0 / 256.0;
+  vec2 g = vec2(soft(p + vec2(px, 0)) - soft(p - vec2(px, 0)), soft(p + vec2(0, px)) - soft(p - vec2(0, px))) / (2.0 * px) * DEEP;
+  float lit = 0.62 + 0.5 * max(dot(normalize(vec3(-clamp(g, -0.7, 0.7), 1.0)), normalize(vec3(-0.45, -0.65, 1.1))), 0.0);
+  o = vec4(pow(t * lit * (1.0 - (0.42 - 0.34 * gap) * sh), vec3(1.0 / 2.2)), 1.0);
 }`;
 
-type Kit = { gl: WebGL2RenderingContext; cv: HTMLCanvasElement; u: (n: string) => WebGLUniformLocation | null };
+const SIDE = 512;
+type Pass = "edge" | "clear" | "fill" | "draw";
+type Kit = { gl: WebGL2RenderingContext; cv: HTMLCanvasElement; prog: Record<Pass, WebGLProgram>; view: WebGLUniformLocation | null; lod: WebGLUniformLocation | null };
+type Ready = { img: WebGLTexture; depth: WebGLTexture; back: WebGLTexture };
 let kit: Kit | null | undefined;
+// Prepared pictures, newest last. One is prepared again if it comes back after eviction.
+const cache = new Map<HTMLImageElement, Ready>();
+
 /** One small context draws every picture; null when this device cannot. */
 function studio(): Kit | null {
   if (kit !== undefined) return kit;
   kit = null;
   try {
     const cv = document.createElement("canvas");
-    const gl = cv.getContext("webgl2", { alpha: true, antialias: false, failIfMajorPerformanceCaveat: true });
+    const gl = cv.getContext("webgl2", { alpha: false, antialias: false, failIfMajorPerformanceCaveat: true });
     if (!gl) return kit;
-    const p = program(gl, VS, FS);
-    gl.useProgram(p);
     gl.bindVertexArray(gl.createVertexArray());
-    gl.uniform1i(gl.getUniformLocation(p, "uDepth"), 1);
-    cv.addEventListener("webglcontextlost", () => (kit = null));
-    kit = { gl, cv, u: (n) => gl.getUniformLocation(p, n) };
+    const make = (fs: string) => {
+      const p = program(gl, VS, fs);
+      gl.useProgram(p);
+      ["uImg", "uDepth", "uBack"].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(p, n), i));
+      return p;
+    };
+    const prog = { edge: make(EDGE_FS), clear: make(CLEAR_FS), fill: make(FILL_FS), draw: make(FS) };
+    cv.addEventListener("webglcontextlost", () => {
+      kit = null;
+      cache.clear();
+    });
+    kit = { gl, cv, prog, view: gl.getUniformLocation(prog.draw, "uView"), lod: gl.getUniformLocation(prog.draw, "uLod") };
   } catch {
     kit = null;
   }
@@ -62,48 +104,75 @@ function studio(): Kit | null {
 }
 export const canRelief = () => !!studio();
 
-// Pictures in use, newest last. A picture is uploaded again if it comes back after eviction.
-const cache = new Map<HTMLImageElement, WebGLTexture>();
-function texture({ gl }: Kit, img: HTMLImageElement) {
-  let t = cache.get(img);
-  if (t) cache.delete(img);
-  else {
-    t = gl.createTexture()!;
+function prepare({ gl, prog }: Kit, img: HTMLImageElement, depth: HTMLImageElement): Ready {
+  const make = (src?: HTMLImageElement, one = false) => {
+    const t = gl.createTexture()!;
+    gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, t);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    gl.generateMipmap(gl.TEXTURE_2D);
+    if (src) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    else gl.texStorage2D(gl.TEXTURE_2D, 10, one ? gl.R8 : gl.RGBA8, SIDE, SIDE);
+    if (src) gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     for (const f of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, f, gl.MIRRORED_REPEAT);
-  }
-  cache.set(img, t);
-  if (cache.size > 24) {
-    const [old, tex] = cache.entries().next().value!;
-    gl.deleteTexture(tex);
-    cache.delete(old);
-  }
-  return t;
+    return t;
+  };
+  const fb = gl.createFramebuffer();
+  const run = (pass: Pass, from: WebGLTexture[], to: WebGLTexture[]) => {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+    gl.viewport(0, 0, SIDE, SIDE);
+    [0, 1].forEach((i) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, to[i] ?? null, 0));
+    gl.drawBuffers(to.map((_, i) => gl.COLOR_ATTACHMENT0 + i));
+    gl.useProgram(prog[pass]);
+    from.forEach((t, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i);
+      gl.bindTexture(gl.TEXTURE_2D, t);
+    });
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.activeTexture(gl.TEXTURE0);
+    for (const t of to) {
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.generateMipmap(gl.TEXTURE_2D);
+    }
+  };
+  const out: Ready = { img: make(img), depth: make(undefined, true), back: make() };
+  const [raw, paint, far] = [make(depth), make(), make()];
+  run("edge", [out.img, raw], [out.depth]);
+  run("clear", [out.img, out.depth], [paint, far]);
+  run("fill", [paint, far], [out.back]);
+  [raw, paint, far].forEach((t) => gl.deleteTexture(t));
+  gl.deleteFramebuffer(fb);
+  return out;
 }
 
-/** Draw a picture in relief, seen from (x, y). round is the frame's corner radius as a share of its width. */
-export function drawRelief(out: HTMLCanvasElement, img: HTMLImageElement, depth: HTMLImageElement, x: number, y: number, round: number) {
+/** Draw a picture in relief, seen from (x, y); past about 0.4 the gaps behind things grow too wide to fill well. */
+export function drawRelief(out: HTMLCanvasElement, img: HTMLImageElement, depth: HTMLImageElement, x: number, y: number) {
   const k = studio();
   if (!k) return false;
-  const { gl, cv, u } = k;
-  const n = out.width;
+  const { gl, cv } = k;
+  const r = cache.get(img) ?? prepare(k, img, depth);
+  cache.delete(img);
+  cache.set(img, r);
+  if (cache.size > 32) {
+    const [key, was] = cache.entries().next().value!;
+    [was.img, was.depth, was.back].forEach((t) => gl.deleteTexture(t));
+    cache.delete(key);
+  }
+  // Drawn larger than shown, so edges come out smooth.
+  const n = Math.min(1300, out.width * 2);
   if (cv.width !== n) cv.width = cv.height = n;
   gl.viewport(0, 0, n, n);
-  const [a, b] = [texture(k, img), texture(k, depth)];
-  gl.activeTexture(gl.TEXTURE1);
-  gl.bindTexture(gl.TEXTURE_2D, b);
-  gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D, a);
-  gl.uniform2f(u("uView"), x, y);
-  gl.uniform1f(u("uRound"), round);
-  gl.uniform1f(u("uPx"), SPILL / n);
+  gl.useProgram(k.prog.draw);
+  [r.img, r.depth, r.back].forEach((t, i) => {
+    gl.activeTexture(gl.TEXTURE0 + i);
+    gl.bindTexture(gl.TEXTURE_2D, t);
+  });
+  gl.uniform2f(k.view, x, y);
+  gl.uniform1f(k.lod, Math.max(0, Math.log2(img.naturalWidth / out.width)));
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   const g = out.getContext("2d")!;
-  g.clearRect(0, 0, n, n);
-  g.drawImage(cv, 0, 0);
+  g.imageSmoothingQuality = "high";
+  g.drawImage(cv, 0, 0, out.width, out.height);
   return true;
 }
 
@@ -125,20 +194,19 @@ export function relief(fig: HTMLElement, img: HTMLImageElement, src: string) {
   if (size < 96 || !canRelief()) return () => {};
   const out = document.createElement("canvas");
   out.setAttribute("aria-hidden", "true");
-  out.width = out.height = Math.min(1100, Math.round(size * SPILL * Math.min(2, Math.max(1.5, devicePixelRatio))));
+  out.width = out.height = Math.min(900, Math.round(size * Math.min(2, Math.max(1.5, devicePixelRatio))));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const round = (parseFloat(getComputedStyle(fig).borderTopLeftRadius) || 0) / size;
   const host = fig.closest<HTMLElement>(".tile") ?? fig;
   const depth = new Image();
   let gone = false;
   let frame = 0;
   // Pictures left of the middle are seen from the right and the other way round, like things on a table.
   const mid = fig.getBoundingClientRect().left + size / 2;
-  const rest: [number, number] = [Math.max(-0.3, Math.min(0.3, (0.5 - mid / innerWidth) * 0.8 || 0.1)), -0.12];
-  const at: [number, number] = size > 230 && !calm ? [rest[0] < 0 ? 0.42 : -0.42, 0.1] : [...rest];
+  const rest: [number, number] = [Math.max(-0.22, Math.min(0.22, (0.5 - mid / innerWidth) * 0.6 || 0.1)), -0.1];
+  const at: [number, number] = size > 230 && !calm ? [rest[0] < 0 ? 0.36 : -0.36, 0.08] : [...rest];
   let goal: [number, number] = rest;
   const draw = () => {
-    if (gone || !drawRelief(out, img, depth, at[0], at[1], round)) return;
+    if (gone || !drawRelief(out, img, depth, at[0], at[1])) return;
     if (!out.isConnected) fig.appendChild(out);
     fig.classList.add("is-deep");
   };
@@ -152,7 +220,7 @@ export function relief(fig: HTMLElement, img: HTMLImageElement, src: string) {
   };
   const move = (e: PointerEvent) => {
     const r = host.getBoundingClientRect();
-    goal = [((e.clientX - r.left) / r.width - 0.5) * 0.9, ((e.clientY - r.top) / r.height - 0.5) * 0.7];
+    goal = [((e.clientX - r.left) / r.width - 0.5) * 0.76, ((e.clientY - r.top) / r.height - 0.5) * 0.6];
     frame ||= requestAnimationFrame(step);
   };
   const leave = () => {

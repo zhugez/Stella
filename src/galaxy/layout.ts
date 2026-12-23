@@ -63,7 +63,7 @@ export function layoutGalaxy(atlas: Atlas): GalaxyLayout {
     seeds[i] = r();
   });
   // Label each arm where it is widest, half-way out.
-  const mid = 0.62;
+  const mid = 0.74;
   return {
     n,
     positions,

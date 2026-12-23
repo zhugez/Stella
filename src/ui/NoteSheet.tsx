@@ -63,35 +63,33 @@ function Notebook() {
   const notes = useStore((s) => s.progress.notes);
   return (
     <section className="notebook">
-      <header className="notebook-head">
+      <div className="nb-left">
+        <span className="nb-cover" aria-hidden="true"><NotebookPen size={54} strokeWidth={1.2} /></span>
         <span className="book-ribbon" aria-hidden="true"><NotebookPen size={22} strokeWidth={1.7} /></span>
-        <div className="notebook-title">
-          <h2>{t("notebook")}</h2>
-          {notes.length > 0 && <p>{t(notes.length === 1 ? "notebook_count_one" : "notebook_count").replace("{n}", notes.length.toLocaleString())}</p>}
-        </div>
-      </header>
-      {notes.length ? (
-        <ul className="notebook-list" role="list">
-          {[...notes].sort((a, b) => b.added - a.added).map((note) => (
-            <li key={note.id}>
-              <button type="button" onClick={() => openNoteCard(note.id)}>
-                <span className="notebook-word">
-                  <b lang="en">{note.w}</b>
-                  <small lang={note.vi ? "vi" : "en"}>{note.pos && <i>{note.pos} </i>}{note.vi || note.en}</small>
-                </span>
-                <ChevronRight size={18} aria-hidden="true" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="notebook-empty">{t("notebook_empty")}</p>
-      )}
-      <footer className="notebook-foot">
+        <h2>{t("notebook")}</h2>
+        <p>{notes.length ? t(notes.length === 1 ? "notebook_count_one" : "notebook_count").replace("{n}", notes.length.toLocaleString()) : t("notebook_empty")}</p>
         <button type="button" className="btn btn-primary" onClick={() => openNoteSheet({ word: "" })}>
           <Plus size={18} aria-hidden="true" /> {t("note_add")}
         </button>
-      </footer>
+        <img className="nb-popup" src={`${import.meta.env.BASE_URL}brand/book/inkwell.webp`} alt="" />
+      </div>
+      <div className="nb-right">
+        {notes.length > 0 && (
+          <ul className="notebook-list" role="list">
+            {[...notes].sort((a, b) => b.added - a.added).map((note, i) => (
+              <li key={note.id} style={{ "--i": Math.min(i, 9) } as React.CSSProperties}>
+                <button type="button" onClick={() => openNoteCard(note.id)}>
+                  <span className="notebook-word">
+                    <b lang="en">{note.w}</b>
+                    <small lang={note.vi ? "vi" : "en"}>{note.pos && <i>{note.pos} </i>}{note.vi || note.en}</small>
+                  </span>
+                  <ChevronRight size={18} aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </section>
   );
 }
