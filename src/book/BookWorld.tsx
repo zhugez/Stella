@@ -39,6 +39,19 @@ export function useBookStamps(words: WordRef[]) {
   }, [first]);
 }
 
+let lesson = false;
+/** Show the scene of a lesson behind this page while `on`. */
+export function useLessonScene(on: boolean) {
+  useEffect(() => {
+    lesson = on;
+    tell();
+    return () => {
+      lesson = false;
+      tell();
+    };
+  }, [on]);
+}
+
 /** A quiet sky: one star in five, with a gold one for each word already met (until they are all gold). */
 function sky(g: GalaxyLayout, met: number) {
   const keep = g.ids.map((_, i) => i).filter((i) => i % 5 === 0).sort((a, b) => g.seeds[a] - g.seeds[b]);
@@ -60,14 +73,16 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
   const stars = useGalaxyLayout();
   const words = useSyncExternalStore(subscribe, () => printed, () => printed);
   const off = useBookFailed();
+  const inLesson = useSyncExternalStore(subscribe, () => lesson, () => false);
+  const shown: Page = inLesson && page === "practice" ? "learn" : page;
   const box = useRef<HTMLDivElement>(null);
   const scene = useRef<BookScene | null>(null);
   const stamps = useRef<(HTMLButtonElement | null)[]>([]);
   const compass = useRef<HTMLButtonElement>(null);
   const measure = useRef(() => {});
   const print = (list: WordRef[]) => list.map((w) => ({ id: w.id, word: w.word, level: atlas.cefr[w.cefr], img: atlas.img(w) }));
-  const latest = useRef({ dark, page, print });
-  latest.current = { dark, page, print };
+  const latest = useRef({ dark, page: shown, print });
+  latest.current = { dark, page: shown, print };
 
   useEffect(() => {
     const host = box.current;
@@ -148,12 +163,12 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
     };
   }, [stars, off]);
 
-  const from = useRef(page);
+  const from = useRef(shown);
   useEffect(() => {
-    if (from.current !== page) scene.current?.go(chapterOf(page), ORDER.indexOf(page) > ORDER.indexOf(from.current) ? 1 : -1);
-    from.current = page;
+    if (from.current !== shown) scene.current?.go(chapterOf(shown), ORDER.indexOf(shown) > ORDER.indexOf(from.current) ? 1 : -1);
+    from.current = shown;
     measure.current();
-  }, [page]);
+  }, [shown]);
   useEffect(() => void scene.current?.setStamps(latest.current.print(words)), [words]);
   // A stamp click pauses the scene; carry on once its word is closed.
   useEffect(() => {
@@ -164,7 +179,7 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
   if (off) return null;
   const theme = t(dark ? "toggle_theme_light" : "toggle_theme_dark");
   return (
-    <div className="world" ref={box}>
+    <div className="world" ref={box} data-lesson={shown !== page || undefined}>
       {page === "today" &&
         words.map((w, i) => (
           <button
