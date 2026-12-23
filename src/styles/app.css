@@ -1663,6 +1663,157 @@ code {
   }
 }
 
+.journey .greet .eyebrow {
+  color: inherit;
+  opacity: 0.8;
+}
+.journey .greet h1 {
+  font: 500 19px/1.35 var(--serif);
+}
+.journey h2 span {
+  display: block;
+}
+
+/* The pop-up book: full-bleed, and the sky runs up behind the top bar. */
+.main {
+  overflow-x: clip;
+}
+.journey.is-book {
+  display: block;
+  width: 100vw;
+  min-height: 0;
+  margin: calc(-1 * var(--top)) calc(50% - 50vw) 0;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+}
+.today:has(.is-book) {
+  padding-top: 0;
+}
+.journey.is-book::before {
+  content: none;
+}
+.book-stage {
+  position: relative;
+  height: clamp(320px, 112vw, 50dvh);
+}
+.book-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+  mask-image: linear-gradient(#000 78%, transparent);
+}
+.book-stage.is-ready canvas {
+  opacity: 1;
+}
+.book-stage button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+.book-stage .book-compass {
+  border-radius: 50%;
+}
+.journey.is-book .journey-body {
+  max-width: none;
+  margin: 0;
+  padding: 0 var(--gutter) 12px;
+}
+.journey.is-book .greet {
+  margin-bottom: 12px;
+}
+.journey.is-book .btn-xl {
+  flex: 0 1 auto;
+}
+.journey.is-book .eyebrow-light {
+  color: var(--ink-2);
+}
+/* Clear over the sky, solid once the page scrolls. */
+@supports (animation-timeline: scroll()) {
+  .app:has(.is-book) .topbar {
+    animation: bar-in linear both;
+    animation-timeline: scroll();
+    animation-range: 0 120px;
+  }
+  @keyframes bar-in {
+    from {
+      background: transparent;
+      backdrop-filter: none;
+    }
+  }
+}
+.journey.is-book h2 {
+  font-size: clamp(42px, 4.9vw, 74px);
+  color: var(--ink);
+  text-shadow: none;
+}
+.journey.is-book h2 b {
+  color: inherit;
+}
+.journey.is-book .journey-lede {
+  color: var(--ink-2);
+}
+.journey.is-book .btn-primary {
+  background: #a83b27;
+  color: #fff;
+}
+.journey.is-book .btn-glass {
+  background: color-mix(in oklab, var(--card) 60%, transparent);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+/* Short phones: keep the start button above the tab bar. */
+@media (max-width: 999px) and (max-height: 760px) {
+  .book-stage {
+    height: max(280px, 45dvh);
+  }
+  .journey.is-book .greet h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .journey.is-book .btn-xl {
+    padding: 0 22px;
+  }
+}
+@media (min-width: 1000px) {
+  .journey.is-book {
+    display: flex;
+    min-height: clamp(600px, calc(100dvh - 48px), 920px);
+  }
+  .book-stage {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .journey.is-book .journey-body {
+    position: relative;
+    max-width: none;
+    padding: var(--top) max(var(--gutter), calc((100vw - 1200px) / 2 + var(--gutter))) 0;
+    pointer-events: none;
+  }
+  .journey.is-book .journey-body > * {
+    max-width: min(34vw, 460px);
+  }
+  .journey.is-book .journey-actions > * {
+    pointer-events: auto;
+  }
+}
+
 .today-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

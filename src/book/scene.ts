@@ -1,0 +1,615 @@
+import { lookAt, multiply, perspective, program } from "../galaxy/engine";
+import * as geo from "./geometry";
+import { lightAt, type Light } from "./light";
+import { BEAM_FS, BEAM_VS, DEPTH_FS, DEPTH_VS, LIT_FS, LIT_VS, SKY_FS, SKY_VS, STAR_FS, STAR_VS } from "./shaders";
+
+export interface Stamp {
+  id: string;
+  word: string;
+  level: string;
+  img: string | null;
+}
+export interface SceneOptions {
+  /** Folder with the paper cut-outs. */
+  art: string;
+  stamps: Stamp[];
+  stars: { n: number; positions: Float32Array; colors: Float32Array; seeds: Float32Array };
+  low: boolean;
+  reducedMotion: boolean;
+}
+
+/** A paper piece standing on the spread. x and z are page coordinates, `h` its height; `at` is when it unfolds (0-1). */
+interface Piece {
+  tex: string;
+  x: number;
+  z: number;
+  h: number;
+  aspect: number;
+  at: number;
+  yaw?: number;
+  lean?: number;
+  y?: number;
+  feet?: number;
+  glow?: [number, number, number, number];
+  stamp?: number;
+}
+
+const PIECES: Piece[] = [
+  { tex: "ridge", x: 0.02, z: -0.94, h: 0.8, aspect: 1307 / 420, at: 0, feet: 0.5 },
+  { tex: "cloud-a", x: -1.08, z: -0.8, y: 1.12, h: 0.3, aspect: 510 / 251, at: 0.1 },
+  { tex: "apple", x: 1.02, z: -0.66, h: 0.86, aspect: 772 / 640, at: 0.12, feet: 1 },
+  { tex: "cloud-b", x: 1.2, z: -0.45, y: 1.2, h: 0.24, aspect: 432 / 205, at: 0.3 },
+  { tex: "pencil", x: 0.4, z: -0.52, h: 1.5, aspect: 507 / 900, at: 0.18, feet: 1, glow: [0.5, 0.42, 0.34, 0.55] },
+  { tex: "lighthouse", x: -0.86, z: -0.4, h: 1.12, aspect: 576 / 760, at: 0.24, feet: 1, glow: [0.51, 0.18, 0.13, 1] },
+  { tex: "bridge", x: 0.02, z: -0.12, h: 0.42, aspect: 1016 / 460, at: 0.32, feet: 1 },
+  { tex: "village", x: 0.98, z: 0.0, h: 0.32, aspect: 1157 / 360, at: 0.4, feet: 1, glow: [0.5, 0.4, 0.4, 0.35] },
+  { tex: "boat", x: -0.32, z: 0.2, h: 0.15, aspect: 2.02, at: 0.5, feet: 1, yaw: -0.25 },
+  { tex: "trees", x: -1.05, z: 0.12, h: 0.27, aspect: 970 / 360, at: 0.44, feet: 1 },
+];
+/** Where today's words stand, nearest first. */
+const STAMP_SPOTS = [
+  { x: 0.5, z: 0.62, h: 0.74, yaw: -0.2, lean: 0.16, at: 0.62 },
+  { x: 1.12, z: 0.44, h: 0.5, yaw: -0.42, lean: 0.14, at: 0.7 },
+  { x: -0.4, z: 0.6, h: 0.5, yaw: 0.16, lean: 0.16, at: 0.66 },
+  { x: -1.0, z: 0.56, h: 0.46, yaw: 0.34, lean: 0.14, at: 0.74 },
+];
+const STAMP_ASPECT = 0.82;
+const CUTS = ["ridge", "cloud-a", "cloud-b", "apple", "pencil", "lighthouse", "bridge", "village", "boat", "trees", "balloon"];
+const COMPASS = { x: -1.3, z: 1.46, r: 0.27 };
+/** From this width the text sits beside the book (see .journey.is-book); below it the book is centred. */
+const WIDE = 1000;
+
+const translate = (x: number, y: number, z: number) => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]);
+const scale = (x: number, y: number, z = 1) => new Float32Array([x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0, 0, 0, 0, 1]);
+const rotX = (a: number) => new Float32Array([1, 0, 0, 0, 0, Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1]);
+const rotY = (a: number) => new Float32Array([Math.cos(a), 0, -Math.sin(a), 0, 0, 1, 0, 0, Math.sin(a), 0, Math.cos(a), 0, 0, 0, 0, 1]);
+const rotZ = (a: number) => new Float32Array([Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+const chain = (...m: Float32Array[]) => m.reduce((a, b) => multiply(a, b));
+const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+/** Paper springs a little past upright, then settles. */
+const settle = (t: number) => (t >= 1 ? 1 : 1 - Math.exp(-6.5 * t) * Math.cos(t * 9));
+
+const load = (src: string) =>
+  new Promise<HTMLImageElement>((ok, no) => {
+    const i = new Image();
+    i.onload = () => ok(i);
+    i.onerror = () => no(new Error(src));
+    i.src = src;
+  });
+
+/** A perforated stamp with the word's picture. */
+async function stampArt(s: Stamp) {
+  const W = 512;
+  const H = Math.round(W / STAMP_ASPECT);
+  const c = Object.assign(document.createElement("canvas"), { width: W, height: H });
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#fffaf0";
+  g.fillRect(0, 0, W, H);
+  const m = 40;
+  const pic = s.img && (await load(s.img).catch(() => null));
+  g.fillStyle = "#24507a";
+  if (pic) g.drawImage(pic, m, m, W - 2 * m, W - 2 * m);
+  else g.fillRect(m, m, W - 2 * m, W - 2 * m);
+  g.fillStyle = "#1c2940";
+  g.textBaseline = "alphabetic";
+  let size = 72;
+  const face = (px: number) => `600 ${px}px "Fraunces Variable", Georgia, serif`;
+  do g.font = face(--size);
+  while (g.measureText(s.word).width > W - 2 * m - 74);
+  g.fillText(s.word, m, H - 52);
+  g.font = face(34);
+  g.fillStyle = "#a83b27";
+  g.textAlign = "right";
+  g.fillText(s.level, W - m, H - 54);
+  g.globalCompositeOperation = "destination-out";
+  const hole = (x: number, y: number) => {
+    g.beginPath();
+    g.arc(x, y, 10.5, 0, 7);
+    g.fill();
+  };
+  const nx = 16;
+  const ny = Math.round((nx * H) / W);
+  for (let i = 0; i <= nx; i++) [0, H].forEach((y) => hole((i * W) / nx, y));
+  for (let i = 0; i <= ny; i++) [0, W].forEach((x) => hole(x, (i * H) / ny));
+  return c;
+}
+
+/** The compass face: 24 hours, midnight at the top. */
+function dialArt() {
+  const c = Object.assign(document.createElement("canvas"), { width: 512, height: 512 });
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#f7efdc";
+  g.fillRect(0, 0, 512, 512);
+  g.translate(256, 256);
+  g.strokeStyle = g.fillStyle = "#1c2940";
+  for (let i = 0; i < 48; i++) {
+    g.save();
+    g.rotate((i / 48) * Math.PI * 2);
+    g.fillRect(-1.5, -238, i % 12 ? 3 : 6, i % 2 ? 10 : 20);
+    g.restore();
+  }
+  const ray = (len: number, w: number, a: number, col: string) => {
+    for (let k = 0; k < 4; k++)
+      for (const s of [-1, 1]) {
+        g.save();
+        g.rotate(a + (k * Math.PI) / 2);
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(s * w, -w);
+        g.lineTo(0, -len);
+        g.fillStyle = s < 0 ? col : "#e9dcc0";
+        g.fill();
+        g.stroke();
+        g.restore();
+      }
+  };
+  ray(110, 22, Math.PI / 4, "#a83b27");
+  ray(180, 34, 0, "#24507a");
+  return c;
+}
+
+interface Gpu {
+  vao: WebGLVertexArrayObject;
+  count: number;
+}
+type Uniforms = Record<string, WebGLUniformLocation | null>;
+
+export class BookScene {
+  private gl: WebGL2RenderingContext;
+  private prog: Record<"lit" | "depth" | "sky" | "star" | "beam", { p: WebGLProgram; u: Uniforms }>;
+  private mesh: Record<string, Gpu> = {};
+  private tex: Record<string, WebGLTexture> = {};
+  private shadow: { fb: WebGLFramebuffer; tex: WebGLTexture; size: number };
+  private pieces: Piece[];
+  private raf = 0;
+  private dirty = true;
+  private ready = false;
+  private w = 1;
+  private h = 1;
+  private hour = 9;
+  private hourGoal = 9;
+  private openT = 0;
+  private opening = false;
+  private tilt = { x: 0, y: 0, gx: 0, gy: 0 };
+  private lift = [0, 0, 0, 0];
+  private hover = -1;
+  private last = 0;
+  private slow = 0;
+  private still: boolean;
+  private maxDpr: number;
+  private vp = new Float32Array(16);
+  /** Called when the light changes, so the page around the canvas can follow. */
+  onLight?: (l: Light) => void;
+  onFrame?: () => void;
+
+  constructor(
+    private canvas: HTMLCanvasElement,
+    private o: SceneOptions,
+  ) {
+    const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
+    if (!gl) throw new Error("webgl2");
+    this.gl = gl;
+    this.maxDpr = o.low ? 1.5 : 2;
+    this.still = o.reducedMotion;
+    const make = (vs: string, fs: string) => {
+      const p = program(gl, vs, fs);
+      const u: Uniforms = {};
+      const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) as number;
+      for (let i = 0; i < n; i++) {
+        const name = gl.getActiveUniform(p, i)!.name.replace("[0]", "");
+        u[name] = gl.getUniformLocation(p, name);
+      }
+      return { p, u };
+    };
+    this.prog = { lit: make(LIT_VS, LIT_FS), depth: make(DEPTH_VS, DEPTH_FS), sky: make(SKY_VS, SKY_FS), star: make(STAR_VS, STAR_FS), beam: make(BEAM_VS, BEAM_FS) };
+    const r = COMPASS.r;
+    const parts: Record<string, geo.Mesh> = {
+      pageL: geo.page(-1), pageR: geo.page(1), blockL: geo.block(-1), blockR: geo.block(1), coverL: geo.cover(-1), coverR: geo.cover(1), card: geo.card(), ground: geo.ground(5),
+      ribbon: geo.box(-0.035, 0.035, 0.05, 0.056, 0.9, 1.34),
+      dial: geo.disc(r * 0.86, 0.05),
+      ring: geo.lathe([[r * 0.98, 0], [r * 1.03, 0.02], [r * 1.03, 0.06], [r, 0.082], [r * 0.93, 0.088], [r * 0.87, 0.075], [r * 0.86, 0.05]]),
+      needle: geo.box(-0.007, 0.007, 0.066, 0.072, -r * 0.7, r * 0.16),
+      cap: geo.lathe([[0.024, 0.06], [0.024, 0.078], [0.012, 0.088], [0, 0.09]], 24),
+    };
+    for (const [k, m] of Object.entries(parts)) this.mesh[k] = this.upload(m.data, m.count, [3, 3, 2]);
+    const s = o.stars;
+    const star = new Float32Array(s.n * 7);
+    for (let i = 0; i < s.n; i++) star.set([...s.positions.subarray(i * 3, i * 3 + 3), ...s.colors.subarray(i * 3, i * 3 + 3), s.seeds[i]], i * 7);
+    this.mesh.stars = this.upload(star, s.n, [3, 3, 1]);
+    const size = o.low ? 1024 : 2048;
+    const tex = gl.createTexture()!;
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, size, size);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+    for (const f of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, f, gl.LINEAR);
+    for (const f of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, f, gl.CLAMP_TO_EDGE);
+    const fb = gl.createFramebuffer()!;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0);
+    gl.drawBuffers([gl.NONE]);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    this.shadow = { fb, tex, size };
+    this.pieces = [...PIECES, ...STAMP_SPOTS.slice(0, o.stamps.length).map((p, i): Piece => ({ ...p, tex: `stamp${i}`, aspect: STAMP_ASPECT, feet: 1, stamp: i }))].sort((a, b) => a.z - b.z);
+  }
+
+  private upload(data: Float32Array, count: number, sizes: number[]): Gpu {
+    const gl = this.gl;
+    const vao = gl.createVertexArray()!;
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    const stride = sizes.reduce((a, b) => a + b) * 4;
+    let at = 0;
+    sizes.forEach((n, i) => {
+      gl.enableVertexAttribArray(i);
+      gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride, at);
+      at += n * 4;
+    });
+    gl.bindVertexArray(null);
+    return { vao, count };
+  }
+
+  private texture(img: TexImageSource) {
+    const gl = this.gl;
+    const t = gl.createTexture()!;
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    for (const f of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, f, gl.CLAMP_TO_EDGE);
+    const an = gl.getExtension("EXT_texture_filter_anisotropic");
+    if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+    return t;
+  }
+
+  async loadArt() {
+    await document.fonts.load('600 40px "Fraunces Variable"').catch(() => undefined);
+    const jobs: [string, Promise<TexImageSource>][] = [
+      ...["map", ...CUTS].map((n): [string, Promise<TexImageSource>] => [n, load(`${this.o.art}/${n}.webp`)]),
+      ...this.o.stamps.slice(0, STAMP_SPOTS.length).map((s, i): [string, Promise<TexImageSource>] => [`stamp${i}`, stampArt(s)]),
+      ["dial", Promise.resolve(dialArt())],
+    ];
+    await Promise.all(jobs.map(async ([k, p]) => (this.tex[k] = this.texture(await p))));
+    this.ready = true;
+    this.wake();
+  }
+
+  /** Jump to an hour, or glide there. */
+  setHour(h: number, glide = false) {
+    this.hourGoal = h;
+    if (!glide || this.still) this.hour = h;
+    this.wake();
+  }
+
+  open(instant = false) {
+    this.opening = true;
+    if (instant || this.still) this.openT = 1;
+    this.wake();
+  }
+
+  /** Lean the camera; x and y are -1 to 1. */
+  setTilt(x: number, y: number) {
+    if (this.still) return;
+    this.tilt.gx = x;
+    this.tilt.gy = y;
+    this.wake();
+  }
+
+  /** Raise the stamp under the pointer; -1 for none. */
+  setHover(i: number) {
+    this.hover = i;
+    this.wake();
+  }
+
+  resize() {
+    const r = this.canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, this.maxDpr);
+    this.w = Math.max(1, r.width);
+    this.h = Math.max(1, r.height);
+    this.canvas.width = Math.round(this.w * dpr);
+    this.canvas.height = Math.round(this.h * dpr);
+    this.wake();
+  }
+
+  /** Draw until everything has settled, then stop. */
+  wake() {
+    this.dirty = true;
+    if (!this.raf && this.ready) this.raf = requestAnimationFrame((t) => this.tick(t));
+  }
+
+  /** Stop drawing until something wakes the scene again. */
+  pause() {
+    cancelAnimationFrame(this.raf);
+    this.raf = this.last = 0;
+  }
+
+  destroy() {
+    this.pause();
+    this.ready = false;
+    this.onLight = this.onFrame = undefined;
+    this.gl.getExtension("WEBGL_lose_context")?.loseContext();
+  }
+
+  private tick(now: number) {
+    this.raf = 0;
+    const real = (now - (this.last || now)) / 1000;
+    const dt = Math.min(0.05, real);
+    this.last = now;
+    // A device that cannot keep up gets fewer pixels, then no animation: queued frames delay page changes.
+    if (real > 0.045 && ++this.slow === 6) {
+      this.maxDpr = 1;
+      this.resize();
+    }
+    if (this.slow === 12) {
+      this.still = true;
+      this.hour = this.hourGoal;
+      if (this.opening) this.openT = 1;
+    }
+    if (this.opening && this.openT < 1) {
+      this.openT = Math.min(1, this.openT + Math.min(0.4, real) / 2.1);
+      this.dirty = true;
+    }
+    const T = this.tilt;
+    const k = 1 - Math.exp(-dt * 5);
+    if (Math.abs(T.gx - T.x) + Math.abs(T.gy - T.y) > 0.002) {
+      T.x += (T.gx - T.x) * k;
+      T.y += (T.gy - T.y) * k;
+      this.dirty = true;
+    }
+    this.lift.forEach((v, i) => {
+      const goal = i === this.hover ? 1 : 0;
+      if (Math.abs(goal - v) < 0.004) return;
+      this.lift[i] = this.still ? goal : v + (goal - v) * (1 - Math.exp(-dt * 11));
+      this.dirty = true;
+    });
+    if (Math.abs(this.hourGoal - this.hour) > 0.01) {
+      this.hour += (this.hourGoal - this.hour) * (1 - Math.exp(-dt * 3));
+      this.dirty = true;
+    }
+    if (this.dirty) {
+      this.dirty = false;
+      this.draw(now / 1000);
+      this.onFrame?.();
+      this.raf = requestAnimationFrame((t) => this.tick(t));
+    } else this.last = 0;
+  }
+
+  /** Projects a world point to CSS pixels. */
+  toScreen(x: number, y: number, z: number) {
+    const m = this.vp;
+    const w = m[3] * x + m[7] * y + m[11] * z + m[15];
+    return { x: ((m[0] * x + m[4] * y + m[8] * z + m[12]) / w * 0.5 + 0.5) * this.w, y: (0.5 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / w * 0.5) * this.h };
+  }
+
+  /** Screen box of a stamp, for the real buttons laid over the canvas. */
+  stampBox(i: number) {
+    const p = STAMP_SPOTS[i];
+    const y = geo.pageY(p.x) + this.lift[i] * 0.07;
+    const hw = (p.h * STAMP_ASPECT) / 2;
+    const pts = [[-hw, 0], [hw, 0], [-hw, p.h], [hw, p.h]].map(([dx, dy]) => this.toScreen(p.x + dx * Math.cos(p.yaw), y + dy * Math.cos(p.lean), p.z - dy * Math.sin(p.lean) - dx * Math.sin(p.yaw)));
+    const xs = pts.map((q) => q.x);
+    const ys = pts.map((q) => q.y);
+    return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+  }
+
+  private compassX() {
+    return this.w >= WIDE ? COMPASS.x : -0.92;
+  }
+
+  compassScreen() {
+    const x = this.compassX();
+    const c = this.toScreen(x, 0.06, COMPASS.z);
+    const e = this.toScreen(x + COMPASS.r, 0.06, COMPASS.z);
+    return { ...c, r: Math.hypot(e.x - c.x, e.y - c.y) };
+  }
+
+  private half(side: number) {
+    const a = 1.05 * (1 - settle(clamp(this.openT / 0.42)));
+    return rotZ(side < 0 ? -a : a);
+  }
+
+  private pieceModel(p: Piece) {
+    const t = settle(clamp((this.openT - 0.16 - p.at * 0.55) / 0.42));
+    const up = p.stamp === undefined ? 0 : this.lift[p.stamp];
+    const y = p.y === undefined ? geo.pageY(p.x) - 0.004 + up * 0.07 : p.y * t;
+    const seat = Math.abs(p.x) < 0.1 ? translate(p.x, 0.12, p.z) : translate(p.x, y, p.z);
+    const local = chain(p.y === undefined ? seat : translate(p.x, y, p.z), rotY(p.yaw ?? 0), rotX(-(p.lean ?? 0) - (1 - t) * 1.5), scale(p.h * p.aspect, p.h));
+    return Math.abs(p.x) < 0.1 ? local : multiply(this.half(Math.sign(p.x)), local);
+  }
+
+  private camera() {
+    const aspect = this.w / this.h;
+    const wide = this.w >= WIDE;
+    const fov = (wide ? 30 : 34) * (Math.PI / 180);
+    const yaw = ((wide ? -13 : -5) + this.tilt.x * 8) * (Math.PI / 180);
+    const pitch = ((wide ? 25 : 24) + this.tilt.y * 4) * (Math.PI / 180);
+    // Fit the spread: a share of the width on desktop, a little past the edges on phones.
+    const span = 3.34 / (wide ? 0.6 : 1.02);
+    const fit = span / (2 * Math.tan(fov / 2) * aspect);
+    const dist = Math.max(fit, 3.3 / (2 * Math.tan(fov / 2) * 0.86));
+    const c = [0, wide ? 0.42 : 0.5, 0.05];
+    const eye = [c[0] + dist * Math.cos(pitch) * Math.sin(yaw), c[1] + dist * Math.sin(pitch), c[2] + dist * Math.cos(pitch) * Math.cos(yaw)];
+    const proj = perspective(fov, aspect, 0.5, 40);
+    // Shift the lens instead of the book, so the perspective stays centred on the spine.
+    proj[8] = wide ? -0.29 : 0;
+    proj[9] = wide ? 0.02 : 0.13;
+    this.vp = multiply(proj, lookAt(eye[0], eye[1], eye[2], c[0], c[1], c[2]));
+    return { eye, wide };
+  }
+
+  private draw(time: number) {
+    const { gl, prog, mesh, tex } = this;
+    const L = lightAt(this.hour);
+    this.onLight?.(L);
+    const { eye, wide } = this.camera();
+    const rad = Math.PI / 180;
+    const sun = [Math.sin(L.az * rad) * Math.cos(L.el * rad), Math.sin(L.el * rad), Math.cos(L.az * rad) * Math.cos(L.el * rad)];
+    const R = 2.35;
+    const ortho = new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / 5, 0, 0, 0, 0, 1]);
+    const sunVP = multiply(ortho, lookAt(sun[0] * 0.1, sun[1] * 0.1 + 0.35, sun[2] * 0.1 + 0.1, 0, 0.35, 0.1));
+    const I = translate(0, 0, 0);
+    const [left, right] = [this.half(-1), this.half(1)];
+    const balloon = (k: number) => chain(translate(-0.18, 0.75 + 0.42 * settle(clamp((this.openT - 0.5) / 0.5)), -0.42), rotY(0.5 + (k * Math.PI) / 3), scale(0.48 * (395 / 560), 0.48));
+    const comp = translate(this.compassX(), 0, COMPASS.z);
+    const cards = this.pieces.map((p) => ({ p, m: this.pieceModel(p) }));
+
+    const use = (p: { p: WebGLProgram; u: Uniforms }) => (gl.useProgram(p.p), p.u);
+    const put = (m: Gpu, n = 1) => {
+      gl.bindVertexArray(m.vao);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, m.count, n);
+    };
+    const bind = (t: WebGLTexture) => {
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, t);
+    };
+
+    // 1. depth from the light
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.shadow.fb);
+    gl.viewport(0, 0, this.shadow.size, this.shadow.size);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    let u = use(prog.depth);
+    gl.uniformMatrix4fv(u.uVP, false, sunVP);
+    gl.uniform1i(u.uTex, 0);
+    gl.uniform1i(u.uCut, 0);
+    bind(tex.map);
+    const solid = (m: Float32Array, ...names: string[]) => {
+      gl.uniformMatrix4fv(u.uModel, false, m);
+      names.forEach((n) => put(mesh[n]));
+    };
+    solid(left, "pageL", "blockL", "coverL");
+    solid(right, "pageR", "blockR", "coverR");
+    solid(comp, "ring");
+    gl.uniform1i(u.uCut, 1);
+    const cutout = (t: string, m: Float32Array) => {
+      bind(tex[t]);
+      gl.uniformMatrix4fv(u.uModel, false, m);
+      put(mesh.card);
+    };
+    cards.forEach(({ p, m }) => cutout(p.tex, m));
+    [0, 1, 2].forEach((k) => cutout("balloon", balloon(k)));
+
+    // 2. sky and stars
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.disable(gl.DEPTH_TEST);
+    u = use(prog.sky);
+    gl.uniform3fv(u.uPage, L.page);
+    gl.uniform3fv(u.uAir, L.air);
+    gl.uniform3fv(u.uHorizon, L.horizon);
+    gl.uniform2f(u.uCentre, wide ? 0.68 : 0.5, wide ? 0.66 : 0.68);
+    gl.uniform1f(u.uAspect, wide ? this.w / this.h : 0.9);
+    gl.bindVertexArray(mesh.card.vao);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    u = use(prog.star);
+    gl.uniformMatrix4fv(u.uVP, false, this.vp);
+    gl.uniformMatrix4fv(u.uModel, false, chain(translate(0.3, 2.1, -3.4), rotZ(-0.24), rotX(1.12), rotY(0.5), scale(3.6, 3.6, 3.6)));
+    gl.uniform1f(u.uSize, (this.canvas.width / this.w) * (wide ? 5 : 3.6));
+    gl.uniform1f(u.uTime, this.still ? 0 : time);
+    gl.uniform1f(u.uAlpha, L.night);
+    gl.uniform1f(u.uTop, 1 - (2 * 68) / this.h);
+    gl.bindVertexArray(mesh.stars.vao);
+    gl.drawArrays(gl.POINTS, 0, mesh.stars.count);
+
+    // 3. the lit scene
+    gl.enable(gl.DEPTH_TEST);
+    u = use(prog.lit);
+    gl.uniform1i(u.uTex, 0);
+    gl.uniform1i(u.uShadow, 1);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, this.shadow.tex);
+    gl.uniformMatrix4fv(u.uVP, false, this.vp);
+    gl.uniformMatrix4fv(u.uSunVP, false, sunVP);
+    gl.uniform3fv(u.uEye, eye);
+    gl.uniform3fv(u.uSunDir, sun);
+    gl.uniform3fv(u.uSun, L.sun);
+    gl.uniform3fv(u.uSky, L.sky);
+    gl.uniform3fv(u.uBounce, L.bounce);
+    gl.uniform3fv(u.uShade, L.shade);
+    gl.uniform3f(u.uLamp, 1.5, 0.92, 0.42);
+    const house = PIECES.find((p) => p.tex === "lighthouse")!;
+    const lamp = [house.x, geo.pageY(house.x) + house.h * 0.82, house.z + 0.12];
+    gl.uniform3fv(u.uLampPos, lamp);
+    gl.uniform1f(u.uNight, L.night);
+    gl.uniform1f(u.uSoft, L.night > 0.5 ? 0.0042 : 0.0026);
+    gl.uniform1f(u.uFade, 1);
+    const feet = new Float32Array(14 * 4);
+    cards.filter(({ p }) => p.feet).slice(0, 14).forEach(({ p }, i) => feet.set([p.x, p.z, (p.h * p.aspect) / 2 - 0.05, p.feet! * clamp(this.openT * 1.5 - 0.5)], i * 4));
+    gl.uniform4fv(u.uFeet, feet);
+    gl.uniform1i(u.uBoth, 0);
+    gl.uniform1f(u.uShells, 1);
+    gl.uniform4f(u.uGlow, 0, 0, 1, 0);
+    const paint = (mode: number, m: Float32Array, names: string[], color?: [number, number, number]) => {
+      gl.uniform1i(u.uMode, mode);
+      gl.uniformMatrix4fv(u.uModel, false, m);
+      if (color) gl.uniform3f(u.uColor, ...color);
+      names.forEach((n) => put(mesh[n]));
+    };
+    gl.depthMask(false);
+    paint(4, I, ["ground"]);
+    gl.depthMask(true);
+    const navy: [number, number, number] = [0.018, 0.045, 0.1];
+    paint(2, left, ["coverL"], navy);
+    paint(2, right, ["coverR"], navy);
+    paint(2, chain(translate(0.02, 0.035, 1.06), rotX(0.12), translate(0, -0.05, -1.06)), ["ribbon"], [0.42, 0.06, 0.03]);
+    paint(1, left, ["blockL"]);
+    paint(1, right, ["blockR"]);
+    bind(tex.map);
+    paint(0, left, ["pageL"]);
+    paint(0, right, ["pageR"]);
+    paint(5, comp, ["ring"], [0.5, 0.3, 0.09]);
+    bind(tex.dial);
+    paint(6, comp, ["dial"]);
+    const turn = multiply(comp, rotY(-(this.hour / 24) * Math.PI * 2));
+    paint(2, turn, ["needle"], [0.46, 0.05, 0.03]);
+    paint(5, comp, ["cap"], [0.5, 0.3, 0.09]);
+
+    gl.uniform1i(u.uMode, 3);
+    gl.uniform1f(u.uShells, 4);
+    const sheet = (t: string, m: Float32Array, glow: [number, number, number, number] = [0, 0, 1, 0]) => {
+      bind(tex[t]);
+      gl.uniform4f(u.uGlow, ...glow);
+      gl.uniformMatrix4fv(u.uModel, false, m);
+      put(mesh.card, 4);
+    };
+    let flown = false;
+    for (const { p, m } of cards) {
+      if (!flown && p.z > -0.35) {
+        flown = true;
+        // Three crossed sheets, printed on both sides.
+        gl.uniform1i(u.uBoth, 1);
+        gl.uniform1f(u.uShells, 1);
+        [2, 1, 0].forEach((k) => sheet("balloon", balloon(k)));
+        gl.uniform1i(u.uBoth, 0);
+        gl.uniform1f(u.uShells, 4);
+      }
+      sheet(p.tex, m, p.glow);
+    }
+
+    // 4. lamplight
+    if (L.night > 0.05) {
+      gl.depthMask(false);
+      u = use(prog.beam);
+      gl.uniformMatrix4fv(u.uVP, false, this.vp);
+      const up = clamp((this.openT - 0.6) / 0.3);
+      const quad = (kind: number, m: Float32Array, a: number) => {
+        gl.uniform1i(u.uKind, kind);
+        gl.uniform1f(u.uAlpha, a * L.night * up);
+        gl.uniform3f(u.uColor, 1, 0.8, 0.48);
+        gl.uniformMatrix4fv(u.uModel, false, m);
+        put(mesh.card);
+      };
+      const at = translate(lamp[0], lamp[1], lamp[2] + 0.05);
+      quad(1, chain(at, translate(0, -0.55, 0), scale(1.1, 1.1)), 0.75);
+      quad(0, chain(at, rotZ(0.16), translate(1.6, -0.6, 0), scale(3.2, 1.2)), 0.62);
+      quad(0, chain(at, rotZ(0.16), scale(-1, 1), translate(0.7, -0.3, 0), scale(1.4, 0.6)), 0.5);
+      gl.depthMask(true);
+    }
+    gl.bindVertexArray(null);
+  }
+}

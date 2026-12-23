@@ -8,6 +8,7 @@ import { hashSeed } from "../lib/text";
 import { buildSession, isDayActive, masteredCount, rememberedCount, streakOf, todayPlan } from "../store/session";
 import { formatInterval, isMastered } from "../store/srs";
 import { dayKey, store, useStore } from "../store/store";
+import { BookStage } from "../book/BookStage";
 import { Galaxy } from "../galaxy/Galaxy";
 import { Highlight, Pronounce } from "../ui/EntryView";
 import { Illustration } from "../ui/Illustration";
@@ -30,6 +31,9 @@ export function Today() {
   const t = useT();
   const lang = useLang();
   const [, setTick] = useState(0);
+  // Without WebGL the painted hero takes the book's place.
+  const [flat, setFlat] = useState(false);
+  const dark = settings.theme === "dark" || (settings.theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
   const plan = useMemo(() => todayPlan(atlas, progress, settings), [atlas, progress, settings]);
   // Warm the first cards of today's journey so the session opens instantly.
   const firstIds = [...plan.due.slice(0, 4), ...plan.fresh.slice(0, 6)].join(",");
@@ -81,19 +85,14 @@ export function Today() {
   const learned = Object.keys(progress.cards).length;
   const mastered = masteredCount(progress);
   const remembered = rememberedCount(progress, now, settings.retention);
-  const teaser = (active ? active.newIds : plan.fresh).slice(0, 5).map((id) => atlas.byId.get(id)!).filter(Boolean);
+  const teaser = [...(active ? active.newIds : plan.fresh), ...plan.due].slice(0, 5).map((id) => atlas.byId.get(id)!).filter(Boolean);
 
   const dateHeader = new Date(now).toLocaleDateString(LOCALE[lang], { weekday: "long", month: "long", day: "numeric" });
 
   return (
     <div className="page today">
-      <header className="greet">
-        <p className="eyebrow">{dateHeader}</p>
-        <h1 className="display">{t(greeting(new Date(now).getHours()))}</h1>
-      </header>
-
-      <section className={`journey ${total === 0 && !active ? "is-clear" : ""}`}>
-        <img
+      <section className={`journey ${flat ? "" : "is-book"} ${total === 0 && !active ? "is-clear" : ""}`}>
+        {flat ? <img
           className="journey-art"
           src={`${BRAND}/hero.webp`}
           srcSet={`${BRAND}/hero-sm.webp 480w, ${BRAND}/hero-md.webp 960w, ${BRAND}/hero.webp 1200w`}
@@ -101,8 +100,12 @@ export function Today() {
           alt=""
           fetchPriority="high"
           decoding="async"
-        />
+        /> : <BookStage words={teaser} dark={dark} onFail={() => setFlat(true)} />}
         <div className="journey-body">
+          <header className="greet">
+            <p className="eyebrow">{dateHeader}</p>
+            <h1>{t(greeting(new Date(now).getHours()))}</h1>
+          </header>
           {active ? (
             <>
               <p className="eyebrow eyebrow-light">{t("session_in_progress")}</p>
@@ -113,19 +116,9 @@ export function Today() {
             </>
           ) : total > 0 ? (
             <>
-              <p className="eyebrow eyebrow-light">{t("today_journey")}</p>
               <h2>
-                {plan.due.length > 0 && (
-                  <>
-                    {t("review_label")} <b>{plan.due.length}</b>
-                  </>
-                )}
-                {plan.due.length > 0 && plan.fresh.length > 0 && <i> · </i>}
-                {plan.fresh.length > 0 && (
-                  <>
-                    {t("new_label")} <b>{plan.fresh.length}</b>
-                  </>
-                )}
+                {plan.due.length > 0 && <span>{t("plan_due").replace("{n}", String(plan.due.length))}</span>}
+                {plan.fresh.length > 0 && <span>{t("plan_new").replace("{n}", String(plan.fresh.length))}</span>}
               </h2>
               <p className="journey-lede">{t("journey_plan").replace("{n}", String(plan.minutes))}</p>
             </>
@@ -146,7 +139,7 @@ export function Today() {
               <p className="journey-lede">{t("rest_note")}</p>
             </>
           )}
-          {teaser.length > 0 && (
+          {flat && teaser.length > 0 && (
             <div className="teaser" aria-label={t("upcoming_words_aria")}>
               {teaser.map((w, i) => (
                 <Illustration key={w.id} src={atlas.img(w, "thumb")} word={w.word} topic={w.topic} className={`teaser-${i}`} />
