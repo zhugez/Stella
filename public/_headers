@@ -10,6 +10,8 @@
 
 /atlas/img/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/atlas/models/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /atlas/depth/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 

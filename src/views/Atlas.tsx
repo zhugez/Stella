@@ -10,6 +10,7 @@ import { go, openWord, useLocation, type Route } from "../lib/router";
 import { isMastered } from "../store/srs";
 import { useStore } from "../store/store";
 import { Illustration } from "../ui/Illustration";
+import { MODELS } from "../ui/models";
 import { searchAtlas } from "../ui/Palette";
 import { Speak } from "../ui/Speak";
 
@@ -354,6 +355,7 @@ function VirtualGrid({
               sizes={`${Math.max(1, cell - (window.innerWidth <= 559 ? 12 : 16))}px`}
               eager={r === 0}
             />
+            {MODELS.has(w.id) && <span className="tile-3d" aria-hidden="true">3D</span>}
             <span className="tile-no">
               № {String(w.order + 1).padStart(4, "0")}
             </span>
