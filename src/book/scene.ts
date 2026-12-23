@@ -164,6 +164,7 @@ export class BookScene {
   private raf = 0;
   private dirty = true;
   private ready = false;
+  private gone = false;
   private w = 1;
   private h = 1;
   private hour = 9;
@@ -272,7 +273,9 @@ export class BookScene {
       ...this.o.stamps.slice(0, STAMP_SPOTS.length).map((s, i): [string, Promise<TexImageSource>] => [`stamp${i}`, stampArt(s)]),
       ["dial", Promise.resolve(dialArt())],
     ];
-    await Promise.all(jobs.map(async ([k, p]) => (this.tex[k] = this.texture(await p))));
+    const art = await Promise.all(jobs.map(async ([k, p]) => [k, await p] as const));
+    if (this.gone) return;
+    for (const [k, img] of art) this.tex[k] = this.texture(img);
     this.ready = true;
     this.wake();
   }
@@ -328,6 +331,7 @@ export class BookScene {
 
   destroy() {
     this.pause();
+    this.gone = true;
     this.ready = false;
     this.onLight = this.onFrame = undefined;
     this.gl.getExtension("WEBGL_lose_context")?.loseContext();
@@ -339,14 +343,20 @@ export class BookScene {
     const dt = Math.min(0.05, real);
     this.last = now;
     // A device that cannot keep up gets fewer pixels, then no animation: queued frames delay page changes.
-    if (real > 0.045 && ++this.slow === 6) {
+    // Quick frames win the count back; a gap over 2 s is a hidden tab, not a slow frame.
+    if (real > 0.045 && real < 2) this.slow++;
+    else if (real > 0) this.slow = Math.max(0, this.slow - 1);
+    if (this.slow >= 6 && this.maxDpr > 1) {
       this.maxDpr = 1;
       this.resize();
     }
-    if (this.slow === 12) {
+    if (this.slow >= 12 && !this.still) {
       this.still = true;
       this.hour = this.hourGoal;
+      this.tilt.gx = this.tilt.x;
+      this.tilt.gy = this.tilt.y;
       if (this.opening) this.openT = 1;
+      this.dirty = true;
     }
     if (this.opening && this.openT < 1) {
       this.openT = Math.min(1, this.openT + Math.min(0.4, real) / 2.1);

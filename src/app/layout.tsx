@@ -35,8 +35,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: OLD_LINKS }} />
         <script dangerouslySetInnerHTML={{ __html: THEME }} />
         <link rel="preload" href="/atlas/index.json?v=stella-v2" as="fetch" crossOrigin="anonymous" />
-        <link rel="preload" as="image" href="/brand/hero-sm.webp" media="(max-width: 759px)" fetchPriority="high" />
-        <link rel="preload" as="image" href="/brand/hero.webp" media="(min-width: 760px)" fetchPriority="high" />
       </head>
       <body>
         <App>{children}</App>

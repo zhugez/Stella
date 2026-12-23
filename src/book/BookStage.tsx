@@ -5,14 +5,14 @@ import { detectQuality } from "../galaxy/engine";
 import { useGalaxyLayout } from "../galaxy/Galaxy";
 import type { GalaxyLayout } from "../galaxy/layout";
 import { useT } from "../i18n";
-import { openWord } from "../lib/router";
+import { openWord, useLocation } from "../lib/router";
 import { store } from "../store/store";
 import { hourFor } from "./light";
 import type { BookScene } from "./scene";
 
 const clock = () => new Date().getHours() + new Date().getMinutes() / 60;
 
-/** A quiet sky: one star in five, and as many of them gold as there are words already met. */
+/** A quiet sky: one star in five, with a gold one for each word already met (until they are all gold). */
 function sky(g: GalaxyLayout, met: number) {
   const keep = g.ids.map((_, i) => i).filter((i) => i % 5 === 0).sort((a, b) => g.seeds[a] - g.seeds[b]);
   const gold = [1, 0.74, 0.3];
@@ -32,7 +32,8 @@ export function BookStage({ words, dark, onFail }: { words: WordRef[]; dark: boo
   const atlas = useAtlas();
   const stars = useGalaxyLayout();
   // The printed stamps stay put while the page is open, even if the plan moves on.
-  const [shown] = useState(() => words.slice(0, 4));
+  const [shown] = useState(() => words.slice(0, 4).map((w) => ({ id: w.id, word: w.word, level: atlas.cefr[w.cefr], img: atlas.img(w) })));
+  const { word } = useLocation();
   const [ready, setReady] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const scene = useRef<BookScene | null>(null);
@@ -61,7 +62,7 @@ export function BookStage({ words, dark, onFail }: { words: WordRef[]; dark: boo
       if (gone) return;
       const s = new BookScene(cv, {
         art: `${import.meta.env.BASE_URL}brand/book`,
-        stamps: shown.map((w) => ({ id: w.id, word: w.word, level: atlas.cefr[w.cefr], img: atlas.img(w) })),
+        stamps: shown,
         stars: sky(stars, Object.keys(store.get().progress.cards).length),
         low: detectQuality() === "low",
         reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -96,7 +97,12 @@ export function BookStage({ words, dark, onFail }: { words: WordRef[]; dark: boo
       scene.current = null;
       cv.remove();
     };
-  }, [atlas, shown, stars]);
+  }, [shown, stars]);
+
+  // A stamp click pauses the scene; carry on once its word is closed.
+  useEffect(() => {
+    if (!word) scene.current?.wake();
+  }, [word]);
 
   useEffect(() => scene.current?.setHour(hourFor(dark, clock()), true), [dark]);
 
