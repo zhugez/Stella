@@ -1723,6 +1723,9 @@ code {
   background: none;
   cursor: pointer;
 }
+.book-stage:not(.is-ready) button {
+  visibility: hidden;
+}
 .book-stage .book-compass {
   border-radius: 50%;
 }
