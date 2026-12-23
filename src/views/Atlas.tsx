@@ -102,6 +102,7 @@ function LiveAtlas() {
   return (
     <div className={`page atlas ${view === "galaxy" ? "is-galaxy" : ""}`}>
       <header className="atlas-head">
+        <div className="book-spot" data-book="" />
         <div>
           <p className="eyebrow">{t("atlas_eyebrow").replace("{n}", atlas.count.toLocaleString())}</p>
           <h1 className="display">
@@ -336,12 +337,15 @@ function VirtualGrid({
             key={w.id}
             className={`tile ${st}`}
             style={{
-              transform: `translate(${c * (cell + gap)}px, ${r * rowH}px)`,
+              // Not a transform: the scroll timeline that stands the stamp up ignores those.
+              left: c * (cell + gap),
+              top: r * rowH,
               width: cell,
               height: rowH - gap,
             }}
             onClick={(e) => morphFrom(e.currentTarget.querySelector<HTMLElement>(".illo"), () => openWord(w.id))}
           >
+            <span className="tile-in">
             <Illustration
               src={atlas.img(w, "thumb")}
               word={w.word}
@@ -361,6 +365,7 @@ function VirtualGrid({
                 {atlas.cefr[w.cefr]}
               </span>
               <span className="tile-zh">{w.zh}</span>
+            </span>
             </span>
           </button>,
         );

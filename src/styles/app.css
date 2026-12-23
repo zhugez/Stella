@@ -929,6 +929,21 @@ code {
   opacity: 1;
   transform: none;
 }
+/* The picture in relief, drawn over the flat one; near things lean out past the frame. */
+.illo.is-deep {
+  overflow: visible;
+}
+.illo canvas {
+  position: absolute;
+  z-index: 1;
+  inset: -12.5%;
+  width: 125%;
+  height: 125%;
+  pointer-events: none;
+}
+.illo.is-deep img {
+  opacity: 0;
+}
 .illo {
   container-type: inline-size;
 }
@@ -1699,20 +1714,36 @@ code {
   position: relative;
   height: clamp(320px, 112vw, 50dvh);
 }
-.book-stage canvas {
+/* One book behind every page. */
+.world {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+  z-index: 0;
+  pointer-events: none;
+}
+.world canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   opacity: 0;
   transition: opacity 0.7s var(--ease);
-  mask-image: linear-gradient(#000 78%, transparent);
 }
-.book-stage.is-ready canvas {
+.world.is-ready canvas {
   opacity: 1;
 }
-.book-stage button {
+/* Down on the paper the page's own words come first. */
+.world::after {
+  content: "";
   position: absolute;
+  inset: 0;
+  background: var(--paper);
+  opacity: calc(var(--desk, 1) * 0.6);
+}
+.world button {
+  position: absolute;
+  z-index: 1;
   top: 0;
   left: 0;
   width: 0;
@@ -1722,13 +1753,95 @@ code {
   border-radius: 4px;
   background: none;
   cursor: pointer;
+  pointer-events: auto;
 }
-.book-stage:not(.is-ready) button {
+.world:not(.is-ready.is-hot) button {
   visibility: hidden;
 }
-.book-stage .book-compass {
+.world .book-compass {
   border-radius: 50%;
 }
+.main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+/* The stamps lie under the page, so its empty parts let the pointer through. */
+.main,
+.today,
+.journey.is-book {
+  pointer-events: none;
+}
+.main > *,
+.today > *,
+.journey.is-book .journey-actions > * {
+  pointer-events: auto;
+}
+.main > .today,
+.today > .journey.is-book {
+  pointer-events: none;
+}
+.book-spot {
+  height: 250px;
+}
+.app:not(:has(.world)) .book-spot {
+  display: none;
+}
+@media (min-width: 900px) {
+  .app:has(.world) :is(.page-head, .atlas-head):has(.book-spot) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    min-height: 360px;
+  }
+  .app:has(.world) :is(.page-head, .atlas-head) > :not(.book-spot) {
+    max-width: 43%;
+  }
+  .book-spot {
+    position: absolute;
+    top: -36px;
+    right: -24px;
+    width: 57%;
+    height: 400px;
+    pointer-events: none;
+  }
+}
+
+/* Sheets of paper: they have an edge, and stand up as they scroll in. */
+.panel {
+  box-shadow: 0 1px 0 var(--paper-3), 0 2px 0 var(--card), 0 3px 0 var(--paper-3), 0 4px 0 var(--card), 0 5px 0 var(--paper-3), var(--shadow-lg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .panel:not(.passage) {
+      transform-origin: 50% 0;
+      animation: panel-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 300px;
+    }
+    .tile {
+      view-timeline: --tile block;
+    }
+    .tile-in {
+      animation: tile-up linear both;
+      animation-timeline: --tile;
+      animation-range: entry 0% entry 95%;
+    }
+  }
+}
+@keyframes panel-up {
+  from {
+    transform: perspective(1300px) rotateX(-24deg);
+  }
+}
+@keyframes tile-up {
+  from {
+    transform: rotateX(68deg);
+  }
+}
+
 .journey.is-book .journey-body {
   max-width: none;
   margin: 0;
@@ -1745,7 +1858,7 @@ code {
 }
 /* Clear over the sky, solid once the page scrolls. */
 @supports (animation-timeline: scroll()) {
-  .app:has(.is-book) .topbar {
+  .app:has(.world) .topbar {
     animation: bar-in linear both;
     animation-timeline: scroll();
     animation-range: 0 120px;
@@ -2202,7 +2315,7 @@ code {
 }
 @media (min-width: 900px) {
   .atlas-head {
-    grid-template-columns: 1fr 380px;
+    grid-template-columns: 1fr minmax(0, 1.25fr);
   }
 }
 .filters {
@@ -2431,6 +2544,128 @@ code {
   .row .speak {
     grid-column: 4;
     grid-row: 1 / 3;
+  }
+}
+/* Every word is a stamp. The button stays still; the paper inside it moves. */
+.tile {
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  box-shadow: none;
+  perspective: 900px;
+}
+.tile:hover {
+  box-shadow: none;
+}
+.tile-in {
+  --card: #fffaf0;
+  --ink: #1c2940;
+  --ink-3: #5d6070;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 13px;
+  color: var(--ink);
+  background: var(--card);
+  transform-origin: 50% 100%;
+  mask:
+    radial-gradient(circle closest-side, #000 94%, #0000) 0 0 / 11px 11px round,
+    linear-gradient(#000 0 0) center / calc(100% - 11px) calc(100% - 11px) no-repeat;
+  transition: rotate 0.25s var(--ease), translate 0.25s var(--ease);
+}
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 40% 9px 5px;
+  box-shadow: 0 12px 22px 2px rgba(20, 26, 46, 0.34);
+}
+.tile .illo {
+  border-radius: 3px;
+}
+.tile-text {
+  padding: 9px 2px 0;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile:hover .tile-in {
+    rotate: var(--ax, 0) var(--ay, 0) 0.001 15deg;
+    translate: 0 -5px 46px;
+  }
+}
+
+/* Practice modes are cards lying on the sheet; the chosen one is picked up. */
+.mode-card {
+  box-shadow: 0 1px 0 var(--paper-3), 0 2px 0 var(--card), 0 3px 0 var(--paper-3), 0 8px 14px -8px rgba(20, 26, 46, 0.4);
+}
+.mode-card.is-on {
+  box-shadow: 0 1px 0 var(--paper-3), 0 2px 0 var(--card), 0 3px 0 var(--paper-3), 0 22px 26px -14px rgba(20, 26, 46, 0.5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mode-card {
+    transition: transform 0.25s var(--ease), box-shadow 0.25s;
+  }
+  .mode-card.is-on {
+    transform: perspective(700px) translateY(-5px) rotateX(7deg);
+  }
+}
+
+/* A question is a card on the same paper; showing the meaning turns it over. */
+.learn-top,
+.learn-actions {
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.quiz .prompt {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: min(46dvh, 400px);
+  margin: auto 0;
+  padding: 32px 24px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 1px 0 var(--paper-3), 0 2px 0 var(--card), 0 3px 0 var(--paper-3), 0 4px 0 var(--card), 0 5px 0 var(--paper-3), var(--shadow-lg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .learn-stage {
+    transform-origin: 0 50%;
+    animation: card-in 0.45s var(--ease) both;
+  }
+  .prompt.is-flipped {
+    animation: turn-over 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .prompt.is-flipped::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--card);
+    opacity: 0;
+    pointer-events: none;
+    animation: back-face 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(34deg) translateX(40px);
+  }
+}
+@keyframes turn-over {
+  from {
+    transform: perspective(1400px) rotateY(180deg);
+  }
+}
+@keyframes back-face {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
   }
 }
 .empty {

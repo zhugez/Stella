@@ -82,6 +82,7 @@ export function Reading() {
 
   return <div className="page reading">
     <header className="page-head">
+      <div className="book-spot" data-book="" />
       <h1 className="display">{t("reading_title")}</h1>
       <p className="lede">{t("reading_lede")}</p>
     </header>

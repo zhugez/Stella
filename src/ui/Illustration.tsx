@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { depthOf, relief } from "./relief";
 
 const HUES = ["#C4573A", "#7F9B77", "#D9A03A", "#5F7FA3", "#A86B8C", "#4E7C76"];
 
@@ -24,8 +25,14 @@ export function Illustration({
 }) {
   const [state, setState] = useState<"loading" | "ok" | "error">("loading");
   const showImg = src && state !== "error";
+  const fig = useRef<HTMLElement>(null);
+  const deep = depthOf(src);
+  useEffect(() => {
+    const img = fig.current?.querySelector("img");
+    if (state === "ok" && img && deep) return relief(fig.current!, img, deep);
+  }, [state, deep]);
   return (
-    <figure className={`illo ${showImg && state === "ok" ? "is-loaded" : ""} ${className}`}>
+    <figure ref={fig} className={`illo ${showImg && state === "ok" ? "is-loaded" : ""} ${className}`}>
       {showImg ? (
         <img
           src={src}

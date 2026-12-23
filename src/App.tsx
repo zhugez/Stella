@@ -4,6 +4,7 @@ import { BookOpen, ChevronLeft, ChevronRight, Compass, Github, Keyboard, Moon, N
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { BookWorld } from "./book/BookWorld";
 import { AtlasContext, useAtlas, useEntry } from "./atlas/context";
 import { loadOpenAtlas, loadPrivateAtlas } from "./atlas/data";
 import type { Atlas } from "./atlas/types";
@@ -157,6 +158,7 @@ function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className={`app ${focus ? "is-focus" : ""}`}>
+      <BookWorld page={route.page} dark={dark} word={word} />
       {!focus && (
         <header className="topbar">
           <Link className="topbar-logo" href="/">
