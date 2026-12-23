@@ -64,12 +64,12 @@
   :root:not([data-theme="light"]) {
     --shade: 3 6 16;
     --rule: 150 178 232;
-    --slip: #313b5c;
+    --slip: #14203a;
     --edge: #b3a994;
     --dim: rgb(13 17 32 / 0.58);
     --dye-share: 42%;
     --postmark: #f6e6c2;
-    --halo: #10162a;
+    --halo: #0b1426;
     --paper: #0d1120;
     --galaxy-stock: #090c18;
     --keyline: rgba(232, 182, 90, 0.2);
@@ -109,12 +109,12 @@
 :root[data-theme="dark"] {
   --shade: 3 6 16;
   --rule: 150 178 232;
-  --slip: #313b5c;
+  --slip: #14203a;
   --edge: #b3a994;
   --dim: rgb(13 17 32 / 0.58);
   --dye-share: 42%;
   --postmark: #f6e6c2;
-  --halo: #10162a;
+  --halo: #0b1426;
   --paper: #0d1120;
   --galaxy-stock: #090c18;
   --keyline: rgba(232, 182, 90, 0.2);
@@ -5786,11 +5786,11 @@ a:hover .mark-needle,
     var(--card);
 }
 :root[data-theme="dark"] :is(.panel, .stat-strip, .typing-stage, .sheet, .palette, .onboard-card, .quiz, .intro, .album, .tile-in) {
-  --paper: #171e34;
-  --paper-2: #1c243c;
-  --paper-3: #3d4764;
-  --card: #232c48;
-  --card-2: #2a3454;
+  --paper: #080f1e;
+  --paper-2: #101a31;
+  --paper-3: #263350;
+  --card: #0b1426;
+  --card-2: #101b33;
   --ink: #f3ebda;
   --ink-2: #d0c9bb;
   --ink-3: #aaa9b3;
@@ -5798,28 +5798,29 @@ a:hover .mark-needle,
   --line: rgba(242, 235, 221, 0.1);
   --line-strong: rgba(242, 235, 221, 0.2);
   --mark: rgba(232, 182, 90, 0.3);
-  --leather: #5b2c22;
+  --leather: #47231c;
   --terra: #e57c5a;
   --terra-ink: #f4a286;
-  --terra-soft: #4c2f39;
+  --terra-soft: #38212b;
   --ochre: #e8b65a;
-  --ochre-soft: #463d38;
+  --ochre-soft: #332c27;
   --sage: #8fb386;
   --sage-ink: #b5d1ac;
-  --sage-soft: #2d4643;
+  --sage-soft: #17332f;
   --sky: #8fb2cc;
   --sky-ink: #a5c4da;
-  --sky-soft: #2b425b;
+  --sky-soft: #182d45;
   --plum: #cf9dbb;
+  --lie: 0 0 0 1px rgb(150 178 232 / 0.16), 0 22px 34px -14px rgb(0 0 0 / 0.75);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) :is(.panel, .stat-strip, .typing-stage, .sheet, .palette, .onboard-card, .quiz, .intro, .album, .tile-in) {
-    --paper: #171e34;
-    --paper-2: #1c243c;
-    --paper-3: #3d4764;
-    --card: #232c48;
-    --card-2: #2a3454;
+    --paper: #080f1e;
+    --paper-2: #101a31;
+    --paper-3: #263350;
+    --card: #0b1426;
+    --card-2: #101b33;
     --ink: #f3ebda;
     --ink-2: #d0c9bb;
     --ink-3: #aaa9b3;
@@ -5827,19 +5828,20 @@ a:hover .mark-needle,
     --line: rgba(242, 235, 221, 0.1);
     --line-strong: rgba(242, 235, 221, 0.2);
     --mark: rgba(232, 182, 90, 0.3);
-    --leather: #5b2c22;
+    --leather: #47231c;
     --terra: #e57c5a;
     --terra-ink: #f4a286;
-    --terra-soft: #4c2f39;
+    --terra-soft: #38212b;
     --ochre: #e8b65a;
-    --ochre-soft: #463d38;
+    --ochre-soft: #332c27;
     --sage: #8fb386;
     --sage-ink: #b5d1ac;
-    --sage-soft: #2d4643;
+    --sage-soft: #17332f;
     --sky: #8fb2cc;
     --sky-ink: #a5c4da;
-    --sky-soft: #2b425b;
+    --sky-soft: #182d45;
     --plum: #cf9dbb;
+    --lie: 0 0 0 1px rgb(150 178 232 / 0.16), 0 22px 34px -14px rgb(0 0 0 / 0.75);
     color-scheme: dark;
   }
 }

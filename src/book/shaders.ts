@@ -100,7 +100,7 @@ void main(){
     glow = t.rgb * uLamp * uGlow.w * smoothstep(1.0, 0.3, d) * smoothstep(0.25, 0.7, t.r) * step(vShell, 0.5);
   } else if (uMode == 5) { spec = 1.0; }
   else if (uMode == 6) { base = texture(uTex, vUv).rgb; spec = 0.12; }
-  if (uMode == 0 || uMode == 1) base *= mix(vec3(1.0), vec3(0.13, 0.21, 0.36), uDark); // pages and snow are night-blue after dark
+  if (uMode == 0 || uMode == 1) base *= mix(vec3(1.0), vec3(0.06, 0.1, 0.18), uDark); // pages and snow are night-blue after dark
   float sh = shadow();
   float ndl = clamp((dot(N, uSunDir) + wrap) / (1.0 + wrap), 0.0, 1.0);
   vec3 amb = mix(uBounce, uSky, N.y * 0.5 + 0.5);
