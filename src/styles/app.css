@@ -5962,3 +5962,179 @@ a:hover .mark-needle,
   display: inline-flex;
   align-items: center;
 }
+
+/* ---------- Christmas (see lib/noel.ts) ---------- */
+
+/* Three sheets of flakes, each sliding down by one tile: the compositor moves them and nothing is redrawn. */
+.snow {
+  --flake: #fff;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Thin over the words: a flake beside a letter reads as an accent or a full stop. */
+  mask-image: linear-gradient(#000 40%, rgb(0 0 0 / 0.12) 50%);
+}
+@media (min-width: 1000px) {
+  .snow {
+    mask-image: linear-gradient(90deg, #000 7%, rgb(0 0 0 / 0.12) 11% 36%, #000 44%);
+  }
+}
+.snow i {
+  position: absolute;
+  inset: calc(-1 * var(--h)) -20px 0;
+  background-size: var(--w) var(--h);
+  animation: snow-fall var(--t) linear infinite;
+}
+.snow i:nth-child(1) {
+  --w: 640px;
+  --h: 860px;
+  --t: 64s;
+  opacity: 0.6;
+  background-image:
+    radial-gradient(circle at 59px 34px, var(--flake), transparent 2.1px),
+    radial-gradient(circle at 188px 76px, var(--flake), transparent 1.9px),
+    radial-gradient(circle at 346px 72px, var(--flake), transparent 1.6px),
+    radial-gradient(circle at 552px 25px, var(--flake), transparent 1.7px),
+    radial-gradient(circle at 71px 251px, var(--flake), transparent 1.7px),
+    radial-gradient(circle at 206px 229px, var(--flake), transparent 2.4px),
+    radial-gradient(circle at 409px 204px, var(--flake), transparent 2.4px),
+    radial-gradient(circle at 505px 254px, var(--flake), transparent 1.8px),
+    radial-gradient(circle at 37px 317px, var(--flake), transparent 1.8px),
+    radial-gradient(circle at 278px 324px, var(--flake), transparent 2.1px),
+    radial-gradient(circle at 417px 344px, var(--flake), transparent 2.0px),
+    radial-gradient(circle at 507px 310px, var(--flake), transparent 1.8px),
+    radial-gradient(circle at 102px 494px, var(--flake), transparent 1.9px),
+    radial-gradient(circle at 250px 497px, var(--flake), transparent 1.8px),
+    radial-gradient(circle at 436px 523px, var(--flake), transparent 1.8px),
+    radial-gradient(circle at 569px 504px, var(--flake), transparent 2.3px),
+    radial-gradient(circle at 108px 622px, var(--flake), transparent 2.4px),
+    radial-gradient(circle at 194px 636px, var(--flake), transparent 2.2px),
+    radial-gradient(circle at 358px 644px, var(--flake), transparent 1.6px),
+    radial-gradient(circle at 580px 674px, var(--flake), transparent 2.1px),
+    radial-gradient(circle at 126px 768px, var(--flake), transparent 2.2px),
+    radial-gradient(circle at 251px 797px, var(--flake), transparent 2.0px),
+    radial-gradient(circle at 441px 837px, var(--flake), transparent 2.0px),
+    radial-gradient(circle at 580px 740px, var(--flake), transparent 2.2px);
+}
+.snow i:nth-child(2) {
+  --w: 980px;
+  --h: 1060px;
+  --t: 52s;
+  opacity: 0.7;
+  background-image:
+    radial-gradient(circle at 120px 185px, var(--flake), transparent 3.6px),
+    radial-gradient(circle at 262px 88px, var(--flake), transparent 3.4px),
+    radial-gradient(circle at 419px 100px, var(--flake), transparent 2.8px),
+    radial-gradient(circle at 629px 35px, var(--flake), transparent 3.5px),
+    radial-gradient(circle at 827px 65px, var(--flake), transparent 3.1px),
+    radial-gradient(circle at 153px 250px, var(--flake), transparent 3.1px),
+    radial-gradient(circle at 301px 380px, var(--flake), transparent 3.6px),
+    radial-gradient(circle at 544px 282px, var(--flake), transparent 3.1px),
+    radial-gradient(circle at 665px 380px, var(--flake), transparent 3.7px),
+    radial-gradient(circle at 830px 266px, var(--flake), transparent 2.9px),
+    radial-gradient(circle at 58px 528px, var(--flake), transparent 3.3px),
+    radial-gradient(circle at 259px 450px, var(--flake), transparent 3.1px),
+    radial-gradient(circle at 471px 541px, var(--flake), transparent 3.7px),
+    radial-gradient(circle at 714px 532px, var(--flake), transparent 3.3px),
+    radial-gradient(circle at 908px 458px, var(--flake), transparent 3.7px),
+    radial-gradient(circle at 140px 802px, var(--flake), transparent 3.6px),
+    radial-gradient(circle at 278px 726px, var(--flake), transparent 2.7px),
+    radial-gradient(circle at 510px 671px, var(--flake), transparent 2.7px),
+    radial-gradient(circle at 643px 688px, var(--flake), transparent 3.0px),
+    radial-gradient(circle at 815px 661px, var(--flake), transparent 2.8px),
+    radial-gradient(circle at 39px 932px, var(--flake), transparent 2.6px),
+    radial-gradient(circle at 350px 972px, var(--flake), transparent 2.8px);
+}
+.snow i:nth-child(3) {
+  --w: 1380px;
+  --h: 1280px;
+  --t: 40s;
+  opacity: 0.6;
+  background-image:
+    radial-gradient(circle at 108px 123px, var(--flake), transparent 6.1px),
+    radial-gradient(circle at 419px 245px, var(--flake), transparent 8.0px),
+    radial-gradient(circle at 854px 156px, var(--flake), transparent 5.3px),
+    radial-gradient(circle at 1103px 122px, var(--flake), transparent 5.8px),
+    radial-gradient(circle at 259px 398px, var(--flake), transparent 5.1px),
+    radial-gradient(circle at 636px 487px, var(--flake), transparent 5.4px),
+    radial-gradient(circle at 874px 365px, var(--flake), transparent 6.6px),
+    radial-gradient(circle at 1333px 568px, var(--flake), transparent 7.1px),
+    radial-gradient(circle at 110px 768px, var(--flake), transparent 5.5px),
+    radial-gradient(circle at 589px 808px, var(--flake), transparent 7.3px),
+    radial-gradient(circle at 818px 733px, var(--flake), transparent 7.4px),
+    radial-gradient(circle at 1335px 886px, var(--flake), transparent 7.4px),
+    radial-gradient(circle at 256px 1178px, var(--flake), transparent 5.7px),
+    radial-gradient(circle at 522px 1085px, var(--flake), transparent 5.1px),
+    radial-gradient(circle at 739px 1066px, var(--flake), transparent 5.8px),
+    radial-gradient(circle at 1258px 1231px, var(--flake), transparent 6.3px);
+}
+@keyframes snow-fall {
+  to {
+    transform: translate3d(0, var(--h), 0);
+  }
+}
+/* A string of lights along the bottom of the navigation; every other bulb is on the second layer. */
+.topbar.is-noel::before,
+.topbar.is-noel::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% - 3px) 0 auto;
+  height: 34px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='34'%3E%3Cpath d='M0 3Q72 27 144 3Q216 27 288 3' fill='none' stroke='%235b6b58' stroke-width='1.4'/%3E%3Cg transform='translate(18 8.2)'%3E%3Ccircle cy='8' r='9' fill='%23e2694a' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%23e2694a'/%3E%3C/g%3E%3Cg transform='translate(90 14.2)'%3E%3Ccircle cy='8' r='9' fill='%2386b07c' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%2386b07c'/%3E%3C/g%3E%3Cg transform='translate(162 8.2)'%3E%3Ccircle cy='8' r='9' fill='%23e2694a' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%23e2694a'/%3E%3C/g%3E%3Cg transform='translate(234 14.2)'%3E%3Ccircle cy='8' r='9' fill='%2386b07c' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%2386b07c'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 288px 34px repeat-x;
+  pointer-events: none;
+  animation: twinkle 3.2s ease-in-out infinite alternate;
+}
+.topbar.is-noel::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='34'%3E%3Cg transform='translate(54 14.2)'%3E%3Ccircle cy='8' r='9' fill='%23f2b84b' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%23f2b84b'/%3E%3C/g%3E%3Cg transform='translate(126 8.2)'%3E%3Ccircle cy='8' r='9' fill='%236fa3d0' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%236fa3d0'/%3E%3C/g%3E%3Cg transform='translate(198 14.2)'%3E%3Ccircle cy='8' r='9' fill='%23f2b84b' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%23f2b84b'/%3E%3C/g%3E%3Cg transform='translate(270 8.2)'%3E%3Ccircle cy='8' r='9' fill='%236fa3d0' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%236fa3d0'/%3E%3C/g%3E%3C/svg%3E");
+  animation-delay: -3.2s;
+}
+@keyframes twinkle {
+  from {
+    filter: brightness(1.12);
+  }
+  to {
+    filter: brightness(0.72);
+  }
+}
+/* They go out as the page scrolls, so they never hang over what is being read. */
+@supports (animation-timeline: scroll()) {
+  .topbar.is-noel::before,
+  .topbar.is-noel::after {
+    animation-name: twinkle, lights-out;
+    animation-duration: 3.2s, auto;
+    animation-timing-function: ease-in-out, linear;
+    animation-iteration-count: infinite, 1;
+    animation-direction: alternate, normal;
+    animation-fill-mode: none, both;
+    animation-timeline: auto, scroll();
+    animation-range: normal, 40px 200px;
+  }
+  @keyframes lights-out {
+    to {
+      opacity: 0;
+    }
+  }
+}
+.app:has(.atlas.is-galaxy) .topbar::before,
+.app:has(.atlas.is-galaxy) .topbar::after,
+.app:has(.atlas.is-galaxy) > .snow {
+  display: none;
+}
+.noel-wish {
+  color: var(--terra-ink);
+}
+.noel-wish::before {
+  content: " · ";
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow i {
+    animation: none;
+  }
+  .topbar.is-noel::before,
+  .topbar.is-noel::after {
+    /* The twinkle stops; going out with the scroll does not. */
+    animation-play-state: paused, running;
+  }
+}

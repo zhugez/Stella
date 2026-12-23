@@ -17,6 +17,8 @@ export interface SceneOptions {
   stars: { n: number; positions: Float32Array; colors: Float32Array; seeds: Float32Array };
   low: boolean;
   reducedMotion: boolean;
+  /** Dress every spread for Christmas. */
+  noel: boolean;
 }
 
 /** A paper piece standing on the spread. x and z are page coordinates, `h` its height; `at` is when it unfolds (0-1). */
@@ -121,6 +123,20 @@ const SPREADS: Record<Chapter, Spread> = {
     ],
   },
 };
+/** Christmas: pieces that stand in for others on each spread, or join them. */
+const xtree = { tex: "xtree", aspect: 553 / 900, feet: 1, glow: [0.5, 0.55, 0.62, 1.1] } satisfies Partial<Piece>;
+const snowman = { tex: "snowman", aspect: 459 / 640, feet: 1 } satisfies Partial<Piece>;
+const sleigh = { tex: "sleigh", aspect: 991 / 480 } satisfies Partial<Piece>;
+const NOEL: Record<Chapter, { out: string[]; in: Piece[] }> = {
+  today: { out: ["pencil", "cloud-a", "trees"], in: [{ ...xtree, x: 0.42, z: -0.5, h: 1.42, at: 0.18 }, { ...sleigh, x: -0.95, z: -0.7, y: 1.26, h: 0.4, at: 0.3 }, { ...snowman, x: -0.68, z: 0.2, h: 0.56, at: 0.44 }] },
+  atlas: { out: ["cloud-b"], in: [{ ...xtree, x: 0.34, z: -0.5, h: 0.98, at: 0.25 }, { ...sleigh, x: 1.02, z: -0.7, y: 0.92, h: 0.34, at: 0.35 }, { ...snowman, x: 1.05, z: 0.2, h: 0.42, at: 0.5 }] },
+  practice: { out: ["cloud-a", "inkwell"], in: [{ ...xtree, x: -0.42, z: -0.6, h: 1.16, at: 0.15 }, { ...sleigh, x: 0.62, z: -0.8, y: 1.05, h: 0.36, at: 0.3 }, { ...snowman, x: -0.5, z: 0.04, h: 0.52, at: 0.45 }] },
+  reading: { out: ["pencil", "cloud-b", "inkwell"], in: [{ ...xtree, x: -0.95, z: -0.62, h: 1.22, at: 0.15 }, { ...sleigh, x: -0.05, z: -0.85, y: 0.98, h: 0.36, at: 0.3 }, { ...snowman, x: 1.0, z: 0.06, h: 0.56, at: 0.55 }] },
+  me: { out: ["trees"], in: [{ ...xtree, x: -0.3, z: -0.5, h: 1.0, at: 0.2 }, { ...snowman, x: -0.6, z: 0.06, h: 0.48, at: 0.45 }] },
+  learn: { out: ["trees", "inkwell"], in: [{ ...xtree, x: -1.0, z: -0.74, h: 0.86, at: 0.1 }, { ...snowman, x: 1.12, z: -0.52, h: 0.58, at: 0.3 }] },
+};
+const NOEL_CUTS = ["xtree", "snowman", "sleigh"];
+const dress = (c: Chapter): Spread => ({ ...SPREADS[c], pieces: [...SPREADS[c].pieces.filter((p) => !NOEL[c].out.includes(p.tex)), ...NOEL[c].in] });
 const CUTS = ["ridge", "cloud-a", "cloud-b", "apple", "pencil", "lighthouse", "bridge", "village", "boat", "trees", "balloon", "inkwell", "typewriter", "postbox", "moon"];
 const COMPASS = { x: -1.3, z: 1.46, r: 0.27 };
 /** From this width the text sits beside the book (see .journey.is-book); below it the book is centred. */
@@ -233,6 +249,7 @@ export class BookScene {
   private mesh: Record<string, Gpu> = {};
   private tex: Record<string, WebGLTexture> = {};
   private shadow: { fb: WebGLFramebuffer; tex: WebGLTexture; size: number };
+  private spreads = SPREADS;
   private chapter: Chapter = "today";
   private prev: Chapter = "today";
   /** Progress of the page being turned, and which way it goes. */
@@ -276,6 +293,7 @@ export class BookScene {
     this.gl = gl;
     this.maxDpr = o.low ? 1.5 : 2;
     this.still = o.reducedMotion;
+    if (o.noel) this.spreads = Object.fromEntries((Object.keys(SPREADS) as Chapter[]).map((c) => [c, dress(c)])) as typeof SPREADS;
     const make = (vs: string, fs: string) => {
       const p = program(gl, vs, fs);
       const u: Uniforms = {};
@@ -349,7 +367,7 @@ export class BookScene {
   async loadArt() {
     await document.fonts.load('600 40px "Fraunces Variable"').catch(() => undefined);
     const jobs: [string, Promise<TexImageSource>][] = [
-      ...["map", ...CUTS].map((n): [string, Promise<TexImageSource>] => [n, load(`${this.o.art}/${n}.webp`)]),
+      ...["map", ...CUTS, ...(this.o.noel ? NOEL_CUTS : [])].map((n): [string, Promise<TexImageSource>] => [n, load(`${this.o.art}/${n}.webp`)]),
       ...this.o.stamps.slice(0, STAMP_SPOTS.length).map((s, i): [string, Promise<TexImageSource>] => [`stamp${i}`, stampArt(s, i)]),
       ["dial", Promise.resolve(dialArt())],
     ];
@@ -574,7 +592,7 @@ export class BookScene {
 
   /** Everything standing now, back to front: the old chapter folds down before the new one stands up. */
   private standing() {
-    const of = (c: Chapter) => (c === "today" ? [...PIECES, ...STAMP_SPOTS.slice(0, this.o.stamps.length).map((p, i): Piece => ({ ...p, tex: `stamp${i}`, aspect: STAMP_ASPECT, feet: 1, stamp: i }))] : SPREADS[c].pieces);
+    const of = (c: Chapter) => (c === "today" ? [...this.spreads.today.pieces, ...STAMP_SPOTS.slice(0, this.o.stamps.length).map((p, i): Piece => ({ ...p, tex: `stamp${i}`, aspect: STAMP_ASPECT, feet: 1, stamp: i }))] : this.spreads[c].pieces);
     const turning = this.turn < 1;
     const rise = (p: Piece) => (turning ? settle(clamp((this.turn - 0.5 - p.at * 0.28) / 0.29)) : settle(clamp((this.openT - 0.16 - p.at * 0.55) / 0.42)));
     const all = of(this.chapter).map((p) => ({ p, t: rise(p) }));
@@ -631,7 +649,7 @@ export class BookScene {
     const [left, right] = [this.half(-1), this.half(1)];
     const turning = this.turn < 1;
     const flip = this.turn * this.turn * (3 - 2 * this.turn);
-    const [now, was] = [SPREADS[this.chapter], SPREADS[this.prev]];
+    const [now, was] = [this.spreads[this.chapter], this.spreads[this.prev]];
     // The earlier chapter lies on the left, the later one on the right, and the leaf between them has one on each side.
     const [before, after] = !turning ? [now, now] : this.dir > 0 ? [was, now] : [now, was];
     const leaf = this.dir > 0 ? flip : 1 - flip;
@@ -748,6 +766,7 @@ export class BookScene {
     gl.uniform1f(u.uLeaf, -1);
     gl.uniform1f(u.uBend, this.dir * 0.7);
     gl.uniform1i(u.uMirror, 0);
+    gl.uniform1f(u.uSnow, this.o.noel ? 1 : 0);
     const paint = (mode: number, m: Float32Array, names: string[], color?: [number, number, number]) => {
       gl.uniform1i(u.uMode, mode);
       gl.uniformMatrix4fv(u.uModel, false, m);
@@ -792,7 +811,8 @@ export class BookScene {
 
     gl.uniform1i(u.uMode, 3);
     gl.uniform1f(u.uShells, 4);
-    const sheet = (t: string, m: Float32Array, glow: [number, number, number, number] = [0, 0, 1, 0]) => {
+    const sheet = (t: string, m: Float32Array, glow: [number, number, number, number] = [0, 0, 1, 0], snow = 0) => {
+      gl.uniform1f(u.uSnow, snow);
       bind(tex[t]);
       gl.uniform4f(u.uGlow, ...glow);
       gl.uniformMatrix4fv(u.uModel, false, m);
@@ -809,7 +829,9 @@ export class BookScene {
         gl.uniform1i(u.uBoth, 0);
         gl.uniform1f(u.uShells, 4);
       }
-      sheet(p.tex, m, p.glow);
+      // Snow lies on the scenery; the Christmas pieces are painted with their own.
+      const bare = !this.o.noel || p.stamp !== undefined || NOEL_CUTS.includes(p.tex);
+      sheet(p.tex, m, p.glow, bare ? 0 : 0.05 / p.h);
     }
 
     // 4. lamplight

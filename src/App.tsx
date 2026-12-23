@@ -10,6 +10,7 @@ import { loadOpenAtlas, loadPrivateAtlas } from "./atlas/data";
 import type { Atlas } from "./atlas/types";
 import { REPO_URL, SUPPORT_URL } from "./config";
 import { isNoteId, withNotes } from "./lib/notes";
+import { isNoel } from "./lib/noel";
 import { closeWord, currentLocation, go, openWord, useLocation, useRouterBridge, type Route } from "./lib/router";
 
 import { Onboarding } from "./views/Onboarding";
@@ -156,11 +157,20 @@ function Shell({ children }: { children: ReactNode }) {
   const pageName = t(NAV_ITEMS.find((n) => n.page === route.page)?.key ?? "about");
   const dark = theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
 
+  const noel = isNoel();
+
   return (
     <div className={`app ${focus ? "is-focus" : ""}`}>
       <BookWorld page={route.page} dark={dark} word={word} />
+      {noel && (
+        <div className="snow" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+      )}
       {!focus && (
-        <header className="topbar">
+        <header className={`topbar ${noel ? "is-noel" : ""}`}>
           <Link className="topbar-logo" href="/">
             <Logo />
           </Link>

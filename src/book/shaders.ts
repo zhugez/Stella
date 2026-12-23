@@ -33,6 +33,7 @@ uniform vec3 uColor, uEye, uSunDir, uSun, uSky, uBounce, uShade, uLamp, uLampPos
 uniform float uNight, uSoft, uFade;
 uniform vec3 uBeam;      // lighthouse beam: direction on the page (x, z) and strength
 uniform vec4 uFeet[14];  // x, z, half width, strength of each card's contact shadow
+uniform float uSnow;      // on a page how much snow lies, on a card how deep it lies on its top edges (share of its height)
 uniform vec4 uGlow;      // lit window in texture space: x, y, radius, strength
 out vec4 o;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -75,6 +76,9 @@ void main(){
     float edge = at.y + (n(at * 5.0) - 0.5) * 0.34 + (n(at * 23.0) - 0.5) * 0.09 - at.x * 0.1;
     base = mix(art, sheet, smoothstep(uSheet, uSheet + 0.05, edge));
     base *= 0.965 + 0.06 * n(at * 160.0);
+    // Drifts gather toward the back of the book.
+    float drift = n(at * 2.3 + 7.0) * 0.6 + n(at * 6.0) * 0.28 + n(at * 19.0) * 0.12 - at.y * 0.2;
+    base = mix(base, lin(vec3(0.95, 0.97, 1.0)) * (0.93 + 0.07 * n(at * 90.0)), uSnow * smoothstep(0.4, 0.56, drift) * 0.94);
     if (uLeaf < 0.0) base *= contact();
     wrap = 0.2;
     base *= mix(0.42, 1.0, smoothstep(0.0, 0.2, abs(at.x)));
@@ -88,6 +92,10 @@ void main(){
     if (vShell > 0.5) base = lin(vec3(0.9, 0.85, 0.75)) * 0.8;
     if (!gl_FrontFacing && !uBoth) base = lin(vec3(0.93, 0.89, 0.8));
     base *= 0.97 + 0.05 * n(vUv * 420.0);
+    if (uSnow > 0.0 && vShell < 0.5) {
+      float up = vUv.y - uSnow * (0.35 + 0.9 * n(vec2(vUv.x * 13.0, 3.0)));
+      base = mix(base, lin(vec3(0.95, 0.97, 1.0)), 1.0 - smoothstep(0.3, 0.7, up < 0.0 ? 0.0 : texture(uTex, vec2(vUv.x, up)).a));
+    }
     float d = length((vUv - uGlow.xy) * vec2(1.0, 0.8)) / max(uGlow.z, 0.001);
     glow = t.rgb * uLamp * uGlow.w * smoothstep(1.0, 0.3, d) * smoothstep(0.25, 0.7, t.r) * step(vShell, 0.5);
   } else if (uMode == 5) { spec = 1.0; }

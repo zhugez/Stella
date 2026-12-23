@@ -24,6 +24,7 @@ export const en = {
   new_label: "New",
   plan_due: "{n} to review",
   plan_new: "{n} new words",
+  noel_wish: "Merry Christmas",
   start_journey: "Start Today's Session",
   continue_journey: "Resume Journey",
   learn_more: "Learn 5 more words",
