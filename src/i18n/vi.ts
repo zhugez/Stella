@@ -25,6 +25,7 @@ export const vi: Record<keyof typeof en, string> = {
   new_label: "Mới",
   plan_due: "{n} từ cần ôn",
   plan_new: "{n} từ mới",
+  noel_wish: "Giáng sinh an lành",
   start_journey: "Bắt đầu buổi học hôm nay",
   continue_journey: "Tiếp tục buổi học",
   learn_more: "Học thêm 5 từ",

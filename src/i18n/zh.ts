@@ -37,6 +37,7 @@ export const zh: Partial<Record<keyof typeof en, string>> = {
   greeting_night: "夜深了，探索者。",
   plan_due: "复习 {n} 词",
   plan_new: "新学 {n} 词",
+  noel_wish: "圣诞快乐",
   start_journey: "开始今天的旅程",
   continue_journey: "继续旅程",
   learn_more: "再认识 5 个新词",

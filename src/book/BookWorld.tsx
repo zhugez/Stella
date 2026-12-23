@@ -5,6 +5,7 @@ import { detectQuality } from "../galaxy/engine";
 import { useGalaxyLayout } from "../galaxy/Galaxy";
 import type { GalaxyLayout } from "../galaxy/layout";
 import { useT } from "../i18n";
+import { isNoel } from "../lib/noel";
 import { openWord, type Route } from "../lib/router";
 import { store } from "../store/store";
 import { hourFor } from "./light";
@@ -103,6 +104,7 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
         stars: sky(stars, Object.keys(store.get().progress.cards).length),
         low: detectQuality() === "low",
         reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+        noel: isNoel(),
       });
       scene.current = s;
       cv.addEventListener("webglcontextlost", fail);

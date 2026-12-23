@@ -8,6 +8,7 @@ import { hashSeed } from "../lib/text";
 import { buildSession, isDayActive, masteredCount, rememberedCount, streakOf, todayPlan } from "../store/session";
 import { formatInterval, isMastered } from "../store/srs";
 import { dayKey, store, useStore } from "../store/store";
+import { saysNoel } from "../lib/noel";
 import { useBookFailed, useBookStamps } from "../book/BookWorld";
 import { Galaxy } from "../galaxy/Galaxy";
 import { Highlight, Pronounce } from "../ui/EntryView";
@@ -103,7 +104,10 @@ export function Today() {
         /> : <div className="book-stage" data-book="" />}
         <div className="journey-body">
           <header className="greet">
-            <p className="eyebrow">{dateHeader}</p>
+            <p className="eyebrow">
+              {dateHeader}
+              {saysNoel(new Date(now)) && <span className="noel-wish">{t("noel_wish")}</span>}
+            </p>
             <h1>{t(greeting(new Date(now).getHours()))}</h1>
           </header>
           {active ? (
