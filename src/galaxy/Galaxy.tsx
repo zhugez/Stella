@@ -130,18 +130,27 @@ export function Galaxy({
         const kids = box.children as HTMLCollectionOf<HTMLElement>;
         // Nearest first; a label that would cover one already placed stays hidden.
         const placed: { x: number; y: number; w: number }[] = [];
+        const [W, H] = [cv.clientWidth, cv.clientHeight];
+        // Labels keep clear of the counter, the buttons and, on phones, the notebook badge.
+        const taken = [...box.parentElement!.querySelectorAll<HTMLElement>(".galaxy-hud > *, .galaxy-controls")].map((e) => e.getBoundingClientRect());
+        const at = box.getBoundingClientRect();
+        const clear = (x: number, y: number, w: number) =>
+          y < H - (W < 600 ? 92 : 56) &&
+          taken.every((r) => x + w / 2 < r.left - at.left - 6 || x - w / 2 > r.right - at.left + 6 || y + 13 < r.top - at.top - 6 || y - 13 > r.bottom - at.top + 6);
         layout.topicCenters
           .map(([x, y, z], t) => ({ el: kids[t], p: eng.toScreen(x, y, z) }))
           .sort((a, b) => (a.p?.depth ?? 99) - (b.p?.depth ?? 99))
           .forEach(({ el, p }) => {
             if (!el) return;
             const w = (widths[el.textContent ?? ""] ??= el.offsetWidth);
-            const free = p && p.y < cv.clientHeight - 56 && placed.every((q) => Math.abs(q.x - p.x) > (q.w + w) / 2 + 10 || Math.abs(q.y - p.y) > 26);
-            el.style.opacity = free ? String(Math.max(0, Math.min(1, 3.2 - p.depth))) : "0";
+            // Slide a label in from the edge, unless its topic is off screen.
+            const x = p ? Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, p.x)) : 0;
+            const free = p && p.x > 0 && p.x < W && clear(x, p.y, w) && placed.every((q) => Math.abs(q.x - x) > (q.w + w) / 2 + 10 || Math.abs(q.y - p.y) > 26);
+            el.style.opacity = free ? String(Math.max(0, Math.min(1, eng.baseDist() + 1.2 - p.depth))) : "0";
             el.style.visibility = free ? "visible" : "hidden";
             if (!p) return;
-            el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
-            if (free) placed.push({ x: p.x, y: p.y, w });
+            el.style.transform = `translate(${x}px, ${p.y}px) translate(-50%, -50%)`;
+            if (free) placed.push({ x, y: p.y, w });
           });
       };
     }

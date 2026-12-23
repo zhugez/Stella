@@ -357,10 +357,9 @@ export class GalaxyEngine {
     link.n = pairs.length;
   }
 
-  /** Default viewing distance: portrait screens need to stand further back. */
+  /** Default viewing distance: narrow screens stand further back to fit the whole disc. */
   baseDist() {
-    const aspect = this.w / this.h;
-    return aspect < 1 ? (1.8 / Math.max(0.55, aspect)) * 0.82 : 2;
+    return Math.max(2, 2.3 / Math.max(0.6, this.w / this.h));
   }
 
   resize() {
