@@ -41,6 +41,26 @@ function starStates(layout: GalaxyLayout, cards: Record<string, { st: number; s:
   return out;
 }
 
+/** Learned words of a topic form its constellation: each star joins the nearest one already in it. */
+function constellations(layout: GalaxyLayout, states: Float32Array) {
+  const groups = new Map<number, number[]>();
+  states.forEach((s, i) => s > 0 && groups.set(layout.topics[i], [...(groups.get(layout.topics[i]) ?? []), i]));
+  const p = layout.positions;
+  const far = (a: number, b: number) => Math.hypot(p[a * 3] - p[b * 3], p[a * 3 + 1] - p[b * 3 + 1], p[a * 3 + 2] - p[b * 3 + 2]);
+  const pairs: number[] = [];
+  // ponytail: quadratic per topic, fine for the few hundred words a topic holds.
+  for (const [first, ...rest] of groups.values()) {
+    const best = new Map(rest.map((i) => [i, { to: first, d: far(i, first) }]));
+    while (best.size) {
+      const [i, link] = [...best].reduce((a, b) => (b[1].d < a[1].d ? b : a));
+      best.delete(i);
+      if (link.d < 0.22) pairs.push(i, link.to);
+      for (const [j, l] of best) if (far(i, j) < l.d) best.set(j, { to: i, d: far(i, j) });
+    }
+  }
+  return pairs;
+}
+
 export function Galaxy({
   mode = "full",
   highlight,
@@ -66,6 +86,13 @@ export function Galaxy({
   const labels = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<{ ref: WordRef; x: number; y: number } | null>(null);
   const [fallback, setFallback] = useState(false);
+  const [topic, setTopic] = useState(-1);
+  const visit = (ti: number) => {
+    setTopic(ti);
+    if (ti < 0) engine.current?.reset();
+    else engine.current?.visit(ti);
+    if (store.get().settings.sfx) void cue("fly");
+  };
   const highlightSet = useMemo(() => new Set(highlight ?? []), [highlight]);
 
   useEffect(() => {
@@ -109,8 +136,9 @@ export function Galaxy({
           .forEach(({ el, p }) => {
             if (!el) return;
             const w = (widths[el.textContent ?? ""] ??= el.offsetWidth);
-            const free = p && placed.every((q) => Math.abs(q.x - p.x) > (q.w + w) / 2 + 10 || Math.abs(q.y - p.y) > 26);
+            const free = p && p.y < cv.clientHeight - 56 && placed.every((q) => Math.abs(q.x - p.x) > (q.w + w) / 2 + 10 || Math.abs(q.y - p.y) > 26);
             el.style.opacity = free ? String(Math.max(0, Math.min(1, 3.2 - p.depth))) : "0";
+            el.style.visibility = free ? "visible" : "hidden";
             if (!p) return;
             el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
             if (free) placed.push({ x: p.x, y: p.y, w });
@@ -136,6 +164,7 @@ export function Galaxy({
       if (i !== undefined) states[i] = 0;
     });
     eng.setStates(states);
+    eng.setLinks(ignite ? [] : constellations(layout, states));
   }, [layout, cards, highlightSet, ignite]);
 
   // Session summary: stars light up one after another, then a soft voice line.
@@ -284,6 +313,11 @@ export function Galaxy({
   }, [mode]);
 
   const lit = useMemo(() => layout.ids.reduce((n, id) => n + (cards[id] ? 1 : 0), 0), [layout, cards]);
+  // The counter follows the chosen topic.
+  const own = useMemo(() => {
+    const ids = topic < 0 ? layout.ids : layout.ids.filter((_, i) => layout.topics[i] === topic);
+    return { n: ids.length, lit: ids.reduce((n, id) => n + (cards[id] ? 1 : 0), 0) };
+  }, [layout, cards, topic]);
 
   if (mode === "mini")
     return (
@@ -320,11 +354,11 @@ export function Galaxy({
           if (e.key === "-") eng.cam.dist = clampDist(eng.cam.dist * 1.18);
         }}
       />
-      <div className="galaxy-labels" ref={labels} aria-hidden="true">
+      <div className="galaxy-labels" ref={labels} role="group" aria-label={t("topic_group")}>
         {atlas.topics.map(([key, name], ti) => (
-          <span key={key} style={{ "--c": TOPIC_COLORS[ti % TOPIC_COLORS.length] } as React.CSSProperties}>
+          <button key={key} type="button" className={topic === ti ? "is-on" : ""} aria-pressed={topic === ti} style={{ "--c": TOPIC_COLORS[ti % TOPIC_COLORS.length] } as React.CSSProperties} onClick={() => visit(topic === ti ? -1 : ti)}>
             {topicLabel(t, name)}
-          </span>
+          </button>
         ))}
       </div>
       {hover && (
@@ -342,7 +376,8 @@ export function Galaxy({
       )}
       <div className="galaxy-hud">
         <p>
-          <b>{lit.toLocaleString()}</b> / {layout.n.toLocaleString()} {t("galaxy_stars_lit")}
+          <b>{own.lit.toLocaleString()}</b> / {own.n.toLocaleString()} {t("galaxy_stars_lit")}
+          {topic >= 0 && <> · {topicLabel(t, atlas.topics[topic][1])}</>}
         </p>
         <ul className="galaxy-legend" aria-hidden="true">
           <li>
@@ -369,6 +404,7 @@ export function Galaxy({
         <button
           className="icon-btn"
           onClick={() => {
+            setTopic(-1);
             engine.current?.reset();
             engine.current?.replayIntro();
             if (store.get().settings.sfx) void cue("fly");

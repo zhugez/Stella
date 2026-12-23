@@ -102,7 +102,7 @@ function LiveAtlas() {
   return (
     <div className={`page atlas ${view === "galaxy" ? "is-galaxy" : ""}`}>
       <header className="atlas-head">
-        <div className="book-spot" data-book="" />
+        {view !== "galaxy" && <div className="book-spot" data-book="" />}
         <div>
           <p className="eyebrow">{t("atlas_eyebrow").replace("{n}", atlas.count.toLocaleString())}</p>
           <h1 className="display">

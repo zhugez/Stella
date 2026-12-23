@@ -1,4 +1,4 @@
-import type { GalaxyLayout } from "./layout";
+import { WIND, type GalaxyLayout } from "./layout";
 
 /** 0 unseen dust · 1 learning · 2 mastered · 3 highlighted (today / this session). */
 export type StarState = 0 | 1 | 2 | 3;
@@ -61,8 +61,8 @@ export function multiply(a: Float32Array, b: Float32Array) {
 /* ---------- shaders ---------- */
 
 const STAR_VS = `#version 300 es
-in vec3 aPos; in vec3 aColor; in float aSeed; in float aState;
-uniform mat4 uVP; uniform float uTime, uIntro, uScale, uHover, uMotion;
+in vec3 aPos; in vec3 aColor; in float aSeed; in float aState; in float aTopic;
+uniform mat4 uVP; uniform float uFocus, uTime, uIntro, uScale, uHover, uMotion;
 out vec3 vColor; out float vAlpha; out float vGold;
 void main(){
   float t = clamp((uIntro - aSeed * 0.4) / 0.6, 0.0, 1.0);
@@ -81,6 +81,8 @@ void main(){
   if (aState > 0.5) { size = 11.0; alpha = 1.0; col = mix(aColor, vec3(1.0, 0.85, 0.5), 0.35); }
   if (aState > 1.5) { size = 14.0; alpha = 1.0; col = mix(aColor, vec3(1.0, 0.97, 0.9), 0.6); }
   if (aState > 2.5) { size = 15.0; alpha = 1.0; col = vec3(1.0, 0.74, 0.34); }
+  // A chosen topic stands out from the rest.
+  if (uFocus > -0.5) { if (abs(aTopic - uFocus) > 0.5) alpha *= 0.16; else { size *= 1.5; alpha = 1.0; } }
   if (abs(float(gl_VertexID) - uHover) < 0.5) { size *= 2.4; alpha = 1.0; col = vec3(1.0); }
   gl_PointSize = max(1.2, size * uScale / clip.w) * (aState > 0.5 ? 1.0 : tw);
   vColor = col;
@@ -105,44 +107,62 @@ void main(){
 
 /** Everything that is not a word: dust along the arms, glowing gas, the bright bulge and far-away stars. */
 const DUST_VS = `#version 300 es
-in vec3 aPos; in vec3 aColor; in float aSize; uniform mat4 uVP; uniform float uScale, uIntro; out vec3 vColor;
+in vec3 aPos; in vec3 aColor; in float aSize; uniform mat4 uVP; uniform float uScale, uIntro, uDim; out vec3 vColor;
 void main(){
   float e = 1.0 - pow(1.0 - uIntro, 3.0), r = length(aPos), a = r > 3.0 ? 0.0 : (1.0 - e) * 2.6, c = cos(a), s = sin(a);
   vec4 p = uVP * vec4(c * aPos.x - s * aPos.z, aPos.y, s * aPos.x + c * aPos.z, 1.0); gl_Position = p;
   gl_PointSize = clamp(aSize * uScale / p.w, 1.0, 900.0);
   // A cloud disappears at once when its middle leaves the view, so it fades out before that.
   float cloud = step(40.0, aSize); vec2 n = abs(p.xy / p.w);
-  vColor = aColor * e * mix(1.0, (1.0 - smoothstep(0.75, 1.0, max(n.x, n.y))) * smoothstep(0.2, 0.9, p.w), cloud);
+  vColor = aColor * e * uDim * mix(1.0, (1.0 - smoothstep(0.75, 1.0, max(n.x, n.y))) * smoothstep(0.2, 0.9, p.w), cloud);
 }`;
 const DUST_FS = `#version 300 es
 precision mediump float; in vec3 vColor; out vec4 o;
 void main(){ vec2 c = gl_PointCoord * 2.0 - 1.0; float d = dot(c, c); if (d > 1.0) discard; float a = exp(-d * 3.5) - 0.03; o = vec4(vColor * max(a, 0.0), 1.0); }`;
 
+const LINK_VS = `#version 300 es
+in vec3 aPos; uniform mat4 uVP; void main(){ gl_Position = uVP * vec4(aPos, 1.0); }`;
+const LINK_FS = `#version 300 es
+precision mediump float; uniform float uAlpha; out vec4 o; void main(){ o = vec4(vec3(1.0, 0.78, 0.42) * uAlpha, 1.0); }`;
+
+/** gas and dark are how many points of each lead the list; stars and dust follow. */
 function dust(L: GalaxyLayout, rich: boolean) {
   let seed = 7;
   const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const g = () => (r() + r() + r() - 1.5) / 1.5;
   const out: number[] = [];
-  const near = (spread: number, size: number, light: number, inner = 0) => {
+  /** A point near some word, in that topic's colour, warmer toward the core and bluer toward the rim. */
+  const near = (spread: number, size: number, light: number, inner = 0, tint?: number[]) => {
     let i = 0;
     do i = Math.floor(r() * L.n) * 3;
     while (Math.hypot(L.positions[i], L.positions[i + 2]) < inner);
-    out.push(L.positions[i] + g() * spread, L.positions[i + 1] + g() * spread * 0.5, L.positions[i + 2] + g() * spread, L.colors[i] * light, L.colors[i + 1] * light, L.colors[i + 2] * light, size);
+    const t = Math.min(1, Math.hypot(L.positions[i], L.positions[i + 2]) / 0.8);
+    const c = tint ?? [1 - 0.5 * t, 0.78 - 0.1 * t, 0.5 + 0.5 * t].map((v, k) => v * 0.55 + L.colors[i + k] * 0.45);
+    out.push(L.positions[i] + g() * spread, L.positions[i + 1] + g() * spread * 0.4, L.positions[i + 2] + g() * spread, ...c.map((v) => v * light), size);
   };
-  for (let k = rich ? 11000 : 4000; k--; ) near(0.09, 1.6 + r() * 2, 0.25 + r() * 0.45);
-  for (let k = rich ? 200 : 90; k--; ) near(0.24, 120 + r() * 150, rich ? 0.028 : 0.055, 0.22);
-  for (let k = rich ? 4500 : 1800; k--; ) {
-    const [x, y, z] = [g() * g() * 0.42, g() * 0.09, g() * g() * 0.42];
-    const w = 0.3 + r() * 0.6;
-    out.push(x, y, z, w, w * 0.78, w * 0.5, 1.8 + r() * 2.2);
+  for (let k = rich ? 260 : 100; k--; ) near(0.12, 90 + r() * 130, rich ? 0.05 : 0.1, 0.16);
+  for (let k = rich ? 150 : 60; k--; ) near(0.07, 10 + 46 * r() ** 2, 0.05 + 0.08 * r(), 0.28, [1, 0.42, 0.56]);
+  const gas = out.length / 7;
+  // Dark lanes along the inside of the four arms.
+  for (let k = rich ? 1500 : 600; k--; ) {
+    const rad = 0.13 + 0.8 * r();
+    const a = Math.PI / 4 + (Math.floor(r() * 4) * Math.PI) / 2 + rad * WIND + 0.3 + g() * 0.17;
+    const s = (rich ? 0.05 : 0.11) + 0.07 * r();
+    out.push(Math.cos(a) * rad, g() * 0.012, Math.sin(a) * rad, s * 0.62, s * 0.82, s, 14 + r() * 46 * (0.5 + rad));
   }
-  for (const [size, light] of [[620, 0.1], [300, 0.2], [110, 0.5]]) out.push(0, 0, 0, light, light * 0.72, light * 0.42, size);
+  const dark = out.length / 7 - gas;
+  for (let k = rich ? 20000 : 6000; k--; ) near(0.07, 1.3 + r() * 1.6, 0.22 + 0.6 * r() ** 2);
+  for (let k = rich ? 5000 : 2000; k--; ) {
+    const [x, y, z] = [g() * g() * 0.4, g() * g() * 0.13, g() * g() * 0.4];
+    const w = 0.14 + r() * 0.4;
+    out.push(x, y, z, w, w * 0.76, w * 0.46, 1.4 + r() * 1.6);
+  }
   for (let k = rich ? 1500 : 600; k--; ) {
     const [a, h, w] = [r() * 6.283, r() * 2 - 1, 0.25 + 0.75 * r() ** 4];
     const q = Math.sqrt(1 - h * h) * 7;
     out.push(Math.cos(a) * q, h * 7, Math.sin(a) * q, w * 0.85, w * 0.9, w, 9 + 14 * r() ** 5);
   }
-  return new Float32Array(out);
+  return { data: new Float32Array(out), gas, dark };
 }
 
 const NEBULA_VS = `#version 300 es
@@ -153,7 +173,7 @@ void main(){ vUv = P[gl_VertexID] * 0.5 + 0.5; gl_Position = vec4(P[gl_VertexID]
 const NEBULA_FS = `#version 300 es
 precision mediump float;
 in vec2 vUv; out vec4 o;
-uniform float uTime, uYaw, uAspect, uIntro;
+uniform float uTime, uYaw, uAspect, uIntro, uNear, uDim;
 uniform vec2 uCore;
 uniform int uOct;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -167,11 +187,11 @@ void main(){
   vec3 base = vec3(0.035, 0.047, 0.098);
   vec3 c1 = vec3(0.23, 0.16, 0.42);   // plum
   vec3 c2 = vec3(0.08, 0.27, 0.36);   // teal
-  vec3 c3 = vec3(0.55, 0.32, 0.18);   // ochre dust
   vec3 col = base + c1 * smoothstep(0.4, 1.0, f) * 0.34 + c2 * smoothstep(0.55, 1.0, fbm(q * 0.8 - 3.0)) * 0.3;
   vec2 cd = (vUv - uCore); cd.x *= uAspect;
-  float core = exp(-dot(cd, cd) * 9.0);
-  col += c3 * core * 0.1;
+  // The bulge: a bright heart in a wide warm glow, growing as the camera comes closer.
+  cd.y *= 1.45; float k = dot(cd, cd) / (uNear * uNear);
+  col += uDim * (vec3(1.0, 0.66, 0.36) * (exp(-k * 9.0) * 0.2 + exp(-k * 60.0) * 0.36) + vec3(1.0, 0.88, 0.7) * exp(-k * 420.0) * 0.55);
   float vig = smoothstep(1.25, 0.25, length((vUv - 0.5) * vec2(uAspect, 1.0)));
   o = vec4(col * mix(0.55, 1.0, vig) * (0.35 + 0.65 * uIntro), 1.0);
 }`;
@@ -212,7 +232,7 @@ export function detectQuality(): "high" | "low" {
 }
 
 export class GalaxyEngine {
-  readonly cam: Camera = { yaw: 0.6, pitch: 0.66, dist: 1.6, tx: 0, ty: 0, tz: 0 };
+  readonly cam: Camera = { yaw: 0.6, pitch: 0.8, dist: 2, tx: 0, ty: 0, tz: 0 };
   private goal: Partial<Camera> | null = null;
   private gl: WebGL2RenderingContext | null = null;
   private ctx2d: CanvasRenderingContext2D | null = null;
@@ -220,7 +240,8 @@ export class GalaxyEngine {
   private neb?: WebGLProgram;
   private vao?: WebGLVertexArrayObject;
   private stateBuf?: WebGLBuffer;
-  private dust?: { p: WebGLProgram; vao: WebGLVertexArrayObject; n: number };
+  private dust?: { p: WebGLProgram; vao: WebGLVertexArrayObject; n: number; gas: number; dark: number };
+  private link?: { p: WebGLProgram; vao: WebGLVertexArrayObject; buf: WebGLBuffer; n: number };
   private states: Float32Array;
   private vp = new Float32Array(16);
   private screen: Float32Array;
@@ -233,6 +254,9 @@ export class GalaxyEngine {
   private h = 1;
   private dpr = 1;
   hover = -1;
+  /** Topic to bring out, or -1 for all. */
+  topic = -1;
+  private dim = 1;
   autoRotate: number;
   onFrame?: () => void;
 
@@ -279,8 +303,9 @@ export class GalaxyEngine {
     attr("aPos", L.positions, 3);
     attr("aColor", L.colors, 3);
     attr("aSeed", L.seeds, 1);
+    attr("aTopic", L.topics, 1);
     this.stateBuf = attr("aState", this.states, 1, gl.DYNAMIC_DRAW);
-    const data = dust(L, this.opts.quality === "high");
+    const { data, gas, dark } = dust(L, this.opts.quality === "high");
     const p = program(gl, DUST_VS, DUST_FS);
     const vao = gl.createVertexArray()!;
     gl.bindVertexArray(vao);
@@ -292,7 +317,17 @@ export class GalaxyEngine {
       gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 28, at);
     });
     gl.bindVertexArray(null);
-    this.dust = { p, vao, n: data.length / 7 };
+    this.dust = { p, vao, n: data.length / 7, gas, dark };
+    const lp = program(gl, LINK_VS, LINK_FS);
+    const lines = gl.createVertexArray()!;
+    const buf = gl.createBuffer()!;
+    gl.bindVertexArray(lines);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    const at = gl.getAttribLocation(lp, "aPos");
+    gl.enableVertexAttribArray(at);
+    gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 0, 0);
+    gl.bindVertexArray(null);
+    this.link = { p: lp, vao: lines, buf, n: 0 };
   }
 
   setStates(states: Float32Array) {
@@ -313,10 +348,19 @@ export class GalaxyEngine {
     }
   }
 
+  /** Join stars with thin lines; \`pairs\` lists them two by two. */
+  setLinks(pairs: number[]) {
+    const { gl, link } = this;
+    if (!gl || !link) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, link.buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pairs.flatMap((i) => [...this.layout.positions.subarray(i * 3, i * 3 + 3)])), gl.DYNAMIC_DRAW);
+    link.n = pairs.length;
+  }
+
   /** Default viewing distance: portrait screens need to stand further back. */
   baseDist() {
     const aspect = this.w / this.h;
-    return aspect < 1 ? (1.8 / Math.max(0.55, aspect)) * 0.82 : 1.6;
+    return aspect < 1 ? (1.8 / Math.max(0.55, aspect)) * 0.82 : 2;
   }
 
   resize() {
@@ -352,8 +396,16 @@ export class GalaxyEngine {
     this.goal = { tx: p[i * 3], ty: p[i * 3 + 1], tz: p[i * 3 + 2], dist };
   }
 
+  /** Bring one topic out and move to it. */
+  visit(topic: number) {
+    const [tx, ty, tz] = this.layout.topicCenters[topic];
+    this.topic = topic;
+    this.goal = { tx: tx * 0.75, ty, tz: tz * 0.75, dist: 1.15 };
+  }
+
   reset() {
-    this.goal = { tx: 0, ty: 0, tz: 0, dist: this.baseDist(), pitch: 0.66 };
+    this.topic = -1;
+    this.goal = { tx: 0, ty: 0, tz: 0, dist: this.baseDist(), pitch: 0.8 };
   }
 
   replayIntro() {
@@ -395,6 +447,7 @@ export class GalaxyEngine {
     const ez = c.tz + c.dist * Math.cos(c.pitch) * Math.cos(c.yaw);
     const proj = perspective(0.75, this.w / this.h, 0.02, 20);
     proj[8] = -(this.opts.shift ?? 0);
+    proj[9] = -0.08; // the near side of the disc needs more room than the far one
     this.vp = multiply(proj, lookAt(ex, ey, ez, c.tx, c.ty, c.tz));
   }
 
@@ -471,6 +524,7 @@ export class GalaxyEngine {
       }
       if (done) this.goal = null;
     }
+    this.dim += ((this.topic < 0 ? 1 : 0.4) - this.dim) * Math.min(1, dt * 5);
     this.matrices();
     if (this.gl) this.drawGL(t, intro);
     else this.draw2D(t, intro);
@@ -489,6 +543,8 @@ export class GalaxyEngine {
     gl.uniform1f(gl.getUniformLocation(this.neb!, "uIntro"), intro);
     gl.uniform2f(gl.getUniformLocation(this.neb!, "uCore"), core ? core.x / this.w : 0.5, core ? 1 - core.y / this.h : 0.5);
     gl.uniform1i(gl.getUniformLocation(this.neb!, "uOct"), this.opts.quality === "low" ? 3 : 5);
+    gl.uniform1f(gl.getUniformLocation(this.neb!, "uNear"), Math.min(3, 2 / (core?.depth ?? 2)));
+    gl.uniform1f(gl.getUniformLocation(this.neb!, "uDim"), this.dim * (core ? 1 : 0));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.enable(gl.BLEND);
@@ -500,13 +556,27 @@ export class GalaxyEngine {
     gl.uniform1f(gl.getUniformLocation(d.p, "uScale"), scale);
     gl.uniform1f(gl.getUniformLocation(d.p, "uIntro"), intro);
     gl.bindVertexArray(d.vao);
-    gl.drawArrays(gl.POINTS, 0, d.n);
+    gl.uniform1f(gl.getUniformLocation(d.p, "uDim"), this.dim);
+    gl.drawArrays(gl.POINTS, 0, d.gas);
+    gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_COLOR);
+    gl.drawArrays(gl.POINTS, d.gas, d.dark);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.drawArrays(gl.POINTS, d.gas + d.dark, d.n - d.gas - d.dark);
+    const l = this.link!;
+    if (l.n) {
+      gl.useProgram(l.p);
+      gl.uniformMatrix4fv(gl.getUniformLocation(l.p, "uVP"), false, this.vp);
+      gl.uniform1f(gl.getUniformLocation(l.p, "uAlpha"), 0.3 * this.dim * Math.max(0, intro * 3 - 2));
+      gl.bindVertexArray(l.vao);
+      gl.drawArrays(gl.LINES, 0, l.n);
+    }
     gl.useProgram(this.star!);
     gl.uniformMatrix4fv(gl.getUniformLocation(this.star!, "uVP"), false, this.vp);
     gl.uniform1f(gl.getUniformLocation(this.star!, "uTime"), t);
     gl.uniform1f(gl.getUniformLocation(this.star!, "uIntro"), intro);
     gl.uniform1f(gl.getUniformLocation(this.star!, "uScale"), scale);
     gl.uniform1f(gl.getUniformLocation(this.star!, "uHover"), this.hover);
+    gl.uniform1f(gl.getUniformLocation(this.star!, "uFocus"), this.topic);
     gl.uniform1f(gl.getUniformLocation(this.star!, "uMotion"), this.opts.reducedMotion ? 0 : 1);
     gl.bindVertexArray(this.vao!);
     gl.drawArrays(gl.POINTS, 0, this.layout.n);
