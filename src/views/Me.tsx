@@ -206,6 +206,32 @@ export function Me() {
 
         <NotesPanel />
 
+        <section className="panel">
+          <h3 className="eyebrow">{t("data_title")}</h3>
+          <p className="muted">{t("data_note")}</p>
+          {saveError && <p className="warn-text">{t("data_save_failed")}</p>}
+          <div className="data-actions">
+            <button className="btn btn-ghost" onClick={download}>
+              <Download size={18} /> {t("export_backup")}
+            </button>
+            <button className="btn btn-ghost" onClick={() => file.current?.click()}>
+              <Upload size={18} /> {t("import_backup")}
+            </button>
+            <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => e.target.files?.[0] && restore(e.target.files[0]).finally(() => (e.target.value = ""))} />
+            <button
+              className="btn btn-ghost btn-danger"
+              onClick={() => {
+                if (confirm(t("reset_confirm"))) {
+                  resetProgress();
+                  toast(t("reset_done"));
+                }
+              }}
+            >
+              <RotateCcw size={18} /> {t("reset_data")}
+            </button>
+          </div>
+        </section>
+
         <section className="panel settings">
           <h3 className="eyebrow">{t("settings_title")}</h3>
           <Field label={t("setting_daily_new")} hint={t("setting_daily_new_hint")}>
@@ -264,32 +290,6 @@ export function Me() {
           <Toggle label={t("setting_sfx")} on={settings.sfx} set={(v) => set({ sfx: v })} />
           <Toggle label={t("setting_splash")} on={settings.splash} set={(v) => set({ splash: v })} />
           <Toggle label={t("setting_spell")} on={settings.spell} set={(v) => set({ spell: v })} />
-        </section>
-
-        <section className="panel">
-          <h3 className="eyebrow">{t("data_title")}</h3>
-          <p className="muted">{t("data_note")}</p>
-          {saveError && <p className="warn-text">{t("data_save_failed")}</p>}
-          <div className="data-actions">
-            <button className="btn btn-ghost" onClick={download}>
-              <Download size={18} /> {t("export_backup")}
-            </button>
-            <button className="btn btn-ghost" onClick={() => file.current?.click()}>
-              <Upload size={18} /> {t("import_backup")}
-            </button>
-            <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => e.target.files?.[0] && restore(e.target.files[0]).finally(() => (e.target.value = ""))} />
-            <button
-              className="btn btn-ghost btn-danger"
-              onClick={() => {
-                if (confirm(t("reset_confirm"))) {
-                  resetProgress();
-                  toast(t("reset_done"));
-                }
-              }}
-            >
-              <RotateCcw size={18} /> {t("reset_data")}
-            </button>
-          </div>
         </section>
       </div>
     </div>
@@ -390,13 +390,15 @@ function WeakWords() {
         <span className="muted">{t("weak_sub")}</span>
       </div>
       {ids.length ? (
-        <WordRows rows={ids.map((id) => ({ id, count: `${progress.cards[id].lapses}×` }))} />
+        <>
+          <WordRows rows={ids.map((id) => ({ id, count: `${progress.cards[id].lapses}×` }))} />
+          <button className="btn btn-ghost" onClick={() => drill(atlas, ids)}>
+            <Sparkles size={18} /> {t("drill_these").replace("{n}", String(ids.length))}
+          </button>
+        </>
       ) : (
         <p className="muted">{t("weak_empty")}</p>
       )}
-      <button className="btn btn-ghost" onClick={() => drill(atlas, ids)} disabled={!ids.length}>
-        <Sparkles size={18} /> {ids.length ? t("drill_these").replace("{n}", String(ids.length)) : t("drill_these_none")}
-      </button>
     </section>
   );
 }

@@ -481,7 +481,6 @@ export const en = {
   weak_sub: "Ranked by forgotten reviews",
   weak_empty: "No lapsed words yet. Words you forget in review will collect here.",
   drill_these: "Drill these {n}",
-  drill_these_none: "Drill these",
 
   // Profile: what the learner misses most
   missed_title: "What You Miss Most",
