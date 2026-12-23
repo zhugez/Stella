@@ -3,17 +3,7 @@ import { depthOf, relief } from "./relief";
 
 const HUES = ["#C4573A", "#7F9B77", "#D9A03A", "#5F7FA3", "#A86B8C", "#4E7C76"];
 
-/** Square illustration with a typographic plate as an intentional fallback. */
-export function Illustration({
-  src,
-  word,
-  topic = 0,
-  className = "",
-  eager = false,
-  srcSet,
-  sizes,
-  alt,
-}: {
+interface Props {
   src: string | null;
   word: string;
   topic?: number;
@@ -22,7 +12,23 @@ export function Illustration({
   srcSet?: string;
   sizes?: string;
   alt?: string;
-}) {
+}
+
+/** Square illustration with a typographic plate as an intentional fallback. Each picture gets its own element, so nothing of the last one is left over. */
+export function Illustration(props: Props) {
+  return <Picture key={props.src} {...props} />;
+}
+
+function Picture({
+  src,
+  word,
+  topic = 0,
+  className = "",
+  eager = false,
+  srcSet,
+  sizes,
+  alt,
+}: Props) {
   const [state, setState] = useState<"loading" | "ok" | "error">("loading");
   const showImg = src && state !== "error";
   const fig = useRef<HTMLElement>(null);
