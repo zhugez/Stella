@@ -7,8 +7,6 @@ import { bareWord, splitHighlight, splitPair } from "../lib/text";
 import { formatInterval, isMastered } from "../store/srs";
 import { deleteNote, toggleBookmark, useStore } from "../store/store";
 import { Illustration } from "./Illustration";
-import { MODELS } from "./models";
-import { WordModel } from "./WordModel";
 import { openNoteSheet } from "./NoteSheet";
 import { Speak } from "./Speak";
 import { shareWord } from "./share";
@@ -147,11 +145,10 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
     );
   }
 
-  const picture = <Illustration src={atlas.img(entry)} word={entry.w} topic={Math.max(0, topicIdx)} eager={eager} alt={t("illustration_alt").replace("{word}", isFr ? (entry.fr_word || entry.w) : isZh ? (entry.zh_word || entry.w) : entry.w)} />;
   return (
     <article className={`entry entry-${mode}`}>
       <div className="entry-art">
-        {MODELS.has(entry.id) ? <WordModel id={entry.id} word={entry.w}>{picture}</WordModel> : picture}
+        <Illustration src={atlas.img(entry)} word={entry.w} topic={Math.max(0, topicIdx)} eager={eager} alt={t("illustration_alt").replace("{word}", isFr ? (entry.fr_word || entry.w) : isZh ? (entry.zh_word || entry.w) : entry.w)} />
       </div>
       <div className="entry-body">
         <header className="entry-head">
