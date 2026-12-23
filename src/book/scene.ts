@@ -272,6 +272,9 @@ export class BookScene {
   private h = 1;
   private hour = 9;
   private hourGoal = 9;
+  /** Where a glide to another hour began, and how far it is (0-1). */
+  private hourFrom = 9;
+  private hourT = 1;
   private openT = 0;
   private opening = false;
   private tilt = { x: 0, y: 0, gx: 0, gy: 0 };
@@ -388,6 +391,8 @@ export class BookScene {
   /** Jump to an hour, or glide there. */
   setHour(h: number, glide = false) {
     this.hourGoal = h;
+    this.hourFrom = this.hour;
+    this.hourT = 0;
     if (!glide || this.still) this.hour = h;
     this.wake();
   }
@@ -548,8 +553,10 @@ export class BookScene {
     if (this.still || !this.pose.length || far < 0.003) this.pose = goal;
     else this.pose = this.pose.map((v, i) => v + (goal[i] - v) * (1 - Math.exp(-dt * 7)));
     if (far >= 0.003) this.dirty = true;
-    if (Math.abs(this.hourGoal - this.hour) > 0.01) {
-      this.hour += (this.hourGoal - this.hour) * (1 - Math.exp(-dt * 3));
+    if (this.hour !== this.hourGoal) {
+      // Even time for the whole way, so the sunset in the middle can be seen.
+      const k = (this.hourT = Math.min(1, this.hourT + Math.min(0.4, real) / 1.7));
+      this.hour = k === 1 ? this.hourGoal : this.hourFrom + (this.hourGoal - this.hourFrom) * k * k * (3 - 2 * k);
       this.dirty = true;
     }
     if (this.dirty) {

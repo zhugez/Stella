@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { useAtlas } from "../atlas/context";
 import type { Atlas } from "../atlas/types";
 import { topicLabel, tr, useT, type TranslationKey } from "../i18n";
+import { setTheme } from "../lib/motion";
 import { weakWords } from "../lib/drills";
 import { go, openWord } from "../lib/router";
 import { buildSession, masteredCount, MISSED_MIN, missedStats, rememberedCount, retentionStats, streakOf } from "../store/session";
@@ -280,7 +281,7 @@ export function Me() {
                   ["dark", "theme_dark"],
                 ] as const satisfies readonly (readonly [string, TranslationKey])[]
               ).map(([k, l]) => (
-                <button key={k} className={settings.theme === k ? "is-on" : ""} onClick={() => set({ theme: k })}>
+                <button key={k} className={settings.theme === k ? "is-on" : ""} onClick={() => setTheme(k)}>
                   {t(l)}
                 </button>
               ))}
