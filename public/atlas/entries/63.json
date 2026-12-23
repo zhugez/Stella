@@ -162,7 +162,7 @@
       {
         "en": "A brief lapse in concentration made me miss my stop.",
         "zh": "我一时走神，坐过了站。",
-        "vi": "Sự mất tập trung ngắn ngủi khiến tôi bỏ lỡ trạm dừng chân.",
+        "vi": "Một phút mất tập trung khiến tôi lỡ mất bến cần xuống.",
         "fr": "Un bref manque de concentration m'a fait rater mon arrêt."
       },
       {
@@ -313,7 +313,7 @@
       {
         "en": "Our celebration was premature; the match wasn't over yet.",
         "zh": "我们庆祝得太早了，比赛还没结束。",
-        "vi": "Buổi lễ của chúng tôi còn quá sớm; trận đấu vẫn chưa kết thúc.",
+        "vi": "Chúng tôi đã ăn mừng quá sớm; trận đấu vẫn chưa kết thúc.",
         "fr": "Notre célébration était prématurée ; le match n'était pas encore terminé."
       },
       {
@@ -380,7 +380,7 @@
       {
         "en": "Our torches revealed a deep pool inside the cavern.",
         "zh": "手电筒照出了大洞穴里的一潭深水。",
-        "vi": "Ngọn đuốc của chúng tôi cho thấy một vũng nước sâu bên trong hang động.",
+        "vi": "Ánh đèn pin của chúng tôi làm lộ ra một vũng nước sâu bên trong hang.",
         "fr": "Nos torches ont révélé un bassin profond à l’intérieur de la caverne."
       },
       {
@@ -536,7 +536,7 @@
     ],
     "col": [
       "an immediate predecessor｜người tiền nhiệm trực tiếp",
-      "a predecessor in office｜người tiền nhiệm tại chức",
+      "a predecessor in office｜người giữ chức vụ trước đó",
       "replace its predecessor｜thay thế phiên bản trước đó"
     ],
     "fam": [],
@@ -560,12 +560,12 @@
     "tip_fr": "Fait référence au prédécesseur d'un certain poste ou d'une certaine chose, mais ne fait généralement pas référence à tous les prédécesseurs.",
     "col_zh": [
       "直接前任｜người tiền nhiệm trực tiếp",
-      "职位上的前任｜người tiền nhiệm tại chức",
+      "职位上的前任｜người giữ chức vụ trước đó",
       "取代其前身｜thay thế người tiền nhiệm của nó"
     ],
     "col_fr": [
       "un prédécesseur immédiat｜người tiền nhiệm trực tiếp",
-      "un prédécesseur au pouvoir｜người tiền nhiệm tại chức",
+      "un prédécesseur au pouvoir｜người giữ chức vụ trước đó",
       "remplacer son prédécesseur｜thay thế người tiền nhiệm của nó"
     ]
   },
@@ -592,7 +592,7 @@
       {
         "en": "Under feudalism, access to land shaped social relationships and reinforced the power of hereditary ruling groups.",
         "zh": "在封建制度下，土地的获取决定了社会关系，并巩固了世袭统治集团的权力。",
-        "vi": "Dưới chế độ phong kiến, việc tiếp cận các mối quan hệ xã hội định hình đất đai và củng cố quyền lực của các nhóm cầm quyền kế thừa.",
+        "vi": "Dưới chế độ phong kiến, quyền sử dụng đất định hình các mối quan hệ xã hội và củng cố quyền lực của các tầng lớp thống trị cha truyền con nối.",
         "fr": "Sous la féodalité, l’accès à la terre façonnait les relations sociales et renforçait le pouvoir des groupes dirigeants héréditaires."
       }
     ],
@@ -735,7 +735,7 @@
       {
         "en": "Supporters often chant together during sporting events, creating a sense of shared identity and belonging.",
         "zh": "支持者常在体育赛事中齐声呼喊，营造共同的身份认同和归属感。",
-        "vi": "Những người ủng hộ thường cùng nhau tụng kinh trong các sự kiện thể thao, tạo cảm giác chung về bản sắc và sự gắn bó.",
+        "vi": "Người hâm mộ thường cùng nhau hô vang trong các sự kiện thể thao, tạo nên cảm giác chung về bản sắc và sự gắn bó.",
         "fr": "Les supporters chantent souvent ensemble lors d’événements sportifs, créant ainsi un sentiment d’identité et d’appartenance partagée."
       }
     ],
@@ -917,7 +917,7 @@
       {
         "en": "Residents expressed dismay at plans to replace their local park with a large commercial development.",
         "zh": "对于将当地公园改建成大型商业项目的计划，居民们表示震惊和失望。",
-        "vi": "Người dân bày tỏ sự thất vọng trước kế hoạch thay thế công viên địa phương của họ bằng một sự phát triển thương mại lớn.",
+        "vi": "Người dân bày tỏ sự thất vọng trước kế hoạch thay công viên địa phương của họ bằng một khu thương mại lớn.",
         "fr": "Les résidents ont exprimé leur consternation face aux projets visant à remplacer leur parc local par un grand développement commercial."
       }
     ],
@@ -1057,13 +1057,13 @@
       {
         "en": "I ascribe my better sleep to regular evening walks.",
         "zh": "我认为睡眠改善得益于每晚定时散步。",
-        "vi": "Tôi cho rằng giấc ngủ ngon hơn là đi dạo buổi tối bình thường.",
+        "vi": "Tôi cho rằng mình ngủ ngon hơn là nhờ đi bộ đều đặn vào buổi tối.",
         "fr": "J'attribue mon meilleur sommeil aux promenades régulières du soir."
       },
       {
         "en": "Researchers should not ascribe differences in academic performance solely to individual effort without considering social circumstances.",
         "zh": "研究人员不应在未考虑社会环境的情况下，将学业表现的差异完全归因于个人努力。",
-        "vi": "Các nhà nghiên cứu không nên đổ lỗi cho sự khác biệt trong kết quả học tập chỉ cho nỗ lực cá nhân mà không xem xét đến hoàn cảnh xã hội.",
+        "vi": "Các nhà nghiên cứu không nên quy sự khác biệt về kết quả học tập chỉ cho nỗ lực cá nhân mà không xét đến hoàn cảnh xã hội.",
         "fr": "Les chercheurs ne devraient pas attribuer les différences de performances académiques uniquement aux efforts individuels sans tenir compte des circonstances sociales."
       }
     ],
@@ -1131,7 +1131,7 @@
       {
         "en": "Regular exercise may help reduce bouts of anxiety and improve overall mental health among university students.",
         "zh": "规律运动可能有助于减少大学生的焦虑发作，并改善整体心理健康。",
-        "vi": "Tập thể dục thường xuyên có thể giúp giảm bớt lo lắng và cải thiện sức khỏe tinh thần chung của sinh viên đại học.",
+        "vi": "Tập thể dục thường xuyên có thể giúp giảm các cơn lo âu và cải thiện sức khỏe tinh thần nói chung của sinh viên đại học.",
         "fr": "L'exercice régulier peut aider à réduire les crises d'anxiété et à améliorer la santé mentale globale des étudiants universitaires."
       }
     ],
@@ -1192,7 +1192,7 @@
       {
         "en": "Our local theatre is enjoying a renaissance this summer.",
         "zh": "今年夏天，我们当地的剧院再度焕发生机。",
-        "vi": "Nhà hát địa phương của chúng tôi đang tận hưởng sự phục hưng vào mùa hè này.",
+        "vi": "Nhà hát địa phương của chúng tôi đang hưng thịnh trở lại trong mùa hè này.",
         "fr": "Notre théâtre local connaît une renaissance cet été."
       },
       {
@@ -1267,13 +1267,13 @@
       {
         "en": "Genetic counselling can help families understand hereditary conditions and make informed decisions about their healthcare.",
         "zh": "遗传咨询可以帮助家庭了解遗传性疾病，并对医疗保健作出知情决定。",
-        "vi": "Tư vấn di truyền có thể giúp các gia đình hiểu được các điều kiện di truyền và đưa ra các quyết định sáng suốt về chăm sóc sức khỏe của họ.",
+        "vi": "Tư vấn di truyền có thể giúp các gia đình hiểu về các bệnh di truyền và đưa ra quyết định sáng suốt về việc chăm sóc sức khỏe của mình.",
         "fr": "Le conseil génétique peut aider les familles à comprendre les maladies héréditaires et à prendre des décisions éclairées concernant leurs soins de santé."
       }
     ],
     "col": [
       "hereditary disease｜bệnh di truyền",
-      "hereditary condition｜tình trạng di truyền",
+      "hereditary condition｜bệnh lý di truyền",
       "hereditary title｜tước vị cha truyền con nối",
       "hereditary monarchy｜chế độ quân chủ cha truyền con nối"
     ],
@@ -1302,13 +1302,13 @@
     "tip_fr": "Il peut faire référence à l'héritage génétique ou au titre héréditaire ; héritage ne signifie pas infection.",
     "col_zh": [
       "遗传病｜bệnh di truyền",
-      "遗传性疾病｜tình trạng di truyền",
+      "遗传性疾病｜bệnh lý di truyền",
       "世袭头衔｜chức danh di truyền",
       "世袭君主制｜chế độ quân chủ cha truyền con nối"
     ],
     "col_fr": [
       "maladie héréditaire｜bệnh di truyền",
-      "condition héréditaire｜tình trạng di truyền",
+      "condition héréditaire｜bệnh lý di truyền",
       "titre héréditaire｜chức danh di truyền",
       "monarchie héréditaire｜chế độ quân chủ cha truyền con nối"
     ]
@@ -1481,7 +1481,7 @@
       {
         "en": "Sly attempts to hide additional charges can damage consumer trust and harm a company's reputation.",
         "zh": "偷偷隐瞒额外费用的做法会损害消费者的信任，并伤及公司的声誉。",
-        "vi": "Những nỗ lực che giấu các khoản phí bổ sung có thể làm tổn hại đến niềm tin của người tiêu dùng và làm tổn hại đến danh tiếng của một công ty.",
+        "vi": "Những mánh khóe che giấu các khoản phụ phí có thể làm xói mòn niềm tin của người tiêu dùng và tổn hại uy tín của công ty.",
         "fr": "Les tentatives sournoises de dissimulation de frais supplémentaires peuvent nuire à la confiance des consommateurs et nuire à la réputation d'une entreprise."
       }
     ],
@@ -1691,19 +1691,19 @@
       {
         "en": "Our cosmopolitan neighbourhood has restaurants serving food from many countries.",
         "zh": "我们这个国际化社区有供应各国美食的餐馆。",
-        "vi": "Khu vực quốc tế của chúng tôi có các nhà hàng phục vụ thực phẩm từ nhiều quốc gia.",
+        "vi": "Khu phố đa văn hóa của chúng tôi có những nhà hàng phục vụ món ăn của nhiều nước.",
         "fr": "Notre quartier cosmopolite compte des restaurants servant des plats de nombreux pays."
       },
       {
         "en": "Cosmopolitan cities can encourage cultural exchange by creating shared spaces where residents from different backgrounds regularly interact.",
         "zh": "国际化城市可以通过创建共享空间，让不同背景的居民经常交流，从而促进文化交流。",
-        "vi": "Các thành phố quốc tế vũ trụ có thể khuyến khích trao đổi văn hóa bằng cách tạo ra không gian chung nơi cư dân từ các nền tảng khác nhau thường xuyên giao lưu.",
+        "vi": "Các thành phố đa văn hóa có thể khuyến khích giao lưu văn hóa bằng cách tạo ra những không gian chung nơi cư dân thuộc nhiều nguồn gốc khác nhau thường xuyên tiếp xúc.",
         "fr": "Les villes cosmopolites peuvent encourager les échanges culturels en créant des espaces partagés où des résidents d'horizons différents interagissent régulièrement."
       }
     ],
     "col": [
       "cosmopolitan city｜thành phố quốc tế",
-      "cosmopolitan population｜dân số quốc tế",
+      "cosmopolitan population｜dân cư đa văn hóa",
       "cosmopolitan outlook｜tầm nhìn quốc tế"
     ],
     "fam": [
@@ -1728,12 +1728,12 @@
     "tip_fr": "Souvent utilisé pour décrire des villes ou des personnes, en mettant l'accent sur le multiculturalisme plutôt que sur une simple portée mondiale.",
     "col_zh": [
       "国际化城市｜thành phố quốc tế",
-      "来自世界各地的居民｜dân số quốc tế",
+      "来自世界各地的居民｜dân cư đa văn hóa",
       "国际化视野｜triển vọng quốc tế"
     ],
     "col_fr": [
       "ville cosmopolite｜thành phố quốc tế",
-      "population cosmopolite｜dân số quốc tế",
+      "population cosmopolite｜dân cư đa văn hóa",
       "perspective cosmopolite｜triển vọng quốc tế"
     ]
   },
@@ -1760,12 +1760,12 @@
       {
         "en": "Improved transport links can quicken the pace of economic development by connecting rural producers with urban markets.",
         "zh": "改善交通联系可以将农村生产者与城市市场连接起来，从而加快经济发展的步伐。",
-        "vi": "Các mối quan hệ giao thông được cải thiện có thể làm tăng tốc độ phát triển kinh tế bằng cách kết nối các nhà sản xuất nông thôn với thị trường đô thị.",
+        "vi": "Các tuyến giao thông được cải thiện có thể đẩy nhanh tốc độ phát triển kinh tế bằng cách kết nối người sản xuất ở nông thôn với thị trường đô thị.",
         "fr": "Des liaisons de transport améliorées peuvent accélérer le rythme du développement économique en reliant les producteurs ruraux aux marchés urbains."
       }
     ],
     "col": [
-      "quicken your pace｜tăng tốc độ của bạn",
+      "quicken your pace｜bước nhanh hơn",
       "quicken the pulse｜tăng nhịp tim",
       "quicken the process｜đẩy nhanh quá trình"
     ],
@@ -1795,12 +1795,12 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/g3131329_wikipedia-commons-7-78-Fr-accelerer.ogg.cvrt.mp3",
     "tip_fr": "Transitif ou intransitif, il s'associe souvent à pace et pulse.",
     "col_zh": [
-      "加快脚步｜tăng tốc độ của bạn",
+      "加快脚步｜bước nhanh hơn",
       "使脉搏加快｜tăng nhịp tim",
       "加快进程｜đẩy nhanh quá trình"
     ],
     "col_fr": [
-      "accélérez votre rythme｜tăng tốc độ của bạn",
+      "accélérez votre rythme｜bước nhanh hơn",
       "accélérer le pouls｜tăng nhịp tim",
       "accélérer le processus｜đẩy nhanh quá trình"
     ]
@@ -1834,7 +1834,7 @@
       {
         "en": "A republican constitution typically establishes a head of state whose position is not inherited through a royal family.",
         "zh": "共和制宪法通常规定，国家元首的职位不通过王室世袭。",
-        "vi": "Hiến pháp của đảng cộng hòa thường thiết lập một nguyên thủ quốc gia mà vị trí đó không được kế thừa thông qua một gia đình hoàng gia.",
+        "vi": "Hiến pháp cộng hòa thường quy định một nguyên thủ quốc gia mà chức vị không được kế thừa trong hoàng tộc.",
         "fr": "Une constitution républicaine établit généralement un chef d'État dont le poste n'est pas hérité d'une famille royale."
       }
     ],
@@ -1897,7 +1897,7 @@
       {
         "en": "We contrived to fit every suitcase into the tiny car.",
         "zh": "我们设法把所有行李箱都塞进了那辆小汽车。",
-        "vi": "Chúng tôi đã cố gắng nhét mọi va-li vào chiếc xe nhỏ.",
+        "vi": "Chúng tôi đã xoay xở nhét được mọi chiếc va li vào chiếc xe nhỏ xíu.",
         "fr": "Nous avons réussi à mettre chaque valise dans la petite voiture."
       },
       {
@@ -1967,7 +1967,7 @@
       {
         "en": "We watched molten metal pour from the glowing furnace.",
         "zh": "我们看着熔化的金属从炽热的熔炉中倾泻而出。",
-        "vi": "Chúng tôi nhìn thấy kim loại nóng chảy tràn ra từ lò sưởi phát sáng.",
+        "vi": "Chúng tôi xem kim loại nóng chảy rót ra từ lò luyện đỏ rực.",
         "fr": "Nous avons regardé le métal en fusion sortir du four incandescent."
       },
       {
@@ -2101,7 +2101,7 @@
       {
         "en": "The city introduced stricter vehicle standards, and air quality improved steadily in the years thereafter.",
         "zh": "该市实施了更严格的车辆标准，此后几年空气质量持续改善。",
-        "vi": "Những năm sau đó, thành phố đưa ra các tiêu chuẩn xe nghiêm ngặt hơn, chất lượng không khí được cải thiện đều đặn.",
+        "vi": "Thành phố đã áp dụng các tiêu chuẩn phương tiện nghiêm ngặt hơn, và chất lượng không khí cải thiện đều đặn trong những năm sau đó.",
         "fr": "La ville a introduit des normes plus strictes en matière de véhicules et la qualité de l’air s’est régulièrement améliorée au cours des années qui ont suivi."
       }
     ],
@@ -2170,7 +2170,7 @@
       {
         "en": "Engineers are developing stronger alloys to reduce vehicle weight and improve fuel efficiency.",
         "zh": "工程师正在开发更坚固的合金，以减轻车辆重量并提高燃油效率。",
-        "vi": "Các kỹ sư đang phát triển các hợp kim mạnh hơn để giảm trọng lượng xe và cải thiện hiệu suất nhiên liệu.",
+        "vi": "Các kỹ sư đang phát triển những hợp kim bền hơn để giảm trọng lượng xe và cải thiện hiệu suất nhiên liệu.",
         "fr": "Les ingénieurs développent des alliages plus résistants pour réduire le poids du véhicule et améliorer le rendement énergétique."
       }
     ],
@@ -2222,7 +2222,7 @@
       {
         "en": "We watched birds feeding beside the estuary at sunset.",
         "zh": "日落时，我们在河口旁看鸟儿觅食。",
-        "vi": "Chúng tôi nhìn thấy những con chim ăn bên cạnh cửa sông lúc hoàng hôn.",
+        "vi": "Chúng tôi ngắm đàn chim kiếm ăn bên cửa sông lúc hoàng hôn.",
         "fr": "Nous avons observé les oiseaux se nourrir au bord de l'estuaire au coucher du soleil."
       },
       {
@@ -2416,7 +2416,7 @@
       {
         "en": "Can you decipher the handwriting on this old postcard?",
         "zh": "你能辨认出这张旧明信片上的字迹吗？",
-        "vi": "Ông có thể giải mã chữ viết trên tấm bưu thiếp cũ này không?",
+        "vi": "Bạn có đọc ra được chữ viết tay trên tấm bưu thiếp cũ này không?",
         "fr": "Pouvez-vous déchiffrer l’écriture manuscrite de cette vieille carte postale ?"
       },
       {
@@ -2489,20 +2489,20 @@
       {
         "en": "This gardening guide offers authoritative advice on growing vegetables.",
         "zh": "这本园艺指南提供了种植蔬菜的权威建议。",
-        "vi": "Hướng dẫn viên làm vườn này đưa ra lời khuyên có thẩm quyền về trồng rau.",
+        "vi": "Cuốn cẩm nang làm vườn này đưa ra những lời khuyên đáng tin cậy về việc trồng rau.",
         "fr": "Ce guide de jardinage offre des conseils faisant autorité sur la culture des légumes."
       },
       {
         "en": "Students should consult authoritative sources when evaluating health claims shared widely through social media platforms.",
         "zh": "学生评估社交媒体平台上广泛传播的健康说法时，应查阅权威资料。",
-        "vi": "Học sinh nên tham khảo các nguồn có thẩm quyền khi đánh giá các khiếu nại về sức khỏe được chia sẻ rộng rãi thông qua các nền tảng truyền thông xã hội.",
+        "vi": "Học sinh nên tham khảo các nguồn đáng tin cậy khi đánh giá những thông tin về sức khỏe được lan truyền rộng rãi trên mạng xã hội.",
         "fr": "Les étudiants devraient consulter des sources faisant autorité lorsqu’ils évaluent des allégations de santé largement diffusées sur les plateformes de médias sociaux."
       }
     ],
     "col": [
       "an authoritative source｜một nguồn có thẩm quyền",
-      "authoritative advice｜lời khuyên có thẩm quyền",
-      "an authoritative tone｜một giọng điệu có thẩm quyền",
+      "authoritative advice｜lời khuyên đáng tin cậy",
+      "an authoritative tone｜một giọng điệu đầy uy quyền",
       "an authoritative account｜một bản tường thuật đáng tin cậy"
     ],
     "fam": [
@@ -2529,14 +2529,14 @@
     "tip_fr": "Ne pas confondre avec authoritarian, qui signifie autoritaire au sens de despotique.",
     "col_zh": [
       "权威来源｜một nguồn có thẩm quyền",
-      "权威建议｜lời khuyên có thẩm quyền",
-      "威严的语气｜một giọng điệu có thẩm quyền",
+      "权威建议｜lời khuyên đáng tin cậy",
+      "威严的语气｜một giọng điệu đầy uy quyền",
       "权威论述｜một tài khoản có thẩm quyền"
     ],
     "col_fr": [
       "une source faisant autorité｜một nguồn có thẩm quyền",
-      "avis faisant autorité｜lời khuyên có thẩm quyền",
-      "un ton autoritaire｜một giọng điệu có thẩm quyền",
+      "avis faisant autorité｜lời khuyên đáng tin cậy",
+      "un ton autoritaire｜một giọng điệu đầy uy quyền",
       "un compte faisant autorité｜một tài khoản có thẩm quyền"
     ]
   },
@@ -2584,7 +2584,7 @@
     "topic": "society",
     "note": "",
     "m": 15,
-    "vi_word": "phổ biến, ở khắp nơi",
+    "vi_word": "rộng rãi, ở khắp nơi",
     "zh_word": "普遍地",
     "zh": "普遍地；全体一致地",
     "fr_word": "universellement",
@@ -2764,7 +2764,7 @@
     ],
     "col": [
       "mattress firmness｜độ cứng của nệm",
-      "firmness of purpose｜sự kiên định của mục đích",
+      "firmness of purpose｜sự kiên định với mục tiêu",
       "show firmness｜tỏ ra kiên quyết"
     ],
     "fam": [
@@ -2793,12 +2793,12 @@
     "tip_fr": "Un nom indénombrable ; cela peut faire référence à la fois à un objet dur et à une attitude ferme.",
     "col_zh": [
       "床垫硬度｜độ cứng của nệm",
-      "意志坚定｜sự kiên định của mục đích",
+      "意志坚定｜sự kiên định với mục tiêu",
       "表现出坚定态度｜thể hiện sự vững chắc"
     ],
     "col_fr": [
       "fermeté du matelas｜độ cứng của nệm",
-      "fermeté d'intention｜sự kiên định của mục đích",
+      "fermeté d'intention｜sự kiên định với mục tiêu",
       "faire preuve de fermeté｜thể hiện sự vững chắc"
     ]
   },
@@ -2831,7 +2831,7 @@
       {
         "en": "Proposals to increase public transport fares often provoke strong criticism from commuters who depend on affordable travel.",
         "zh": "提高公共交通票价的提议常常引发依赖平价出行的通勤者的强烈批评。",
-        "vi": "Các đề xuất tăng giá vé giao thông công cộng thường gây ra sự chỉ trích mạnh mẽ từ những người đi làm phụ thuộc vào giá cả phải chăng.",
+        "vi": "Các đề xuất tăng giá vé giao thông công cộng thường gây ra sự chỉ trích mạnh mẽ từ những người đi làm vốn trông cậy vào việc đi lại giá rẻ.",
         "fr": "Les propositions visant à augmenter les tarifs des transports publics suscitent souvent de vives critiques de la part des navetteurs qui dépendent de déplacements abordables."
       }
     ],
@@ -2967,7 +2967,7 @@
       {
         "en": "Employers may make a counter-offer when skilled employees announce plans to accept a position elsewhere.",
         "zh": "当技术熟练的员工宣布打算另谋职位时，雇主可能提出新的待遇条件以挽留他们。",
-        "vi": "Người sử dụng lao động có thể đưa ra lời đề nghị ngược lại khi những người lao động có kỹ năng công bố kế hoạch chấp nhận một vị trí khác.",
+        "vi": "Người sử dụng lao động có thể đưa ra đề nghị đối ứng khi những nhân viên lành nghề thông báo dự định nhận một vị trí ở nơi khác.",
         "fr": "Les employeurs peuvent faire une contre-offre lorsque des employés qualifiés annoncent leur intention d'accepter un poste ailleurs."
       }
     ],
@@ -3028,7 +3028,7 @@
       {
         "en": "Her designation as team leader surprised nobody at work.",
         "zh": "她被任命为团队负责人，单位里没有人感到意外。",
-        "vi": "Việc cô ấy được bổ nhiệm làm trưởng nhóm không làm ai ngạc nhiên trong công việc.",
+        "vi": "Việc cô ấy được chỉ định làm trưởng nhóm không khiến ai ở cơ quan ngạc nhiên.",
         "fr": "Sa désignation comme chef d’équipe n’a surpris personne au travail."
       },
       {
@@ -3110,7 +3110,7 @@
       {
         "en": "Commercial vessels can disturb marine ecosystems through underwater noise, fuel leaks, and the introduction of non-native species.",
         "zh": "商船可能通过水下噪声、燃油泄漏和引入外来物种干扰海洋生态系统。",
-        "vi": "Các tàu thương mại có thể làm xáo trộn hệ sinh thái biển thông qua tiếng ồn dưới nước, rò rỉ nhiên liệu và giới thiệu các loài không phải bản địa.",
+        "vi": "Tàu thương mại có thể làm xáo trộn hệ sinh thái biển do tiếng ồn dưới nước, rò rỉ nhiên liệu và việc làm du nhập các loài không phải bản địa.",
         "fr": "Les navires commerciaux peuvent perturber les écosystèmes marins en raison du bruit sous-marin, des fuites de carburant et de l'introduction d'espèces non indigènes."
       }
     ],
@@ -3290,7 +3290,7 @@
       {
         "en": "The charity helps feed and clothe families during winter.",
         "zh": "这家慈善机构在冬季帮助家庭解决吃穿问题。",
-        "vi": "Tổ chức từ thiện này giúp các gia đình kiếm ăn và mặc quần áo trong suốt mùa đông.",
+        "vi": "Tổ chức từ thiện này giúp các gia đình lo cái ăn, cái mặc trong suốt mùa đông.",
         "fr": "L'association aide à nourrir et à habiller les familles pendant l'hiver."
       },
       {
@@ -3301,7 +3301,7 @@
       }
     ],
     "col": [
-      "feed and clothe｜nuôi ăn mặc",
+      "feed and clothe｜lo cái ăn cái mặc",
       "clothe someone in wool｜mặc đồ len cho ai đó"
     ],
     "fam": [
@@ -3365,7 +3365,7 @@
       {
         "en": "The new tyres made only a marginal difference.",
         "zh": "新轮胎带来的变化微乎其微。",
-        "vi": "Những chiếc lốp mới chỉ tạo ra sự khác biệt biên giới.",
+        "vi": "Bộ lốp mới chỉ tạo ra khác biệt không đáng kể.",
         "fr": "Les nouveaux pneus n'ont fait qu'une différence marginale."
       },
       {
@@ -3504,13 +3504,13 @@
       {
         "en": "Getting home through the storm was a real ordeal.",
         "zh": "穿过暴风雨回家真是一次痛苦的经历。",
-        "vi": "Trở về nhà sau cơn bão là một thử thách thực sự.",
+        "vi": "Đường về nhà giữa cơn bão quả là một thử thách gian nan.",
         "fr": "Rentrer à la maison malgré la tempête a été une véritable épreuve."
       },
       {
         "en": "For displaced families, finding secure housing can become a prolonged ordeal without adequate public support.",
         "zh": "对于流离失所的家庭，若缺乏充分的公共支持，寻找安全住房可能成为漫长的煎熬。",
-        "vi": "Đối với các gia đình mất nhà ở, việc tìm nhà ở an toàn có thể trở thành một thử thách lâu dài nếu không có sự hỗ trợ đầy đủ của công chúng.",
+        "vi": "Đối với các gia đình phải rời bỏ nhà cửa, việc tìm được chỗ ở an toàn có thể trở thành thử thách kéo dài nếu không có đủ sự hỗ trợ từ nhà nước.",
         "fr": "Pour les familles déplacées, trouver un logement sûr peut devenir une épreuve prolongée sans un soutien public adéquat."
       }
     ],
@@ -3636,13 +3636,13 @@
       {
         "en": "The heat caused visible deformation of the plastic lid.",
         "zh": "高温使塑料盖出现了明显变形。",
-        "vi": "Sức nóng đã gây ra sự biến dạng nhìn thấy của nắp nhựa.",
+        "vi": "Sức nóng đã làm chiếc nắp nhựa biến dạng thấy rõ.",
         "fr": "La chaleur a provoqué une déformation visible du couvercle en plastique."
       },
       {
         "en": "Engineers test building materials to assess their resistance to deformation under heavy loads and extreme temperatures.",
         "zh": "工程师测试建筑材料，以评估其在重载和极端温度下抵抗变形的能力。",
-        "vi": "Các kỹ sư kiểm tra vật liệu xây dựng để đánh giá khả năng chống biến dạng của họ dưới tải trọng nặng và nhiệt độ khắc nghiệt.",
+        "vi": "Các kỹ sư thử nghiệm vật liệu xây dựng để đánh giá khả năng chống biến dạng của chúng dưới tải trọng lớn và nhiệt độ khắc nghiệt.",
         "fr": "Les ingénieurs testent les matériaux de construction pour évaluer leur résistance à la déformation sous de lourdes charges et à des températures extrêmes."
       }
     ],
@@ -3905,13 +3905,13 @@
       {
         "en": "Her unexpected question elicited a smile from the normally quiet guide.",
         "zh": "她出人意料的问题让平时寡言的导游露出了笑容。",
-        "vi": "Câu hỏi bất ngờ của cô khiến người hướng dẫn im lặng thường mỉm cười.",
+        "vi": "Câu hỏi bất ngờ của cô ấy khiến người hướng dẫn viên vốn ít nói phải mỉm cười.",
         "fr": "Sa question inattendue suscita un sourire de la part du guide habituellement calme."
       },
       {
         "en": "Teachers can use open questions to elicit detailed responses and encourage independent thinking in the classroom.",
         "zh": "教师可以用开放式问题引导学生详细回答，并鼓励他们在课堂上独立思考。",
-        "vi": "Giáo viên có thể sử dụng các câu hỏi mở để đưa ra các phản hồi chi tiết và khuyến khích tư duy độc lập trong lớp học.",
+        "vi": "Giáo viên có thể dùng câu hỏi mở để gợi ra những câu trả lời chi tiết và khuyến khích tư duy độc lập trong lớp học.",
         "fr": "Les enseignants peuvent utiliser des questions ouvertes pour obtenir des réponses détaillées et encourager une réflexion indépendante en classe."
       }
     ],
@@ -3980,7 +3980,7 @@
       {
         "en": "Installing a new communications mast could improve mobile coverage in remote villages and support local businesses.",
         "zh": "安装新的通信塔可以改善偏远村庄的移动通信覆盖，并支持当地企业发展。",
-        "vi": "Việc lắp đặt cột mốc truyền thông mới có thể cải thiện phạm vi bao phủ di động ở các làng hẻo lánh và hỗ trợ các doanh nghiệp địa phương.",
+        "vi": "Việc lắp đặt một cột ăng-ten viễn thông mới có thể cải thiện vùng phủ sóng di động ở các làng hẻo lánh và hỗ trợ doanh nghiệp địa phương.",
         "fr": "L'installation d'un nouveau mât de communication pourrait améliorer la couverture mobile dans les villages reculés et soutenir les entreprises locales."
       }
     ],
@@ -4034,7 +4034,7 @@
       {
         "en": "My old sweater became shapeless after too many washes.",
         "zh": "我的旧毛衣洗了太多次，已经不成形了。",
-        "vi": "Chiếc áo len cũ của tôi trở nên vô hình sau quá nhiều lần giặt.",
+        "vi": "Chiếc áo len cũ của tôi bị mất hết dáng sau quá nhiều lần giặt.",
         "fr": "Mon vieux pull est devenu informe après trop de lavages."
       },
       {
@@ -4110,7 +4110,7 @@
       {
         "en": "Pressure to conform can discourage young people from expressing original ideas or questioning established traditions.",
         "zh": "要求随大流的压力可能使年轻人不愿表达独创想法，也不敢质疑既有传统。",
-        "vi": "Áp lực phải tuân thủ có thể khiến giới trẻ không thể bày tỏ những ý tưởng độc đáo hoặc đặt câu hỏi về những truyền thống đã được thiết lập.",
+        "vi": "Áp lực phải làm theo số đông có thể khiến người trẻ ngại bày tỏ những ý tưởng độc đáo hoặc đặt câu hỏi về các truyền thống lâu đời.",
         "fr": "La pression du conformisme peut décourager les jeunes d’exprimer des idées originales ou de remettre en question les traditions établies."
       }
     ],
@@ -4170,7 +4170,7 @@
       {
         "en": "The room felt appreciably warmer after we closed the window.",
         "zh": "关上窗户后，房间里明显暖和了。",
-        "vi": "Căn phòng cảm thấy ấm hơn nhiều sau khi chúng tôi đóng cửa sổ.",
+        "vi": "Căn phòng ấm lên rõ rệt sau khi chúng tôi đóng cửa sổ.",
         "fr": "La pièce était sensiblement plus chaude après avoir fermé la fenêtre."
       },
       {
@@ -4241,7 +4241,7 @@
       {
         "en": "Her feet dangled above the floor from the high chair.",
         "zh": "她坐在高椅上，双脚悬在地板上方晃荡。",
-        "vi": "Chân của cô đung đưa trên sàn nhà từ ghế cao.",
+        "vi": "Ngồi trên chiếc ghế cao, hai chân cô ấy đung đưa không chạm sàn.",
         "fr": "Ses pieds pendaient au-dessus du sol depuis la chaise haute."
       },
       {
@@ -4315,18 +4315,18 @@
       {
         "en": "After the factory closed, Elena faced redundancy and financial uncertainty.",
         "zh": "工厂关闭后，埃琳娜面临裁员和经济上的不确定性。",
-        "vi": "Sau khi nhà máy đóng cửa, Elena phải đối mặt với tình trạng dư thừa và bất ổn tài chính.",
+        "vi": "Sau khi nhà máy đóng cửa, Elena phải đối mặt với cảnh mất việc và bấp bênh về tài chính.",
         "fr": "Après la fermeture de l'usine, Elena a été confrontée à un licenciement et à une incertitude financière."
       },
       {
         "en": "Automation may increase productivity, but employers should offer retraining to workers at risk of redundancy.",
         "zh": "自动化可能提高生产率，但雇主应为面临裁员风险的员工提供再培训。",
-        "vi": "Tự động hóa có thể làm tăng năng suất, nhưng người sử dụng lao động nên đào tạo lại cho người lao động có nguy cơ bị dư thừa.",
+        "vi": "Tự động hóa có thể làm tăng năng suất, nhưng người sử dụng lao động nên đào tạo lại những người lao động có nguy cơ mất việc.",
         "fr": "L’automatisation peut augmenter la productivité, mais les employeurs devraient proposer une reconversion aux travailleurs menacés de licenciement."
       }
     ],
     "col": [
-      "redundancy pay｜trả trợ cấp mất việc",
+      "redundancy pay｜trợ cấp mất việc",
       "compulsory redundancy｜cắt giảm nhân sự bắt buộc",
       "voluntary redundancy｜tự nguyện nghỉ việc nhận trợ cấp",
       "built-in redundancy｜dự phòng tích hợp"
@@ -4349,13 +4349,13 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/hW2125742_audio-by-166438.mp3",
     "tip_fr": "En anglais britannique, il fait souvent référence à des licenciements ; dans un contexte technique, il peut faire référence à des configurations de sauvegarde pour assurer les opérations.",
     "col_zh": [
-      "裁员补偿金｜trả trợ cấp mất việc",
+      "裁员补偿金｜trợ cấp mất việc",
       "强制裁员｜dự phòng bắt buộc",
       "自愿离职裁员｜dự phòng tự nguyện",
       "内置冗余备份｜dự phòng tích hợp"
     ],
     "col_fr": [
-      "indemnité de licenciement｜trả trợ cấp mất việc",
+      "indemnité de licenciement｜trợ cấp mất việc",
       "licenciement obligatoire｜dự phòng bắt buộc",
       "départ volontaire｜dự phòng tự nguyện",
       "redondance intégrée｜dự phòng tích hợp"
@@ -4396,14 +4396,14 @@
       {
         "en": "Restoring historic buildings can help cities recapture their distinctive character while creating new opportunities for tourism.",
         "zh": "修复历史建筑有助于城市重现独特风貌，同时创造新的旅游发展机会。",
-        "vi": "Việc khôi phục các tòa nhà lịch sử có thể giúp các thành phố lấy lại đặc điểm đặc biệt của họ đồng thời tạo ra các cơ hội mới cho du lịch.",
+        "vi": "Việc khôi phục các tòa nhà lịch sử có thể giúp các thành phố tìm lại nét đặc trưng riêng, đồng thời tạo ra những cơ hội mới cho du lịch.",
         "fr": "La restauration des bâtiments historiques peut aider les villes à retrouver leur caractère distinctif tout en créant de nouvelles opportunités pour le tourisme."
       }
     ],
     "col": [
       "recapture an escaped animal｜bắt lại một con vật trốn thoát",
-      "recapture the excitement｜lấy lại hứng thú",
-      "recapture the atmosphere｜lấy lại bầu không khí",
+      "recapture the excitement｜tìm lại cảm giác phấn khích",
+      "recapture the atmosphere｜tái hiện bầu không khí",
       "recapture market share｜giành lại thị phần"
     ],
     "fam": [
@@ -4429,14 +4429,14 @@
     "tip_fr": "Cela peut signifier retrouver ou revivre des sentiments passés ou recréer des caractéristiques.",
     "col_zh": [
       "重新捕获逃走的动物｜bắt lại một con vật trốn thoát",
-      "重温激动之情｜lấy lại hứng thú",
-      "再现氛围｜lấy lại bầu không khí",
+      "重温激动之情｜tìm lại cảm giác phấn khích",
+      "再现氛围｜tái hiện bầu không khí",
       "夺回市场份额｜giành lại thị phần"
     ],
     "col_fr": [
       "récupérer un animal évadé｜bắt lại một con vật trốn thoát",
-      "retrouver l'excitation｜lấy lại hứng thú",
-      "retrouver l'atmosphère｜lấy lại bầu không khí",
+      "retrouver l'excitation｜tìm lại cảm giác phấn khích",
+      "retrouver l'atmosphère｜tái hiện bầu không khí",
       "reconquérir des parts de marché｜giành lại thị phần"
     ]
   },
@@ -4476,7 +4476,7 @@
     "col": [
       "youthful idealism｜chủ nghĩa lý tưởng tuổi trẻ",
       "political idealism｜chủ nghĩa lý tưởng chính trị",
-      "a sense of idealism｜một cảm giác về chủ nghĩa lý tưởng"
+      "a sense of idealism｜tinh thần lý tưởng chủ nghĩa"
     ],
     "fam": [
       "ideal (n.)",
@@ -4503,12 +4503,12 @@
     "col_zh": [
       "年轻人的理想主义｜chủ nghĩa lý tưởng tuổi trẻ",
       "政治理想主义｜chủ nghĩa duy tâm chính trị",
-      "理想主义情怀｜một cảm giác về chủ nghĩa lý tưởng"
+      "理想主义情怀｜tinh thần lý tưởng chủ nghĩa"
     ],
     "col_fr": [
       "idéalisme de jeunesse｜chủ nghĩa lý tưởng tuổi trẻ",
       "idéalisme politique｜chủ nghĩa duy tâm chính trị",
-      "un sentiment d'idéalisme｜một cảm giác về chủ nghĩa lý tưởng"
+      "un sentiment d'idéalisme｜tinh thần lý tưởng chủ nghĩa"
     ]
   },
   {
@@ -4528,20 +4528,20 @@
       {
         "en": "The mechanic used a hydraulic lift to raise our car.",
         "zh": "修理工用液压升降机抬起了我们的车。",
-        "vi": "Thợ máy đã dùng thang máy thủy lực để nâng xe của chúng tôi lên.",
+        "vi": "Người thợ máy đã dùng cầu nâng thủy lực để nâng xe của chúng tôi lên.",
         "fr": "Le mécanicien a utilisé un élévateur hydraulique pour soulever notre voiture."
       },
       {
         "en": "Hydraulic systems allow construction equipment to lift heavy loads with greater precision and less manual effort.",
         "zh": "液压系统使建筑设备能够更精准地提升重物，并减少人力投入。",
-        "vi": "Hệ thống thủy lực cho phép thiết bị xây dựng nâng tải trọng nặng với độ chính xác cao hơn và ít tốn thủ công hơn.",
+        "vi": "Hệ thống thủy lực cho phép thiết bị xây dựng nâng tải trọng nặng với độ chính xác cao hơn và ít tốn sức người hơn.",
         "fr": "Les systèmes hydrauliques permettent aux équipements de construction de soulever des charges lourdes avec une plus grande précision et moins d'effort manuel."
       }
     ],
     "col": [
       "hydraulic pressure｜áp suất thủy lực",
       "hydraulic brakes｜phanh thủy lực",
-      "hydraulic lift｜thang máy thủy lực",
+      "hydraulic lift｜cầu nâng thủy lực",
       "hydraulic system｜hệ thống thủy lực"
     ],
     "fam": [
@@ -4565,13 +4565,13 @@
     "col_zh": [
       "液压｜áp suất thủy lực",
       "液压制动器｜phanh thủy lực",
-      "液压升降机｜thang máy thủy lực",
+      "液压升降机｜cầu nâng thủy lực",
       "液压系统｜hệ thống thủy lực"
     ],
     "col_fr": [
       "pression hydraulique｜áp suất thủy lực",
       "freins hydrauliques｜phanh thủy lực",
-      "ascenseur hydraulique｜thang máy thủy lực",
+      "ascenseur hydraulique｜cầu nâng thủy lực",
       "système hydraulique｜hệ thống thủy lực"
     ]
   },
@@ -4743,7 +4743,7 @@
       {
         "en": "Emergency services must despatch rescue teams quickly when severe flooding isolates communities from essential supplies.",
         "zh": "当严重洪灾使社区与外界的必需品供应中断时，应急部门必须迅速派遣救援队。",
-        "vi": "Các dịch vụ khẩn cấp phải nhanh chóng điều động các đội cứu hộ khi lũ lụt nghiêm trọng tách các cộng đồng khỏi nguồn cung cấp thiết yếu.",
+        "vi": "Các dịch vụ khẩn cấp phải nhanh chóng điều động đội cứu hộ khi lũ lụt nghiêm trọng cô lập các cộng đồng, khiến họ không tiếp cận được nhu yếu phẩm.",
         "fr": "Les services d’urgence doivent envoyer rapidement des équipes de secours lorsque de graves inondations privent les communautés de fournitures essentielles."
       }
     ],
@@ -4812,7 +4812,7 @@
       {
         "en": "Protecting forest corridors allows animals such as the panther to move safely between fragmented habitats.",
         "zh": "保护森林廊道可以让黑豹等动物在破碎的栖息地之间安全迁移。",
-        "vi": "Bảo vệ các hành lang rừng cho phép các động vật như báo đốm di chuyển an toàn giữa các môi trường sống bị phân mảnh.",
+        "vi": "Bảo vệ các hành lang rừng cho phép những loài như báo đen di chuyển an toàn giữa các môi trường sống bị chia cắt.",
         "fr": "La protection des corridors forestiers permet à des animaux comme la panthère de se déplacer en toute sécurité entre des habitats fragmentés."
       }
     ],
@@ -5056,7 +5056,7 @@
       {
         "en": "Regularly lubricating industrial machinery reduces friction, improves energy efficiency, and extends the working life of essential equipment.",
         "zh": "定期润滑工业机械可以减少摩擦、提高能源效率，并延长关键设备的使用寿命。",
-        "vi": "Việc bôi trơn thường xuyên máy móc công nghiệp làm giảm ma sát, nâng cao hiệu quả năng lượng và kéo dài thời gian làm việc của các thiết bị thiết yếu.",
+        "vi": "Việc bôi trơn máy móc công nghiệp thường xuyên làm giảm ma sát, nâng cao hiệu quả năng lượng và kéo dài tuổi thọ của các thiết bị thiết yếu.",
         "fr": "La lubrification régulière des machines industrielles réduit la friction, améliore l’efficacité énergétique et prolonge la durée de vie des équipements essentiels."
       }
     ],
@@ -5241,7 +5241,7 @@
       {
         "en": "We removed every root to eradicate weeds from the garden.",
         "zh": "我们清除了每一处草根，以彻底除去花园里的杂草。",
-        "vi": "Chúng tôi đã nhổ hết rễ cây để nhổ hết cỏ dại trong vườn.",
+        "vi": "Chúng tôi đã nhổ sạch từng cái rễ để diệt tận gốc cỏ dại trong vườn.",
         "fr": "Nous avons enlevé toutes les racines pour éradiquer les mauvaises herbes du jardin."
       },
       {
@@ -5310,13 +5310,13 @@
       {
         "en": "Automatic aggregation brings all my spending into one monthly report.",
         "zh": "自动汇总功能把我的所有开销整合成一份月度报告。",
-        "vi": "Tính tổng hợp tự động đưa tất cả chi tiêu của tôi vào một báo cáo hàng tháng.",
+        "vi": "Chức năng tổng hợp tự động gộp mọi khoản chi tiêu của tôi vào một báo cáo hàng tháng.",
         "fr": "L'agrégation automatique regroupe toutes mes dépenses dans un seul rapport mensuel."
       },
       {
         "en": "The aggregation of regional climate data allows researchers to identify broader patterns that individual observations may miss.",
         "zh": "汇集区域气候数据，能让研究人员识别出单次观测可能遗漏的更广泛规律。",
-        "vi": "Việc tổng hợp dữ liệu khí hậu khu vực cho phép các nhà nghiên cứu xác định các mẫu rộng hơn mà các quan sát riêng lẻ có thể bỏ lỡ.",
+        "vi": "Việc tổng hợp dữ liệu khí hậu khu vực cho phép các nhà nghiên cứu xác định những xu hướng tổng quát mà các quan sát riêng lẻ có thể bỏ lỡ.",
         "fr": "L'agrégation de données climatiques régionales permet aux chercheurs d'identifier des modèles plus larges que les observations individuelles pourraient manquer."
       }
     ],
@@ -5372,18 +5372,18 @@
       {
         "en": "Through the fog, I could barely discern the distant bridge.",
         "zh": "隔着浓雾，我几乎辨认不出远处的桥。",
-        "vi": "Qua màn sương mù, tôi khó có thể nhận ra cây cầu xa xôi.",
+        "vi": "Qua màn sương mù, tôi chỉ lờ mờ nhận ra cây cầu ở đằng xa.",
         "fr": "À travers le brouillard, je pouvais à peine distinguer le pont lointain."
       },
       {
         "en": "Without reliable evidence, consumers may find it difficult to discern whether environmental claims are genuinely credible.",
         "zh": "缺乏可靠证据时，消费者可能难以判断环保宣传是否真正可信。",
-        "vi": "Nếu không có bằng chứng đáng tin cậy, người tiêu dùng có thể khó phân biệt được liệu các yêu cầu về môi trường có thực sự đáng tin cậy hay không.",
+        "vi": "Nếu không có bằng chứng đáng tin cậy, người tiêu dùng có thể khó phân biệt liệu các tuyên bố về môi trường có thực sự đáng tin hay không.",
         "fr": "Sans preuves fiables, les consommateurs peuvent avoir du mal à déterminer si les allégations environnementales sont véritablement crédibles."
       }
     ],
     "col": [
-      "discern a pattern｜nhận ra một khuôn mẫu",
+      "discern a pattern｜nhận ra một quy luật",
       "discern a difference｜nhận ra sự khác biệt",
       "barely discern｜hầu như không nhận ra"
     ],
@@ -5411,12 +5411,12 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/hO42974_fra-0fee3126.ogg.cvrt.mp3",
     "tip_fr": "Plus formel, mettant l'accent sur l'effort pour voir ou percevoir des choses qui ne sont pas évidentes.",
     "col_zh": [
-      "察觉规律｜nhận ra một khuôn mẫu",
+      "察觉规律｜nhận ra một quy luật",
       "辨别差异｜nhận ra sự khác biệt",
       "勉强辨认出｜hầu như không nhận ra"
     ],
     "col_fr": [
-      "discerner un modèle｜nhận ra một khuôn mẫu",
+      "discerner un modèle｜nhận ra một quy luật",
       "discerner une différence｜nhận ra sự khác biệt",
       "discerner à peine｜hầu như không nhận ra"
     ]
@@ -5508,7 +5508,7 @@
       {
         "en": "The storm devastated the village, leaving many homes damaged.",
         "zh": "暴风雨重创了村庄，许多房屋受损。",
-        "vi": "Cơn bão đã tàn phá làng mạc, khiến nhiều ngôi nhà bị hư hại.",
+        "vi": "Cơn bão đã tàn phá ngôi làng, khiến nhiều ngôi nhà bị hư hại.",
         "fr": "La tempête a dévasté le village, endommageant de nombreuses maisons."
       },
       {
@@ -5588,13 +5588,13 @@
       {
         "en": "The goats rested in their enclosure beside the barn.",
         "zh": "山羊在谷仓旁的围栏里休息。",
-        "vi": "Những con dê nghỉ ngơi trong chuồng bên cạnh chuồng.",
+        "vi": "Những con dê nghỉ ngơi trong khu rào của chúng bên cạnh nhà kho.",
         "fr": "Les chèvres se reposaient dans leur enclos à côté de la grange."
       },
       {
         "en": "Wildlife parks should provide each enclosure with enough space for animals to display natural behaviour.",
         "zh": "野生动物园应为每个围场提供足够空间，让动物展现自然行为。",
-        "vi": "Các công viên động vật hoang dã nên cung cấp đủ không gian để động vật thể hiện hành vi tự nhiên.",
+        "vi": "Các công viên động vật hoang dã nên bảo đảm mỗi khu nuôi nhốt đủ rộng để động vật thể hiện hành vi tự nhiên.",
         "fr": "Les parcs animaliers devraient fournir à chaque enclos suffisamment d’espace pour que les animaux puissent afficher un comportement naturel."
       }
     ],
@@ -5796,7 +5796,7 @@
       {
         "en": "She dislikes materialism and prefers experiences to expensive possessions.",
         "zh": "她不喜欢物质至上的观念，更看重经历而非昂贵的物品。",
-        "vi": "Cô ấy ghét chủ nghĩa duy vật và thích trải nghiệm hơn là những tài sản đắt tiền.",
+        "vi": "Cô ấy ghét chủ nghĩa vật chất và thích trải nghiệm hơn là những tài sản đắt tiền.",
         "fr": "Elle n'aime pas le matérialisme et préfère les expériences aux possessions coûteuses."
       },
       {
@@ -5935,7 +5935,7 @@
       }
     ],
     "col": [
-      "adverse effects｜tác dụng phụ",
+      "adverse effects｜tác động bất lợi",
       "adverse weather conditions｜điều kiện thời tiết bất lợi",
       "an adverse reaction｜một phản ứng bất lợi",
       "adverse circumstances｜hoàn cảnh bất lợi"
@@ -5966,13 +5966,13 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/w156136_fra-c7ee771c.ogg.cvrt.mp3",
     "tip_fr": "adverse signifie défavorable ; l'adjectif anglais averse signifie hostile à, souvent suivi de to.",
     "col_zh": [
-      "不良影响｜tác dụng phụ",
+      "不良影响｜tác động bất lợi",
       "恶劣天气状况｜điều kiện thời tiết bất lợi",
       "不良反应｜một phản ứng bất lợi",
       "不利处境｜hoàn cảnh bất lợi"
     ],
     "col_fr": [
-      "effets indésirables｜tác dụng phụ",
+      "effets indésirables｜tác động bất lợi",
       "conditions météorologiques défavorables｜điều kiện thời tiết bất lợi",
       "une réaction indésirable｜một phản ứng bất lợi",
       "circonstances défavorables｜hoàn cảnh bất lợi"
@@ -6143,7 +6143,7 @@
       {
         "en": "Maintaining cordial relations between neighbouring countries can encourage cooperation on trade and environmental protection.",
         "zh": "邻国之间保持友好关系有助于促进贸易和环境保护方面的合作。",
-        "vi": "Duy trì mối quan hệ mật thiết giữa các nước láng giềng có thể khuyến khích hợp tác về thương mại và bảo vệ môi trường.",
+        "vi": "Duy trì quan hệ hữu nghị giữa các nước láng giềng có thể khuyến khích hợp tác về thương mại và bảo vệ môi trường.",
         "fr": "Le maintien de relations cordiales entre les pays voisins peut encourager la coopération en matière de commerce et de protection de l'environnement."
       }
     ],
@@ -6283,7 +6283,7 @@
       {
         "en": "Introducing carp into new habitats can disturb aquatic ecosystems by increasing sediment and reducing water clarity.",
         "zh": "将鲤鱼引入新栖息地可能增加水中泥沙、降低水体透明度，从而扰乱水生生态系统。",
-        "vi": "Việc đưa cá chép vào môi trường sống mới có thể làm xáo trộn hệ sinh thái nước bằng cách gia tăng trầm tích và giảm độ trong nước.",
+        "vi": "Việc đưa cá chép vào môi trường sống mới có thể làm xáo trộn hệ sinh thái nước do làm tăng trầm tích và giảm độ trong của nước.",
         "fr": "L'introduction de carpes dans de nouveaux habitats peut perturber les écosystèmes aquatiques en augmentant les sédiments et en réduisant la clarté de l'eau."
       }
     ],
@@ -6410,13 +6410,13 @@
       {
         "en": "Strong sunlight can degrade the fabric of outdoor chairs.",
         "zh": "强烈的阳光会损坏户外椅子的面料。",
-        "vi": "Ánh nắng mặt trời mạnh có thể làm giảm chất liệu của ghế ngoài trời.",
+        "vi": "Ánh nắng gắt có thể làm vải của ghế ngoài trời bị xuống cấp.",
         "fr": "La forte lumière du soleil peut dégrader le tissu des chaises d’extérieur."
       },
       {
         "en": "Intensive farming can degrade soil quality, making it harder to grow healthy crops in the future.",
         "zh": "集约化农业可能降低土壤质量，使今后更难种出健康的作物。",
-        "vi": "Thâm canh có thể làm giảm chất lượng đất, làm cho việc trồng trọt lành mạnh trong tương lai trở nên khó khăn hơn.",
+        "vi": "Thâm canh có thể làm suy giảm chất lượng đất, khiến việc trồng được cây khỏe mạnh trong tương lai trở nên khó khăn hơn.",
         "fr": "L’agriculture intensive peut dégrader la qualité des sols, rendant plus difficile la production de cultures saines à l’avenir."
       }
     ],
@@ -6487,7 +6487,7 @@
       {
         "en": "Construction workers use specialised equipment to hoist heavy materials safely, reducing physical strain and workplace injuries.",
         "zh": "建筑工人使用专用设备安全吊起重物，以减轻身体负担并减少工伤。",
-        "vi": "Công nhân xây dựng sử dụng thiết bị chuyên dụng để nâng vật liệu nặng lên an toàn, giảm căng thẳng thể chất và chấn thương tại nơi làm việc.",
+        "vi": "Công nhân xây dựng sử dụng thiết bị chuyên dụng để nâng vật liệu nặng một cách an toàn, giảm gắng sức và chấn thương tại nơi làm việc.",
         "fr": "Les travailleurs de la construction utilisent des équipements spécialisés pour lever des matériaux lourds en toute sécurité, réduisant ainsi la tension physique et les blessures au travail."
       }
     ],
@@ -6771,7 +6771,7 @@
       {
         "en": "Investment in public transport could revive declining town centres by making local businesses more accessible.",
         "zh": "投资公共交通可以让人们更方便地光顾当地商家，从而振兴衰落的城镇中心。",
-        "vi": "Đầu tư vào giao thông công cộng có thể làm sống lại các trung tâm thành phố đang suy giảm bằng cách làm cho các doanh nghiệp địa phương dễ tiếp cận hơn.",
+        "vi": "Đầu tư vào giao thông công cộng có thể vực dậy các khu trung tâm thị trấn đang sa sút bằng cách giúp người dân dễ tiếp cận các doanh nghiệp địa phương hơn.",
         "fr": "L’investissement dans les transports publics pourrait relancer les centres-villes en déclin en rendant les entreprises locales plus accessibles."
       }
     ],

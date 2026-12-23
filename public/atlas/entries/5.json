@@ -156,7 +156,7 @@
       {
         "en": "We usually visit our cousins for a week in July.",
         "zh": "我们通常在七月去表亲家住一周。",
-        "vi": "Gia đình mình thường sang thăm họ hàng khoảng một tuần vào tháng Bảy.",
+        "vi": "Gia đình mình thường đến thăm các anh chị em họ khoảng một tuần vào tháng Bảy.",
         "fr": "Nous rendons habituellement visite à nos cousins pendant une semaine en juillet."
       },
       {
@@ -228,7 +228,7 @@
       {
         "en": "Achieving zero carbon emissions will require substantial investment in renewable energy, public transport, and more efficient buildings.",
         "zh": "实现零碳排放需要对可再生能源、公共交通和能效更高的建筑进行大量投资。",
-        "vi": "Để đạt mức phát thải ròng bằng không, các quốc gia cần đầu tư mạnh vào năng lượng tái tạo, giao thông công cộng và các công trình tiết kiệm năng lượng.",
+        "vi": "Để đạt mức phát thải carbon bằng không, cần đầu tư lớn vào năng lượng tái tạo, giao thông công cộng và các công trình tiết kiệm năng lượng hơn.",
         "fr": "Atteindre zéro émission de carbone nécessitera des investissements substantiels dans les énergies renouvelables, les transports publics et des bâtiments plus efficaces."
       }
     ],
@@ -776,7 +776,7 @@
       {
         "en": "Encouraging customers to bring a reusable cup can help cafés reduce waste from disposable packaging.",
         "zh": "鼓励顾客自带可重复使用的杯子，可以帮助咖啡馆减少一次性包装垃圾。",
-        "vi": "Khuyến khích khách hàng mang theo bình giữ nhiệt hoặc cốc cá nhân có thể giúp các quán cà phê giảm lượng rác thải từ đồ nhựa dùng một lần.",
+        "vi": "Khuyến khích khách hàng mang theo cốc dùng nhiều lần có thể giúp các quán cà phê giảm rác thải từ bao bì dùng một lần.",
         "fr": "Encourager les clients à apporter un gobelet réutilisable peut aider les cafés à réduire les déchets provenant des emballages jetables."
       }
     ],
@@ -851,7 +851,7 @@
       {
         "en": "Documentary films can raise public awareness of environmental problems by showing their effects on local communities.",
         "zh": "纪录片可以通过展示环境问题对当地社区的影响，提高公众的环保意识。",
-        "vi": "Những bộ phim tài liệu có thể nâng cao nhận thức cộng đồng về các vấn đề môi trường bằng cách phơi bày thực trạng đang diễn ra tại các địa phương.",
+        "vi": "Phim tài liệu có thể nâng cao nhận thức của công chúng về các vấn đề môi trường bằng cách cho thấy tác động của chúng đối với cộng đồng địa phương.",
         "fr": "Les films documentaires peuvent sensibiliser le public aux problèmes environnementaux en montrant leurs effets sur les communautés locales."
       }
     ],
@@ -1106,7 +1106,7 @@
       {
         "en": "Governments must improve public transport, or else growing traffic congestion may undermine the economic benefits of urban development.",
         "zh": "政府必须改善公共交通，否则日益严重的交通拥堵可能削弱城市发展带来的经济效益。",
-        "vi": "Các nhà chức trách cần nâng cấp hệ thống giao thông công cộng, nếu không tình trạng ùn tắc ngày một nghiêm trọng sẽ cản trở đà tăng trưởng kinh tế đô thị.",
+        "vi": "Chính phủ phải cải thiện giao thông công cộng, nếu không tình trạng ùn tắc ngày càng tăng có thể làm suy giảm lợi ích kinh tế của việc phát triển đô thị.",
         "fr": "Les gouvernements doivent améliorer les transports publics, sinon les embouteillages croissants pourraient compromettre les avantages économiques du développement urbain."
       }
     ],
@@ -1244,7 +1244,7 @@
       }
     ],
     "col": [
-      "in advance｜làm trước, thông báo trước",
+      "in advance｜trước, từ trước",
       "in the morning｜vào buổi sáng",
       "in public｜ở nơi công cộng, công khai",
       "in time｜kịp giờ, đúng lúc"
@@ -1268,13 +1268,13 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Jl48896_fra-ee6778f0.ogg.cvrt.mp3",
     "tip_fr": "in two days signifie souvent « dans deux jours » ; on emploie aussi in devant les mois et les années.",
     "col_zh": [
-      "提前｜làm trước, thông báo trước",
+      "提前｜trước, từ trước",
       "在早上｜vào buổi sáng",
       "公开地；在公共场合｜ở nơi công cộng, công khai",
       "及时｜kịp giờ, đúng lúc"
     ],
     "col_fr": [
-      "à l'avance｜làm trước, thông báo trước",
+      "à l'avance｜trước, từ trước",
       "le matin｜vào buổi sáng",
       "en public｜ở nơi công cộng, công khai",
       "dans le temps｜kịp giờ, đúng lúc"
@@ -1665,7 +1665,7 @@
       "a piece of advice｜một lời khuyên",
       "a piece of equipment｜một thiết bị, một món dụng cụ",
       "a piece of music｜một bản nhạc",
-      "piece together｜xâu chuỗi, chắp vá thông tin"
+      "piece together｜chắp nối, xâu chuỗi thông tin"
     ],
     "fam": [],
     "syn": [],
@@ -1687,13 +1687,13 @@
       "一条建议｜một lời khuyên",
       "一件设备｜một thiết bị, một món dụng cụ",
       "一首乐曲｜một bản nhạc",
-      "拼凑；拼合｜xâu chuỗi, chắp vá thông tin"
+      "拼凑；拼合｜chắp nối, xâu chuỗi thông tin"
     ],
     "col_fr": [
       "un conseil｜một lời khuyên",
       "une pièce d'équipement｜một thiết bị, một món dụng cụ",
       "un morceau de musique｜một bản nhạc",
-      "reconstituer｜xâu chuỗi, chắp vá thông tin"
+      "reconstituer｜chắp nối, xâu chuỗi thông tin"
     ]
   },
   {
@@ -1921,7 +1921,7 @@
       {
         "en": "In geography today, we learned how rivers shape valleys.",
         "zh": "今天的地理课上，我们学习了河流如何塑造河谷。",
-        "vi": "Trong tiết địa lý hôm nay, cả lớp đã học về cách các dòng sông bồi đắp và tạo nên những thung lũng.",
+        "vi": "Trong tiết địa lý hôm nay, chúng tôi đã học về cách các dòng sông tạo hình nên những thung lũng.",
         "fr": "Aujourd’hui, en géographie, nous avons appris comment les rivières façonnent les vallées."
       },
       {
@@ -1995,7 +1995,7 @@
       {
         "en": "Reducing salt intake is an effective way to lower the risk of high blood pressure.",
         "zh": "减少盐的摄入量是降低高血压风险的有效方法。",
-        "vi": "Cắt giảm lượng muối tiêu thụ là một biện pháp thiết thực giúp hạn chế nguy cơ tăng huyết áp và các bệnh lý tim mạch.",
+        "vi": "Cắt giảm lượng muối ăn vào là một cách hiệu quả để hạ thấp nguy cơ tăng huyết áp.",
         "fr": "Réduire la consommation de sel est un moyen efficace de réduire le risque d’hypertension artérielle."
       }
     ],
@@ -2280,7 +2280,7 @@
     "col": [
       "a feeling of relief｜cảm giác nhẹ nhõm, thở phào nhẹ nhõm",
       "hurt someone's feelings｜làm tổn thương cảm xúc của ai",
-      "lose feeling｜mất cảm giác, tê buốt",
+      "lose feeling｜mất cảm giác, tê dại",
       "mixed feelings｜cảm xúc lẫn lộn, vui buồn xen lẫn"
     ],
     "fam": [
@@ -2307,13 +2307,13 @@
     "col_zh": [
       "如释重负的感觉｜cảm giác nhẹ nhõm, thở phào nhẹ nhõm",
       "伤害某人的感情｜làm tổn thương cảm xúc của ai",
-      "失去知觉｜mất cảm giác, tê buốt",
+      "失去知觉｜mất cảm giác, tê dại",
       "复杂的心情｜cảm xúc lẫn lộn, vui buồn xen lẫn"
     ],
     "col_fr": [
       "un sentiment de soulagement｜cảm giác nhẹ nhõm, thở phào nhẹ nhõm",
       "blesser les sentiments de quelqu'un｜làm tổn thương cảm xúc của ai",
-      "perdre le sentiment｜mất cảm giác, tê buốt",
+      "perdre le sentiment｜mất cảm giác, tê dại",
       "sentiments mitigés｜cảm xúc lẫn lộn, vui buồn xen lẫn"
     ]
   },
@@ -2603,7 +2603,7 @@
       {
         "en": "I want to grow tomatoes on our balcony.",
         "zh": "我想在我们的阳台上种番茄。",
-        "vi": "Mình muốn thử trồng mấy luống cà chua bi ngoài ban công.",
+        "vi": "Mình muốn trồng cà chua ngoài ban công.",
         "fr": "Je veux faire pousser des tomates sur notre balcon."
       },
       {
@@ -3372,7 +3372,7 @@
       {
         "en": "We rent a small flat above a busy bakery.",
         "zh": "我们在一家生意兴隆的面包店楼上租了一套小公寓。",
-        "vi": "Tụi mình thuê một căn hộ nhỏ nằm ngay phía trên một tiệm bánh bận rộn.",
+        "vi": "Tụi mình thuê một căn hộ nhỏ nằm ngay phía trên một tiệm bánh đông khách.",
         "fr": "Nous louons un petit appartement au dessus d'une boulangerie très fréquentée."
       },
       {
@@ -3862,7 +3862,7 @@
       {
         "en": "Schools should teach children how to evaluate online information rather than simply memorise facts.",
         "zh": "学校应教孩子如何评估网上的信息，而非只是死记事实。",
-        "vi": "Nhà trường nên rèn luyện cho học sinh năng lực đánh giá thông tin trực tuyến thay vì chỉ bắt các em ghi nhớ máy móc các sự kiện.",
+        "vi": "Nhà trường nên dạy học sinh cách đánh giá thông tin trên mạng thay vì chỉ bắt các em ghi nhớ kiến thức một cách máy móc.",
         "fr": "Les écoles devraient apprendre aux enfants à évaluer les informations en ligne plutôt que de simplement mémoriser des faits."
       }
     ],
@@ -4006,7 +4006,7 @@
     "col": [
       "carry a bag｜xách túi",
       "carry passengers｜chở hành khách",
-      "carry a virus｜mang mầm virus trong người",
+      "carry a virus｜mang virus trong người",
       "carry out research｜tiến hành nghiên cứu"
     ],
     "fam": [
@@ -4030,13 +4030,13 @@
     "col_zh": [
       "提包｜xách túi",
       "运送乘客｜chở hành khách",
-      "携带病毒｜mang mầm virus trong người",
+      "携带病毒｜mang virus trong người",
       "开展研究｜tiến hành nghiên cứu"
     ],
     "col_fr": [
       "porter un sac｜xách túi",
       "transporter des passagers｜chở hành khách",
-      "porteur d'un virus｜mang mầm virus trong người",
+      "porteur d'un virus｜mang virus trong người",
       "effectuer des recherches｜tiến hành nghiên cứu"
     ]
   },
@@ -4519,7 +4519,7 @@
     "note": "",
     "id": "waiter",
     "m": 31,
-    "vi_word": "bồi bàn, nam phục vụ",
+    "vi_word": "người phục vụ bàn, bồi bàn",
     "zh_word": "餐厅服务员",
     "zh": "餐厅服务员；男侍者",
     "fr_word": "serveur",
@@ -4786,7 +4786,7 @@
     "col": [
       "a funny story｜một câu chuyện vui, câu chuyện hài",
       "a funny joke｜một mẩu chuyện cười dí dỏm",
-      "a funny smell｜mùi khang khác, mùi lạ lùng",
+      "a funny smell｜mùi lạ",
       "find something funny｜thấy điều gì đó buồn cười"
     ],
     "fam": [
@@ -4817,13 +4817,13 @@
     "col_zh": [
       "好笑的故事｜một câu chuyện vui, câu chuyện hài",
       "好笑的笑话｜một mẩu chuyện cười dí dỏm",
-      "奇怪的气味｜mùi khang khác, mùi lạ lùng",
+      "奇怪的气味｜mùi lạ",
       "觉得某事好笑｜thấy điều gì đó buồn cười"
     ],
     "col_fr": [
       "une histoire drôle｜một câu chuyện vui, câu chuyện hài",
       "une drôle de blague｜một mẩu chuyện cười dí dỏm",
-      "une drôle d'odeur｜mùi khang khác, mùi lạ lùng",
+      "une drôle d'odeur｜mùi lạ",
       "trouver quelque chose de drôle｜thấy điều gì đó buồn cười"
     ]
   },
@@ -4933,7 +4933,7 @@
       {
         "en": "Our old dog sleeps beside the warm kitchen stove.",
         "zh": "我们家的老狗睡在温暖的厨房炉子旁。",
-        "vi": "Chú chó già của gia đình tôi nằm ngủ ngoan cạnh chiếc bếp ấm trong căn bếp.",
+        "vi": "Chú chó già của gia đình tôi nằm ngủ cạnh chiếc bếp lò ấm áp trong nhà bếp.",
         "fr": "Notre vieux chien dort à côté de la cuisinière chaude."
       },
       {
@@ -5219,7 +5219,7 @@
       {
         "en": "Our neighbours came outside to welcome us home.",
         "zh": "邻居们走到外面，欢迎我们回家。",
-        "vi": "Hàng xóm xung quanh đều bước ra cửa để chào mừng gia đình chúng tôi dọn về nhà mới.",
+        "vi": "Hàng xóm đã ra ngoài để chào đón chúng tôi trở về nhà.",
         "fr": "Nos voisins sont sortis pour nous accueillir à la maison."
       },
       {
@@ -5289,7 +5289,7 @@
       {
         "en": "Growing strawberries locally can reduce transport distances, although heated greenhouses may increase overall energy consumption.",
         "zh": "在本地种植草莓可以缩短运输距离，但加温温室可能增加总体能源消耗。",
-        "vi": "Trồng dâu tây tại địa phương giúp rút ngắn quãng đường vận chuyển, tuy nhiên việc dùng nhà kính sưởi nhiệt lại có thể làm tăng lượng điện năng tiêu thụ chung.",
+        "vi": "Trồng dâu tây tại địa phương giúp rút ngắn quãng đường vận chuyển, tuy nhiên việc dùng nhà kính có sưởi lại có thể làm tăng tổng lượng năng lượng tiêu thụ.",
         "fr": "Cultiver des fraises localement peut réduire les distances de transport, même si les serres chauffées peuvent augmenter la consommation globale d'énergie."
       }
     ],
@@ -5742,7 +5742,7 @@
       {
         "en": "Teaching basic cooking skills at school can help young people develop healthier eating habits.",
         "zh": "在学校教授基本烹饪技能，有助于年轻人养成更健康的饮食习惯。",
-        "vi": "Rèn luyện các kỹ năng nấu ăn cơ bản ngay từ trường học sẽ giúp giới trẻ hình thành thói quen ăn uống lành mạnh và tự lập hơn.",
+        "vi": "Dạy các kỹ năng nấu ăn cơ bản ở trường có thể giúp giới trẻ hình thành thói quen ăn uống lành mạnh hơn.",
         "fr": "Enseigner les compétences de base en cuisine à l’école peut aider les jeunes à développer des habitudes alimentaires plus saines."
       }
     ],
@@ -5807,7 +5807,7 @@
       {
         "en": "My family gathers around the kitchen table every Sunday.",
         "zh": "我的家人每周日都会围坐在厨房的餐桌旁。",
-        "vi": "Cả nhà tôi thường quây quần bên bàn ăn vào mỗi tối Chủ nhật.",
+        "vi": "Cả nhà tôi thường quây quần bên bàn ăn trong bếp vào Chủ nhật hằng tuần.",
         "fr": "Ma famille se réunit autour de la table de la cuisine tous les dimanches."
       },
       {
@@ -5880,7 +5880,7 @@
       {
         "en": "Public buildings can set an example by using renewable energy and reducing unnecessary water consumption.",
         "zh": "公共建筑可以通过使用可再生能源和减少不必要的用水来树立榜样。",
-        "vi": "Các cơ quan công quyền nên đi đầu làm gương bằng việc chuyển sang dùng năng lượng tái tạo và triệt để tiết kiệm nước sinh hoạt.",
+        "vi": "Các công trình công cộng có thể làm gương bằng cách sử dụng năng lượng tái tạo và giảm việc tiêu thụ nước không cần thiết.",
         "fr": "Les bâtiments publics peuvent donner l’exemple en utilisant les énergies renouvelables et en réduisant la consommation d’eau inutile."
       }
     ],
@@ -5941,20 +5941,20 @@
       {
         "en": "My cousin is coming to stay with us in December.",
         "zh": "我表亲十二月要来我们家住。",
-        "vi": "Anh họ tôi sẽ về ở cùng gia đình chúng tôi vào tháng Mười hai.",
+        "vi": "Anh họ tôi sẽ về ở cùng gia đình chúng tôi vào tháng Mười Hai.",
         "fr": "Mon cousin vient chez nous en décembre."
       },
       {
         "en": "In many northern countries, energy demand increases in December as households need more heating during colder weather.",
         "zh": "在许多北方国家，十二月天气更冷，家庭需要更多供暖，因此能源需求增加。",
-        "vi": "Tại nhiều quốc gia vùng khí hậu lạnh, nhu cầu tiêu thụ năng lượng tăng vọt vào tháng Mười hai do các hộ gia đình phải tăng cường sưởi ấm trong mùa đông giá rét.",
+        "vi": "Tại nhiều quốc gia vùng khí hậu lạnh, nhu cầu tiêu thụ năng lượng tăng vọt vào tháng Mười Hai do các hộ gia đình phải tăng cường sưởi ấm trong mùa đông giá rét.",
         "fr": "Dans de nombreux pays du Nord, la demande d’énergie augmente en décembre car les ménages ont besoin de plus de chauffage par temps froid."
       }
     ],
     "col": [
-      "in December｜vào tháng Mười hai",
-      "early December｜đầu tháng Mười hai",
-      "late December｜cuối tháng Mười hai"
+      "in December｜vào tháng Mười Hai",
+      "early December｜đầu tháng Mười Hai",
+      "late December｜cuối tháng Mười Hai"
     ],
     "fam": [],
     "syn": [],
@@ -5972,14 +5972,14 @@
     "zh_word": "十二月",
     "tip_fr": "Le nom du mois prend une majuscule ; « en décembre » se dit in December.",
     "col_zh": [
-      "在十二月｜vào tháng Mười hai",
-      "十二月初｜đầu tháng Mười hai",
-      "十二月下旬｜cuối tháng Mười hai"
+      "在十二月｜vào tháng Mười Hai",
+      "十二月初｜đầu tháng Mười Hai",
+      "十二月下旬｜cuối tháng Mười Hai"
     ],
     "col_fr": [
-      "en décembre｜vào tháng Mười hai",
-      "début décembre｜đầu tháng Mười hai",
-      "fin décembre｜cuối tháng Mười hai"
+      "en décembre｜vào tháng Mười Hai",
+      "début décembre｜đầu tháng Mười Hai",
+      "fin décembre｜cuối tháng Mười Hai"
     ]
   },
   {
@@ -6010,7 +6010,7 @@
       {
         "en": "Raising coastal barriers by one metre could help protect nearby homes from increasingly severe flooding.",
         "zh": "将海岸屏障加高一米，有助于保护附近住宅免受日益严重的洪水侵袭。",
-        "vi": "Nâng cao các tuyến đê chắn sóng ven biển thêm một mét có thể bảo vệ hàng ngàn ngôi nhà trước những đợt triều cường và ngập lụt ngày càng khắc nghiệt.",
+        "vi": "Nâng cao các công trình chắn sóng ven biển thêm một mét có thể giúp bảo vệ những ngôi nhà gần đó trước tình trạng ngập lụt ngày càng nghiêm trọng.",
         "fr": "L'élévation des barrières côtières d'un mètre pourrait contribuer à protéger les habitations voisines contre des inondations de plus en plus graves."
       }
     ],
@@ -6587,7 +6587,7 @@
       {
         "en": "Students who take notes in their own words may develop a deeper understanding of complex material.",
         "zh": "用自己的话记笔记的学生可能会对复杂的学习材料形成更深入的理解。",
-        "vi": "Những học sinh có thói quen ghi chú lại bài học bằng chính lời văn của mình thường sẽ hiểu sâu sắc và nhớ lâu hơn những kiến thức phức tạp.",
+        "vi": "Những học sinh ghi chép bài bằng lời văn của chính mình có thể hiểu sâu hơn những kiến thức phức tạp.",
         "fr": "Les étudiants qui prennent des notes dans leurs propres mots peuvent développer une compréhension plus profonde d’un matériel complexe."
       }
     ],
@@ -6664,7 +6664,7 @@
       {
         "en": "Energy consumption may fall if governments encourage households to install better insulation and efficient heating systems.",
         "zh": "如果政府鼓励家庭改善隔热条件并安装高效供暖系统，能源消耗可能会下降。",
-        "vi": "Lượng điện năng tiêu thụ có thể giảm bớt nếu các cấp chính quyền khuyến khích các hộ dân lắp đặt hệ thống cách nhiệt và các thiết bị sưởi tiết kiệm điện.",
+        "vi": "Lượng năng lượng tiêu thụ có thể giảm nếu chính phủ khuyến khích các hộ gia đình lắp đặt vật liệu cách nhiệt tốt hơn và hệ thống sưởi hiệu suất cao.",
         "fr": "La consommation d’énergie pourrait diminuer si les gouvernements encourageaient les ménages à installer une meilleure isolation et des systèmes de chauffage efficaces."
       }
     ],

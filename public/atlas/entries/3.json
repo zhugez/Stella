@@ -89,7 +89,7 @@
       {
         "en": "I was late because my bicycle had a flat tyre.",
         "zh": "我迟到了，因为我的自行车轮胎没气了。",
-        "vi": "Tôi đi làm muộn vì xe đạp bị thủng xăm giữa đường.",
+        "vi": "Tôi đến muộn vì xe đạp của tôi bị xịt lốp.",
         "fr": "J'étais en retard parce que mon vélo avait un pneu crevé."
       },
       {
@@ -175,7 +175,7 @@
       {
         "en": "As populations age, governments need to invest more in accessible housing and community healthcare services.",
         "zh": "随着人口老龄化，政府需要加大对无障碍住房和社区医疗服务的投入。",
-        "vi": "Trước thực trạng già hóa dân số, chính quyền cần rót ngân sách nhiều hơn vào nhà ở tiện ích và dịch vụ y tế cộng đồng.",
+        "vi": "Khi dân số già đi, chính phủ cần đầu tư nhiều hơn vào nhà ở dễ tiếp cận và dịch vụ y tế cộng đồng.",
         "fr": "À mesure que la population vieillit, les gouvernements doivent investir davantage dans des logements accessibles et des services de santé communautaires."
       }
     ],
@@ -604,7 +604,7 @@
       {
         "en": "Governments should remain open to public feedback when developing policies that affect access to essential services.",
         "zh": "政府制定影响基本服务获取的政策时，应保持开放态度，听取公众反馈。",
-        "vi": "Chính phủ nên giữ tinh thần cầu thị trước ý kiến đóng góp của người dân khi ban hành các chính sách tác động đến dịch vụ thiết yếu.",
+        "vi": "Chính phủ nên sẵn sàng lắng nghe phản hồi của người dân khi xây dựng các chính sách ảnh hưởng đến việc tiếp cận dịch vụ thiết yếu.",
         "fr": "Les gouvernements devraient rester ouverts aux commentaires du public lorsqu’ils élaborent des politiques qui affectent l’accès aux services essentiels."
       }
     ],
@@ -1264,7 +1264,7 @@
       {
         "en": "Regular access to green spaces helps urban residents relax and may improve their overall mental health.",
         "zh": "经常接触绿地有助于城市居民放松，也可能改善他们的整体心理健康。",
-        "vi": "Thường xuyên dạo bộ nơi công viên rợp bóng cây giúp người dân thành phố giải tỏa căng thẳng và cải thiện sức khỏe tinh thần.",
+        "vi": "Thường xuyên được tiếp cận không gian xanh giúp cư dân thành thị thư giãn và có thể cải thiện sức khỏe tinh thần nói chung của họ.",
         "fr": "L’accès régulier aux espaces verts aide les citadins à se détendre et peut améliorer leur santé mentale globale."
       }
     ],
@@ -1330,7 +1330,7 @@
       {
         "en": "Rising summer temperatures may increase demand for electricity as more households rely on air conditioning.",
         "zh": "夏季气温上升可能使更多家庭依赖空调，从而增加电力需求。",
-        "vi": "Nhiệt độ mùa hè tăng cao có thể đẩy nhu cầu dùng điện lên chóng mặt khi ngày càng nhiều hộ gia đình bật máy lạnh liên tục.",
+        "vi": "Nhiệt độ mùa hè tăng có thể làm nhu cầu dùng điện tăng theo khi ngày càng nhiều hộ gia đình phải dùng máy lạnh.",
         "fr": "La hausse des températures estivales pourrait accroître la demande d’électricité, car de plus en plus de ménages dépendent de la climatisation."
       }
     ],
@@ -1529,13 +1529,13 @@
       {
         "en": "We watched small fish swimming under the wooden bridge.",
         "zh": "我们看着小鱼在木桥下游动。",
-        "vi": "Tụi mình đứng tựa lan can nhìn đàn cá nhỏ tung tăng bơi lội dưới chân cầu gỗ.",
+        "vi": "Tụi mình ngắm đàn cá nhỏ bơi dưới cây cầu gỗ.",
         "fr": "Nous avons observé des petits poissons nager sous le pont en bois."
       },
       {
         "en": "Eating locally caught fish can support coastal communities, provided that fishing practices protect marine ecosystems.",
         "zh": "只要捕捞方式能保护海洋生态系统，食用本地捕获的鱼就能支持沿海社区。",
-        "vi": "Tiêu thụ hải sản đánh bắt tại chỗ sẽ tiếp thêm nguồn lực cho ngư dân ven biển, miễn là phương thức đánh bắt tôn trọng hệ sinh thái đại dương.",
+        "vi": "Ăn cá được đánh bắt tại địa phương có thể hỗ trợ các cộng đồng ven biển, miễn là hoạt động đánh bắt bảo vệ được hệ sinh thái biển.",
         "fr": "Manger du poisson pêché localement peut soutenir les communautés côtières, à condition que les pratiques de pêche protègent les écosystèmes marins."
       }
     ],
@@ -1650,7 +1650,7 @@
       {
         "en": "Several sheep were resting under a tree near the farm.",
         "zh": "几只绵羊正在农场附近的一棵树下休息。",
-        "vi": "Mấy con cừu đang nằm thảnh thơi nhai cỏ dưới bóng cây gần nông trại.",
+        "vi": "Vài con cừu đang nằm nghỉ dưới một gốc cây gần nông trại.",
         "fr": "Plusieurs moutons se reposaient sous un arbre près de la ferme."
       },
       {
@@ -1732,7 +1732,7 @@
     ],
     "col": [
       "primary school｜trường tiểu học",
-      "secondary school｜trường trung học cơ sở",
+      "secondary school｜trường trung học",
       "school of thought｜trường phái tư tưởng",
       "a school of fish｜một đàn cá bơi cùng nhau"
     ],
@@ -1757,13 +1757,13 @@
     "tip_fr": "go to school signifie aller à l'école pour étudier ; go to the school signifie se rendre dans les locaux de l'école.",
     "col_zh": [
       "小学｜trường tiểu học",
-      "中学｜trường trung học cơ sở",
+      "中学｜trường trung học",
       "学派｜trường phái tư tưởng",
       "一群鱼｜một đàn cá bơi cùng nhau"
     ],
     "col_fr": [
       "école primaire｜trường tiểu học",
-      "école secondaire｜trường trung học cơ sở",
+      "école secondaire｜trường trung học",
       "école de pensée｜trường phái tư tưởng",
       "un banc de poissons｜một đàn cá bơi cùng nhau"
     ]
@@ -2068,7 +2068,7 @@
     "col": [
       "bare feet｜chân trần, chân đất",
       "on your feet｜đang đứng, đứng làm việc",
-      "six feet tall｜cao sáu thước (khoảng 1m83)",
+      "six feet tall｜cao sáu foot (khoảng 1m83)",
       "get to your feet｜đứng dậy"
     ],
     "fam": [
@@ -2092,13 +2092,13 @@
     "col_zh": [
       "赤脚｜chân trần, chân đất",
       "站着｜đang đứng, đứng làm việc",
-      "六英尺高｜cao sáu thước (khoảng 1m83)",
+      "六英尺高｜cao sáu foot (khoảng 1m83)",
       "站起来｜đứng dậy"
     ],
     "col_fr": [
       "pieds nus｜chân trần, chân đất",
       "à tes pieds｜đang đứng, đứng làm việc",
-      "six pieds de haut｜cao sáu thước (khoảng 1m83)",
+      "six pieds de haut｜cao sáu foot (khoảng 1m83)",
       "se lever｜đứng dậy"
     ]
   },
@@ -2198,7 +2198,7 @@
       {
         "en": "We curled up on the sofa after dinner.",
         "zh": "晚饭后，我们蜷坐在沙发上。",
-        "vi": "Ăn cơm xong, tụi mình cuộn tròn trên chiếc ghế sô-pha xem phim.",
+        "vi": "Ăn tối xong, tụi mình cuộn mình trên ghế sô-pha.",
         "fr": "Nous nous sommes blottis sur le canapé après le dîner."
       },
       {
@@ -2326,7 +2326,7 @@
       {
         "en": "We had rice with steamed fish for dinner.",
         "zh": "我们晚餐吃了米饭和清蒸鱼。",
-        "vi": "Bữa tối nay nhà tôi ăn cơm với cá hấp gừng.",
+        "vi": "Bữa tối nhà tôi ăn cơm với cá hấp.",
         "fr": "Nous avons mangé du riz avec du poisson cuit à la vapeur pour le dîner."
       },
       {
@@ -2620,7 +2620,7 @@
       {
         "en": "Walking to the shops takes about ten minutes.",
         "zh": "步行去商店大约需要十分钟。",
-        "vi": "Đi bộ từ đây ra mấy cửa hàng tạp hóa chỉ mất tầm mười phút.",
+        "vi": "Đi bộ ra khu cửa hàng mất khoảng mười phút.",
         "fr": "Marcher jusqu'aux magasins prend environ dix minutes."
       },
       {
@@ -2697,7 +2697,7 @@
       {
         "en": "What name did you choose for your new kitten?",
         "zh": "你给新来的小猫取了什么名字？",
-        "vi": "Bạn đã chọn đặt tên gì cho chú mèo con mới nuôi chưa?",
+        "vi": "Bạn chọn tên gì cho chú mèo con mới nuôi vậy?",
         "fr": "Quel nom avez-vous choisi pour votre nouveau chaton ?"
       },
       {
@@ -3309,7 +3309,7 @@
       "kitchen knife｜dao làm bếp, dao chặt thái",
       "sharp knife｜con dao sắc bén",
       "bread knife｜dao cắt bánh mì (lưỡi răng cưa)",
-      "knife and fork｜bộ dao nĩa ăn cơm"
+      "knife and fork｜dao và nĩa"
     ],
     "fam": [
       "knives (n.)"
@@ -3333,13 +3333,13 @@
       "菜刀｜dao làm bếp, dao chặt thái",
       "锋利的刀｜con dao sắc bén",
       "面包刀｜dao cắt bánh mì (lưỡi răng cưa)",
-      "刀叉｜bộ dao nĩa ăn cơm"
+      "刀叉｜dao và nĩa"
     ],
     "col_fr": [
       "couteau de cuisine｜dao làm bếp, dao chặt thái",
       "couteau bien aiguisé｜con dao sắc bén",
       "couteau à pain｜dao cắt bánh mì (lưỡi răng cưa)",
-      "couteau et fourchette｜bộ dao nĩa ăn cơm"
+      "couteau et fourchette｜dao và nĩa"
     ]
   },
   {
@@ -3723,7 +3723,7 @@
       {
         "en": "The cat squeezed between the sofa and the wall.",
         "zh": "猫从沙发和墙之间挤了过去。",
-        "vi": "Chú mèo luồn lách lách mình qua khe hẹp giữa ghế sô-pha và bức tường.",
+        "vi": "Chú mèo lách mình qua khe hẹp giữa ghế sô-pha và bức tường.",
         "fr": "Le chat se serra entre le canapé et le mur."
       },
       {
@@ -3942,7 +3942,7 @@
       {
         "en": "Schools should give students enough time to explore creative activities alongside their preparation for formal examinations.",
         "zh": "学校应在学生准备正式考试的同时，给予他们足够的时间探索创意活动。",
-        "vi": "Nhà trường nên dành cho học sinh đủ quỹ thời gian để trải nghiệm các hoạt động sáng tạo, thay vì chỉ dồn toàn lực vào ôn thi học kỳ.",
+        "vi": "Nhà trường nên cho học sinh đủ thời gian để khám phá các hoạt động sáng tạo song song với việc chuẩn bị cho các kỳ thi chính thức.",
         "fr": "Les écoles devraient accorder aux élèves suffisamment de temps pour explorer des activités créatives parallèlement à leur préparation aux examens formels."
       }
     ],
@@ -4146,7 +4146,7 @@
       {
         "en": "We danced in the kitchen while dinner was cooking.",
         "zh": "晚饭还在做的时候，我们在厨房里跳起了舞。",
-        "vi": "Trong lúc đợi cơm sôi trên bếp, tụi mình bật nhạc lên rồi nhảy nhót ngay giữa gian bếp.",
+        "vi": "Tụi mình nhảy múa trong bếp trong lúc chờ bữa tối chín.",
         "fr": "Nous avons dansé dans la cuisine pendant que le dîner préparait."
       },
       {
@@ -4439,13 +4439,13 @@
       {
         "en": "My cousin moved to Australia to study marine biology.",
         "zh": "我的表亲搬到澳大利亚学习海洋生物学。",
-        "vi": "Người em họ của tôi đã sang Úc định cư và theo học ngành sinh vật biển.",
+        "vi": "Anh họ tôi đã chuyển sang Úc để học ngành sinh học biển.",
         "fr": "Mon cousin a déménagé en Australie pour étudier la biologie marine."
       },
       {
         "en": "Australia attracts international students through its universities, diverse cities, and opportunities to study in English.",
         "zh": "澳大利亚凭借其大学、多元化城市以及英语授课的学习机会吸引国际学生。",
-        "vi": "Nước Úc thu hút đông đảo du học sinh quốc tế nhờ hệ thống đại học uy tín, các đô thị đa văn hóa và môi trường học tập hoàn toàn bằng tiếng Anh.",
+        "vi": "Nước Úc thu hút sinh viên quốc tế nhờ các trường đại học, những thành phố đa dạng và cơ hội học tập bằng tiếng Anh.",
         "fr": "L'Australie attire les étudiants internationaux grâce à ses universités, ses villes diverses et ses possibilités d'étudier en anglais."
       }
     ],
@@ -4517,7 +4517,7 @@
       {
         "en": "Schools must ensure that students are ready to meet the demands of a rapidly changing workplace.",
         "zh": "学校必须确保学生做好准备，以应对快速变化的职场需求。",
-        "vi": "Nhà trường cần trang bị chu đáo để sinh viên sẵn sàng đáp ứng những đòi hỏi khắt khe của thị trường lao động biến đổi không ngừng.",
+        "vi": "Nhà trường phải bảo đảm học sinh sẵn sàng đáp ứng yêu cầu của môi trường làm việc đang thay đổi nhanh chóng.",
         "fr": "Les écoles doivent s’assurer que les élèves sont prêts à répondre aux exigences d’un milieu de travail en évolution rapide."
       }
     ],
@@ -5034,7 +5034,7 @@
       {
         "en": "She wore a red coat to the winter market.",
         "zh": "她穿着一件红色外套去了冬季集市。",
-        "vi": "Cô ấy khoác chiếc áo choàng đỏ rực đi dạo chợ phiên mùa đông.",
+        "vi": "Cô ấy mặc chiếc áo khoác đỏ đi chợ mùa đông.",
         "fr": "Elle portait un manteau rouge au marché d'hiver."
       },
       {
@@ -5102,7 +5102,7 @@
       {
         "en": "Regular conversation with fluent speakers helps language learners develop confidence and improve their listening skills.",
         "zh": "经常与语言流利的人交谈有助于语言学习者建立信心并提高听力。",
-        "vi": "Thường xuyên trò chuyện với những người nói tiếng Anh lưu loát giúp người học bồi đắp sự tự tin và nâng cao rõ rệt kỹ năng nghe hiểu.",
+        "vi": "Thường xuyên trò chuyện với những người nói lưu loát giúp người học ngoại ngữ thêm tự tin và cải thiện kỹ năng nghe.",
         "fr": "Une conversation régulière avec des locuteurs parlant couramment aide les apprenants en langues à développer leur confiance et à améliorer leurs capacités d'écoute."
       }
     ],
@@ -5374,7 +5374,7 @@
       {
         "en": "Rapid urban growth in Asia has increased the need for affordable housing and reliable public transport.",
         "zh": "亚洲城市的快速发展增加了对可负担住房和可靠公共交通的需求。",
-        "vi": "Tốc độ đô thị hóa nhanh chóng ở châu Á làm gia tăng bức thiết nhu cầu về nhà ở giá bình dân và mạng lưới giao thông công cộng đáng tin cậy.",
+        "vi": "Tốc độ đô thị hóa nhanh ở châu Á đã làm tăng nhu cầu về nhà ở giá phải chăng và giao thông công cộng đáng tin cậy.",
         "fr": "La croissance urbaine rapide en Asie a accru le besoin de logements abordables et de transports publics fiables."
       }
     ],
@@ -6141,7 +6141,7 @@
       {
         "en": "Encouraging children to drink water instead of sugary beverages may improve their dental health over time.",
         "zh": "鼓励儿童喝水而非含糖饮料，长远来看可能改善他们的牙齿健康。",
-        "vi": "Tập cho trẻ thói quen uống nước lọc thay vì các loại nước ngọt có ga sẽ giúp cải thiện sức khỏe răng miệng của các em về lâu dài.",
+        "vi": "Khuyến khích trẻ uống nước lọc thay cho đồ uống có đường có thể giúp cải thiện sức khỏe răng miệng của các em theo thời gian.",
         "fr": "Encourager les enfants à boire de l’eau plutôt que des boissons sucrées peut améliorer leur santé dentaire au fil du temps."
       }
     ],
@@ -6631,7 +6631,7 @@
       {
         "en": "Hey, you left your umbrella beside the door!",
         "zh": "喂，你把伞落在门边了！",
-        "vi": "Này ơi, bạn để quên cây dù ở ngay cạnh cửa kìa!",
+        "vi": "Này, bạn để quên cây dù ngay cạnh cửa kìa!",
         "fr": "Hé, tu as laissé ton parapluie près de la porte !"
       },
       {
@@ -6689,7 +6689,7 @@
       {
         "en": "He poured cold cola into a glass with ice.",
         "zh": "他把冰可乐倒进一个放了冰块的玻璃杯。",
-        "vi": "Cậu ấy rót một ly cô-la mát lạnh vào cốc đầy đá.",
+        "vi": "Cậu ấy rót cô-la lạnh vào chiếc cốc có đá.",
         "fr": "Il versa du cola froid dans un verre avec de la glace."
       },
       {
@@ -6759,13 +6759,13 @@
       {
         "en": "I always take a warm shower after cycling home.",
         "zh": "我骑车回家后总会洗个温水澡。",
-        "vi": "Cứ mỗi lần đạp xe về tới nhà, tôi lại đi tắm một vòi sen nước ấm cho sảng khoái.",
+        "vi": "Đạp xe về đến nhà, lần nào tôi cũng tắm vòi sen nước ấm.",
         "fr": "Je prends toujours une douche chaude après être rentré chez moi à vélo."
       },
       {
         "en": "Taking shorter showers is a simple way for households to reduce both water consumption and energy use.",
         "zh": "缩短淋浴时间是家庭减少用水和能源消耗的一种简单方法。",
-        "vi": "Tắm vòi sen nhanh hơn là một cách đơn giản giúp các hộ gia đình tiết kiệm cả lượng nước sinh hoạt lẫn chi phí tiền điện.",
+        "vi": "Tắm vòi sen nhanh hơn là một cách đơn giản giúp các hộ gia đình giảm cả lượng nước lẫn năng lượng tiêu thụ.",
         "fr": "Prendre des douches plus courtes est un moyen simple pour les ménages de réduire à la fois leur consommation d’eau et d’énergie."
       }
     ],
@@ -6832,7 +6832,7 @@
     ],
     "col": [
       "plant a tree｜trồng cây",
-      "climb a tree｜leo trèo cây",
+      "climb a tree｜leo cây, trèo cây",
       "tree trunk｜thân cây gỗ",
       "family tree｜cây gia phả, phả hệ gia đình"
     ],
@@ -6854,13 +6854,13 @@
     "tip_fr": "tree désigne un arbre ; wood peut désigner le bois (matière), tandis que woods désigne généralement un bois, une forêt.",
     "col_zh": [
       "种树｜trồng cây",
-      "爬树｜leo trèo cây",
+      "爬树｜leo cây, trèo cây",
       "树干｜thân cây gỗ",
       "家谱｜cây gia phả, phả hệ gia đình"
     ],
     "col_fr": [
       "planter un arbre｜trồng cây",
-      "grimper à un arbre｜leo trèo cây",
+      "grimper à un arbre｜leo cây, trèo cây",
       "tronc d'arbre｜thân cây gỗ",
       "arbre généalogique｜cây gia phả, phả hệ gia đình"
     ]

@@ -68,6 +68,15 @@ const csv = [
 const csvRows = fs.readFileSync(path.join(root, "data/word-atlas.csv"), "utf8").replace(/\r\n$/, "").split("\r\n");
 csv.forEach((row, i) => row !== csvRows[i] && fail(`data/word-atlas.csv row ${i + 1} differs from data/word-atlas.json: ${row.split(",")[0]}`));
 
+const plain = (s) => (s || "").toLowerCase().replace(/[\s.]+/g, " ").trim();
+/** Vietnamese example -> English example, to find a translation that sits under the wrong sentence. */
+const translated = new Map();
+/** Share of words two sentences have in common. Synonym entries may have near-identical examples. */
+const overlap = (a, b) => {
+  const [x, y] = [new Set(a.split(" ")), new Set(b.split(" "))];
+  return x.intersection(y).size / x.union(y).size;
+};
+
 let entries = 0;
 let examples = 0;
 for (let n = 0; n * index.chunk < index.count; n++) {
@@ -100,6 +109,13 @@ for (let n = 0; n * index.chunk < index.count; n++) {
     const tipWords = (e.tip || "").replace(new RegExp(`(^|[^${latin}])/[^/\\s]+/`, "g"), "$1 ").match(new RegExp(`[${latin}][${latin}'-]*[${latin}]`, "g")) || [];
     const lostFr = tipWords.filter((t) => !new RegExp(`(?<![${latin}])${t}(?![${latin}])`, "i").test(e.tip_fr || ""));
     if (lostFr.length) fail(`tip_fr lost English words: ${e.id}: ${lostFr.join(", ")}`);
+    for (const [en, vi] of [...e.senses.map((s) => [s.en, s.vi]), ...e.ex.map((x) => [x.en, x.vi]), ...e.col.map((c) => c.split("｜"))])
+      if (!vi || (/\s/.test(en.trim()) && plain(en) === plain(vi))) fail(`not translated into Vietnamese: ${e.id}: ${en}`);
+    for (const x of e.ex) {
+      const other = translated.get(plain(x.vi));
+      if (other && overlap(other, plain(x.en)) < 0.5) fail(`two English examples share one Vietnamese translation: ${e.id}: ${x.vi}`);
+      translated.set(plain(x.vi), plain(x.en));
+    }
     if (/[\u200b-\u200f\u2060\ufeff\u00ad]/.test(JSON.stringify(e))) fail(`invisible character: ${e.id}`);
     const stem = e.w.toLowerCase().split(" ")[0].replace(/(e|y)$/, "").slice(0, 5);
     if (e.ex[0] && !e.ex[0].en.toLowerCase().includes(stem)) warn.headwordNotInExample++;

@@ -315,7 +315,7 @@
       {
         "en": "Some schools allow students to wear comfortable pants rather than requiring a traditional formal uniform.",
         "zh": "有些学校允许学生穿舒适的裤子，而不要求穿传统的正式校服。",
-        "vi": "Một số trường cho phép học sinh mặc quần tây thoải mái thay vì bắt buộc mặc đồng phục cứng nhắc như trước.",
+        "vi": "Một số trường cho phép học sinh mặc quần dài thoải mái thay vì bắt buộc mặc bộ đồng phục trang trọng truyền thống.",
         "fr": "Certaines écoles autorisent les élèves à porter des pantalons confortables plutôt que d'exiger un uniforme formel traditionnel."
       }
     ],
@@ -533,7 +533,7 @@
       {
         "en": "Reliable public transport is very important for residents who cannot afford to own a car.",
         "zh": "对于买不起汽车的居民来说，可靠的公共交通非常重要。",
-        "vi": "Hệ thống giao thông công cộng đáng tin cậy giữ vai trò thiết thực với những cư dân không có điều kiện mua xe hơi riêng.",
+        "vi": "Giao thông công cộng đáng tin cậy rất quan trọng đối với những người dân không đủ điều kiện sở hữu ô tô.",
         "fr": "Des transports publics fiables sont très importants pour les résidents qui n’ont pas les moyens de posséder une voiture."
       }
     ],
@@ -600,7 +600,7 @@
     ],
     "col": [
       "go dancing｜đi khiêu vũ, đi nhảy đầm",
-      "ballroom dancing｜khiêu vũ cổ điển",
+      "ballroom dancing｜khiêu vũ giao tiếp",
       "folk dancing｜múa dân gian"
     ],
     "fam": [
@@ -625,12 +625,12 @@
     "tip_fr": "Comme nom d'activité, dancing est généralement indénombrable ; aller danser se dit go dancing.",
     "col_zh": [
       "去跳舞｜đi khiêu vũ, đi nhảy đầm",
-      "交谊舞｜khiêu vũ cổ điển",
+      "交谊舞｜khiêu vũ giao tiếp",
       "民间舞蹈｜múa dân gian"
     ],
     "col_fr": [
       "aller danser｜đi khiêu vũ, đi nhảy đầm",
-      "danse de salon｜khiêu vũ cổ điển",
+      "danse de salon｜khiêu vũ giao tiếp",
       "danse folklorique｜múa dân gian"
     ]
   },
@@ -893,7 +893,7 @@
       {
         "en": "Researchers used wooden tools found nearby to date the remains of this ancient village.",
         "zh": "研究人员利用附近发现的木制工具确定这座古村落遗迹的年代。",
-        "vi": "Các nhà nghiên cứu dựa vào những nông cụ bằng gỗ tìm thấy gần đó để xác định niên đại tàn tích của ngôi làng cổ này.",
+        "vi": "Các nhà nghiên cứu đã dùng những công cụ bằng gỗ tìm thấy gần đó để xác định niên đại tàn tích của ngôi làng cổ này.",
         "fr": "Les chercheurs ont utilisé des outils en bois trouvés à proximité pour dater les vestiges de cet ancien village."
       }
     ],
@@ -1096,7 +1096,7 @@
       {
         "en": "Access to clean public toilets is essential for protecting health and making urban spaces welcoming to everyone.",
         "zh": "提供干净的公共厕所，对保障健康和打造人人友好的城市空间至关重要。",
-        "vi": "Việc tiếp cận nhà vệ sinh công cộng sạch sẽ là điều cần thiết để bảo vệ sức khỏe cộng đồng và giữ gìn mỹ quan đô thị.",
+        "vi": "Được sử dụng nhà vệ sinh công cộng sạch sẽ là điều thiết yếu để bảo vệ sức khỏe và giúp không gian đô thị trở nên thân thiện với mọi người.",
         "fr": "L’accès à des toilettes publiques propres est essentiel pour protéger la santé et rendre les espaces urbains accueillants pour tous."
       }
     ],
@@ -1104,7 +1104,7 @@
       "flush the toilet｜xả nước bồn cầu",
       "public toilets｜nhà vệ sinh công cộng",
       "toilet paper｜giấy vệ sinh",
-      "toilet seat｜nắp bồn cầu"
+      "toilet seat｜bệ ngồi bồn cầu"
     ],
     "fam": [],
     "syn": [
@@ -1128,13 +1128,13 @@
       "冲厕所｜xả nước bồn cầu",
       "公共厕所｜nhà vệ sinh công cộng",
       "卫生纸｜giấy vệ sinh",
-      "马桶座圈｜nắp bồn cầu"
+      "马桶座圈｜bệ ngồi bồn cầu"
     ],
     "col_fr": [
       "tirer la chasse d'eau｜xả nước bồn cầu",
       "toilettes publiques｜nhà vệ sinh công cộng",
       "papier toilette｜giấy vệ sinh",
-      "siège de toilette｜nắp bồn cầu"
+      "siège de toilette｜bệ ngồi bồn cầu"
     ]
   },
   {
@@ -1284,7 +1284,7 @@
       {
         "en": "Protecting lions requires large habitats where they can hunt naturally without coming into conflict with farmers.",
         "zh": "保护狮子需要大片栖息地，让它们能够自然捕猎而不与农民发生冲突。",
-        "vi": "Bảo tồn loài sư tử đòi hỏi những vùng sinh cảnh rộng lớn để chúng tự do săn mồi mà không xung đột với các khu vực chăn nuôi của người dân.",
+        "vi": "Bảo tồn sư tử đòi hỏi những vùng sinh cảnh rộng lớn, nơi chúng có thể săn mồi tự nhiên mà không xảy ra xung đột với nông dân.",
         "fr": "La protection des lions nécessite de vastes habitats où ils peuvent chasser naturellement sans entrer en conflit avec les agriculteurs."
       }
     ],
@@ -1717,7 +1717,7 @@
       "an effective way｜một phương pháp hiệu quả",
       "find a way｜tìm ra cách, tìm ra giải pháp",
       "on the way｜trên đường đi",
-      "way too expensive｜đắt hơn quá nhiều"
+      "way too expensive｜quá đắt, đắt quá mức"
     ],
     "fam": [],
     "syn": [
@@ -1742,13 +1742,13 @@
       "一种有效的方法｜một phương pháp hiệu quả",
       "找到办法｜tìm ra cách, tìm ra giải pháp",
       "在途中｜trên đường đi",
-      "贵得多｜đắt hơn quá nhiều"
+      "贵得多｜quá đắt, đắt quá mức"
     ],
     "col_fr": [
       "un moyen efficace｜một phương pháp hiệu quả",
       "trouver un moyen｜tìm ra cách, tìm ra giải pháp",
       "en route｜trên đường đi",
-      "beaucoup trop cher｜đắt hơn quá nhiều"
+      "beaucoup trop cher｜quá đắt, đắt quá mức"
     ]
   },
   {
@@ -2112,7 +2112,7 @@
       {
         "en": "A young kitten fell asleep inside my empty shoe.",
         "zh": "一只小猫在我空着的鞋子里睡着了。",
-        "vi": "Một chú mèo con nằm ngủ say sưa ngay bên trong chiếc giày cũ của tôi.",
+        "vi": "Một chú mèo con đã ngủ thiếp đi trong chiếc giày tôi bỏ không.",
         "fr": "Un jeune chaton s'est endormi dans ma chaussure vide."
       },
       {
@@ -2249,7 +2249,7 @@
       {
         "en": "Everybody is waiting outside for the doors to open.",
         "zh": "所有人都在外面等着开门。",
-        "vi": "Mọi người đều đang đứng đợi bên ngoài chờ cánh cửa mở ra.",
+        "vi": "Mọi người đều đang đứng bên ngoài chờ cửa mở.",
         "fr": "Tout le monde attend dehors que les portes s’ouvrent."
       },
       {
@@ -2470,7 +2470,7 @@
       {
         "en": "Training programmes should match the skills taught in colleges with the needs of local employers.",
         "zh": "培训项目应使院校教授的技能与当地雇主的需求相匹配。",
-        "vi": "Các chương trình đào tạo cần đối chiếu sát sao giữa kỹ năng giảng dạy ở trường cao đẳng với nhu cầu tuyển dụng thực tế của doanh nghiệp địa phương.",
+        "vi": "Các chương trình đào tạo nên bảo đảm những kỹ năng được dạy ở trường cao đẳng phù hợp với nhu cầu của các nhà tuyển dụng địa phương.",
         "fr": "Les programmes de formation devraient faire correspondre les compétences enseignées dans les collèges aux besoins des employeurs locaux."
       }
     ],
@@ -2680,7 +2680,7 @@
       {
         "en": "School meal programmes help hungry children concentrate in class and participate more actively in learning.",
         "zh": "学校供餐计划帮助饥饿的孩子集中课堂注意力，更积极地参与学习。",
-        "vi": "Những bữa ăn học đường miễn phí giúp các em học sinh có hoàn cảnh khó khăn không bị đói bụng, từ đó tập trung và tiếp thu bài tốt hơn trên lớp.",
+        "vi": "Các chương trình bữa ăn học đường giúp những trẻ bị đói tập trung hơn trong lớp và tham gia học tập tích cực hơn.",
         "fr": "Les programmes de repas scolaires aident les enfants affamés à se concentrer en classe et à participer plus activement à l’apprentissage."
       }
     ],
@@ -2814,7 +2814,7 @@
       {
         "en": "She packed fresh fruit in my lunch box.",
         "zh": "她在我的午餐盒里放了新鲜水果。",
-        "vi": "Mẹ chuẩn bị sẵn hoa quả tươi bỏ vào hộp cơm trưa cho tôi.",
+        "vi": "Cô ấy xếp trái cây tươi vào hộp cơm trưa của tôi.",
         "fr": "Elle a mis des fruits frais dans ma boîte à lunch."
       },
       {
@@ -2879,7 +2879,7 @@
       {
         "en": "Their son helped them plant flowers in the garden.",
         "zh": "他们的儿子帮他们在花园里种花。",
-        "vi": "Cậu con trai giúp bố mẹ chăm sóc những khóm hoa trong vườn.",
+        "vi": "Con trai họ đã giúp bố mẹ trồng hoa trong vườn.",
         "fr": "Leur fils les a aidés à planter des fleurs dans le jardin."
       },
       {
@@ -3836,7 +3836,7 @@
       {
         "en": "Students who miss several lessons may need additional support to keep up with their classmates.",
         "zh": "缺了几节课的学生可能需要额外帮助，才能跟上同学的进度。",
-        "vi": "Những học sinh nghỉ học nhiều buổi liên tiếp rất cần được phụ đạo thêm để không bị tụt lại phía sau so với bạn bè cùng lớp.",
+        "vi": "Những học sinh nghỉ nhiều buổi học có thể cần được hỗ trợ thêm để theo kịp các bạn cùng lớp.",
         "fr": "Les élèves qui manquent plusieurs cours peuvent avoir besoin d’un soutien supplémentaire pour suivre le rythme de leurs camarades de classe."
       }
     ],
@@ -4466,7 +4466,7 @@
       {
         "en": "Please give your sister a clean towel after swimming.",
         "zh": "游泳后请给你妹妹一条干净的毛巾。",
-        "vi": "Làm ơn đưa cho em gái một chiếc khăn khô sau khi bơi xong nhé.",
+        "vi": "Làm ơn đưa cho em gái một chiếc khăn sạch sau khi bơi xong nhé.",
         "fr": "Veuillez donner à votre sœur une serviette propre après la baignade."
       },
       {
@@ -5171,7 +5171,7 @@
       {
         "en": "Air quality inside buildings deserves greater attention because many people spend most of their day indoors.",
         "zh": "建筑物内部的空气质量值得更多关注，因为许多人一天中的大部分时间都在室内度过。",
-        "vi": "Chất lượng không khí bên trong các tòa nhà rất đáng được quan tâm hơn, bởi phần lớn mọi người đều dành hầu hết thời gian làm việc trong phòng kín.",
+        "vi": "Chất lượng không khí bên trong các tòa nhà đáng được quan tâm hơn, vì nhiều người dành phần lớn thời gian trong ngày ở trong nhà.",
         "fr": "La qualité de l’air à l’intérieur des bâtiments mérite une plus grande attention, car de nombreuses personnes passent la majeure partie de leur journée à l’intérieur."
       }
     ],
@@ -5445,7 +5445,7 @@
       {
         "en": "There is only one apple left in the bowl.",
         "zh": "碗里只剩一个苹果了。",
-        "vi": "Trong giỏ chỉ còn sót lại đúng một quả táo.",
+        "vi": "Trong bát chỉ còn đúng một quả táo.",
         "fr": "Il ne reste qu'une pomme dans le bol."
       },
       {
@@ -5509,7 +5509,7 @@
       {
         "en": "A skilled writer can make complex environmental issues accessible to readers without oversimplifying the scientific evidence.",
         "zh": "优秀的作者能让读者理解复杂的环境问题，同时不过度简化科学证据。",
-        "vi": "Một cây bút có tài có thể giúp người đọc tiếp cận các vấn đề môi trường phức tạp mà không làm biến dạng các chứng cứ khoa học.",
+        "vi": "Một cây bút giỏi có thể làm cho các vấn đề môi trường phức tạp trở nên dễ hiểu với người đọc mà không đơn giản hóa quá mức bằng chứng khoa học.",
         "fr": "Un écrivain compétent peut rendre accessibles aux lecteurs des questions environnementales complexes sans simplifier à l’excès les preuves scientifiques."
       }
     ],
@@ -5725,7 +5725,7 @@
       {
         "en": "Students from different backgrounds should have the same opportunities to access high-quality education and develop their talents.",
         "zh": "不同背景的学生应享有同样的机会，接受优质教育并发展自己的才能。",
-        "vi": "Học sinh xuất thân từ những hoàn cảnh khác nhau đều cần có cơ hội bình đẳng như nhau để tiếp cận nền giáo dục chất lượng cao.",
+        "vi": "Học sinh xuất thân từ những hoàn cảnh khác nhau đều cần có cơ hội như nhau để tiếp cận nền giáo dục chất lượng cao và phát triển tài năng của mình.",
         "fr": "Les étudiants issus d’horizons différents devraient avoir les mêmes chances d’accéder à une éducation de haute qualité et de développer leurs talents."
       }
     ],
@@ -5792,7 +5792,7 @@
       {
         "en": "We watched a video of penguins sliding across ice.",
         "zh": "我们看了一段企鹅在冰上滑行的视频。",
-        "vi": "Tụi mình xem một đoạn video quay cảnh những chú chim cánh cụt trượt tuyết vui nhộn.",
+        "vi": "Tụi mình xem một đoạn video quay cảnh những chú chim cánh cụt trượt trên băng.",
         "fr": "Nous avons regardé une vidéo de pingouins glissant sur la glace."
       },
       {
@@ -5990,13 +5990,13 @@
       {
         "en": "The tiny plant is still alive after our holiday.",
         "zh": "我们度假回来后，那株小植物还活着。",
-        "vi": "Sau chuyến đi chơi dài ngày của cả nhà, cái cây nhỏ xíu vẫn còn xanh tốt.",
+        "vi": "Sau kỳ nghỉ của chúng tôi, cái cây nhỏ xíu vẫn còn sống.",
         "fr": "La petite plante est toujours vivante après nos vacances."
       },
       {
         "en": "Protecting natural habitats helps keep endangered species alive and preserves the ecological balance of entire regions.",
         "zh": "保护自然栖息地有助于让濒危物种存活，并维持整个地区的生态平衡。",
-        "vi": "Việc bảo tồn sinh cảnh tự nhiên giúp giữ cho các loài động vật hoang dã nguy cấp duy trì nòi giống và cân bằng hệ sinh thái của cả khu vực.",
+        "vi": "Bảo vệ sinh cảnh tự nhiên giúp các loài có nguy cơ tuyệt chủng tiếp tục tồn tại và giữ gìn cân bằng sinh thái của cả khu vực.",
         "fr": "La protection des habitats naturels contribue à maintenir en vie les espèces menacées et à préserver l’équilibre écologique de régions entières."
       }
     ],
@@ -6084,7 +6084,7 @@
     "col": [
       "draw a circle｜vẽ hình tròn",
       "in a circle｜thành một vòng tròn",
-      "social circle｜vòng tròn quan hệ xã hội, bạn bè",
+      "social circle｜vòng bạn bè, mối quan hệ xã hội",
       "circle overhead｜lượn vòng trên đầu"
     ],
     "fam": [
@@ -6108,13 +6108,13 @@
     "col_zh": [
       "画圆｜vẽ hình tròn",
       "围成一圈｜thành một vòng tròn",
-      "社交圈｜vòng tròn quan hệ xã hội, bạn bè",
+      "社交圈｜vòng bạn bè, mối quan hệ xã hội",
       "在上空盘旋｜lượn vòng trên đầu"
     ],
     "col_fr": [
       "dessiner un cercle｜vẽ hình tròn",
       "en cercle｜thành một vòng tròn",
-      "cercle social｜vòng tròn quan hệ xã hội, bạn bè",
+      "cercle social｜vòng bạn bè, mối quan hệ xã hội",
       "cercle au-dessus de nous｜lượn vòng trên đầu"
     ]
   },
@@ -6849,7 +6849,7 @@
       {
         "en": "One sneaker was hiding under the kitchen chair.",
         "zh": "一只运动鞋藏在厨房的椅子下面。",
-        "vi": "Một chiếc giày thể thao bị tuột nằm trốn dưới gầm ghế phòng bếp.",
+        "vi": "Một chiếc giày thể thao nằm trốn dưới gầm ghế trong bếp.",
         "fr": "Une sneaker se cachait sous la chaise de la cuisine."
       },
       {

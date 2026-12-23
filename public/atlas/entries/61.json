@@ -220,7 +220,7 @@
       {
         "en": "Our teachers take turns to invigilate the final exams.",
         "zh": "老师们轮流为期末考试监考。",
-        "vi": "Các giáo viên của chúng tôi thay phiên nhau tiếp sức cho các kỳ thi cuối kỳ.",
+        "vi": "Các giáo viên của chúng tôi thay phiên nhau coi thi cuối kỳ.",
         "fr": "Nos professeurs se relaient pour surveiller les examens finaux."
       },
       {
@@ -232,7 +232,7 @@
     ],
     "col": [
       "invigilate an exam｜coi thi",
-      "invigilate examinations｜coi thi các kỳ thi"
+      "invigilate examinations｜coi thi trong các kỳ thi"
     ],
     "fam": [
       "invigilator (n.)",
@@ -441,8 +441,8 @@
     ],
     "col": [
       "spiral staircase｜cầu thang xoắn ốc",
-      "downward spiral｜xoắn ốc đi xuống",
-      "spiral out of control｜vòng xoáy mất kiểm soát",
+      "downward spiral｜vòng xoáy đi xuống",
+      "spiral out of control｜leo thang ngoài tầm kiểm soát",
       "spiralling costs｜chi phí tăng vọt"
     ],
     "fam": [
@@ -464,14 +464,14 @@
     "tip_fr": "Le prétérit est spiralled en anglais britannique et spiraled en anglais américain : la règle de doublement de la consonne diffère.",
     "col_zh": [
       "螺旋楼梯｜cầu thang xoắn ốc",
-      "不断恶化的局面｜xoắn ốc đi xuống",
-      "急剧恶化至失控｜vòng xoáy mất kiểm soát",
+      "不断恶化的局面｜vòng xoáy đi xuống",
+      "急剧恶化至失控｜leo thang ngoài tầm kiểm soát",
       "急剧上涨的成本｜chi phí xoắn ốc"
     ],
     "col_fr": [
       "escalier en colimaçon｜cầu thang xoắn ốc",
-      "spirale descendante｜xoắn ốc đi xuống",
-      "spirale hors de contrôle｜vòng xoáy mất kiểm soát",
+      "spirale descendante｜vòng xoáy đi xuống",
+      "spirale hors de contrôle｜leo thang ngoài tầm kiểm soát",
       "des coûts qui grimpent en flèche｜chi phí xoắn ốc"
     ]
   },
@@ -562,7 +562,7 @@
       {
         "en": "Our club elected Nina to preside over the next meeting.",
         "zh": "我们俱乐部推选妮娜主持下一次会议。",
-        "vi": "Câu lạc bộ của chúng tôi đã bầu Nina làm chủ tịch cuộc họp tiếp theo.",
+        "vi": "Câu lạc bộ của chúng tôi đã bầu Nina chủ trì cuộc họp tiếp theo.",
         "fr": "Notre club a élu Nina pour présider la prochaine réunion."
       },
       {
@@ -762,7 +762,7 @@
       {
         "en": "Our conscientious neighbour checks our plants every morning.",
         "zh": "我们认真负责的邻居每天早晨都会查看我们的植物。",
-        "vi": "Người hàng xóm tận tâm của chúng tôi kiểm tra nhà máy của chúng tôi mỗi sáng.",
+        "vi": "Người hàng xóm chu đáo của chúng tôi sáng nào cũng kiểm tra cây cối giúp chúng tôi.",
         "fr": "Notre voisin consciencieux vérifie nos plantes chaque matin."
       },
       {
@@ -843,13 +843,13 @@
       {
         "en": "They tried to whitewash the mistake instead of apologising.",
         "zh": "他们试图掩盖错误，而不是道歉。",
-        "vi": "Họ cố gắng xóa bỏ sai lầm thay vì xin lỗi.",
+        "vi": "Họ cố che đậy sai lầm thay vì xin lỗi.",
         "fr": "Ils ont essayé de blanchir l’erreur au lieu de s’excuser."
       },
       {
         "en": "Independent investigations are essential to prevent organisations from attempting to whitewash serious failures in public safety.",
         "zh": "独立调查对于防止机构试图掩盖公共安全方面的严重失误至关重要。",
-        "vi": "Các cuộc điều tra độc lập là cần thiết để ngăn chặn các tổ chức cố gắng xóa bỏ những thất bại nghiêm trọng trong an ninh công cộng.",
+        "vi": "Các cuộc điều tra độc lập là cần thiết để ngăn các tổ chức tìm cách che đậy những sai sót nghiêm trọng về an toàn công cộng.",
         "fr": "Des enquêtes indépendantes sont essentielles pour empêcher les organisations de tenter de dissimuler de graves manquements en matière de sécurité publique."
       }
     ],
@@ -871,7 +871,7 @@
     "topic": "society",
     "note": "",
     "m": 15,
-    "vi_word": "che đậy, tô vẽ",
+    "vi_word": "che đậy, lấp liếm",
     "zh_word": "粉饰",
     "zh": "粉饰；掩盖过失",
     "fr_word": "badigeonner",
@@ -905,13 +905,13 @@
       {
         "en": "Wide trousers are back in vogue this summer.",
         "zh": "今年夏天，阔腿裤又流行起来了。",
-        "vi": "Quần ống rộng đã trở lại mốt vào mùa hè này.",
+        "vi": "Quần ống rộng lại trở thành mốt vào mùa hè này.",
         "fr": "Les pantalons larges reviennent à la mode cet été."
       },
       {
         "en": "The current vogue for repairing old furniture may help reduce household waste and encourage more sustainable consumption.",
         "zh": "当前修复旧家具的风潮可能有助于减少家庭垃圾，并鼓励更可持续的消费。",
-        "vi": "Xu hướng sửa chữa đồ nội thất cũ hiện nay có thể giúp giảm lãng phí gia đình và khuyến khích tiêu dùng bền vững hơn.",
+        "vi": "Xu hướng sửa chữa đồ nội thất cũ hiện nay có thể giúp giảm rác thải sinh hoạt và khuyến khích tiêu dùng bền vững hơn.",
         "fr": "La mode actuelle de la réparation des vieux meubles pourrait contribuer à réduire les déchets ménagers et encourager une consommation plus durable."
       }
     ],
@@ -980,21 +980,21 @@
       {
         "en": "I shook the grit out of my walking boots.",
         "zh": "我把徒步靴里的砂砾抖了出来。",
-        "vi": "Tôi phủi bụi ra khỏi đôi giày đi bộ của mình.",
+        "vi": "Tôi giũ sạn ra khỏi đôi giày đi bộ của mình.",
         "fr": "J'ai secoué les grains de mes bottes de marche."
       },
       {
         "en": "Although talent matters, students often need grit and consistent support to overcome persistent learning difficulties.",
         "zh": "虽然天赋很重要，但学生往往需要毅力和持续支持才能克服长期的学习困难。",
-        "vi": "Mặc dù tài năng có vấn đề, sinh viên thường cần sự kiên trì và hỗ trợ nhất quán để vượt qua khó khăn học tập bền bỉ.",
+        "vi": "Mặc dù tài năng là quan trọng, học sinh thường cần nghị lực và sự hỗ trợ thường xuyên để vượt qua những khó khăn dai dẳng trong học tập.",
         "fr": "Même si le talent compte, les étudiants ont souvent besoin de courage et d’un soutien constant pour surmonter des difficultés d’apprentissage persistantes."
       }
     ],
     "col": [
       "grit your teeth｜nghiến răng",
       "grit the roads｜rải cát lên đường",
-      "show grit｜thể hiện sự can đảm",
-      "grit and determination｜sự can đảm và quyết tâm"
+      "show grit｜thể hiện nghị lực",
+      "grit and determination｜nghị lực và quyết tâm"
     ],
     "fam": [
       "gritty (adj.)",
@@ -1020,14 +1020,14 @@
     "col_zh": [
       "咬紧牙关｜nghiến răng",
       "在道路上撒砂砾｜mài mòn những con đường",
-      "表现出毅力｜thể hiện sự can đảm",
-      "勇气与决心｜sự can đảm và quyết tâm"
+      "表现出毅力｜thể hiện nghị lực",
+      "勇气与决心｜nghị lực và quyết tâm"
     ],
     "col_fr": [
       "serre les dents｜nghiến răng",
       "sillonner les routes｜mài mòn những con đường",
-      "montrer du courage｜thể hiện sự can đảm",
-      "courage et détermination｜sự can đảm và quyết tâm"
+      "montrer du courage｜thể hiện nghị lực",
+      "courage et détermination｜nghị lực và quyết tâm"
     ]
   },
   {
@@ -1189,7 +1189,7 @@
       {
         "en": "Arun clenched his fists as the cold wind blew.",
         "zh": "寒风吹来，阿伦握紧了双拳。",
-        "vi": "Cơn gió lạnh thổi qua, A run nắm chặt nắm đấm.",
+        "vi": "Arun siết chặt nắm tay khi cơn gió lạnh thổi qua.",
         "fr": "Arun serra les poings alors que le vent froid soufflait."
       },
       {
@@ -1255,7 +1255,7 @@
       {
         "en": "Universities should acquaint new students with available support services to help them adjust to campus life.",
         "zh": "大学应让新生了解可用的支持服务，帮助他们适应校园生活。",
-        "vi": "Các trường đại học nên làm quen với sinh viên mới với các dịch vụ hỗ trợ sẵn có để giúp họ thích nghi với cuộc sống trong khuôn viên trường.",
+        "vi": "Các trường đại học nên giúp sinh viên mới làm quen với các dịch vụ hỗ trợ sẵn có để họ thích nghi với cuộc sống trong khuôn viên trường.",
         "fr": "Les universités devraient familiariser les nouveaux étudiants avec les services de soutien disponibles pour les aider à s'adapter à la vie sur le campus."
       }
     ],
@@ -1331,7 +1331,7 @@
     "col": [
       "weld metal｜hàn kim loại",
       "weld together｜hàn với nhau",
-      "a strong weld｜một mối hàn mạnh mẽ"
+      "a strong weld｜một mối hàn chắc chắn"
     ],
     "fam": [
       "welder (n.)",
@@ -1357,12 +1357,12 @@
     "col_zh": [
       "焊接金属｜hàn kim loại",
       "焊在一起｜hàn với nhau",
-      "牢固的焊缝｜một mối hàn mạnh mẽ"
+      "牢固的焊缝｜một mối hàn chắc chắn"
     ],
     "col_fr": [
       "métal soudé｜hàn kim loại",
       "souder ensemble｜hàn với nhau",
-      "une soudure solide｜một mối hàn mạnh mẽ"
+      "une soudure solide｜một mối hàn chắc chắn"
     ]
   },
   {
@@ -1382,7 +1382,7 @@
       {
         "en": "I love the serenity of the garden at dawn.",
         "zh": "我喜欢黎明时花园里的那份宁静。",
-        "vi": "Tôi yêu sự thanh thản của khu vườn vào lúc bình minh.",
+        "vi": "Tôi yêu vẻ yên bình của khu vườn lúc bình minh.",
         "fr": "J'aime la sérénité du jardin à l'aube."
       },
       {
@@ -1449,7 +1449,7 @@
       {
         "en": "This podcast helps me learn colloquial expressions used by friends.",
         "zh": "这个播客帮助我学习朋友之间常用的口语表达。",
-        "vi": "Podcast này giúp tôi học các thành ngữ thông tục mà bạn bè sử dụng.",
+        "vi": "Podcast này giúp tôi học những cách nói thông tục mà bạn bè hay dùng.",
         "fr": "Ce podcast m'aide à apprendre les expressions familières utilisées par mes amis."
       },
       {
@@ -1526,7 +1526,7 @@
       }
     ],
     "col": [
-      "construe something as｜hiểu một cái gì đó như",
+      "construe something as｜hiểu cái gì là",
       "be construed as criticism｜được hiểu là sự chỉ trích",
       "construe narrowly｜hiểu theo nghĩa hẹp"
     ],
@@ -1551,12 +1551,12 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Ji140027_wikipedia-commons-5-5a-Fr-interpreter.ogg.cvrt.mp3",
     "tip_fr": "On emploie souvent construe A as B, c'est-à-dire « interpréter A comme B ».",
     "col_zh": [
-      "将某事理解为｜hiểu một cái gì đó như",
+      "将某事理解为｜hiểu cái gì là",
       "被理解为批评｜được hiểu là sự chỉ trích",
       "作狭义解释｜hiểu theo nghĩa hẹp"
     ],
     "col_fr": [
-      "interpréter quelque chose comme｜hiểu một cái gì đó như",
+      "interpréter quelque chose comme｜hiểu cái gì là",
       "être interprété comme une critique｜được hiểu là sự chỉ trích",
       "interpréter au sens strict｜hiểu theo nghĩa hẹp"
     ]
@@ -1578,7 +1578,7 @@
       {
         "en": "Their friendship transcended the distance between their homes.",
         "zh": "他们的友谊超越了两地相隔的距离。",
-        "vi": "Tình bạn của họ vượt xa khoảng cách giữa các ngôi nhà của họ.",
+        "vi": "Tình bạn của họ vượt lên trên khoảng cách giữa hai nhà.",
         "fr": "Leur amitié a transcendé la distance qui les séparait de leurs foyers."
       },
       {
@@ -1722,7 +1722,7 @@
     "col": [
       "at the outset｜ngay từ đầu",
       "from the outset｜ngay từ đầu",
-      "at the outset of｜ngay từ đầu"
+      "at the outset of｜vào lúc bắt đầu cái gì"
     ],
     "fam": [],
     "syn": [
@@ -1747,12 +1747,12 @@
     "col_zh": [
       "在开始时｜ngay từ đầu",
       "从一开始｜ngay từ đầu",
-      "在……之初｜ngay từ đầu"
+      "在……之初｜vào lúc bắt đầu cái gì"
     ],
     "col_fr": [
       "au début｜ngay từ đầu",
       "dès le début｜ngay từ đầu",
-      "au début de｜ngay từ đầu"
+      "au début de｜vào lúc bắt đầu cái gì"
     ]
   },
   {
@@ -1784,7 +1784,7 @@
       {
         "en": "An offhand response to a patient's concerns may undermine trust, even when the medical advice is accurate.",
         "zh": "对患者的担忧回应得漫不经心，即使医疗建议准确，也可能损害信任。",
-        "vi": "Phản ứng trực tiếp trước những lo lắng của bệnh nhân có thể làm giảm sự tin tưởng, ngay cả khi lời khuyên y tế là chính xác.",
+        "vi": "Cách phản hồi hờ hững trước những lo lắng của bệnh nhân có thể làm suy giảm lòng tin, ngay cả khi lời khuyên y tế là chính xác.",
         "fr": "Une réponse désinvolte aux inquiétudes d'un patient peut miner la confiance, même lorsque l'avis médical est exact."
       }
     ],
@@ -1851,19 +1851,19 @@
       {
         "en": "I brought a vegetable pie to our neighbourhood potluck.",
         "zh": "我带了一个蔬菜派去参加邻里聚餐。",
-        "vi": "Tôi đã mang bánh rau đến bữa tiệc của nhà hàng xóm.",
+        "vi": "Tôi đã mang một chiếc bánh nhân rau đến bữa tiệc góp món của khu phố.",
         "fr": "J'ai apporté une tarte aux légumes à notre repas-partage de quartier."
       },
       {
         "en": "Community potluck dinners can strengthen social connections by encouraging residents to share food and cultural traditions.",
         "zh": "社区自带菜肴的聚餐鼓励居民分享食物和文化传统，有助于加强社会联系。",
-        "vi": "Các bữa tối may mắn trong cộng đồng có thể tăng cường các mối quan hệ xã hội bằng cách khuyến khích người dân chia sẻ thức ăn và truyền thống văn hóa.",
+        "vi": "Các bữa tối góp món trong cộng đồng có thể tăng cường gắn kết xã hội bằng cách khuyến khích người dân chia sẻ món ăn và truyền thống văn hóa.",
         "fr": "Les dîners-partage communautaires peuvent renforcer les liens sociaux en encourageant les résidents à partager leurs traditions culinaires et culturelles."
       }
     ],
     "col": [
       "potluck dinner｜bữa tiệc mỗi người một món",
-      "bring something to a potluck｜mang thứ gì đó đến bữa tiệc potluck",
+      "bring something to a potluck｜mang thứ gì đó đến bữa tiệc góp món",
       "take potluck｜đành chấp nhận những gì có sẵn"
     ],
     "fam": [],
@@ -1883,12 +1883,12 @@
     "tip_fr": "Le style américain fait souvent référence à un dîner avec chaque plat, ce qui n'est pas un repas de famille ordinaire.",
     "col_zh": [
       "各带菜肴的聚餐｜bữa tối thịnh soạn",
-      "带些食物去聚餐｜mang thứ gì đó đến bữa tiệc potluck",
+      "带些食物去聚餐｜mang thứ gì đó đến bữa tiệc góp món",
       "有什么就吃什么；碰运气｜lấy potluck"
     ],
     "col_fr": [
       "dîner à partager｜bữa tối thịnh soạn",
-      "apporter quelque chose à un repas-partage｜mang thứ gì đó đến bữa tiệc potluck",
+      "apporter quelque chose à un repas-partage｜mang thứ gì đó đến bữa tiệc góp món",
       "prendre un repas à partager｜lấy potluck"
     ]
   },
@@ -1928,7 +1928,7 @@
     "col": [
       "exemplify a trend｜minh họa một xu hướng",
       "exemplify a principle｜minh họa một nguyên tắc",
-      "exemplify the benefits of｜nêu lợi ích của"
+      "exemplify the benefits of｜minh họa lợi ích của"
     ],
     "fam": [
       "example (n.)",
@@ -1954,12 +1954,12 @@
     "col_zh": [
       "是某种趋势的典型｜minh họa một xu hướng",
       "例证某项原则｜minh họa một nguyên tắc",
-      "体现…的益处｜nêu lợi ích của"
+      "体现…的益处｜minh họa lợi ích của"
     ],
     "col_fr": [
       "illustrer une tendance｜minh họa một xu hướng",
       "illustrer un principe｜minh họa một nguyên tắc",
-      "illustrer les avantages de｜nêu lợi ích của"
+      "illustrer les avantages de｜minh họa lợi ích của"
     ]
   },
   {
@@ -1985,14 +1985,14 @@
       {
         "en": "Protecting patient privacy should be paramount when healthcare providers introduce digital systems for storing medical records.",
         "zh": "医疗服务提供者引入数字化病历存储系统时，应将保护患者隐私放在首位。",
-        "vi": "Bảo vệ quyền riêng tư của bệnh nhân nên là tối quan trọng khi các nhà cung cấp dịch vụ y tế giới thiệu các hệ thống kỹ thuật số để lưu trữ hồ sơ y tế.",
+        "vi": "Việc bảo vệ quyền riêng tư của bệnh nhân cần được đặt lên hàng đầu khi các cơ sở y tế đưa vào sử dụng hệ thống kỹ thuật số để lưu trữ hồ sơ bệnh án.",
         "fr": "La protection de la vie privée des patients devrait être primordiale lorsque les prestataires de soins de santé introduisent des systèmes numériques de stockage des dossiers médicaux."
       }
     ],
     "col": [
       "of paramount importance｜có tầm quan trọng hàng đầu",
       "paramount concern｜mối quan tâm hàng đầu",
-      "paramount consideration｜cân nhắc tối quan trọng"
+      "paramount consideration｜yếu tố cần cân nhắc hàng đầu"
     ],
     "fam": [],
     "syn": [
@@ -2015,12 +2015,12 @@
     "col_zh": [
       "极为重要的｜có tầm quan trọng hàng đầu",
       "首要关注的问题｜mối quan tâm hàng đầu",
-      "首要考虑因素｜cân nhắc tối quan trọng"
+      "首要考虑因素｜yếu tố cần cân nhắc hàng đầu"
     ],
     "col_fr": [
       "d'une importance primordiale｜có tầm quan trọng hàng đầu",
       "préoccupation primordiale｜mối quan tâm hàng đầu",
-      "considération primordiale｜cân nhắc tối quan trọng"
+      "considération primordiale｜yếu tố cần cân nhắc hàng đầu"
     ]
   },
   {
@@ -2181,13 +2181,13 @@
       {
         "en": "Buying another silk coat seemed extravagant on her budget.",
         "zh": "以她的预算来说，再买一件丝绸外套显得太奢侈了。",
-        "vi": "Việc mua một chiếc áo khoác lụa khác có vẻ phung phí trong ngân sách của cô ấy.",
+        "vi": "Với ngân sách của cô ấy, việc mua thêm một chiếc áo khoác lụa nữa có vẻ hoang phí.",
         "fr": "Acheter un autre manteau en soie semblait exorbitant pour son budget."
       },
       {
         "en": "Extravagant spending on international events can divert public funds from essential healthcare and education services.",
         "zh": "在国际活动上过度花费可能挤占基本医疗和教育服务所需的公共资金。",
-        "vi": "Chi tiêu quá mức cho các sự kiện quốc tế có thể làm lãng phí các quỹ công từ các dịch vụ chăm sóc sức khỏe và giáo dục thiết yếu.",
+        "vi": "Chi tiêu hoang phí cho các sự kiện quốc tế có thể khiến ngân sách công bị chuyển khỏi các dịch vụ y tế và giáo dục thiết yếu.",
         "fr": "Des dépenses extravagantes consacrées à des événements internationaux peuvent détourner les fonds publics des services essentiels de santé et d’éducation."
       }
     ],
@@ -2314,13 +2314,13 @@
       {
         "en": "Please be discreet about the surprise party we're planning.",
         "zh": "请不要泄露我们正在筹备惊喜派对的事。",
-        "vi": "Xin hãy thận trọng về bữa tiệc bất ngờ mà chúng tôi đang lên kế hoạch.",
+        "vi": "Xin hãy giữ kín chuyện bữa tiệc bất ngờ mà chúng tôi đang lên kế hoạch.",
         "fr": "Soyez discret sur la fête surprise que nous prévoyons."
       },
       {
         "en": "Healthcare professionals must be discreet when discussing patients to protect their privacy and maintain public trust.",
         "zh": "医护人员讨论患者情况时必须谨慎，以保护患者隐私并维护公众信任。",
-        "vi": "Các chuyên gia y tế phải thận trọng khi thảo luận với bệnh nhân để bảo vệ quyền riêng tư và duy trì niềm tin của công chúng.",
+        "vi": "Các chuyên gia y tế phải thận trọng khi nói về bệnh nhân để bảo vệ quyền riêng tư của họ và giữ vững niềm tin của công chúng.",
         "fr": "Les professionnels de la santé doivent faire preuve de discrétion lorsqu’ils discutent avec leurs patients afin de protéger leur vie privée et de maintenir la confiance du public."
       }
     ],
@@ -2607,7 +2607,7 @@
       {
         "en": "Accurate representation of different communities in school textbooks can help students develop a more inclusive worldview.",
         "zh": "学校教材准确呈现不同群体的情况，有助于学生形成更加包容的世界观。",
-        "vi": "Việc trình bày chính xác các cộng đồng khác nhau trong sách giáo khoa của trường có thể giúp học sinh phát triển một thế giới quan toàn diện hơn.",
+        "vi": "Việc phản ánh chính xác các cộng đồng khác nhau trong sách giáo khoa có thể giúp học sinh phát triển một thế giới quan bao dung hơn.",
         "fr": "Une représentation précise des différentes communautés dans les manuels scolaires peut aider les élèves à développer une vision du monde plus inclusive."
       }
     ],
@@ -2727,18 +2727,18 @@
       {
         "en": "Planting a tree gave our new home a sense of permanence.",
         "zh": "种下一棵树，让我们的新家有了长久安定的感觉。",
-        "vi": "Trồng một cái cây cho ngôi nhà mới của chúng tôi một cảm giác vĩnh cửu.",
+        "vi": "Việc trồng một cái cây đã mang lại cảm giác gắn bó lâu dài cho ngôi nhà mới của chúng tôi.",
         "fr": "Planter un arbre a donné à notre nouvelle maison un sentiment de permanence."
       },
       {
         "en": "The apparent permanence of digital records raises important questions about privacy and the right to be forgotten.",
         "zh": "数字记录看似永久留存，这引发了有关隐私和被遗忘权的重要问题。",
-        "vi": "Sự tồn tại rõ ràng của các bản ghi kỹ thuật số đặt ra những câu hỏi quan trọng về quyền riêng tư và quyền bị lãng quên.",
+        "vi": "Việc các dữ liệu số dường như tồn tại vĩnh viễn đặt ra những câu hỏi quan trọng về quyền riêng tư và quyền được lãng quên.",
         "fr": "L’apparente permanence des documents numériques soulève d’importantes questions sur la vie privée et le droit à l’oubli."
       }
     ],
     "col": [
-      "a sense of permanence｜một cảm giác thường trực",
+      "a sense of permanence｜cảm giác lâu bền",
       "apparent permanence｜sự vĩnh cửu bề ngoài",
       "ensure permanence｜đảm bảo tính lâu dài"
     ],
@@ -2766,12 +2766,12 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/Gw57051_fra-df30cbb6.ogg.cvrt.mp3",
     "tip_fr": "Nom indénombrable; l'adjectif est permanent.",
     "col_zh": [
-      "长久稳定感｜một cảm giác thường trực",
+      "长久稳定感｜cảm giác lâu bền",
       "表面上的永久性｜sự thường trực rõ ràng",
       "确保长久留存｜đảm bảo tính lâu dài"
     ],
     "col_fr": [
-      "un sentiment de permanence｜một cảm giác thường trực",
+      "un sentiment de permanence｜cảm giác lâu bền",
       "permanence apparente｜sự thường trực rõ ràng",
       "assurer la pérennité｜đảm bảo tính lâu dài"
     ]
@@ -2935,7 +2935,7 @@
       {
         "en": "Reliable information about public health services should be readily obtainable by all members of society.",
         "zh": "社会所有成员都应能方便地获取有关公共卫生服务的可靠信息。",
-        "vi": "Thông tin đáng tin cậy về các dịch vụ y tế công cộng cần được tất cả các thành viên trong xã hội có thể dễ dàng có được.",
+        "vi": "Mọi thành viên trong xã hội cần có thể dễ dàng có được thông tin đáng tin cậy về các dịch vụ y tế công cộng.",
         "fr": "Des informations fiables sur les services de santé publique devraient être facilement accessibles à tous les membres de la société."
       }
     ],
@@ -2995,7 +2995,7 @@
       {
         "en": "My sister chose psychiatry after finishing her medical degree.",
         "zh": "我姐姐获得医学学位后选择了精神科专业。",
-        "vi": "Em gái tôi chọn ngành tâm thần học sau khi tốt nghiệp bằng y.",
+        "vi": "Em gái tôi chọn ngành tâm thần học sau khi lấy bằng y khoa.",
         "fr": "Ma sœur a choisi la psychiatrie après avoir obtenu son diplôme de médecine."
       },
       {
@@ -3007,7 +3007,7 @@
     ],
     "col": [
       "a career in psychiatry｜sự nghiệp trong ngành tâm thần học",
-      "child psychiatry｜tâm thần trẻ em",
+      "child psychiatry｜tâm thần học trẻ em",
       "clinical psychiatry｜tâm thần học lâm sàng"
     ],
     "fam": [
@@ -3030,12 +3030,12 @@
     "tip_fr": "Le p initial est silencieux ; les psychiatres ont généralement des qualifications médicales.",
     "col_zh": [
       "精神科职业生涯｜sự nghiệp trong ngành tâm thần học",
-      "儿童精神病学｜tâm thần trẻ em",
+      "儿童精神病学｜tâm thần học trẻ em",
       "临床精神病学｜tâm thần học lâm sàng"
     ],
     "col_fr": [
       "une carrière en psychiatrie｜sự nghiệp trong ngành tâm thần học",
-      "pédopsychiatrie｜tâm thần trẻ em",
+      "pédopsychiatrie｜tâm thần học trẻ em",
       "psychiatrie clinique｜tâm thần học lâm sàng"
     ]
   },
@@ -3116,7 +3116,7 @@
       {
         "en": "Taking the bus is practicable now the road has reopened.",
         "zh": "道路重新开放后，坐公交车现在行得通了。",
-        "vi": "Bây giờ con đường đã mở cửa trở lại, bắt xe buýt là khả thi.",
+        "vi": "Giờ con đường đã thông trở lại, việc đi xe buýt là khả thi.",
         "fr": "Prendre le bus est praticable maintenant que la route est rouverte."
       },
       {
@@ -3189,18 +3189,18 @@
       {
         "en": "Their friendly discussion soon degenerated into a noisy argument.",
         "zh": "他们友好的讨论很快变成了一场吵闹的争执。",
-        "vi": "Cuộc thảo luận thân thiện của họ sớm bị thoái hóa thành một cuộc tranh luận ồn ào.",
+        "vi": "Cuộc thảo luận thân thiện của họ chẳng mấy chốc đã biến thành một cuộc cãi vã ầm ĩ.",
         "fr": "Leur discussion amicale dégénéra bientôt en une dispute bruyante."
       },
       {
         "en": "Without regular maintenance, public facilities can degenerate rapidly, reducing residents' quality of life and increasing future repair costs.",
         "zh": "缺乏定期维护，公共设施可能迅速破败，降低居民的生活质量，并增加未来的维修成本。",
-        "vi": "Nếu không có bảo dưỡng thường xuyên, các cơ sở công cộng có thể thoái hóa nhanh chóng, giảm chất lượng cuộc sống của người dân và tăng chi phí sửa chữa trong tương lai.",
+        "vi": "Nếu không được bảo trì thường xuyên, các công trình công cộng có thể xuống cấp nhanh chóng, làm giảm chất lượng cuộc sống của người dân và tăng chi phí sửa chữa về sau.",
         "fr": "Sans entretien régulier, les équipements publics peuvent dégénérer rapidement, réduisant la qualité de vie des résidents et augmentant les coûts de réparation futurs."
       }
     ],
     "col": [
-      "degenerate into｜thoái hóa thành",
+      "degenerate into｜biến tướng thành",
       "degenerate rapidly｜thoái hóa nhanh chóng"
     ],
     "fam": [
@@ -3227,11 +3227,11 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/UD4347587_audio-by-183135.mp3",
     "tip_fr": "Les verbes se terminent par /reɪt/, les adjectifs se terminent par /rət/ ; souvent suivi de into.",
     "col_zh": [
-      "恶化为；演变成｜thoái hóa thành",
+      "恶化为；演变成｜biến tướng thành",
       "迅速恶化｜thoái hóa nhanh chóng"
     ],
     "col_fr": [
-      "dégénérer en｜thoái hóa thành",
+      "dégénérer en｜biến tướng thành",
       "dégénérer rapidement｜thoái hóa nhanh chóng"
     ]
   },
@@ -3252,7 +3252,7 @@
       {
         "en": "She sealed the jar tightly, thereby keeping the biscuits fresh.",
         "zh": "她把罐子封得严严实实，从而让饼干保持新鲜。",
-        "vi": "Cô ấy niêm phong cái lọ chặt chẽ, nhờ đó giữ cho những chiếc bánh quy tươi ngon.",
+        "vi": "Cô ấy đậy kín chiếc lọ, nhờ đó giữ cho bánh quy luôn tươi ngon.",
         "fr": "Elle a hermétiquement fermé le pot, gardant ainsi les biscuits frais."
       },
       {
@@ -3379,7 +3379,7 @@
       {
         "en": "The family consulted a lawyer about possible medical malpractice.",
         "zh": "这家人就可能存在的医疗失当咨询了律师。",
-        "vi": "Gia đình đã hỏi ý kiến luật sư về khả năng lạm dụng y tế.",
+        "vi": "Gia đình đã hỏi ý kiến luật sư về khả năng có sai phạm y khoa.",
         "fr": "La famille a consulté un avocat au sujet d’une éventuelle faute professionnelle médicale."
       },
       {
@@ -3452,13 +3452,13 @@
       {
         "en": "She won the tennis match with a sharp volley.",
         "zh": "她凭借一记凌厉的截击赢得了网球比赛。",
-        "vi": "Cô ấy đã giành chiến thắng trong trận đấu tennis bằng một cú volley sắc bén.",
+        "vi": "Cô ấy đã thắng trận quần vợt bằng một cú vô lê sắc bén.",
         "fr": "Elle a remporté le match de tennis d'une volée nette."
       },
       {
         "en": "Learning to volley effectively helps young tennis players develop coordination and respond quickly under pressure.",
         "zh": "学习有效截击有助于年轻网球运动员提升协调能力，并在压力下迅速反应。",
-        "vi": "Học cách chuyền bóng hiệu quả giúp các tay vợt trẻ phát triển sự phối hợp và phản ứng nhanh dưới áp lực.",
+        "vi": "Học cách đánh vô lê hiệu quả giúp các tay vợt trẻ phát triển khả năng phối hợp và phản ứng nhanh dưới áp lực.",
         "fr": "Apprendre à voler efficacement aide les jeunes joueurs de tennis à développer leur coordination et à réagir rapidement sous pression."
       }
     ],
@@ -3519,7 +3519,7 @@
       {
         "en": "Researchers need conclusive evidence before recommending major changes to national policies on childhood nutrition.",
         "zh": "研究人员在建议大幅调整国家儿童营养政策之前，需要获得确凿证据。",
-        "vi": "Các nhà nghiên cứu cần có bằng chứng thuyết phục trước khi đưa ra những thay đổi lớn đối với các chính sách quốc gia về dinh dưỡng trẻ em.",
+        "vi": "Các nhà nghiên cứu cần có bằng chứng thuyết phục trước khi đề xuất những thay đổi lớn đối với chính sách quốc gia về dinh dưỡng trẻ em.",
         "fr": "Les chercheurs ont besoin de preuves concluantes avant de recommander des changements majeurs aux politiques nationales en matière de nutrition infantile."
       }
     ],
@@ -3730,14 +3730,14 @@
       {
         "en": "Rather than dwell on past failures, schools should help students develop practical strategies for future improvement.",
         "zh": "学校不应一味纠结过去的失败，而应帮助学生制定切实可行的改进策略。",
-        "vi": "Thay vì bám víu vào thất bại trong quá khứ, các trường nên giúp sinh viên phát triển các chiến lược thực hành cho cải tiến tương lai.",
+        "vi": "Thay vì cứ nghĩ mãi về những thất bại đã qua, nhà trường nên giúp học sinh xây dựng các chiến lược thiết thực để tiến bộ trong tương lai.",
         "fr": "Plutôt que de s’attarder sur les échecs passés, les écoles devraient aider les élèves à développer des stratégies pratiques pour s’améliorer à l’avenir."
       }
     ],
     "col": [
       "dwell in｜ở trong",
       "dwell on the past｜cứ nghĩ mãi về quá khứ",
-      "dwell on a problem｜suy ngẫm về một vấn đề"
+      "dwell on a problem｜cứ trăn trở mãi về một vấn đề"
     ],
     "fam": [
       "dweller (n.)",
@@ -3763,12 +3763,12 @@
     "col_zh": [
       "居住在｜ở trong",
       "沉湎于过去｜sống trong quá khứ",
-      "反复思考一个问题｜suy ngẫm về một vấn đề"
+      "反复思考一个问题｜cứ trăn trở mãi về một vấn đề"
     ],
     "col_fr": [
       "habiter dans｜ở trong",
       "s'attarder sur le passé｜sống trong quá khứ",
-      "s'attarder sur un problème｜suy ngẫm về một vấn đề"
+      "s'attarder sur un problème｜cứ trăn trở mãi về một vấn đề"
     ]
   },
   {
@@ -3800,7 +3800,7 @@
       {
         "en": "A Marxist analysis of housing examines how property ownership and class relations influence access to affordable homes.",
         "zh": "对住房问题的马克思主义分析考察财产所有权和阶级关系如何影响人们获得可负担住房的机会。",
-        "vi": "Một phân tích của Marx về nhà ở xem xét việc sở hữu tài sản và các mối quan hệ giai cấp ảnh hưởng như thế nào đến việc tiếp cận các ngôi nhà có giá cả phải chăng.",
+        "vi": "Một phân tích theo chủ nghĩa Mác về nhà ở xem xét việc sở hữu tài sản và quan hệ giai cấp ảnh hưởng thế nào đến khả năng tiếp cận nhà ở giá phải chăng.",
         "fr": "Une analyse marxiste du logement examine comment la propriété foncière et les relations de classe influencent l’accès à des logements abordables."
       }
     ],
@@ -3859,13 +3859,13 @@
       {
         "en": "His hateful remarks upset everyone sitting around the table.",
         "zh": "他充满恶意的话让围坐在桌旁的每个人都很难受。",
-        "vi": "Những lời nhận xét đáng ghét của ông khiến mọi người ngồi quanh bàn buồn bã.",
+        "vi": "Những lời lẽ đầy thù hận của anh ta khiến mọi người quanh bàn đều khó chịu.",
         "fr": "Ses propos haineux ont bouleversé tout le monde autour de la table."
       },
       {
         "en": "Schools should address hateful behaviour early to ensure that all students feel safe and respected.",
         "zh": "学校应及早处理充满恶意的行为，确保所有学生都感到安全并受到尊重。",
-        "vi": "Các trường học nên giải quyết sớm hành vi đáng ghét để đảm bảo rằng tất cả học sinh đều cảm thấy an toàn và được tôn trọng.",
+        "vi": "Các trường học nên sớm xử lý những hành vi mang tính thù hận để đảm bảo mọi học sinh đều cảm thấy an toàn và được tôn trọng.",
         "fr": "Les écoles devraient lutter très tôt contre les comportements haineux pour garantir que tous les élèves se sentent en sécurité et respectés."
       }
     ],
@@ -3932,7 +3932,7 @@
       {
         "en": "Critics described the sudden price reduction as a marketing ploy rather than a genuine commitment to affordability.",
         "zh": "批评者认为，突然降价是一种营销手段，而非真正致力于让消费者买得起。",
-        "vi": "Các nhà phê bình mô tả việc giảm giá đột ngột là một chiến lược tiếp thị chứ không phải là một cam kết thực sự đối với khả năng chi trả.",
+        "vi": "Các nhà phê bình cho rằng việc giảm giá đột ngột là một chiêu tiếp thị chứ không phải cam kết thực sự về việc giữ giá phải chăng.",
         "fr": "Les critiques ont décrit la réduction soudaine des prix comme un stratagème marketing plutôt que comme un véritable engagement en faveur d'un prix abordable."
       }
     ],
@@ -3999,7 +3999,7 @@
       {
         "en": "Atmospheric aerosols can influence the climate by scattering sunlight and altering the formation of clouds.",
         "zh": "大气中的气溶胶可通过散射阳光和改变云的形成来影响气候。",
-        "vi": "Khí quyển có thể ảnh hưởng đến khí hậu bằng cách phân tán ánh sáng mặt trời và thay đổi sự hình thành của mây.",
+        "vi": "Sol khí trong khí quyển có thể ảnh hưởng đến khí hậu bằng cách tán xạ ánh sáng mặt trời và làm thay đổi sự hình thành mây.",
         "fr": "Les aérosols atmosphériques peuvent influencer le climat en diffusant la lumière du soleil et en modifiant la formation des nuages."
       }
     ],
@@ -4132,20 +4132,20 @@
       {
         "en": "I grew frantic when I couldn't find my passport.",
         "zh": "找不到护照时，我急得不知所措。",
-        "vi": "Tôi trở nên điên cuồng khi không thể tìm thấy hộ chiếu của mình.",
+        "vi": "Tôi cuống cuồng lên khi không tìm thấy hộ chiếu của mình.",
         "fr": "Je suis devenu frénétique quand je n'ai pas pu trouver mon passeport."
       },
       {
         "en": "The frantic pace of urban life can increase stress and leave residents with little time for relaxation.",
         "zh": "城市生活的紧张节奏会增加压力，让居民几乎没有时间放松。",
-        "vi": "Tốc độ điên cuồng của cuộc sống đô thị có thể làm tăng căng thẳng và khiến người dân ít có thời gian nghỉ ngơi.",
+        "vi": "Nhịp sống hối hả ở đô thị có thể làm tăng căng thẳng và khiến người dân có ít thời gian thư giãn.",
         "fr": "Le rythme effréné de la vie urbaine peut accroître le stress et laisser peu de temps aux résidents pour se détendre."
       }
     ],
     "col": [
-      "a frantic search｜cuộc tìm kiếm điên cuồng",
-      "frantic efforts｜nỗ lực điên cuồng",
-      "a frantic pace｜một tốc độ điên cuồng",
+      "a frantic search｜cuộc tìm kiếm cuống cuồng",
+      "frantic efforts｜những nỗ lực cuống cuồng",
+      "a frantic pace｜nhịp độ hối hả",
       "frantic with worry｜hoảng loạn vì lo lắng"
     ],
     "fam": [
@@ -4171,15 +4171,15 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/pf4376185_audio-by-183135.mp3",
     "tip_fr": "Insistez sur le fait qu'être anxieux de manière incontrôlable ou être occupé ne signifie pas que vous souffrez de troubles mentaux.",
     "col_zh": [
-      "焦急的搜寻｜cuộc tìm kiếm điên cuồng",
-      "紧张急切的努力｜nỗ lực điên cuồng",
-      "紧张忙乱的节奏｜một tốc độ điên cuồng",
+      "焦急的搜寻｜cuộc tìm kiếm cuống cuồng",
+      "紧张急切的努力｜những nỗ lực cuống cuồng",
+      "紧张忙乱的节奏｜nhịp độ hối hả",
       "担心得心急如焚｜hoảng loạn vì lo lắng"
     ],
     "col_fr": [
-      "une recherche effrénée｜cuộc tìm kiếm điên cuồng",
-      "efforts frénétiques｜nỗ lực điên cuồng",
-      "un rythme effréné｜một tốc độ điên cuồng",
+      "une recherche effrénée｜cuộc tìm kiếm cuống cuồng",
+      "efforts frénétiques｜những nỗ lực cuống cuồng",
+      "un rythme effréné｜nhịp độ hối hả",
       "frénétique d'inquiétude｜hoảng loạn vì lo lắng"
     ]
   },
@@ -4206,13 +4206,13 @@
       {
         "en": "The potter displayed her glazed ware on wooden shelves.",
         "zh": "那位陶艺师把自己的上釉陶器摆在木架上。",
-        "vi": "Người thợ gốm trưng bày đồ thủy tinh của mình trên kệ gỗ.",
+        "vi": "Người thợ gốm trưng bày đồ gốm tráng men của mình trên những chiếc kệ gỗ.",
         "fr": "La potière exposait ses objets vernissés sur des étagères en bois."
       },
       {
         "en": "Local markets allow craftspeople to sell their wares directly, supporting traditional skills and small businesses.",
         "zh": "当地市场让手艺人能够直接出售商品，从而支持传统技艺和小企业的发展。",
-        "vi": "Thị trường địa phương cho phép người làm nghề bán hàng trực tiếp, hỗ trợ các kỹ năng truyền thống và các doanh nghiệp nhỏ.",
+        "vi": "Các khu chợ địa phương cho phép thợ thủ công bán trực tiếp sản phẩm của mình, qua đó hỗ trợ các nghề truyền thống và doanh nghiệp nhỏ.",
         "fr": "Les marchés locaux permettent aux artisans de vendre leurs produits directement, soutenant ainsi les compétences traditionnelles et les petites entreprises."
       }
     ],
@@ -4344,13 +4344,13 @@
       {
         "en": "His unwarranted criticism upset everyone who had worked hard.",
         "zh": "他无端的批评让所有辛苦付出的人都很难过。",
-        "vi": "Những lời chỉ trích không chính đáng của ông đã khiến tất cả những người đã làm việc chăm chỉ đều bối rối.",
+        "vi": "Những lời chỉ trích vô cớ của ông ấy khiến tất cả những người đã làm việc chăm chỉ đều buồn lòng.",
         "fr": "Ses critiques injustifiées ont bouleversé tous ceux qui avaient travaillé dur."
       },
       {
         "en": "Unwarranted restrictions on public access to information can weaken trust in government and limit informed debate.",
         "zh": "对公众获取信息施加无正当理由的限制，会削弱对政府的信任并妨碍理性讨论。",
-        "vi": "Những hạn chế không được bảo đảm về khả năng tiếp cận thông tin của công chúng có thể làm suy yếu niềm tin vào chính phủ và hạn chế các cuộc tranh luận có thông tin.",
+        "vi": "Những hạn chế vô lý đối với quyền tiếp cận thông tin của công chúng có thể làm suy yếu niềm tin vào chính phủ và hạn chế các cuộc tranh luận dựa trên hiểu biết.",
         "fr": "Des restrictions injustifiées à l’accès du public à l’information peuvent affaiblir la confiance dans le gouvernement et limiter un débat éclairé."
       }
     ],
@@ -4635,14 +4635,14 @@
       {
         "en": "Scientists hailed the new irrigation system as a breakthrough that could help farmers conserve water during droughts.",
         "zh": "科学家称赞这套新灌溉系统是一项突破，能帮助农民在干旱期间节约用水。",
-        "vi": "Các nhà khoa học hoan nghênh hệ thống tưới tiêu mới này là một bước đột phá có thể giúp nông dân tiết kiệm nước trong thời kỳ hạn hán.",
+        "vi": "Các nhà khoa học ca ngợi hệ thống tưới tiêu mới này là một bước đột phá có thể giúp nông dân tiết kiệm nước trong thời kỳ hạn hán.",
         "fr": "Les scientifiques ont salué le nouveau système d'irrigation comme une avancée majeure qui pourrait aider les agriculteurs à conserver l'eau pendant les sécheresses."
       }
     ],
     "col": [
       "heavy hail｜mưa đá lớn",
       "hail a taxi｜gọi taxi",
-      "be hailed as a breakthrough｜được hoan nghênh như một bước đột phá."
+      "be hailed as a breakthrough｜được ca ngợi là một bước đột phá"
     ],
     "fam": [
       "hailstone (n.)"
@@ -4664,12 +4664,12 @@
     "col_zh": [
       "猛烈的冰雹｜mưa đá lớn",
       "招手叫出租车｜gọi taxi",
-      "被誉为一项突破｜được hoan nghênh như một bước đột phá."
+      "被誉为一项突破｜được ca ngợi là một bước đột phá"
     ],
     "col_fr": [
       "forte grêle｜mưa đá lớn",
       "héler un taxi｜gọi taxi",
-      "être salué comme une percée｜được hoan nghênh như một bước đột phá."
+      "être salué comme une percée｜được ca ngợi là một bước đột phá"
     ]
   },
   {
@@ -4689,7 +4689,7 @@
       {
         "en": "The antique firearm was displayed behind thick museum glass.",
         "zh": "那支古董枪陈列在博物馆的厚玻璃后面。",
-        "vi": "Khẩu súng cổ được trưng bày phía sau kính bảo tàng dày.",
+        "vi": "Khẩu súng cổ được trưng bày sau lớp kính dày trong bảo tàng.",
         "fr": "L’arme à feu antique était exposée derrière une épaisse vitre de musée."
       },
       {
@@ -4749,7 +4749,7 @@
       {
         "en": "The job offers flexible hours but modest remuneration.",
         "zh": "这份工作时间灵活，但报酬不高。",
-        "vi": "Công việc cung cấp giờ làm việc linh hoạt nhưng mức thù lao khiêm tốn.",
+        "vi": "Công việc này có giờ giấc linh hoạt nhưng mức thù lao khiêm tốn.",
         "fr": "Le poste offre des horaires flexibles mais une rémunération modeste."
       },
       {
@@ -4826,7 +4826,7 @@
     ],
     "col": [
       "zinc deficiency｜thiếu kẽm",
-      "zinc supplements｜bổ sung kẽm",
+      "zinc supplements｜viên uống bổ sung kẽm",
       "zinc coating｜mạ kẽm",
       "zinc oxide｜oxit kẽm"
     ],
@@ -4847,13 +4847,13 @@
     "tip_fr": "Le zinc est un élément chimique de symbole Zn ; le nom chimique est généralement indénombrable.",
     "col_zh": [
       "缺锌｜thiếu kẽm",
-      "锌补充剂｜bổ sung kẽm",
+      "锌补充剂｜viên uống bổ sung kẽm",
       "锌涂层｜mạ kẽm",
       "氧化锌｜oxit kẽm"
     ],
     "col_fr": [
       "carence en zinc｜thiếu kẽm",
-      "suppléments de zinc｜bổ sung kẽm",
+      "suppléments de zinc｜viên uống bổ sung kẽm",
       "revêtement de zinc｜mạ kẽm",
       "oxyde de zinc｜oxit kẽm"
     ]
@@ -4881,7 +4881,7 @@
       {
         "en": "Students from disadvantaged backgrounds may need additional support to attain the qualifications required for university entry.",
         "zh": "来自弱势家庭的学生可能需要额外支持，才能获得大学入学所需的资格。",
-        "vi": "Sinh viên xuất thân từ hoàn cảnh khó khăn có thể cần thêm hỗ trợ để đạt được các tiêu chuẩn cần thiết để vào đại học.",
+        "vi": "Sinh viên xuất thân từ hoàn cảnh khó khăn có thể cần được hỗ trợ thêm để đạt được các bằng cấp cần thiết để vào đại học.",
         "fr": "Les étudiants issus de milieux défavorisés peuvent avoir besoin d’un soutien supplémentaire pour obtenir les qualifications requises pour accéder à l’université."
       }
     ],
@@ -4952,7 +4952,7 @@
     ],
     "col": [
       "morning dew｜sương sớm",
-      "heavy dew｜sương dày đặc",
+      "heavy dew｜sương đọng nhiều",
       "covered in dew｜phủ đầy sương"
     ],
     "fam": [
@@ -4974,12 +4974,12 @@
     "tip_fr": "dew est généralement indénombrable ; pour une goutte de rosée, on dit a drop of dew.",
     "col_zh": [
       "晨露｜sương sớm",
-      "浓露｜sương dày đặc",
+      "浓露｜sương đọng nhiều",
       "覆着露水｜phủ đầy sương"
     ],
     "col_fr": [
       "rosée du matin｜sương sớm",
-      "forte rosée｜sương dày đặc",
+      "forte rosée｜sương đọng nhiều",
       "couvert de rosée｜phủ đầy sương"
     ]
   },
@@ -5012,19 +5012,19 @@
       {
         "en": "I tried to suppress a sneeze during the concert.",
         "zh": "音乐会期间，我努力忍住了一个喷嚏。",
-        "vi": "Mình đã cố gắng kiềm chế hắt hơi trong concert.",
+        "vi": "Tôi đã cố nín hắt hơi trong buổi hòa nhạc.",
         "fr": "J'ai essayé de réprimer un éternuement pendant le concert."
       },
       {
         "en": "Attempts to suppress scientific findings can undermine public trust and delay effective responses to environmental problems.",
         "zh": "试图隐瞒科学发现会损害公众信任，并延误对环境问题的有效应对。",
-        "vi": "Các nỗ lực nhằm ngăn chặn các phát hiện khoa học có thể làm suy yếu lòng tin của công chúng và trì hoãn các phản ứng hiệu quả đối với các vấn đề môi trường.",
+        "vi": "Những nỗ lực nhằm ém nhẹm các phát hiện khoa học có thể làm suy yếu lòng tin của công chúng và trì hoãn việc ứng phó hiệu quả với các vấn đề môi trường.",
         "fr": "Les tentatives visant à supprimer les découvertes scientifiques peuvent miner la confiance du public et retarder les réponses efficaces aux problèmes environnementaux."
       }
     ],
     "col": [
       "suppress a smile｜nén lại một nụ cười",
-      "suppress information｜ngăn chặn thông tin",
+      "suppress information｜ém nhẹm thông tin",
       "suppress opposition｜đàn áp sự phản đối",
       "suppress appetite｜kìm cảm giác thèm ăn"
     ],
@@ -5055,13 +5055,13 @@
     "tip_fr": "Les verbes transitifs se connectent directement aux émotions, aux réactions, aux activités ou aux informations.",
     "col_zh": [
       "忍住笑｜nén lại một nụ cười",
-      "隐瞒信息｜ngăn chặn thông tin",
+      "隐瞒信息｜ém nhẹm thông tin",
       "压制反对意见｜đàn áp sự phản đối",
       "抑制食欲｜ngăn chặn sự thèm ăn"
     ],
     "col_fr": [
       "supprimer un sourire｜nén lại một nụ cười",
-      "supprimer des informations｜ngăn chặn thông tin",
+      "supprimer des informations｜ém nhẹm thông tin",
       "réprimer l'opposition｜đàn áp sự phản đối",
       "supprimer l'appétit｜ngăn chặn sự thèm ăn"
     ]
@@ -5231,7 +5231,7 @@
       {
         "en": "I prefer orange juice with plenty of pulp.",
         "zh": "我更喜欢含有丰富果肉的橙汁。",
-        "vi": "Tôi thích nước cam có nhiều bột giấy hơn.",
+        "vi": "Tôi thích nước cam có nhiều tép.",
         "fr": "Je préfère le jus d'orange avec beaucoup de pulpe."
       },
       {
@@ -5313,7 +5313,7 @@
     "col": [
       "liberate a country｜giải phóng một quốc gia",
       "liberate someone from｜giải phóng ai đó khỏi",
-      "liberating experience｜trải nghiệm giải phóng"
+      "liberating experience｜trải nghiệm mang lại cảm giác được giải thoát"
     ],
     "fam": [
       "liberation (n.)",
@@ -5344,12 +5344,12 @@
     "col_zh": [
       "解放一个国家｜giải phóng một quốc gia",
       "使某人摆脱｜giải phóng ai đó khỏi",
-      "令人感到自由的经历｜trải nghiệm giải phóng"
+      "令人感到自由的经历｜trải nghiệm mang lại cảm giác được giải thoát"
     ],
     "col_fr": [
       "libérer un pays｜giải phóng một quốc gia",
       "libérer quelqu'un de｜giải phóng ai đó khỏi",
-      "expérience libératrice｜trải nghiệm giải phóng"
+      "expérience libératrice｜trải nghiệm mang lại cảm giác được giải thoát"
     ]
   },
   {
@@ -5381,7 +5381,7 @@
     ],
     "col": [
       "boost morale｜nâng cao tinh thần",
-      "low morale｜tinh thần thấp",
+      "low morale｜tinh thần sa sút",
       "staff morale｜tinh thần nhân viên"
     ],
     "fam": [],
@@ -5403,12 +5403,12 @@
     "tip_fr": "Indénombrable ; le moral fait référence au moral, la morale fait référence à la moralité.",
     "col_zh": [
       "鼓舞士气｜nâng cao tinh thần",
-      "士气低落｜tinh thần thấp",
+      "士气低落｜tinh thần sa sút",
       "员工士气｜tinh thần nhân viên"
     ],
     "col_fr": [
       "remonter le moral｜nâng cao tinh thần",
-      "moral bas｜tinh thần thấp",
+      "moral bas｜tinh thần sa sút",
       "moral du personnel｜tinh thần nhân viên"
     ]
   },
@@ -5442,8 +5442,8 @@
     "col": [
       "formal schooling｜giáo dục chính quy",
       "compulsory schooling｜giáo dục bắt buộc",
-      "years of schooling｜năm đi học",
-      "complete one's schooling｜hoàn thành việc học của một người"
+      "years of schooling｜số năm đi học",
+      "complete one's schooling｜hoàn thành việc học"
     ],
     "fam": [
       "school (n.)",
@@ -5468,14 +5468,14 @@
     "col_zh": [
       "正规学校教育｜học chính thức",
       "义务教育｜giáo dục bắt buộc",
-      "受学校教育的年数｜năm đi học",
-      "完成学业｜hoàn thành việc học của một người"
+      "受学校教育的年数｜số năm đi học",
+      "完成学业｜hoàn thành việc học"
     ],
     "col_fr": [
       "scolarité formelle｜học chính thức",
       "scolarité obligatoire｜giáo dục bắt buộc",
-      "années de scolarité｜năm đi học",
-      "terminer sa scolarité｜hoàn thành việc học của một người"
+      "années de scolarité｜số năm đi học",
+      "terminer sa scolarité｜hoàn thành việc học"
     ]
   },
   {
@@ -5512,9 +5512,9 @@
       }
     ],
     "col": [
-      "inaccessible to visitors｜không thể tiếp cận được với du khách",
+      "inaccessible to visitors｜du khách không thể tiếp cận được",
       "an inaccessible area｜một khu vực không thể tiếp cận",
-      "largely inaccessible｜phần lớn không thể truy cập được"
+      "largely inaccessible｜phần lớn không thể tiếp cận được"
     ],
     "fam": [
       "accessible (adj.)",
@@ -5541,14 +5541,14 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/zb4332606_audio-by-183135.mp3",
     "tip_fr": "On emploie souvent inaccessible to sb, pour dire que quelqu'un ne peut ni l'approcher ni s'en servir.",
     "col_zh": [
-      "游客无法进入的｜không thể tiếp cận được với du khách",
+      "游客无法进入的｜du khách không thể tiếp cận được",
       "难以到达的地区｜một khu vực không thể tiếp cận",
-      "基本无法获取的｜phần lớn không thể truy cập được"
+      "基本无法获取的｜phần lớn không thể tiếp cận được"
     ],
     "col_fr": [
-      "inaccessible aux visiteurs｜không thể tiếp cận được với du khách",
+      "inaccessible aux visiteurs｜du khách không thể tiếp cận được",
       "une zone inaccessible｜một khu vực không thể tiếp cận",
-      "largement inaccessible｜phần lớn không thể truy cập được"
+      "largement inaccessible｜phần lớn không thể tiếp cận được"
     ]
   },
   {
@@ -5646,7 +5646,7 @@
       {
         "en": "University tuition fees are often payable in instalments, allowing students to spread their costs throughout the academic year.",
         "zh": "大学学费通常可以分期支付，让学生将费用分摊到整个学年。",
-        "vi": "Học phí đại học thường phải trả góp, cho phép sinh viên phân bổ chi phí của mình trong suốt năm học.",
+        "vi": "Học phí đại học thường có thể đóng theo từng đợt, cho phép sinh viên chia nhỏ chi phí trong suốt năm học.",
         "fr": "Les frais de scolarité universitaires sont souvent payables par versements, ce qui permet aux étudiants de répartir leurs frais tout au long de l'année universitaire."
       }
     ],
@@ -5714,7 +5714,7 @@
       {
         "en": "Traditional olive groves support rural livelihoods while providing valuable habitats for birds and other wildlife.",
         "zh": "传统橄榄园既维系农村居民的生计，也为鸟类和其他野生动物提供宝贵的栖息地。",
-        "vi": "Các cánh đồng ô-liu truyền thống hỗ trợ sinh kế nông thôn đồng thời cung cấp môi trường sống quý giá cho các loài chim và các động vật hoang dã khác.",
+        "vi": "Những vườn ô liu truyền thống hỗ trợ sinh kế nông thôn, đồng thời là môi trường sống quý giá cho chim và các loài động vật hoang dã khác.",
         "fr": "Les oliveraies traditionnelles soutiennent les moyens de subsistance ruraux tout en fournissant des habitats précieux pour les oiseaux et autres animaux sauvages."
       }
     ],
@@ -5774,14 +5774,14 @@
       {
         "en": "Diligent research helps students develop stronger arguments and avoid relying on inaccurate information in academic essays.",
         "zh": "认真细致的研究有助于学生提出更有力的论点，避免在学术文章中依赖不准确的信息。",
-        "vi": "Nghiên cứu siêng năng giúp sinh viên phát triển lập luận mạnh mẽ hơn và tránh dựa vào thông tin không chính xác trong các bài luận hàn lâm.",
+        "vi": "Việc chăm chỉ nghiên cứu giúp sinh viên xây dựng lập luận chặt chẽ hơn và tránh dựa vào thông tin không chính xác trong các bài luận học thuật.",
         "fr": "Une recherche diligente aide les étudiants à développer des arguments plus solides et à éviter de s'appuyer sur des informations inexactes dans les dissertations académiques."
       }
     ],
     "col": [
       "diligent student｜học sinh chăm chỉ",
-      "diligent research｜nghiên cứu siêng năng",
-      "diligent in one's work｜siêng năng trong công việc của một người"
+      "diligent research｜nghiên cứu cần mẫn",
+      "diligent in one's work｜siêng năng trong công việc"
     ],
     "fam": [
       "diligence (n.)",
@@ -5809,13 +5809,13 @@
     "tip_fr": "Il ne fait pas seulement référence au travail acharné, mais met également l'accent sur le sérieux, la minutie et l'investissement continu.",
     "col_zh": [
       "勤奋的学生｜học sinh chăm chỉ",
-      "认真细致的研究｜nghiên cứu siêng năng",
-      "工作认真尽责｜siêng năng trong công việc của một người"
+      "认真细致的研究｜nghiên cứu cần mẫn",
+      "工作认真尽责｜siêng năng trong công việc"
     ],
     "col_fr": [
       "étudiant assidu｜học sinh chăm chỉ",
-      "recherche assidue｜nghiên cứu siêng năng",
-      "appliqué dans son travail｜siêng năng trong công việc của một người"
+      "recherche assidue｜nghiên cứu cần mẫn",
+      "appliqué dans son travail｜siêng năng trong công việc"
     ]
   },
   {
@@ -5847,7 +5847,7 @@
       {
         "en": "Community nurseries can propagate native plants from cuttings, supporting habitat restoration without removing specimens from the wild.",
         "zh": "社区苗圃可以通过扦插繁殖本土植物，支持栖息地修复，而不必从野外移取植株。",
-        "vi": "Các vườn ươm cộng đồng có thể truyền giống cây bản địa từ các vết cắt, hỗ trợ phục hồi môi trường sống mà không cần lấy mẫu vật ra khỏi tự nhiên.",
+        "vi": "Các vườn ươm cộng đồng có thể nhân giống cây bản địa bằng cách giâm cành, hỗ trợ phục hồi môi trường sống mà không cần lấy cây ra khỏi tự nhiên.",
         "fr": "Les pépinières communautaires peuvent propager des plantes indigènes à partir de boutures, favorisant ainsi la restauration de l'habitat sans prélever de spécimens dans la nature."
       }
     ],
@@ -5855,7 +5855,7 @@
       "propagate ideas｜truyền bá ý tưởng",
       "propagate misinformation｜tuyên truyền thông tin sai lệch",
       "propagate plants｜nhân giống cây trồng",
-      "propagate from cuttings｜nhân giống từ giâm cành"
+      "propagate from cuttings｜nhân giống bằng cách giâm cành"
     ],
     "fam": [
       "propagation (n.)",
@@ -5882,13 +5882,13 @@
       "传播观念｜truyền bá ý tưởng",
       "传播错误信息｜tuyên truyền thông tin sai lệch",
       "繁殖植物｜nhân giống cây trồng",
-      "通过扦插繁殖｜nhân giống từ giâm cành"
+      "通过扦插繁殖｜nhân giống bằng cách giâm cành"
     ],
     "col_fr": [
       "propager des idées｜truyền bá ý tưởng",
       "propager des informations erronées｜tuyên truyền thông tin sai lệch",
       "propager des plantes｜nhân giống cây trồng",
-      "se propager à partir de boutures｜nhân giống từ giâm cành"
+      "se propager à partir de boutures｜nhân giống bằng cách giâm cành"
     ]
   },
   {
@@ -6052,7 +6052,7 @@
       {
         "en": "I brushed some fluff off my dark coat.",
         "zh": "我刷掉了深色外套上的一些毛絮。",
-        "vi": "Tôi chải một ít lông tơ trên áo khoác đen của tôi.",
+        "vi": "Tôi phủi mấy sợi xơ vải trên chiếc áo khoác tối màu của mình.",
         "fr": "J'ai brossé quelques peluches de mon manteau sombre."
       },
       {
@@ -6065,7 +6065,7 @@
     "col": [
       "a ball of fluff｜một cục lông tơ",
       "fluff up a pillow｜vỗ cho cái gối phồng lên",
-      "pockets full of fluff｜túi đầy lông tơ"
+      "pockets full of fluff｜túi đầy xơ vải"
     ],
     "fam": [
       "fluffy (adj.)",
@@ -6088,12 +6088,12 @@
     "col_zh": [
       "一团毛絮｜một cục lông tơ",
       "把枕头拍蓬松｜lộn xộn một cái gối",
-      "满是毛絮的口袋｜túi đầy lông tơ"
+      "满是毛絮的口袋｜túi đầy xơ vải"
     ],
     "col_fr": [
       "une boule de peluche｜một cục lông tơ",
       "gonfler un oreiller｜lộn xộn một cái gối",
-      "les poches pleines de peluches｜túi đầy lông tơ"
+      "les poches pleines de peluches｜túi đầy xơ vải"
     ]
   },
   {
@@ -6119,7 +6119,7 @@
       {
         "en": "Dad gave us a stern look across the table.",
         "zh": "爸爸隔着桌子严厉地看了我们一眼。",
-        "vi": "Bố nhìn chúng tôi một cách nghiêm khắc qua bàn.",
+        "vi": "Bố nghiêm nghị nhìn chúng tôi từ phía bên kia bàn.",
         "fr": "Papa nous lança un regard sévère par-dessus la table."
       },
       {
@@ -6325,7 +6325,7 @@
       {
         "en": "The first blossoms herald the arrival of spring.",
         "zh": "最初绽放的花朵预示着春天的到来。",
-        "vi": "Bông hoa đầu tiên báo hiệu mùa xuân đã đến.",
+        "vi": "Những bông hoa đầu tiên báo hiệu mùa xuân đã đến.",
         "fr": "Les premières fleurs annoncent l'arrivée du printemps."
       },
       {
@@ -6541,7 +6541,7 @@
       {
         "en": "Trains that screech around tight bends can contribute significantly to noise pollution in nearby residential areas.",
         "zh": "列车驶过急弯时发出的刺耳噪声，会显著加剧附近住宅区的噪声污染。",
-        "vi": "Những chuyến tàu chạy quanh khúc cua gấp có thể góp phần đáng kể gây ô nhiễm tiếng ồn ở các khu dân cư lân cận.",
+        "vi": "Những đoàn tàu rít lên khi vào cua gấp có thể góp phần đáng kể gây ô nhiễm tiếng ồn ở các khu dân cư lân cận.",
         "fr": "Les trains qui crissent dans les virages serrés peuvent contribuer de manière significative à la pollution sonore dans les zones résidentielles voisines."
       }
     ],
@@ -6746,13 +6746,13 @@
       {
         "en": "We explored mechanics by building a small wooden catapult.",
         "zh": "我们通过制作一个小木制弹射器来探索力学。",
-        "vi": "Chúng tôi khám phá cơ học bằng cách xây dựng một máy phóng nhỏ bằng gỗ.",
+        "vi": "Chúng tôi khám phá cơ học bằng cách chế tạo một chiếc máy bắn đá nhỏ bằng gỗ.",
         "fr": "Nous avons exploré la mécanique en construisant une petite catapulte en bois."
       },
       {
         "en": "Understanding the mechanics of online learning helps teachers design courses that students can navigate easily.",
         "zh": "了解在线学习的运作方式，有助于教师设计出便于学生使用的课程。",
-        "vi": "Hiểu cơ chế học trực tuyến giúp giáo viên thiết kế các khóa học mà học sinh có thể dễ dàng định hướng.",
+        "vi": "Hiểu cách thức vận hành của việc học trực tuyến giúp giáo viên thiết kế các khóa học mà học sinh có thể dễ dàng sử dụng.",
         "fr": "Comprendre les mécanismes de l'apprentissage en ligne aide les enseignants à concevoir des cours dans lesquels les étudiants peuvent naviguer facilement."
       }
     ],

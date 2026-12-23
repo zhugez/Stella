@@ -16,19 +16,19 @@
       {
         "en": "Put the kettle on while I find the cups.",
         "zh": "你先烧水，我来找杯子。",
-        "vi": "Đặt ấm nước lên trong khi tôi tìm mấy cái cốc.",
+        "vi": "Bắc ấm nước lên trong lúc tôi đi tìm cốc nhé.",
         "fr": "Allumez la bouilloire pendant que je trouve les tasses."
       },
       {
         "en": "Boiling only the water needed in a kettle can reduce household electricity consumption over time.",
         "zh": "每次只烧所需的水，长期下来可以减少家庭用电量。",
-        "vi": "Việc chỉ đun sôi nước cần thiết trong ấm đun nước có thể làm giảm lượng điện tiêu thụ trong gia đình theo thời gian.",
+        "vi": "Chỉ đun đủ lượng nước cần dùng trong ấm có thể giúp gia đình giảm lượng điện tiêu thụ theo thời gian.",
         "fr": "Faire bouillir uniquement l’eau nécessaire dans une bouilloire peut réduire la consommation électrique des ménages au fil du temps."
       }
     ],
     "col": [
       "electric kettle｜ấm đun nước điện",
-      "put the kettle on｜đặt ấm đun nước lên",
+      "put the kettle on｜bắc ấm nước lên đun",
       "boil the kettle｜đun sôi ấm đun nước"
     ],
     "fam": [],
@@ -48,12 +48,12 @@
     "tip_fr": "kettle sert à faire bouillir l'eau, teapot à faire infuser le thé.",
     "col_zh": [
       "电热水壶｜ấm đun nước điện",
-      "烧水｜đặt ấm đun nước lên",
+      "烧水｜bắc ấm nước lên đun",
       "烧一壶水｜đun sôi ấm đun nước"
     ],
     "col_fr": [
       "bouilloire électrique｜ấm đun nước điện",
-      "mets la bouilloire en marche｜đặt ấm đun nước lên",
+      "mets la bouilloire en marche｜bắc ấm nước lên đun",
       "faire bouillir la bouilloire｜đun sôi ấm đun nước"
     ]
   },
@@ -80,7 +80,7 @@
       {
         "en": "Practising judo under qualified supervision can help young people develop balance, self-discipline, and respect for others.",
         "zh": "在合格教练的指导下练习柔道，可以帮助年轻人提高平衡能力、自律性以及对他人的尊重。",
-        "vi": "Luyện tập judo dưới sự giám sát có trình độ có thể giúp giới trẻ phát triển sự cân bằng, rèn luyện bản thân và tôn trọng người khác.",
+        "vi": "Luyện tập judo dưới sự giám sát của người có chuyên môn có thể giúp giới trẻ phát triển khả năng giữ thăng bằng, tính kỷ luật tự giác và sự tôn trọng người khác.",
         "fr": "Pratiquer le judo sous un encadrement qualifié peut aider les jeunes à développer l’équilibre, l’autodiscipline et le respect des autres."
       }
     ],
@@ -493,7 +493,7 @@
       {
         "en": "Your suggestion to bring a picnic was really helpful.",
         "zh": "你提议带上野餐食物，真是帮了大忙。",
-        "vi": "Đề nghị của bạn mang theo một chuyến dã ngoại thực sự có ích.",
+        "vi": "Gợi ý mang theo đồ ăn dã ngoại của bạn thực sự rất hữu ích.",
         "fr": "Votre suggestion d'apporter un pique-nique a été très utile."
       },
       {
@@ -648,7 +648,7 @@
     "col": [
       "by ourselves｜một mình, tự chúng ta",
       "enjoy ourselves｜vui chơi thỏa thích",
-      "pride ourselves on｜tự hào về bản thân",
+      "pride ourselves on｜tự hào về cái gì của mình",
       "for ourselves｜cho chính chúng ta"
     ],
     "fam": [
@@ -674,13 +674,13 @@
     "col_zh": [
       "独自；靠我们自己｜bởi chính chúng ta",
       "玩得开心｜tận hưởng chính mình",
-      "我们以……为傲｜tự hào về bản thân",
+      "我们以……为傲｜tự hào về cái gì của mình",
       "为我们自己｜cho chính chúng ta"
     ],
     "col_fr": [
       "par nous-mêmes｜bởi chính chúng ta",
       "amusons-nous｜tận hưởng chính mình",
-      "nous sommes fiers de｜tự hào về bản thân",
+      "nous sommes fiers de｜tự hào về cái gì của mình",
       "pour nous-mêmes｜cho chính chúng ta"
     ]
   },
@@ -1142,12 +1142,12 @@
       {
         "en": "Popular science books can encourage public interest in research by explaining discoveries in accessible language.",
         "zh": "通俗科普书籍通过用易懂的语言解释科学发现，可以激发公众对研究的兴趣。",
-        "vi": "Sách khoa học phổ biến có thể khuyến khích sự quan tâm của công chúng đối với nghiên cứu bằng cách giải thích những khám phá bằng ngôn ngữ có thể tiếp cận được.",
+        "vi": "Sách khoa học phổ thông có thể khơi dậy sự quan tâm của công chúng đối với nghiên cứu bằng cách giải thích các khám phá bằng ngôn ngữ dễ hiểu.",
         "fr": "Les livres scientifiques populaires peuvent encourager l’intérêt du public pour la recherche en expliquant les découvertes dans un langage accessible."
       }
     ],
     "col": [
-      "popular with students｜phổ biến với sinh viên",
+      "popular with students｜được sinh viên ưa chuộng",
       "increasingly popular｜ngày càng phổ biến",
       "popular culture｜văn hóa đại chúng",
       "popular science｜khoa học phổ thông"
@@ -1176,13 +1176,13 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/9Y160166_wikipedia-commons-2-2b-Fr-populaire.ogg.cvrt.mp3",
     "tip_fr": "Pour dire qu'on est apprécié d'un groupe, on emploie souvent popular with ou popular among.",
     "col_zh": [
-      "受学生欢迎｜phổ biến với sinh viên",
+      "受学生欢迎｜được sinh viên ưa chuộng",
       "越来越受欢迎｜ngày càng phổ biến",
       "大众文化｜văn hóa đại chúng",
       "通俗科学｜khoa học phổ thông"
     ],
     "col_fr": [
-      "populaire auprès des étudiants｜phổ biến với sinh viên",
+      "populaire auprès des étudiants｜được sinh viên ưa chuộng",
       "de plus en plus populaire｜ngày càng phổ biến",
       "culture populaire｜văn hóa đại chúng",
       "science populaire｜khoa học phổ thông"
@@ -1223,7 +1223,7 @@
       {
         "en": "Governments should fix weaknesses in existing transport networks before investing in expensive new infrastructure.",
         "zh": "政府应先解决现有交通网络的薄弱环节，再投资昂贵的新基础设施。",
-        "vi": "Chính phủ nên khắc phục những điểm yếu trong mạng lưới giao thông hiện tại trước khi đầu tư vào cơ sở hạ tầng mới đắt đỏ.",
+        "vi": "Chính phủ nên khắc phục những điểm yếu trong mạng lưới giao thông hiện tại trước khi đầu tư vào cơ sở hạ tầng mới tốn kém.",
         "fr": "Les gouvernements devraient remédier aux faiblesses des réseaux de transport existants avant d’investir dans de nouvelles infrastructures coûteuses."
       }
     ],
@@ -1231,7 +1231,7 @@
       "fix a problem｜khắc phục sự cố",
       "fix a date｜ấn định một ngày",
       "fix something to a wall｜gắn cái gì đó vào tường",
-      "fix a leak｜sửa chữa rò rỉ"
+      "fix a leak｜sửa chỗ rò rỉ"
     ],
     "fam": [
       "fixed (adj.)",
@@ -1255,13 +1255,13 @@
       "解决问题｜khắc phục sự cố",
       "确定日期｜ấn định một ngày",
       "把某物固定在墙上｜sửa cái gì đó vào tường",
-      "修补漏处｜sửa chữa rò rỉ"
+      "修补漏处｜sửa chỗ rò rỉ"
     ],
     "col_fr": [
       "résoudre un problème｜khắc phục sự cố",
       "fixer une date｜ấn định một ngày",
       "fixer quelque chose à un mur｜sửa cái gì đó vào tường",
-      "réparer une fuite｜sửa chữa rò rỉ"
+      "réparer une fuite｜sửa chỗ rò rỉ"
     ]
   },
   {
@@ -1293,7 +1293,7 @@
       {
         "en": "Providing a separate bin for food waste can help households recycle more effectively and reduce landfill use.",
         "zh": "提供单独的厨余垃圾桶有助于家庭更有效地回收废物，并减少垃圾填埋量。",
-        "vi": "Việc cung cấp một thùng rác riêng cho chất thải thực phẩm có thể giúp các hộ tái chế hiệu quả hơn và giảm sử dụng bãi rác.",
+        "vi": "Đặt thùng riêng cho rác thực phẩm có thể giúp các hộ gia đình tái chế hiệu quả hơn và giảm lượng rác đưa đến bãi chôn lấp.",
         "fr": "Fournir une poubelle séparée pour les déchets alimentaires peut aider les ménages à recycler plus efficacement et à réduire l'utilisation des décharges."
       }
     ],
@@ -1354,7 +1354,7 @@
       {
         "en": "Offering grilled fish alongside plant-based dishes can help school cafeterias provide a wider range of nutritious meals.",
         "zh": "学校食堂同时供应烤鱼和植物性菜肴，有助于提供更多种类的营养餐。",
-        "vi": "Việc cung cấp cá nướng bên cạnh các món ăn dựa trên thực vật có thể giúp các nhà ăn trong trường cung cấp nhiều bữa ăn bổ dưỡng hơn.",
+        "vi": "Phục vụ cá nướng bên cạnh các món từ thực vật có thể giúp nhà ăn trường học mang đến những bữa ăn bổ dưỡng đa dạng hơn.",
         "fr": "Proposer du poisson grillé aux côtés de plats à base de plantes peut aider les cafétérias scolaires à proposer une plus large gamme de repas nutritifs."
       }
     ],
@@ -1505,7 +1505,7 @@
       "behave responsibly｜cư xử có trách nhiệm",
       "behave well｜cư xử tốt",
       "behave yourself｜cư xử cho phải phép",
-      "behave like｜cư xử như thế"
+      "behave like｜cư xử giống như ai đó"
     ],
     "fam": [
       "behaviour (n.)",
@@ -1534,13 +1534,13 @@
       "负责任地行事｜cư xử có trách nhiệm",
       "表现良好｜cư xử tốt",
       "规矩一点｜cư xử cho phải phép",
-      "表现得像｜cư xử như thế"
+      "表现得像｜cư xử giống như ai đó"
     ],
     "col_fr": [
       "se comporter de manière responsable｜cư xử có trách nhiệm",
       "comportez-vous bien｜cư xử tốt",
       "comportez-vous bien｜cư xử cho phải phép",
-      "se comporter comme｜cư xử như thế"
+      "se comporter comme｜cư xử giống như ai đó"
     ]
   },
   {
@@ -1694,7 +1694,7 @@
       {
         "en": "A parcel arrived in the post this morning.",
         "zh": "今天早上寄来了一个包裹。",
-        "vi": "Một bưu kiện đã đến bưu điện sáng nay.",
+        "vi": "Sáng nay có một bưu kiện được gửi đến qua đường bưu điện.",
         "fr": "Un colis est arrivé par la poste ce matin."
       },
       {
@@ -2221,8 +2221,8 @@
     ],
     "col": [
       "a large amount of｜một số lượng lớn",
-      "total amount｜tổng số tiền",
-      "amount to｜số tiền lên tới"
+      "total amount｜tổng số lượng, tổng số tiền",
+      "amount to｜lên tới, tương đương với"
     ],
     "fam": [],
     "syn": [
@@ -2243,13 +2243,13 @@
     "tip_fr": "amount of est suivi d'un nom indénombrable ; comme verbe, on emploie souvent amount to.",
     "col_zh": [
       "大量的｜một số lượng lớn",
-      "总量；总额｜tổng số tiền",
-      "总计；相当于｜số tiền lên tới"
+      "总量；总额｜tổng số lượng, tổng số tiền",
+      "总计；相当于｜lên tới, tương đương với"
     ],
     "col_fr": [
       "une grande quantité de｜một số lượng lớn",
-      "montant total｜tổng số tiền",
-      "montant à｜số tiền lên tới"
+      "montant total｜tổng số lượng, tổng số tiền",
+      "montant à｜lên tới, tương đương với"
     ]
   },
   {
@@ -2345,7 +2345,7 @@
       {
         "en": "Students must pass a practical assessment before they can begin working independently in the laboratory.",
         "zh": "学生必须通过实践考核，才能开始在实验室独立工作。",
-        "vi": "Sinh viên phải vượt qua một đánh giá thực hành trước khi họ có thể bắt đầu làm việc độc lập trong phòng thí nghiệm.",
+        "vi": "Sinh viên phải vượt qua bài đánh giá thực hành trước khi được bắt đầu làm việc độc lập trong phòng thí nghiệm.",
         "fr": "Les étudiants doivent réussir une évaluation pratique avant de pouvoir commencer à travailler de manière autonome en laboratoire."
       }
     ],
@@ -2547,7 +2547,7 @@
       {
         "en": "I joined a fitness programme at the local gym.",
         "zh": "我参加了当地健身房的一项健身计划。",
-        "vi": "Tôi đã tham gia một chương trình tập thể dục tại phòng tập thể dục địa phương.",
+        "vi": "Tôi đã tham gia một chương trình rèn luyện thể lực ở phòng tập gần nhà.",
         "fr": "J'ai rejoint un programme de remise en forme au gymnase local."
       },
       {
@@ -2560,7 +2560,7 @@
     "col": [
       "training programme｜chương trình đào tạo",
       "television programme｜chương trình truyền hình",
-      "degree programme｜chương trình bằng cấp",
+      "degree programme｜chương trình cấp bằng",
       "launch a programme｜phát động một chương trình"
     ],
     "fam": [
@@ -2584,13 +2584,13 @@
     "col_zh": [
       "培训项目｜chương trình đào tạo",
       "电视节目｜chương trình truyền hình",
-      "学位课程｜chương trình bằng cấp",
+      "学位课程｜chương trình cấp bằng",
       "启动一项计划｜phát động một chương trình"
     ],
     "col_fr": [
       "programme de formation｜chương trình đào tạo",
       "programme de télévision｜chương trình truyền hình",
-      "programme d'études｜chương trình bằng cấp",
+      "programme d'études｜chương trình cấp bằng",
       "lancer un programme｜phát động một chương trình"
     ]
   },
@@ -2674,7 +2674,7 @@
       {
         "en": "She wears a silver bracelet that her grandmother gave her.",
         "zh": "她戴着祖母送给她的一条银手链。",
-        "vi": "Cô ấy đeo một chiếc vòng tay bạc mà bà cô ấy đã tặng cho cô ấy.",
+        "vi": "Cô ấy đeo chiếc vòng tay bạc mà bà đã tặng.",
         "fr": "Elle porte un bracelet en argent que sa grand-mère lui a offert."
       },
       {
@@ -2831,7 +2831,7 @@
     ],
     "col": [
       "guest speaker｜diễn giả khách mời",
-      "native speaker｜người bản xứ",
+      "native speaker｜người bản ngữ",
       "fluent speaker｜người nói lưu loát",
       "wireless speaker｜loa không dây"
     ],
@@ -2856,13 +2856,13 @@
     "tip_fr": "a native speaker of English désigne une personne dont l'anglais est la langue maternelle.",
     "col_zh": [
       "特邀演讲者｜diễn giả khách mời",
-      "母语使用者｜người bản xứ",
+      "母语使用者｜người bản ngữ",
       "说话流利的人｜người nói lưu loát",
       "无线音箱｜loa không dây"
     ],
     "col_fr": [
       "conférencier invité｜diễn giả khách mời",
-      "locuteur natif｜người bản xứ",
+      "locuteur natif｜người bản ngữ",
       "locuteur courant｜người nói lưu loát",
       "haut-parleur sans fil｜loa không dây"
     ]
@@ -2957,7 +2957,7 @@
       }
     ],
     "col": [
-      "young niece｜cháu gái trẻ",
+      "young niece｜cháu gái nhỏ",
       "nieces and nephews｜cháu gái và cháu trai"
     ],
     "fam": [],
@@ -2976,11 +2976,11 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/zY135247_wikipedia-commons-a-aa-Fr-niece.ogg.cvrt.mp3",
     "tip_fr": "niece désigne la fille d'un frère ou d'une sœur, nephew le fils.",
     "col_zh": [
-      "年幼的侄女或外甥女｜cháu gái trẻ",
+      "年幼的侄女或外甥女｜cháu gái nhỏ",
       "侄子侄女及外甥外甥女｜cháu gái và cháu trai"
     ],
     "col_fr": [
-      "jeune nièce｜cháu gái trẻ",
+      "jeune nièce｜cháu gái nhỏ",
       "neveux et nièces｜cháu gái và cháu trai"
     ]
   },
@@ -3007,7 +3007,7 @@
       {
         "en": "She keeps her make-up in a small blue bag.",
         "zh": "她把化妆品放在一个蓝色小包里。",
-        "vi": "Cô ấy giữ lớp trang điểm trong một chiếc túi nhỏ màu xanh dương.",
+        "vi": "Cô ấy để đồ trang điểm trong một chiếc túi nhỏ màu xanh dương.",
         "fr": "Elle garde son maquillage dans une petite trousse bleue."
       },
       {
@@ -3211,7 +3211,7 @@
       {
         "en": "Learning local greeting customs can help international students build relationships and avoid misunderstandings in their new environment.",
         "zh": "了解当地的问候习俗可以帮助国际学生建立人际关系，避免在新环境中产生误解。",
-        "vi": "Học các phong tục chào hỏi trong nước có thể giúp sinh viên quốc tế xây dựng các mối quan hệ và tránh những hiểu lầm trong môi trường mới của họ.",
+        "vi": "Tìm hiểu phong tục chào hỏi của địa phương có thể giúp sinh viên quốc tế xây dựng các mối quan hệ và tránh hiểu lầm trong môi trường mới.",
         "fr": "Apprendre les coutumes locales en matière de salutation peut aider les étudiants internationaux à établir des relations et à éviter les malentendus dans leur nouvel environnement."
       }
     ],
@@ -3498,21 +3498,21 @@
       {
         "en": "We waited at the crossing until the cars stopped.",
         "zh": "我们在人行横道前等到车辆停下才过马路。",
-        "vi": "Chúng tôi đợi ở ngã tư cho đến khi xe dừng lại.",
+        "vi": "Chúng tôi đợi ở chỗ sang đường cho đến khi xe cộ dừng lại.",
         "fr": "Nous avons attendu au passage à niveau jusqu'à ce que les voitures s'arrêtent."
       },
       {
         "en": "Installing a pedestrian crossing near every school can help protect children and encourage more families to walk.",
         "zh": "在每所学校附近设置人行横道，有助于保护儿童并鼓励更多家庭步行。",
-        "vi": "Việc lắp đặt cầu vượt gần mỗi trường học có thể giúp bảo vệ trẻ em và khuyến khích nhiều gia đình đi bộ hơn.",
+        "vi": "Bố trí lối sang đường cho người đi bộ gần mỗi trường học có thể giúp bảo vệ trẻ em và khuyến khích thêm nhiều gia đình đi bộ.",
         "fr": "L'installation d'un passage piéton à proximité de chaque école peut contribuer à protéger les enfants et encourager davantage de familles à marcher."
       }
     ],
     "col": [
       "pedestrian crossing｜vạch qua đường dành cho người đi bộ",
       "level crossing｜đường ngang giao đường sắt",
-      "border crossing｜qua biên giới",
-      "ferry crossing｜qua phà"
+      "border crossing｜cửa khẩu biên giới",
+      "ferry crossing｜chuyến phà"
     ],
     "fam": [
       "cross (v.)"
@@ -3534,14 +3534,14 @@
     "col_zh": [
       "人行横道｜vạch qua đường dành cho người đi bộ",
       "铁路平交道口｜vượt cấp",
-      "边境口岸｜qua biên giới",
-      "渡轮航程｜qua phà"
+      "边境口岸｜cửa khẩu biên giới",
+      "渡轮航程｜chuyến phà"
     ],
     "col_fr": [
       "passage piéton｜vạch qua đường dành cho người đi bộ",
       "passage à niveau｜vượt cấp",
-      "passage de la frontière｜qua biên giới",
-      "traversée en ferry｜qua phà"
+      "passage de la frontière｜cửa khẩu biên giới",
+      "traversée en ferry｜chuyến phà"
     ]
   },
   {
@@ -3573,20 +3573,20 @@
       {
         "en": "Cover the bread with a cloth while it cools.",
         "zh": "面包冷却时，用一块布盖住它。",
-        "vi": "Đậy nắp bánh mì lại bằng một miếng vải khi nó nguội.",
+        "vi": "Hãy phủ một tấm vải lên bánh mì trong lúc bánh nguội.",
         "fr": "Couvrir le pain d'un linge pendant qu'il refroidit."
       },
       {
         "en": "University scholarships should cover living expenses as well as tuition fees for students from low-income families.",
         "zh": "大学奖学金应为低收入家庭的学生支付生活费和学费。",
-        "vi": "Học bổng đại học phải trang trải chi phí sinh hoạt cũng như học phí cho sinh viên thuộc các gia đình có thu nhập thấp.",
+        "vi": "Học bổng đại học nên trang trải cả chi phí sinh hoạt lẫn học phí cho sinh viên thuộc các gia đình có thu nhập thấp.",
         "fr": "Les bourses universitaires devraient couvrir les frais de subsistance ainsi que les frais de scolarité des étudiants issus de familles à faible revenu."
       }
     ],
     "col": [
       "cover something with｜che đậy cái gì đó bằng",
       "cover the cost｜trang trải chi phí",
-      "cover a topic｜bao gồm một chủ đề",
+      "cover a topic｜đề cập đến một chủ đề",
       "a book cover｜bìa sách"
     ],
     "fam": [
@@ -3612,13 +3612,13 @@
     "col_zh": [
       "用……盖住某物｜che đậy cái gì đó bằng",
       "支付费用｜trang trải chi phí",
-      "涉及某个话题｜bao gồm một chủ đề",
+      "涉及某个话题｜đề cập đến một chủ đề",
       "书籍封面｜bìa sách"
     ],
     "col_fr": [
       "couvrir quelque chose avec｜che đậy cái gì đó bằng",
       "couvrir le coût｜trang trải chi phí",
-      "couvrir un sujet｜bao gồm một chủ đề",
+      "couvrir un sujet｜đề cập đến một chủ đề",
       "une couverture de livre｜bìa sách"
     ]
   },
@@ -3718,13 +3718,13 @@
       {
         "en": "Clever design can make small urban apartments feel spacious without increasing their environmental impact.",
         "zh": "巧妙的设计可以让城市小公寓显得宽敞，同时不增加其环境影响。",
-        "vi": "Thiết kế khéo léo có thể khiến các căn hộ đô thị nhỏ cảm thấy rộng rãi mà không làm tăng tác động môi trường.",
+        "vi": "Thiết kế khéo léo có thể tạo cảm giác rộng rãi cho các căn hộ nhỏ ở đô thị mà không làm tăng tác động đến môi trường.",
         "fr": "Une conception intelligente peut donner l’impression que les petits appartements urbains sont spacieux sans augmenter leur impact environnemental."
       }
     ],
     "col": [
       "clever idea｜ý tưởng thông minh",
-      "clever at｜thông minh ở",
+      "clever at｜giỏi về cái gì",
       "clever solution｜giải pháp thông minh"
     ],
     "fam": [
@@ -3752,12 +3752,12 @@
     "tip_fr": "Le comparatif est cleverer et le superlatif cleverest.",
     "col_zh": [
       "巧妙的主意｜ý tưởng thông minh",
-      "擅长｜thông minh ở",
+      "擅长｜giỏi về cái gì",
       "巧妙的解决办法｜giải pháp thông minh"
     ],
     "col_fr": [
       "idée intelligente｜ý tưởng thông minh",
-      "intelligent à｜thông minh ở",
+      "intelligent à｜giỏi về cái gì",
       "solution intelligente｜giải pháp thông minh"
     ]
   },
@@ -3778,7 +3778,7 @@
       {
         "en": "We looked everywhere, but the kitten was under the sofa.",
         "zh": "我们到处找，结果小猫就在沙发底下。",
-        "vi": "Chúng tôi đã tìm khắp nơi, nhưng con mèo ở dưới ghế sofa.",
+        "vi": "Chúng tôi đã tìm khắp nơi, nhưng chú mèo con lại ở dưới ghế sofa.",
         "fr": "Nous avons regardé partout, mais le chaton était sous le canapé."
       },
       {
@@ -3844,13 +3844,13 @@
       {
         "en": "I checked my bag twice to find my passport.",
         "zh": "我翻了两遍包才找到护照。",
-        "vi": "Tôi đã kiểm tra túi xách của tôi hai lần để tìm hộ chiếu của tôi.",
+        "vi": "Tôi đã kiểm tra túi xách hai lần để tìm hộ chiếu của mình.",
         "fr": "J'ai vérifié mon sac deux fois pour trouver mon passeport."
       },
       {
         "en": "A university degree is often viewed as a passport to better employment, although practical experience also matters.",
         "zh": "大学学位常被视为获得更好工作的通行证，不过实践经验也很重要。",
-        "vi": "Bằng đại học thường được coi là hộ chiếu để có việc làm tốt hơn, mặc dù kinh nghiệm thực tế cũng rất quan trọng.",
+        "vi": "Bằng đại học thường được coi là tấm vé dẫn đến việc làm tốt hơn, mặc dù kinh nghiệm thực tế cũng rất quan trọng.",
         "fr": "Un diplôme universitaire est souvent considéré comme un passeport vers un meilleur emploi, même si l’expérience pratique compte également."
       }
     ],
@@ -3917,7 +3917,7 @@
       {
         "en": "Although digital payments are increasingly common, many small businesses still prefer customers to pay in cash.",
         "zh": "尽管电子支付日益普及，许多小商家仍然更希望顾客用现金付款。",
-        "vi": "Mặc dù các khoản thanh toán kỹ thuật số ngày càng phổ biến, nhiều doanh nghiệp nhỏ vẫn ưa chuộng khách hàng thanh toán bằng tiền mặt.",
+        "vi": "Mặc dù thanh toán kỹ thuật số ngày càng phổ biến, nhiều doanh nghiệp nhỏ vẫn thích khách hàng trả bằng tiền mặt hơn.",
         "fr": "Même si les paiements numériques sont de plus en plus courants, de nombreuses petites entreprises préfèrent encore que leurs clients paient en espèces."
       }
     ],
@@ -4052,7 +4052,7 @@
       "shoulder responsibility｜gánh vác trách nhiệm",
       "shoulder the burden｜gánh vác gánh nặng",
       "shoulder to shoulder｜vai kề vai",
-      "look over your shoulder｜nhìn qua vai bạn"
+      "look over your shoulder｜ngoái nhìn qua vai"
     ],
     "fam": [],
     "syn": [],
@@ -4073,13 +4073,13 @@
       "承担责任｜gánh vác trách nhiệm",
       "承担重担｜gánh vác gánh nặng",
       "肩并肩｜vai kề vai",
-      "回头看｜nhìn qua vai bạn"
+      "回头看｜ngoái nhìn qua vai"
     ],
     "col_fr": [
       "assumer la responsabilité｜gánh vác trách nhiệm",
       "assumer le fardeau｜gánh vác gánh nặng",
       "épaule contre épaule｜vai kề vai",
-      "regarde par-dessus ton épaule｜nhìn qua vai bạn"
+      "regarde par-dessus ton épaule｜ngoái nhìn qua vai"
     ]
   },
   {
@@ -4105,7 +4105,7 @@
       {
         "en": "Replacing an old refrigerator with an efficient model can reduce household electricity consumption significantly.",
         "zh": "用节能型号替换旧冰箱，可以显著减少家庭用电量。",
-        "vi": "Việc thay thế tủ lạnh cũ bằng mô hình hiệu quả có thể làm giảm đáng kể mức tiêu thụ điện của hộ gia đình.",
+        "vi": "Thay tủ lạnh cũ bằng một mẫu tiết kiệm điện có thể làm giảm đáng kể mức tiêu thụ điện của hộ gia đình.",
         "fr": "Remplacer un vieux réfrigérateur par un modèle efficace peut réduire considérablement la consommation électrique des ménages."
       }
     ],
@@ -4233,13 +4233,13 @@
       {
         "en": "We went sailing on the lake last weekend.",
         "zh": "上周末我们去湖上玩帆船了。",
-        "vi": "Cuối tuần trước chúng tôi đã đi thuyền trên hồ.",
+        "vi": "Cuối tuần trước chúng tôi đã đi thuyền buồm trên hồ.",
         "fr": "Nous sommes allés naviguer sur le lac le week-end dernier."
       },
       {
         "en": "Sailing clubs can encourage outdoor exercise while teaching young people teamwork and respect for marine environments.",
         "zh": "帆船俱乐部能鼓励户外锻炼，同时培养年轻人的团队合作精神和对海洋环境的尊重。",
-        "vi": "Các câu lạc bộ chèo thuyền có thể khuyến khích tập thể dục ngoài trời đồng thời dạy cho thanh niên cách làm việc nhóm và tôn trọng môi trường biển.",
+        "vi": "Các câu lạc bộ thuyền buồm có thể khuyến khích việc vận động ngoài trời, đồng thời dạy thanh thiếu niên cách làm việc nhóm và tôn trọng môi trường biển.",
         "fr": "Les clubs de voile peuvent encourager l’exercice en plein air tout en enseignant aux jeunes le travail d’équipe et le respect des milieux marins."
       }
     ],
@@ -4395,7 +4395,7 @@
       "protect nature｜bảo vệ thiên nhiên",
       "the nature of｜bản chất của",
       "human nature｜bản chất con người",
-      "by nature｜theo bản chất"
+      "by nature｜bẩm sinh, vốn dĩ"
     ],
     "fam": [
       "natural (adj.)",
@@ -4420,13 +4420,13 @@
       "保护自然｜bảo vệ thiên nhiên",
       "……的本质｜bản chất của",
       "人性｜bản chất con người",
-      "天生地｜theo bản chất"
+      "天生地｜bẩm sinh, vốn dĩ"
     ],
     "col_fr": [
       "protéger la nature｜bảo vệ thiên nhiên",
       "la nature de｜bản chất của",
       "nature humaine｜bản chất con người",
-      "par nature｜theo bản chất"
+      "par nature｜bẩm sinh, vốn dĩ"
     ]
   },
   {
@@ -4603,7 +4603,7 @@
       "green beans｜đậu cô ve",
       "kidney beans｜đậu tây",
       "coffee beans｜hạt cà phê",
-      "baked beans｜đậu nướng"
+      "baked beans｜đậu sốt cà chua"
     ],
     "fam": [],
     "syn": [],
@@ -4624,13 +4624,13 @@
       "四季豆｜đậu xanh",
       "芸豆｜đậu tây",
       "咖啡豆｜hạt cà phê",
-      "茄汁焗豆｜đậu nướng"
+      "茄汁焗豆｜đậu sốt cà chua"
     ],
     "col_fr": [
       "haricots verts｜đậu xanh",
       "haricots rouges｜đậu tây",
       "grains de café｜hạt cà phê",
-      "fèves au lard｜đậu nướng"
+      "fèves au lard｜đậu sốt cà chua"
     ]
   },
   {
@@ -4739,7 +4739,7 @@
       {
         "en": "Let me introduce you to my new neighbour.",
         "zh": "让我把你介绍给我的新邻居。",
-        "vi": "Để tôi giới thiệu anh hàng xóm mới của tôi.",
+        "vi": "Để tôi giới thiệu bạn với người hàng xóm mới của tôi.",
         "fr": "Laissez-moi vous présenter mon nouveau voisin."
       },
       {
@@ -4753,7 +4753,7 @@
       "introduce yourself｜giới thiệu bản thân",
       "introduce someone to someone｜giới thiệu ai đó với ai đó",
       "introduce new measures｜đưa ra các biện pháp mới",
-      "introduce someone to a subject｜giới thiệu ai đó với một chủ đề"
+      "introduce someone to a subject｜giúp ai đó làm quen với một môn học"
     ],
     "fam": [
       "introduction (n.)",
@@ -4777,13 +4777,13 @@
       "介绍自己｜giới thiệu bản thân",
       "把某人介绍给某人｜giới thiệu ai đó với ai đó",
       "推行新措施｜đưa ra các biện pháp mới",
-      "引导某人了解一门学科｜giới thiệu ai đó với một chủ đề"
+      "引导某人了解一门学科｜giúp ai đó làm quen với một môn học"
     ],
     "col_fr": [
       "présentez-vous｜giới thiệu bản thân",
       "présenter quelqu'un à quelqu'un｜giới thiệu ai đó với ai đó",
       "introduire de nouvelles mesures｜đưa ra các biện pháp mới",
-      "présenter à quelqu'un un sujet｜giới thiệu ai đó với một chủ đề"
+      "présenter à quelqu'un un sujet｜giúp ai đó làm quen với một môn học"
     ]
   },
   {
@@ -4809,7 +4809,7 @@
       {
         "en": "Professional dancers require regular physical training and adequate rest to maintain performance quality and prevent injuries.",
         "zh": "专业舞蹈演员需要定期体能训练和充分休息，以保持表演水平并预防受伤。",
-        "vi": "Các vũ công chuyên nghiệp cần được đào tạo thể lực thường xuyên và nghỉ ngơi đầy đủ để duy trì chất lượng màn trình diễn và ngăn ngừa chấn thương.",
+        "vi": "Các vũ công chuyên nghiệp cần rèn luyện thể lực thường xuyên và nghỉ ngơi đầy đủ để duy trì chất lượng biểu diễn và ngăn ngừa chấn thương.",
         "fr": "Les danseurs professionnels ont besoin d’un entraînement physique régulier et d’un repos adéquat pour maintenir la qualité de leurs performances et prévenir les blessures."
       }
     ],
@@ -4871,7 +4871,7 @@
       {
         "en": "We were unlucky to miss the bus by seconds.",
         "zh": "我们真倒霉，只差几秒就错过了公交车。",
-        "vi": "Chúng tôi đã không may lỡ xe buýt trong vài giây.",
+        "vi": "Chúng tôi thật không may khi lỡ xe buýt chỉ vì chậm vài giây.",
         "fr": "Nous n'avons pas eu de chance de rater le bus de quelques secondes."
       },
       {
@@ -4883,7 +4883,7 @@
     ],
     "col": [
       "unlucky in love｜không may mắn trong tình yêu",
-      "unlucky enough to｜không đủ may mắn để",
+      "unlucky enough to｜không may đến mức",
       "an unlucky day｜một ngày xui xẻo"
     ],
     "fam": [
@@ -4912,12 +4912,12 @@
     "tip_fr": "unlucky insiste sur la malchance ; il n'a pas le même sens que unhappy (malheureux, triste).",
     "col_zh": [
       "情场失意｜không may mắn trong tình yêu",
-      "不幸竟然……｜không đủ may mắn để",
+      "不幸竟然……｜không may đến mức",
       "倒霉的一天｜một ngày xui xẻo"
     ],
     "col_fr": [
       "pas de chance en amour｜không may mắn trong tình yêu",
-      "assez malchanceux pour｜không đủ may mắn để",
+      "assez malchanceux pour｜không may đến mức",
       "un jour de malchance｜một ngày xui xẻo"
     ]
   },
@@ -4957,7 +4957,7 @@
     "col": [
       "almost impossible｜gần như không thể",
       "impossible task｜nhiệm vụ bất khả thi",
-      "make it impossible to｜làm cho nó không thể"
+      "make it impossible to｜khiến không thể làm gì đó"
     ],
     "fam": [
       "possible (adj.)",
@@ -4986,12 +4986,12 @@
     "col_zh": [
       "几乎不可能｜gần như không thể",
       "不可能完成的任务｜nhiệm vụ bất khả thi",
-      "使……无法做到｜làm cho nó không thể"
+      "使……无法做到｜khiến không thể làm gì đó"
     ],
     "col_fr": [
       "presque impossible｜gần như không thể",
       "tâche impossible｜nhiệm vụ bất khả thi",
-      "rendre impossible｜làm cho nó không thể"
+      "rendre impossible｜khiến không thể làm gì đó"
     ]
   },
   {
@@ -5086,7 +5086,7 @@
       {
         "en": "Our luggage barely fitted into the small taxi.",
         "zh": "我们的行李勉强塞进了那辆小出租车。",
-        "vi": "Hành lý của chúng tôi hầu như không vừa với chiếc taxi nhỏ.",
+        "vi": "Hành lý của chúng tôi chỉ vừa đủ nhét vào chiếc taxi nhỏ.",
         "fr": "Nos bagages rentraient à peine dans le petit taxi."
       },
       {
@@ -5098,7 +5098,7 @@
     ],
     "col": [
       "hand luggage｜hành lý xách tay",
-      "luggage storage｜lưu trữ hành lý",
+      "luggage storage｜nơi gửi hành lý",
       "a piece of luggage｜một món hành lý",
       "luggage allowance｜hạn mức hành lý"
     ],
@@ -5121,13 +5121,13 @@
     "tip_fr": "luggage est indénombrable ; pour un seul bagage, on dit a piece of luggage.",
     "col_zh": [
       "手提行李｜hành lý xách tay",
-      "行李寄存｜lưu trữ hành lý",
+      "行李寄存｜nơi gửi hành lý",
       "一件行李｜một hành lý",
       "行李限额｜trợ cấp hành lý"
     ],
     "col_fr": [
       "bagage à main｜hành lý xách tay",
-      "consigne à bagages｜lưu trữ hành lý",
+      "consigne à bagages｜nơi gửi hành lý",
       "un bagage｜một hành lý",
       "franchise de bagages｜trợ cấp hành lý"
     ]
@@ -5149,7 +5149,7 @@
       {
         "en": "She served the steak with potatoes and green beans.",
         "zh": "她端上牛排，配了土豆和四季豆。",
-        "vi": "Cô ấy phục vụ món bít tết với khoai tây và đậu xanh.",
+        "vi": "Cô ấy dọn món bít tết kèm khoai tây và đậu cô ve.",
         "fr": "Elle servit le steak avec des pommes de terre et des haricots verts."
       },
       {
@@ -5161,7 +5161,7 @@
     ],
     "col": [
       "grilled steak｜bít tết nướng",
-      "sirloin steak｜thịt thăn bít tết",
+      "sirloin steak｜bít tết thăn ngoại",
       "tuna steak｜bít tết cá ngừ",
       "well-done steak｜bít tết chín kỹ"
     ],
@@ -5182,13 +5182,13 @@
     "tip_fr": "steak se prononce comme stake ; employé seul, steak désigne généralement un steak de bœuf.",
     "col_zh": [
       "烤牛排｜bít tết nướng",
-      "西冷牛排｜thịt thăn bít tết",
+      "西冷牛排｜bít tết thăn ngoại",
       "金枪鱼排｜bít tết cá ngừ",
       "全熟牛排｜bít tết ngon"
     ],
     "col_fr": [
       "steak grillé｜bít tết nướng",
-      "steak de surlonge｜thịt thăn bít tết",
+      "steak de surlonge｜bít tết thăn ngoại",
       "steak de thon｜bít tết cá ngừ",
       "steak bien cuit｜bít tết ngon"
     ]
@@ -5222,7 +5222,7 @@
       {
         "en": "Keeping shared workplaces tidy can help employees find equipment quickly and create a more pleasant environment.",
         "zh": "保持共用工作场所整洁，有助于员工迅速找到设备，并营造更舒适的环境。",
-        "vi": "Giữ cho nơi làm việc được chia sẻ gọn gàng có thể giúp nhân viên nhanh chóng tìm thấy thiết bị và tạo ra một môi trường thoải mái hơn.",
+        "vi": "Giữ khu vực làm việc chung gọn gàng có thể giúp nhân viên nhanh chóng tìm thấy thiết bị và tạo ra một môi trường dễ chịu hơn.",
         "fr": "Garder les lieux de travail partagés bien rangés peut aider les employés à trouver rapidement l’équipement et à créer un environnement plus agréable."
       }
     ],
@@ -5284,13 +5284,13 @@
       {
         "en": "This wool scarf keeps my neck warm on windy mornings.",
         "zh": "这条羊毛围巾让我的脖子在刮风的早晨保持温暖。",
-        "vi": "Chiếc khăn len này giữ ấm cổ của tôi vào những buổi sáng gió thổi.",
+        "vi": "Chiếc khăn len này giữ ấm cổ tôi vào những buổi sáng lộng gió.",
         "fr": "Cette écharpe en laine garde mon cou au chaud les matins venteux."
       },
       {
         "en": "Wool provides natural insulation, making it a useful material for clothing designed for cold climates.",
         "zh": "羊毛具有天然保温性能，因此适合用来制作寒冷气候下穿着的衣物。",
-        "vi": "Len cung cấp chất cách nhiệt tự nhiên, trở thành vật liệu hữu ích cho quần áo được thiết kế cho khí hậu lạnh.",
+        "vi": "Len có khả năng cách nhiệt tự nhiên, nên là vật liệu hữu ích cho quần áo dành cho vùng khí hậu lạnh.",
         "fr": "La laine offre une isolation naturelle, ce qui en fait un matériau utile pour les vêtements conçus pour les climats froids."
       }
     ],
@@ -5504,15 +5504,15 @@
       {
         "en": "Residents often notice improvements in air quality when cities restrict traffic in central areas.",
         "zh": "城市限制中心区域的交通时，居民常会察觉空气质量有所改善。",
-        "vi": "Người dân thường nhận thấy chất lượng không khí được cải thiện khi các thành phố hạn chế giao thông ở các khu vực miền trung.",
+        "vi": "Người dân thường nhận thấy chất lượng không khí được cải thiện khi các thành phố hạn chế xe cộ ở khu vực trung tâm.",
         "fr": "Les résidents remarquent souvent des améliorations de la qualité de l’air lorsque les villes restreignent la circulation dans les zones centrales."
       }
     ],
     "col": [
       "notice a difference｜nhận thấy sự khác biệt",
       "take notice of｜chú ý đến",
-      "give notice｜đưa ra thông báo",
-      "at short notice｜trong thời gian ngắn"
+      "give notice｜báo trước",
+      "at short notice｜khi được báo gấp"
     ],
     "fam": [
       "noticeable (adj.)",
@@ -5536,14 +5536,14 @@
     "col_zh": [
       "察觉差异｜nhận thấy sự khác biệt",
       "留意｜chú ý đến",
-      "提前通知｜đưa ra thông báo",
-      "在通知很仓促的情况下｜trong thời gian ngắn"
+      "提前通知｜báo trước",
+      "在通知很仓促的情况下｜khi được báo gấp"
     ],
     "col_fr": [
       "remarquer une différence｜nhận thấy sự khác biệt",
       "prendre note de｜chú ý đến",
-      "donner un préavis｜đưa ra thông báo",
-      "à bref délai｜trong thời gian ngắn"
+      "donner un préavis｜báo trước",
+      "à bref délai｜khi được báo gấp"
     ]
   },
   {
@@ -5698,7 +5698,7 @@
       {
         "en": "Replacing disposable wipes with reusable cloth can reduce household waste and lower long-term cleaning costs.",
         "zh": "用可重复使用的布代替一次性湿巾，可以减少家庭垃圾并降低长期清洁成本。",
-        "vi": "Thay thế khăn giấy dùng một lần bằng vải có thể tái sử dụng có thể giảm chất thải gia đình và giảm chi phí vệ sinh dài hạn.",
+        "vi": "Thay khăn lau dùng một lần bằng khăn vải tái sử dụng có thể giảm rác thải sinh hoạt và chi phí vệ sinh về lâu dài.",
         "fr": "Remplacer les lingettes jetables par des chiffons réutilisables peut réduire les déchets ménagers et les coûts de nettoyage à long terme."
       }
     ],
@@ -5759,7 +5759,7 @@
       {
         "en": "We rely on public transport to get around town.",
         "zh": "我们在城里出行靠公共交通。",
-        "vi": "Chúng tôi dựa vào phương tiện giao thông công cộng để đi vòng quanh thị trấn.",
+        "vi": "Chúng tôi dựa vào phương tiện giao thông công cộng để đi lại trong thị trấn.",
         "fr": "Nous utilisons les transports en commun pour nous déplacer en ville."
       },
       {
@@ -5915,7 +5915,7 @@
       {
         "en": "When residents share responsibility for public spaces, neighbourhoods often become cleaner and more welcoming.",
         "zh": "当居民共同承担公共空间的维护责任时，社区往往会变得更整洁、更宜居。",
-        "vi": "Khi người dân chia sẻ trách nhiệm với những không gian công cộng, các khu dân cư thường trở nên sạch sẽ và thân thiện hơn.",
+        "vi": "Khi người dân cùng chia sẻ trách nhiệm đối với không gian công cộng, các khu dân cư thường trở nên sạch sẽ và thân thiện hơn.",
         "fr": "Lorsque les résidents partagent la responsabilité des espaces publics, les quartiers deviennent souvent plus propres et plus accueillants."
       }
     ],
@@ -6039,7 +6039,7 @@
       {
         "en": "Although digital communication is widespread, official documents are still sometimes delivered in a sealed envelope for privacy.",
         "zh": "尽管数字通信十分普及，官方文件有时仍会装在密封信封里送达，以保护隐私。",
-        "vi": "Mặc dù truyền thông kỹ thuật số đang được phổ biến rộng rãi, nhưng các tài liệu chính thức đôi khi vẫn được chuyển trong một phong bì kín vì quyền riêng tư.",
+        "vi": "Mặc dù liên lạc kỹ thuật số đã rất phổ biến, các tài liệu chính thức đôi khi vẫn được chuyển trong phong bì dán kín để bảo đảm riêng tư.",
         "fr": "Bien que la communication numérique soit répandue, les documents officiels sont encore parfois livrés dans une enveloppe scellée pour des raisons de confidentialité."
       }
     ],
@@ -6097,7 +6097,7 @@
       {
         "en": "The green parrot cracked a seed with its beak.",
         "zh": "那只绿色鹦鹉用喙啄开了一粒种子。",
-        "vi": "Con vẹt xanh dùng mỏ đập vỡ hạt giống.",
+        "vi": "Con vẹt xanh dùng mỏ cắn vỡ một hạt.",
         "fr": "Le perroquet vert a cassé une graine avec son bec."
       },
       {
@@ -6161,7 +6161,7 @@
       {
         "en": "Windsurfing schools can attract visitors to coastal towns, provided that local authorities establish clear water safety guidelines.",
         "zh": "只要地方政府制定明确的水上安全准则，帆板学校就能吸引游客前往沿海城镇。",
-        "vi": "Các trường dạy lướt ván buồm có thể thu hút du khách đến các thị trấn ven biển với điều kiện chính quyền địa phương thiết lập các hướng dẫn an toàn nước sạch.",
+        "vi": "Các trường dạy lướt ván buồm có thể thu hút du khách đến các thị trấn ven biển, với điều kiện chính quyền địa phương đưa ra hướng dẫn rõ ràng về an toàn dưới nước.",
         "fr": "Les écoles de planche à voile peuvent attirer des visiteurs dans les villes côtières, à condition que les autorités locales établissent des directives claires en matière de sécurité des eaux."
       }
     ],
@@ -6234,7 +6234,7 @@
       {
         "en": "Safer pedestrian routes encourage residents to cross busy roads on foot rather than drive short distances.",
         "zh": "更安全的步行路线鼓励居民步行穿过繁忙道路，而不是短途开车。",
-        "vi": "Các tuyến đường dành cho người đi bộ an toàn hơn khuyến khích người dân đi bộ qua những con đường đông đúc thay vì chạy những quãng đường ngắn.",
+        "vi": "Các tuyến đường đi bộ an toàn hơn khuyến khích người dân đi bộ qua những con đường đông đúc thay vì lái xe đi những quãng ngắn.",
         "fr": "Des itinéraires piétonniers plus sûrs encouragent les résidents à traverser les routes très fréquentées à pied plutôt que de parcourir de courtes distances."
       }
     ],
@@ -6449,12 +6449,12 @@
       {
         "en": "Sharing knowledge with colleagues can improve workplace efficiency and help new employees develop essential skills.",
         "zh": "与同事分享知识可以提高工作效率，并帮助新员工培养必要技能。",
-        "vi": "Chia sẻ tri thức với đồng nghiệp có thể cải tiến hiệu quả nơi làm việc và giúp nhân viên mới phát triển các kỹ năng thiết yếu.",
+        "vi": "Chia sẻ kiến thức với đồng nghiệp có thể nâng cao hiệu quả công việc và giúp nhân viên mới phát triển các kỹ năng thiết yếu.",
         "fr": "Le partage de connaissances avec des collègues peut améliorer l’efficacité du lieu de travail et aider les nouveaux employés à développer des compétences essentielles."
       }
     ],
     "col": [
-      "work colleague｜đồng nghiệp làm việc",
+      "work colleague｜đồng nghiệp ở cơ quan",
       "former colleague｜đồng nghiệp cũ",
       "a close colleague｜một đồng nghiệp thân thiết"
     ],
@@ -6476,12 +6476,12 @@
     "fr_audio": "https://glosbe.com/fb_aud/mp3/kO44988_fra-5c758f4f.ogg.cvrt.mp3",
     "tip_fr": "colleague désigne un collègue, pas forcément un ami ni une personne de même grade.",
     "col_zh": [
-      "工作同事｜đồng nghiệp làm việc",
+      "工作同事｜đồng nghiệp ở cơ quan",
       "前同事｜đồng nghiệp cũ",
       "关系密切的同事｜một đồng nghiệp thân thiết"
     ],
     "col_fr": [
-      "collègue de travail｜đồng nghiệp làm việc",
+      "collègue de travail｜đồng nghiệp ở cơ quan",
       "ancien collègue｜đồng nghiệp cũ",
       "un proche collègue｜một đồng nghiệp thân thiết"
     ]
@@ -6598,7 +6598,7 @@
       {
         "en": "Improving the level of public transport can encourage more residents to leave their cars at home.",
         "zh": "提高公共交通服务水平可以鼓励更多居民不开私家车出行。",
-        "vi": "Cải thiện mức độ giao thông công cộng có thể khuyến khích nhiều người dân bỏ xe ở nhà.",
+        "vi": "Nâng cao mức độ phục vụ của giao thông công cộng có thể khuyến khích nhiều người dân để xe ở nhà.",
         "fr": "Améliorer le niveau des transports publics peut encourager davantage de résidents à laisser leur voiture à la maison."
       }
     ],
@@ -6606,7 +6606,7 @@
       "sea level｜mực nước biển",
       "a high level of｜mức độ cao",
       "level ground｜mặt đất bằng phẳng",
-      "level the playing field｜san bằng sân chơi"
+      "level the playing field｜tạo sân chơi bình đẳng"
     ],
     "fam": [
       "levelly (adv.)",
@@ -6630,13 +6630,13 @@
       "海平面｜mực nước biển",
       "高水平的；大量的｜mức độ cao",
       "平坦的地面｜mặt đất bằng phẳng",
-      "创造公平竞争环境｜san bằng sân chơi"
+      "创造公平竞争环境｜tạo sân chơi bình đẳng"
     ],
     "col_fr": [
       "niveau de la mer｜mực nước biển",
       "un niveau élevé de｜mức độ cao",
       "terrain plat｜mặt đất bằng phẳng",
-      "uniformiser les règles du jeu｜san bằng sân chơi"
+      "uniformiser les règles du jeu｜tạo sân chơi bình đẳng"
     ]
   },
   {
@@ -6662,7 +6662,7 @@
       {
         "en": "Students who discuss a lecture afterwards may remember its key ideas more clearly than those who do not.",
         "zh": "课后讨论讲座内容的学生，可能比不讨论的学生更清楚地记住其中的要点。",
-        "vi": "Sinh viên thảo luận về một bài giảng sau đó có thể nhớ các ý tưởng then chốt của nó rõ ràng hơn những người không nhớ.",
+        "vi": "Sinh viên thảo luận về bài giảng sau đó có thể nhớ các ý chính rõ hơn những người không thảo luận.",
         "fr": "Les étudiants qui discutent ensuite d'un cours peuvent se souvenir plus clairement des idées clés que ceux qui ne le font pas."
       }
     ],
@@ -6818,8 +6818,8 @@
     "col": [
       "earn a living｜kiếm sống",
       "earn money｜kiếm tiền",
-      "earn respect｜kiếm được sự tôn trọng",
-      "earn a reputation｜kiếm được danh tiếng"
+      "earn respect｜giành được sự tôn trọng",
+      "earn a reputation｜tạo dựng được danh tiếng"
     ],
     "fam": [
       "earner (n.)",
@@ -6843,14 +6843,14 @@
     "col_zh": [
       "谋生｜kiếm sống",
       "挣钱｜kiếm tiền",
-      "赢得尊重｜kiếm được sự tôn trọng",
-      "赢得声誉｜kiếm được danh tiếng"
+      "赢得尊重｜giành được sự tôn trọng",
+      "赢得声誉｜tạo dựng được danh tiếng"
     ],
     "col_fr": [
       "gagner sa vie｜kiếm sống",
       "gagner de l'argent｜kiếm tiền",
-      "gagner le respect｜kiếm được sự tôn trọng",
-      "gagner une réputation｜kiếm được danh tiếng"
+      "gagner le respect｜giành được sự tôn trọng",
+      "gagner une réputation｜tạo dựng được danh tiếng"
     ]
   },
   {
@@ -6888,7 +6888,7 @@
     ],
     "col": [
       "go on an adventure｜đi phiêu lưu",
-      "a sense of adventure｜cảm giác phiêu lưu",
+      "a sense of adventure｜tinh thần ưa mạo hiểm",
       "adventure tourism｜du lịch mạo hiểm"
     ],
     "fam": [
@@ -6911,12 +6911,12 @@
     "tip_fr": "adventure est dénombrable quand il désigne une expérience précise, indénombrable quand il désigne l'esprit d'aventure.",
     "col_zh": [
       "去探险｜đi phiêu lưu",
-      "冒险精神｜cảm giác phiêu lưu",
+      "冒险精神｜tinh thần ưa mạo hiểm",
       "探险旅游｜du lịch mạo hiểm"
     ],
     "col_fr": [
       "partir à l'aventure｜đi phiêu lưu",
-      "un sentiment d'aventure｜cảm giác phiêu lưu",
+      "un sentiment d'aventure｜tinh thần ưa mạo hiểm",
       "tourisme d'aventure｜du lịch mạo hiểm"
     ]
   }
