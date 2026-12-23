@@ -482,7 +482,6 @@ export const vi: Record<keyof typeof en, string> = {
   weak_sub: "Xếp theo số lần quên khi ôn tập",
   weak_empty: "Chưa có từ nào bị quên. Những từ bạn quên khi ôn tập sẽ được gom ở đây.",
   drill_these: "Luyện {n} từ này",
-  drill_these_none: "Luyện các từ này",
 
   // Profile: what the learner misses most
   missed_title: "Hay sai nhất",
