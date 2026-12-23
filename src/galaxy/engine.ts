@@ -63,6 +63,7 @@ export function multiply(a: Float32Array, b: Float32Array) {
 const STAR_VS = `#version 300 es
 in vec3 aPos; in vec3 aColor; in float aSeed; in float aState; in float aTopic;
 uniform mat4 uVP; uniform float uFocus, uTime, uIntro, uScale, uHover, uMotion;
+uniform bool uPaper;
 out vec3 vColor; out float vAlpha; out float vGold;
 void main(){
   float t = clamp((uIntro - aSeed * 0.4) / 0.6, 0.0, 1.0);
@@ -81,27 +82,35 @@ void main(){
   if (aState > 0.5) { size = 11.0; alpha = 1.0; col = mix(aColor, vec3(1.0, 0.85, 0.5), 0.35); }
   if (aState > 1.5) { size = 14.0; alpha = 1.0; col = mix(aColor, vec3(1.0, 0.97, 0.9), 0.6); }
   if (aState > 2.5) { size = 15.0; alpha = 1.0; col = vec3(1.0, 0.74, 0.34); }
+  if (uPaper) {
+    col = mix(vec3(0.19, 0.27, 0.44), aColor * 0.48, 0.55);
+    if (aState > 0.5) col = vec3(0.60, 0.30, 0.12);
+    if (aState > 1.5) col = vec3(0.16, 0.21, 0.38);
+    if (aState > 2.5) col = vec3(0.66, 0.31, 0.08);
+  }
   // A chosen topic stands out from the rest.
   if (uFocus > -0.5) { if (abs(aTopic - uFocus) > 0.5) alpha *= 0.16; else { size *= 1.5; alpha = 1.0; } }
-  if (abs(float(gl_VertexID) - uHover) < 0.5) { size *= 2.4; alpha = 1.0; col = vec3(1.0); }
+  if (abs(float(gl_VertexID) - uHover) < 0.5) { size *= 2.4; alpha = 1.0; col = uPaper ? vec3(0.12, 0.17, 0.32) : vec3(1.0); }
+  if (uPaper && aState < 0.5 && abs(float(gl_VertexID) - uHover) >= 0.5) alpha *= 0.52;
   gl_PointSize = max(1.2, size * uScale / clip.w) * (aState > 0.5 ? 1.0 : tw);
   vColor = col;
   vAlpha = alpha * e * (aState > 0.5 ? mix(1.0, tw, 0.35) : tw);
   vGold = step(2.5, aState);
   // Today's stars carry a wide halo, so they read even in a small view.
-  gl_PointSize *= mix(1.0, 2.6, vGold);
+  gl_PointSize *= mix(1.0, uPaper ? 1.7 : 2.6, vGold);
 }`;
 
 const STAR_FS = `#version 300 es
 precision mediump float;
 in vec3 vColor; in float vAlpha; in float vGold;
-out vec4 o;
+uniform bool uPaper; out vec4 o;
 void main(){
   vec2 c = gl_PointCoord * 2.0 - 1.0;
   float d = dot(c, c);
   if (d > 1.0) discard;
   float core = mix(8.0, 40.0, vGold);
   float a = (exp(-d * core) + exp(-d * mix(2.5, 3.5, vGold)) * mix(0.28, 0.55, vGold)) * vAlpha;
+  if (uPaper) a = exp(-d * 6.0) * vAlpha;
   o = vec4(vColor * a, a);
 }`;
 
@@ -117,13 +126,23 @@ void main(){
   vColor = aColor * e * uDim * mix(1.0, (1.0 - smoothstep(0.75, 1.0, max(n.x, n.y))) * smoothstep(0.2, 0.9, p.w), cloud);
 }`;
 const DUST_FS = `#version 300 es
-precision mediump float; in vec3 vColor; out vec4 o;
-void main(){ vec2 c = gl_PointCoord * 2.0 - 1.0; float d = dot(c, c); if (d > 1.0) discard; float a = exp(-d * 3.5) - 0.03; o = vec4(vColor * max(a, 0.0), 1.0); }`;
+precision mediump float; in vec3 vColor; uniform bool uPaper; out vec4 o;
+void main(){
+  vec2 c = gl_PointCoord * 2.0 - 1.0;
+  float d = dot(c, c);
+  if (d > 1.0) discard;
+  float falloff = exp(-d * 3.5) - 0.03;
+  if (uPaper) {
+    float a = dot(vColor, vec3(0.33)) * falloff * 0.46;
+    o = vec4(mix(vec3(0.23, 0.30, 0.47), vec3(0.69, 0.35, 0.20), smoothstep(0.0, 0.18, vColor.r - vColor.b)) * a, a);
+  } else o = vec4(vColor * falloff, 1.0);
+}`;
 
 const LINK_VS = `#version 300 es
 in vec3 aPos; uniform mat4 uVP; void main(){ gl_Position = uVP * vec4(aPos, 1.0); }`;
 const LINK_FS = `#version 300 es
-precision mediump float; uniform float uAlpha; out vec4 o; void main(){ o = vec4(vec3(1.0, 0.78, 0.42) * uAlpha, 1.0); }`;
+precision mediump float; uniform float uAlpha; uniform bool uPaper; out vec4 o;
+void main(){ o = uPaper ? vec4(vec3(0.58, 0.35, 0.17) * uAlpha, uAlpha) : vec4(vec3(1.0, 0.78, 0.42) * uAlpha, 1.0); }`;
 
 /** gas and dark are how many points of each lead the list; stars and dust follow. */
 function dust(L: GalaxyLayout, rich: boolean) {
@@ -175,12 +194,19 @@ precision mediump float;
 in vec2 vUv; out vec4 o;
 uniform float uTime, uYaw, uAspect, uIntro, uNear, uDim;
 uniform vec2 uCore;
-uniform int uOct;
+uniform bool uPaper; uniform int uOct;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
   return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
 float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ if (i >= uOct) break; s += a * n(p); p = p * 2.03 + 11.7; a *= 0.5; } return s; }
 void main(){
+  vec2 cd = vUv - uCore; cd *= vec2(uAspect, 1.45);
+  float k = dot(cd, cd) / (uNear * uNear);
+  if (uPaper) {
+    float a = (0.12 * exp(-k * 12.0) + 0.2 * exp(-k * 90.0)) * uDim * uIntro;
+    o = vec4(vec3(0.76, 0.44, 0.23) * a, a);
+    return;
+  }
   vec2 uv = vUv; uv.x *= uAspect;
   vec2 q = uv * 2.2 + vec2(uYaw * 0.35, 0.0) + uTime * 0.008;
   float f = fbm(q + fbm(q * 1.7 + uTime * 0.01));
@@ -188,9 +214,7 @@ void main(){
   vec3 c1 = vec3(0.23, 0.16, 0.42);   // plum
   vec3 c2 = vec3(0.08, 0.27, 0.36);   // teal
   vec3 col = base + c1 * smoothstep(0.4, 1.0, f) * 0.34 + c2 * smoothstep(0.55, 1.0, fbm(q * 0.8 - 3.0)) * 0.3;
-  vec2 cd = (vUv - uCore); cd.x *= uAspect;
   // The bulge: a bright heart in a wide warm glow, growing as the camera comes closer.
-  cd.y *= 1.45; float k = dot(cd, cd) / (uNear * uNear);
   col += uDim * (vec3(1.0, 0.66, 0.36) * (exp(-k * 9.0) * 0.2 + exp(-k * 60.0) * 0.36) + vec3(1.0, 0.88, 0.7) * exp(-k * 420.0) * 0.55);
   float vig = smoothstep(1.25, 0.25, length((vUv - 0.5) * vec2(uAspect, 1.0)));
   o = vec4(col * mix(0.55, 1.0, vig) * (0.35 + 0.65 * uIntro), 1.0);
@@ -254,6 +278,7 @@ export class GalaxyEngine {
   private h = 1;
   private dpr = 1;
   hover = -1;
+  paper = false;
   /** Topic to bring out, or -1 for all. */
   topic = -1;
   private dim = 1;
@@ -268,7 +293,7 @@ export class GalaxyEngine {
     this.states = new Float32Array(layout.n);
     this.screen = new Float32Array(layout.n * 3);
     this.autoRotate = opts.autoRotate ?? 0.035;
-    const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, premultipliedAlpha: true, preserveDrawingBuffer: !!opts.preserve, powerPreference: "high-performance" });
+    const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: !!opts.preserve, powerPreference: "high-performance" });
     if (gl) {
       try {
         this.initGL(gl);
@@ -536,6 +561,7 @@ export class GalaxyEngine {
     gl.disable(gl.BLEND);
     gl.useProgram(this.neb!);
     const core = this.toScreen(0, 0, 0);
+    gl.uniform1i(gl.getUniformLocation(this.neb!, "uPaper"), Number(this.paper));
     gl.uniform1f(gl.getUniformLocation(this.neb!, "uTime"), this.opts.reducedMotion ? 0 : t);
     gl.uniform1f(gl.getUniformLocation(this.neb!, "uYaw"), this.cam.yaw);
     gl.uniform1f(gl.getUniformLocation(this.neb!, "uAspect"), this.w / this.h);
@@ -547,7 +573,7 @@ export class GalaxyEngine {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.blendFunc(gl.ONE, this.paper ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
     const scale = (this.dpr * Math.min(this.w, this.h)) / 520;
     const d = this.dust!;
     gl.useProgram(d.p);
@@ -556,21 +582,26 @@ export class GalaxyEngine {
     gl.uniform1f(gl.getUniformLocation(d.p, "uIntro"), intro);
     gl.bindVertexArray(d.vao);
     gl.uniform1f(gl.getUniformLocation(d.p, "uDim"), this.dim);
+    gl.uniform1i(gl.getUniformLocation(d.p, "uPaper"), Number(this.paper));
     gl.drawArrays(gl.POINTS, 0, d.gas);
-    gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_COLOR);
-    gl.drawArrays(gl.POINTS, d.gas, d.dark);
-    gl.blendFunc(gl.ONE, gl.ONE);
+    if (!this.paper) {
+      gl.blendFuncSeparate(gl.ZERO, gl.ONE_MINUS_SRC_COLOR, gl.ZERO, gl.ONE);
+      gl.drawArrays(gl.POINTS, d.gas, d.dark);
+      gl.blendFunc(gl.ONE, gl.ONE);
+    }
     gl.drawArrays(gl.POINTS, d.gas + d.dark, d.n - d.gas - d.dark);
     const l = this.link!;
     if (l.n) {
       gl.useProgram(l.p);
       gl.uniformMatrix4fv(gl.getUniformLocation(l.p, "uVP"), false, this.vp);
-      gl.uniform1f(gl.getUniformLocation(l.p, "uAlpha"), 0.3 * this.dim * Math.max(0, intro * 3 - 2));
+      gl.uniform1i(gl.getUniformLocation(l.p, "uPaper"), Number(this.paper));
+      gl.uniform1f(gl.getUniformLocation(l.p, "uAlpha"), (this.paper ? 0.56 : 0.3) * this.dim * Math.max(0, intro * 3 - 2));
       gl.bindVertexArray(l.vao);
       gl.drawArrays(gl.LINES, 0, l.n);
     }
     gl.useProgram(this.star!);
     gl.uniformMatrix4fv(gl.getUniformLocation(this.star!, "uVP"), false, this.vp);
+    gl.uniform1i(gl.getUniformLocation(this.star!, "uPaper"), Number(this.paper));
     gl.uniform1f(gl.getUniformLocation(this.star!, "uTime"), t);
     gl.uniform1f(gl.getUniformLocation(this.star!, "uIntro"), intro);
     gl.uniform1f(gl.getUniformLocation(this.star!, "uScale"), scale);
@@ -587,21 +618,29 @@ export class GalaxyEngine {
     const g = this.ctx2d;
     if (!g) return;
     g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    const bg = g.createRadialGradient(this.w / 2, this.h / 2, 0, this.w / 2, this.h / 2, Math.max(this.w, this.h) * 0.7);
-    bg.addColorStop(0, "#1b1d38");
-    bg.addColorStop(1, "#090c18");
-    g.fillStyle = bg;
-    g.fillRect(0, 0, this.w, this.h);
+    if (this.paper) g.clearRect(0, 0, this.w, this.h);
+    else {
+      const bg = g.createRadialGradient(this.w / 2, this.h / 2, 0, this.w / 2, this.h / 2, Math.max(this.w, this.h) * 0.7);
+      bg.addColorStop(0, "#1b1d38");
+      bg.addColorStop(1, "#090c18");
+      g.fillStyle = bg;
+      g.fillRect(0, 0, this.w, this.h);
+      g.globalCompositeOperation = "lighter";
+    }
     this.project();
-    g.globalCompositeOperation = "lighter";
     const c = this.layout.colors;
     for (let i = 0; i < this.layout.n; i++) {
       const d = this.screen[i * 3 + 2];
       if (d <= 0) continue;
       const st = this.states[i];
       const size = (st > 2.5 ? 7 : st > 1.5 ? 5 : st > 0.5 ? 3.5 : 1.3) * (i === this.hover ? 2 : 1) * Math.min(this.w, this.h) / 520 / d;
-      const a = (st > 0.5 ? 0.9 : 0.3 * (0.7 + 0.3 * Math.sin(t + i))) * intro;
-      g.fillStyle = `rgba(${(c[i * 3] * 255) | 0},${(c[i * 3 + 1] * 255) | 0},${(c[i * 3 + 2] * 255) | 0},${a})`;
+      const twinkle = this.opts.reducedMotion ? 1 : 0.7 + 0.3 * Math.sin(t + i);
+      const a = (st > 0.5 ? 0.9 : 0.3 * twinkle) * intro;
+      const shade = this.paper
+        ? (st > 2.5 ? "168 79 20" : st > 1.5 ? "41 54 97" : st > 0.5 ? "153 77 31" : "64 82 125")
+        : `${c[i * 3] * 255} ${c[i * 3 + 1] * 255} ${c[i * 3 + 2] * 255}`;
+      const dim = this.topic < 0 || this.topic === this.layout.topics[i] ? 1 : 0.16;
+      g.fillStyle = `rgb(${shade} / ${a * dim})`;
       g.fillRect(this.screen[i * 3] - size / 2, this.screen[i * 3 + 1] - size / 2, Math.max(1, size), Math.max(1, size));
     }
     g.globalCompositeOperation = "source-over";
