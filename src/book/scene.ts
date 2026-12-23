@@ -1,5 +1,5 @@
 import { lookAt, multiply, perspective, program } from "../galaxy/engine";
-import { depthOf, drawRelief } from "../ui/relief";
+import { depthOf, drawRelief, loadDepth } from "../ui/relief";
 import * as geo from "./geometry";
 import { lightAt, type Light } from "./light";
 import { BEAM_FS, BEAM_VS, DEPTH_FS, DEPTH_VS, LIT_FS, LIT_VS, SKY_FS, SKY_VS, STAR_FS, STAR_VS } from "./shaders";
@@ -157,7 +157,7 @@ async function stampArt(s: Stamp, i: number) {
   g.fillStyle = "#24507a";
   const side = W - 2 * m;
   const far = depthOf(s.img);
-  const depth = pic && far && (await load(far).catch(() => null));
+  const depth = pic && far && (await loadDepth(far));
   const deep = Object.assign(document.createElement("canvas"), { width: side, height: side });
   // Printed in relief as the camera will see it: from the left and above, less the stamp's own turn.
   if (pic && depth && drawRelief(deep, pic, depth, clamp(-0.23 - STAMP_SPOTS[i].yaw, -0.32, 0.32), -0.24)) g.drawImage(deep, m, m);

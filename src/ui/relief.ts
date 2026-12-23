@@ -1,7 +1,27 @@
+import { depthBundle, unpackDepth } from "../atlas/depth";
 import { program } from "../galaxy/engine";
 
 /** Where the depth map of an atlas picture lives; null for any other picture. */
 export const depthOf = (src: string | null) => (src && /\/atlas\/(img|thumb)\//.test(src) ? src.replace(/\/atlas\/(img|thumb)\//, "/atlas/depth/") : null);
+
+const inFlight = new Map<string, Promise<ReturnType<typeof unpackDepth> | null>>();
+
+/** The depth map at `src` (see depthOf), taken out of its bundle; null if there is none. */
+export async function loadDepth(src: string) {
+  const { url, file } = depthBundle(src);
+  let load = inFlight.get(url);
+  if (!load) {
+    load = fetch(url, { priority: "low" })
+      .then(async (response) => (response.ok ? unpackDepth(new Uint8Array(await response.arrayBuffer())) : null))
+      .finally(() => inFlight.delete(url));
+    inFlight.set(url, load);
+  }
+  const data = (await load.catch(() => null))?.get(file);
+  if (!data) return null;
+  const img = new Image();
+  img.src = URL.createObjectURL(new Blob([data], { type: "image/webp" }));
+  return img.decode().then(() => img, () => null).finally(() => URL.revokeObjectURL(img.src));
+}
 
 const HEAD = "#version 300 es\nprecision highp float; in vec2 q; ";
 const VS = "#version 300 es\nconst vec2 P[4] = vec2[4](vec2(0, 0), vec2(1, 0), vec2(0, 1), vec2(1, 1)); out vec2 q; void main(){ q = P[gl_VertexID]; gl_Position = vec4(q * 2.0 - 1.0, 0, 1); }";
@@ -197,7 +217,7 @@ export function relief(fig: HTMLElement, img: HTMLImageElement, src: string) {
   out.width = out.height = Math.min(900, Math.round(size * Math.min(2, Math.max(1.5, devicePixelRatio))));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const host = fig.closest<HTMLElement>(".tile") ?? fig;
-  const depth = new Image();
+  let depth: HTMLImageElement | null = null;
   let gone = false;
   let frame = 0;
   // Pictures left of the middle are seen from the right and the other way round, like things on a table.
@@ -206,7 +226,7 @@ export function relief(fig: HTMLElement, img: HTMLImageElement, src: string) {
   const at: [number, number] = size > 230 && !calm ? [rest[0] < 0 ? 0.36 : -0.36, 0.08] : [...rest];
   let goal: [number, number] = rest;
   const draw = () => {
-    if (gone || !drawRelief(out, img, depth, at[0], at[1])) return;
+    if (gone || !depth || !drawRelief(out, img, depth, at[0], at[1])) return;
     if (!out.isConnected) fig.appendChild(out);
     fig.classList.add("is-deep");
   };
@@ -231,18 +251,15 @@ export function relief(fig: HTMLElement, img: HTMLImageElement, src: string) {
     draw();
     if (at[0] !== rest[0]) frame ||= requestAnimationFrame(step);
   };
-  depth.src = src;
-  depth.decode().then(
-    () => {
-      if (gone) return;
-      queue.add(first);
-      raf ||= requestAnimationFrame(drain);
-      if (calm) return;
-      host.addEventListener("pointermove", move);
-      host.addEventListener("pointerleave", leave);
-    },
-    () => undefined, // no depth map: the picture stays flat
-  );
+  void (async () => {
+    depth = await loadDepth(src);
+    if (gone || !depth) return; // Without its depth map the picture stays flat.
+    queue.add(first);
+    raf ||= requestAnimationFrame(drain);
+    if (calm) return;
+    host.addEventListener("pointermove", move);
+    host.addEventListener("pointerleave", leave);
+  })();
   return () => {
     gone = true;
     queue.delete(first);
