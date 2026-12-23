@@ -19,6 +19,9 @@ const clock = () => new Date().getHours() + new Date().getMinutes() / 60;
 /* What the pages tell the book, and what it tells them. */
 let printed: WordRef[] = [];
 let failed = false;
+let live: BookScene | null = null;
+/** Light up the scene behind the page for a moment. */
+export const cheer = () => live?.cheer();
 const subs = new Set<() => void>();
 const tell = () => subs.forEach((f) => f());
 const subscribe = (f: () => void) => {
@@ -106,7 +109,7 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
         reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
         noel: isNoel(),
       });
-      scene.current = s;
+      scene.current = live = s;
       cv.addEventListener("webglcontextlost", fail);
       s.onFrame = () => {
         host.style.setProperty("--desk", s.desk.toFixed(3));
@@ -140,7 +143,7 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
       removeEventListener("scroll", look);
       removeEventListener("pointermove", lean);
       scene.current?.destroy();
-      scene.current = null;
+      scene.current = live = null;
       cv.remove();
     };
   }, [stars, off]);

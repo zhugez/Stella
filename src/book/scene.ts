@@ -115,11 +115,16 @@ const SPREADS: Record<Chapter, Spread> = {
     ],
   },
   learn: {
-    sheet: -9,
-    balloon: [1.3, 0.9, -1.1],
+    sheet: 9,
+    // Up and away: there is no room for it above a lesson.
+    balloon: [0.3, 3, -0.9],
     pieces: [
-      { tex: "trees", x: -1.02, z: -0.72, h: 0.3, aspect: 970 / 360, at: 0.1, feet: 1 },
-      { tex: "inkwell", x: 1.12, z: -0.5, h: 0.5, aspect: 425 / 560, at: 0.3, feet: 1 },
+      { tex: "ridge", x: 0.02, z: -0.96, h: 0.42, aspect: 1307 / 420, at: 0, feet: 0.5 },
+      { tex: "cloud-a", x: -0.2, z: -0.9, y: 0.6, h: 0.13, aspect: 510 / 251, at: 0.1 },
+      { tex: "lighthouse", x: -0.56, z: -0.6, h: 0.47, aspect: 576 / 760, at: 0.15, feet: 1, glow: [0.51, 0.18, 0.13, 1] },
+      { tex: "village", x: 0.16, z: -0.62, h: 0.2, aspect: 1157 / 360, at: 0.25, feet: 1, glow: [0.5, 0.4, 0.4, 0.35] },
+      { tex: "trees", x: -0.98, z: -0.3, h: 0.26, aspect: 970 / 360, at: 0.3, feet: 1 },
+      { tex: "postbox", x: 0.94, z: -0.2, h: 0.52, aspect: 304 / 700, at: 0.35, feet: 1 },
     ],
   },
 };
@@ -133,7 +138,7 @@ const NOEL: Record<Chapter, { out: string[]; in: Piece[] }> = {
   practice: { out: ["cloud-a", "inkwell"], in: [{ ...xtree, x: -0.42, z: -0.6, h: 1.16, at: 0.15 }, { ...sleigh, x: 0.62, z: -0.8, y: 1.05, h: 0.36, at: 0.3 }, { ...snowman, x: -0.5, z: 0.04, h: 0.52, at: 0.45 }] },
   reading: { out: ["pencil", "cloud-b", "inkwell"], in: [{ ...xtree, x: -0.95, z: -0.62, h: 1.22, at: 0.15 }, { ...sleigh, x: -0.05, z: -0.85, y: 0.98, h: 0.36, at: 0.3 }, { ...snowman, x: 1.0, z: 0.06, h: 0.56, at: 0.55 }] },
   me: { out: ["trees"], in: [{ ...xtree, x: -0.3, z: -0.5, h: 1.0, at: 0.2 }, { ...snowman, x: -0.6, z: 0.06, h: 0.48, at: 0.45 }] },
-  learn: { out: ["trees", "inkwell"], in: [{ ...xtree, x: -1.0, z: -0.74, h: 0.86, at: 0.1 }, { ...snowman, x: 1.12, z: -0.52, h: 0.58, at: 0.3 }] },
+  learn: { out: ["trees", "postbox", "cloud-a"], in: [{ ...xtree, x: 0.62, z: -0.6, h: 0.47, at: 0.2 }, { ...sleigh, x: 0.26, z: -0.9, y: 0.5, h: 0.16, at: 0.3 }, { ...xtree, x: -0.95, z: -0.16, h: 0.66, at: 0.3 }, { ...snowman, x: 0.93, z: -0.12, h: 0.42, at: 0.4 }] },
 };
 const NOEL_CUTS = ["xtree", "snowman", "sleigh"];
 const dress = (c: Chapter): Spread => ({ ...SPREADS[c], pieces: [...SPREADS[c].pieces.filter((p) => !NOEL[c].out.includes(p.tex)), ...NOEL[c].in] });
@@ -277,6 +282,8 @@ export class BookScene {
   /** Progress of the beam's one turn across the book after dark. */
   private sweep = 0;
   private night = 0;
+  /** Every lamp flares up after a right answer, then dies down. */
+  private flare = 0;
   private still: boolean;
   private maxDpr: number;
   private vp = new Float32Array(16);
@@ -428,6 +435,12 @@ export class BookScene {
     return this.ready && this.chapter === "today" && this.turn === 1 && this.desk < 0.35;
   }
 
+  cheer() {
+    if (this.still) return;
+    this.flare = 1;
+    this.wake();
+  }
+
   open(instant = false) {
     this.opening = true;
     if (instant || this.still) this.openT = 1;
@@ -522,6 +535,10 @@ export class BookScene {
       this.lift[i] = this.still ? goal : v + (goal - v) * (1 - Math.exp(-dt * 11));
       this.dirty = true;
     });
+    if (this.flare > 0) {
+      this.flare = Math.max(0, this.flare - dt / 1.5);
+      this.dirty = true;
+    }
     if (this.turn < 1) {
       this.turn = this.still ? 1 : Math.min(1, this.turn + Math.min(0.4, real) / 1.15);
       this.dirty = true;
@@ -606,8 +623,8 @@ export class BookScene {
     const lens = Math.tan((17 * Math.PI) / 180);
     const desk = [lens, Math.min(3.14 / (1.3 * 2 * lens * (W / H)), 2 / (1.25 * 2 * lens)), 0, 0, 0, 70, W < WIDE ? 0.7 : 0, 0.1, 0.3, 1];
     const f = this.frame;
-    // A lesson looks across the paper, so what stands on it is still seen standing.
-    if (!f) return this.chapter === "learn" && W >= WIDE ? [lens, 3.05 / (2 * lens * (W / H)), 0, 0, -4, 47, 0, 0.1, -0.12, 1] : desk;
+    // A lesson lies in front of the scene: the camera stands low, and the shift lifts the horizon above the lesson.
+    if (!f) return this.chapter === "learn" ? [lens, W >= WIDE ? 2.75 / (2 * lens * Math.max(1.8, W / H)) : 1.9 / (2 * lens * (W / H)), 0, W >= WIDE ? -0.56 : -0.74, 0, 13, 0, 0.36, -0.6, 0] : desk;
     const hero = this.chapter === "today";
     const wide = hero && W >= WIDE;
     const tan = Math.tan(((hero && !wide ? 17 : 15) * Math.PI) / 180);
@@ -743,11 +760,12 @@ export class BookScene {
     gl.uniform3fv(u.uSky, L.sky);
     gl.uniform3fv(u.uBounce, L.bounce);
     gl.uniform3fv(u.uShade, L.shade);
-    gl.uniform3f(u.uLamp, 1.5, 0.92, 0.42);
+    const warm = 1 + this.flare * this.flare * 1.3;
+    gl.uniform3f(u.uLamp, 1.5 * warm, 0.92 * warm, 0.42 * warm);
     const house = now.pieces.find((p) => p.tex === "lighthouse");
     const lamp = house ? [house.x, geo.pageY(house.x) + house.h * 0.82, house.z + 0.12] : [0, 40, 0];
     gl.uniform3fv(u.uLampPos, lamp);
-    gl.uniform1f(u.uNight, L.night);
+    gl.uniform1f(u.uNight, Math.max(L.night, this.flare * 0.7));
     // The beam turns from the hills to today's first stamp, then rests there.
     const goal = STAMP_SPOTS[0];
     const rest = Math.atan2(goal.z - lamp[2], goal.x - lamp[0]);
@@ -766,7 +784,9 @@ export class BookScene {
     gl.uniform1f(u.uLeaf, -1);
     gl.uniform1f(u.uBend, this.dir * 0.7);
     gl.uniform1i(u.uMirror, 0);
-    gl.uniform1f(u.uSnow, this.o.noel ? 1 : 0);
+    // A lesson stands in deep snow.
+    const deep = (c: Chapter) => (c === "learn" ? 2.5 : 1);
+    gl.uniform1f(u.uSnow, this.o.noel ? deep(this.prev) + (deep(this.chapter) - deep(this.prev)) * (turning ? flip : 1) : 0);
     const paint = (mode: number, m: Float32Array, names: string[], color?: [number, number, number]) => {
       gl.uniform1i(u.uMode, mode);
       gl.uniformMatrix4fv(u.uModel, false, m);
@@ -835,21 +855,27 @@ export class BookScene {
     }
 
     // 4. lamplight
-    if (lit > 0.02) {
+    const shine = cards.filter(({ p }) => p.tex === "xtree");
+    if (lit > 0.02 || (shine.length && L.night + this.flare > 0.02)) {
       gl.depthMask(false);
       u = use(prog.beam);
       gl.uniformMatrix4fv(u.uVP, false, this.vp);
-      const quad = (kind: number, m: Float32Array, a: number) => {
+      const quad = (kind: number, m: Float32Array, a: number, by = lit) => {
         gl.uniform1i(u.uKind, kind);
-        gl.uniform1f(u.uAlpha, a * lit);
+        gl.uniform1f(u.uAlpha, a * by);
         gl.uniform3f(u.uColor, 1, 0.8, 0.48);
         gl.uniformMatrix4fv(u.uModel, false, m);
         put(mesh.card);
       };
-      const at = translate(lamp[0], lamp[1], lamp[2] + 0.05);
-      quad(1, chain(at, translate(0, -0.55, 0), scale(1.1, 1.1)), 0.75);
-      quad(0, chain(at, rotY(-aim), rotZ(-0.32), translate(0.95, -0.42, 0), scale(1.9, 0.84)), 0.5);
-      quad(0, chain(at, rotY(-aim), rotZ(-0.32), scale(-1, 1), translate(0.45, -0.2, 0), scale(0.9, 0.4)), 0.3);
+      shine.forEach(({ p, t }) => quad(1, translate(p.x, geo.pageY(p.x) - p.h * 0.25, p.z + 0.06).map((v, i) => (i === 0 || i === 5 ? p.h * 1.5 : v)) as Float32Array, (0.2 * L.night + 0.5 * this.flare * this.flare) * t, 1));
+      if (house && lit > 0.02) {
+        const at = translate(lamp[0], lamp[1], lamp[2] + 0.05);
+        // A small lighthouse has a small halo, or it would wash the tower out.
+        const k = Math.min(1, house.h);
+        quad(1, chain(at, translate(0, -0.55 * k, 0), scale(1.1 * k, 1.1 * k)), 0.75 * k);
+        quad(0, chain(at, rotY(-aim), rotZ(-0.32), translate(0.95, -0.42, 0), scale(1.9, 0.84)), 0.5);
+        quad(0, chain(at, rotY(-aim), rotZ(-0.32), scale(-1, 1), translate(0.45, -0.2, 0), scale(0.9, 0.4)), 0.3);
+      }
       gl.depthMask(true);
     }
     gl.bindVertexArray(null);

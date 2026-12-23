@@ -222,8 +222,10 @@ export function relief(fig: HTMLElement, img: HTMLImageElement, src: string) {
   let frame = 0;
   // Pictures left of the middle are seen from the right and the other way round, like things on a table.
   const mid = fig.getBoundingClientRect().left + size / 2;
-  const rest: [number, number] = [Math.max(-0.22, Math.min(0.22, (0.5 - mid / innerWidth) * 0.6 || 0.1)), -0.1];
-  const at: [number, number] = size > 230 && !calm ? [rest[0] < 0 ? 0.36 : -0.36, 0.08] : [...rest];
+  // A large one faces the reader and moves less: the scenery made up behind its edges would show.
+  const big = size > 230 ? 0.3 : 1;
+  const rest: [number, number] = [Math.max(-0.22, Math.min(0.22, (0.5 - mid / innerWidth) * 0.6 || 0.1)) * big, -0.1 * big];
+  const at: [number, number] = size > 230 && !calm ? [rest[0] < 0 ? 0.16 : -0.16, 0.04] : [...rest];
   let goal: [number, number] = rest;
   const draw = () => {
     if (gone || !depth || !drawRelief(out, img, depth, at[0], at[1])) return;
@@ -240,7 +242,7 @@ export function relief(fig: HTMLElement, img: HTMLImageElement, src: string) {
   };
   const move = (e: PointerEvent) => {
     const r = host.getBoundingClientRect();
-    goal = [((e.clientX - r.left) / r.width - 0.5) * 0.76, ((e.clientY - r.top) / r.height - 0.5) * 0.6];
+    goal = [((e.clientX - r.left) / r.width - 0.5) * (big < 1 ? 0.3 : 0.76), ((e.clientY - r.top) / r.height - 0.5) * (big < 1 ? 0.24 : 0.6)];
     frame ||= requestAnimationFrame(step);
   };
   const leave = () => {

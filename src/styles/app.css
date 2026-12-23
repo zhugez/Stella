@@ -2681,7 +2681,7 @@ code {
     position: absolute;
     z-index: 2;
     inset: 0;
-    background: var(--card-2);
+    background: var(--card);
     opacity: 0;
     pointer-events: none;
     animation: back-face 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
@@ -2734,8 +2734,14 @@ code {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px max(var(--gutter), calc((100vw - 1080px) / 2 + var(--gutter)));
-  background: linear-gradient(var(--paper) 55%, transparent);
+  padding: 12px max(var(--gutter), calc((100vw - 1240px) / 2 + var(--gutter)));
+  background: linear-gradient(color-mix(in oklab, var(--paper) 60%, transparent), transparent);
+}
+/* Where a lesson scrolls, it goes under a solid bar. */
+@media (max-width: 859px) {
+  .learn-top {
+    background: linear-gradient(var(--paper) 72%, transparent);
+  }
 }
 .learn-progress {
   flex: 1;
@@ -2760,25 +2766,23 @@ code {
   min-width: 52px;
   text-align: right;
 }
+.learn-count,
+.learn-top .icon-btn {
+  color: var(--ink);
+  filter: drop-shadow(0 0 3px var(--paper)) drop-shadow(0 0 8px var(--paper));
+}
 .learn-count small {
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-weight: 400;
 }
 .learn-stage {
   flex: 1;
   width: 100%;
-  max-width: 1080px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: clamp(8px, 3dvh, 32px) var(--gutter) 32px;
+  padding: 12px var(--gutter) 28px;
   display: flex;
   flex-direction: column;
-  animation: stage-in 0.45s var(--ease) both;
-}
-@keyframes stage-in {
-  from {
-    opacity: 0;
-    transform: translateX(18px);
-  }
 }
 .stage-label {
   display: flex;
@@ -2803,21 +2807,45 @@ code {
 .dot-retry {
   background: var(--terra);
 }
-/* One sheet holds the whole step, so nothing is set straight on the book behind it. */
+/* A step is an open book lying in front of the scene: stamp on one page, question on the other. */
 .quiz,
 .intro {
-  --pad: clamp(18px, 2.6vw, 32px);
-  background: var(--card);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-lg);
+  --pad: clamp(18px, 2.4vw, 34px);
+  --grid: repeating-linear-gradient(transparent 0 23px, rgba(66, 108, 150, 0.09) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(66, 108, 150, 0.09) 23px 24px);
+  position: relative;
+  margin: auto 0 0;
+  border-radius: 5px;
+  background: var(--grid), var(--card);
+  box-shadow: 0 0 0 8px var(--leather), 0 0 0 9px rgb(232 182 90 / 0.35), 0 30px 60px -12px rgb(6 9 22 / 0.65);
 }
 .intro {
   padding: var(--pad) var(--pad) 0;
 }
-.intro .entry-art .illo {
-  max-width: 440px;
+/* The stamp: perforated paper, its picture set inside. The paper is a layer of its own so the shadow follows its teeth. */
+.prompt:has(> .illo),
+.intro .entry-art {
+  position: relative;
+  filter: drop-shadow(0 1px 1px rgb(28 41 64 / 0.35)) drop-shadow(0 12px 12px rgb(28 41 64 / 0.28));
+  rotate: -1.4deg;
+}
+.prompt:has(> .illo)::before,
+.intro .entry-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fffdf6;
+  mask:
+    radial-gradient(circle closest-side, #000 94%, #0000) 0 0 / 14px 14px round,
+    linear-gradient(#000 0 0) center / calc(100% - 14px) calc(100% - 14px) no-repeat;
+}
+.intro .entry-art {
+  width: min(100%, 420px);
   margin: 0 auto;
+  padding: 18px;
+}
+.intro .entry-art .illo {
+  border-radius: 2px;
+  box-shadow: none;
 }
 .learn-actions {
   position: sticky;
@@ -2859,28 +2887,34 @@ code {
 .quiz {
   display: grid;
 }
+/* Without a picture this is the empty place where the stamp will go. */
 .prompt {
   position: relative;
   display: grid;
   place-items: center;
   align-content: center;
-  min-height: 220px;
-  margin: 12px 12px 0;
-  padding: 24px;
-  border-radius: var(--r);
-  background: var(--card-2);
-  overflow: hidden;
+  width: min(100% - 2 * var(--pad), 36dvh);
+  aspect-ratio: 1;
+  margin: var(--pad) auto 0;
+  padding: 16px;
+  border: 2px dashed rgb(28 41 64 / 0.24);
+  border-radius: 4px;
   text-align: center;
   container-type: inline-size;
 }
-.prompt > .illo {
-  position: absolute;
-  inset: 0;
+.prompt:not(:has(> .illo)) {
+  width: calc(100% - 2 * var(--pad));
   aspect-ratio: auto;
-  border-radius: inherit;
+  min-height: 24dvh;
 }
 .prompt:has(> .illo) {
-  min-height: min(68vw, 28dvh);
+  border-color: transparent;
+}
+.prompt > .illo {
+  position: absolute;
+  inset: 16px;
+  aspect-ratio: auto;
+  border-radius: 2px;
 }
 .quiz-side {
   display: flex;
@@ -2891,6 +2925,53 @@ code {
 }
 .quiz-side .stage-label {
   margin: 0;
+}
+.ruled {
+  display: none;
+}
+.postmark {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--pad) - 10px);
+  right: 12px;
+  width: 170px;
+  color: #1b2f57;
+  /* A thin edge of paper keeps the ink readable over a dark picture. */
+  filter: drop-shadow(0 0 1px #fffdf6) drop-shadow(0 0 2px rgb(255 253 246 / 0.9));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  rotate: -11deg;
+  pointer-events: none;
+}
+.postmark text {
+  fill: currentColor;
+  stroke: none;
+  text-anchor: middle;
+  font: 700 22px/1 var(--serif);
+}
+.postmark .postmark-ring {
+  text-anchor: start;
+  font: 700 12.5px/1 var(--sans);
+}
+.postmark .postmark-year {
+  font: 700 10px/1 var(--sans);
+  letter-spacing: 0.12em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .postmark {
+    animation: thump 0.34s 0.3s cubic-bezier(0.3, 0, 0.7, 0.4) both;
+  }
+}
+@keyframes thump {
+  from {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(0.95);
+  }
 }
 .prompt-word {
   display: grid;
@@ -2904,14 +2985,74 @@ code {
   margin: 0;
 }
 @media (min-width: 860px) {
-  .quiz {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: minmax(clamp(320px, 58dvh, 560px), auto) auto;
+  .learn-stage {
+    padding-bottom: 44px;
+  }
+  .quiz,
+  .intro {
+    --book: clamp(430px, 69dvh, 720px);
+    --note: 156px;
+    --leaf: linear-gradient(90deg, transparent calc(50% - 110px), rgb(28 41 64 / 0.05) calc(50% - 50px), rgb(28 41 64 / 0.34) 50%, rgb(28 41 64 / 0.24) 50%, rgb(28 41 64 / 0.04) calc(50% + 48px), transparent calc(50% + 110px));
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr);
+    min-height: var(--book);
+    padding: 0 9px;
+    border-radius: 7px;
+    background: var(--leaf), var(--grid), var(--card);
+    box-shadow:
+      inset 2px 0 0 var(--paper-3), inset 4px 0 0 var(--card), inset 6px 0 0 var(--paper-3), inset 8px 0 0 var(--card), inset 9px 0 0 var(--paper-3),
+      inset -2px 0 0 var(--paper-3), inset -4px 0 0 var(--card), inset -6px 0 0 var(--paper-3), inset -8px 0 0 var(--card), inset -9px 0 0 var(--paper-3),
+      inset 0 -3px 0 var(--paper-3), 0 0 0 12px var(--leather), 0 0 0 13px rgb(232 182 90 / 0.4), 0 44px 70px -14px rgb(6 9 22 / 0.75);
+  }
+  /* The ribbon lies in the fold and hangs out below. */
+  .quiz::after,
+  .intro::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: calc(50% + 14px);
+    bottom: -38px;
+    width: 24px;
+    height: 46px;
+    background: linear-gradient(#7d2a1b, #b9452e 30%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
   }
   .prompt,
-  .prompt:has(> .illo) {
+  .prompt:not(:has(> .illo)) {
+    grid-area: 1 / 1;
+    width: min(100% - 80px, var(--book) - var(--note) - 78px);
+    aspect-ratio: 1;
     min-height: 0;
-    margin: 14px 0 14px 14px;
+    margin: 30px auto 16px;
+    align-self: center;
+  }
+  .quiz-side {
+    grid-area: 1 / 2 / 3 / 3;
+    padding: 34px 46px 104px 58px;
+  }
+  .quiz-recall .prompt {
+    grid-row: 1 / 3;
+    margin-block: auto;
+    width: min(100% - 80px, var(--book) - 120px, 460px);
+  }
+  .quiz-recall .quiz-side {
+    padding-bottom: 34px;
+  }
+  .ruled {
+    display: block;
+    grid-area: 2 / 1;
+    height: var(--note);
+    margin: 0 58px 24px 46px;
+    background: repeating-linear-gradient(transparent 0 40px, var(--book-rule) 40px 41px);
+  }
+  .postmark {
+    position: relative;
+    top: auto;
+    right: auto;
+    grid-area: 1 / 1;
+    place-self: start end;
+    width: 210px;
+    margin: 20px 18px 0 0;
   }
 }
 .cloze {
@@ -3043,7 +3184,37 @@ code {
   text-align: left;
   font-size: 16.5px;
   font-weight: 500;
-  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s, translate 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+/* In a lesson the answers are slips of paper laid on the page. */
+.quiz .option {
+  border-radius: 3px;
+  border-color: rgb(28 41 64 / 0.08);
+  background: #fffdf6;
+  box-shadow: 0 1px 2px rgb(28 41 64 / 0.2), 0 8px 12px -9px rgb(28 41 64 / 0.45);
+}
+.quiz .option:hover:not(:disabled) {
+  translate: 0 -3px;
+  box-shadow: 0 1px 2px rgb(28 41 64 / 0.2), 0 16px 18px -10px rgb(28 41 64 / 0.5);
+}
+.quiz .option kbd {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.quiz .option.is-answer {
+  background: var(--sage-soft);
+  border-color: var(--sage);
+}
+.quiz .option.is-chosen {
+  background: var(--terra-soft);
+  border-color: var(--terra);
+}
+.quiz .option.is-dim {
+  background: none;
+  box-shadow: none;
 }
 .options-en .option span {
   font: 500 21px var(--serif);
@@ -3193,9 +3364,6 @@ code {
     opacity: 0;
   }
 }
-.feedback-art {
-  display: none;
-}
 .feedback-text {
   min-width: 0;
 }
@@ -3256,25 +3424,28 @@ code {
   font-size: 18px;
 }
 @media (min-width: 860px) {
+  /* The word is written under its stamp; the button waits at the foot of the other page. */
   .feedback {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
+    display: contents;
   }
-  .feedback:has(> .feedback-art) {
-    grid-template-columns: 84px minmax(0, 1fr) auto;
+  .feedback-text {
+    grid-area: 2 / 1;
+    min-height: var(--note);
+    margin: 0 58px 24px 46px;
+    animation: rise 0.35s var(--ease);
   }
-  .feedback-art,
   .feedback .answer-ex {
     display: block;
   }
   .feedback .btn-xl {
-    min-width: 180px;
+    grid-area: 2 / 2;
+    place-self: end;
+    z-index: 2;
+    min-width: 210px;
+    margin: 0 46px 30px 0;
   }
-}
-@media (min-width: 1040px) {
-  .feedback .answer {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
+  .feedback .answer-word b {
+    font-size: 32px;
   }
 }
 
@@ -5222,7 +5393,9 @@ a:hover .mark-needle,
 }
 
 /* ---- Notes: learner-added words ---- */
-.sheet.note-paper {
+.sheet.note-paper,
+.quiz,
+.intro {
   /* Paper stays paper after dark, only dimmer, like the pages of the 3D book. */
   --paper: #f3ead8;
   --paper-2: #eadfc9;
@@ -5240,8 +5413,17 @@ a:hover .mark-needle,
   --book-rule: rgba(66, 108, 150, 0.26);
   --book-gold: #e8b65a;
   --leather: #1d3557;
+  --terra: #c4573a;
+  --terra-soft: #f5ddd1;
+  --sage: #6a8c63;
+  --sage-ink: #4b6b45;
+  --sage-soft: #dfe9d8;
+  --ochre: #cb922c;
+  --sky: #5f88a8;
   color-scheme: light;
   color: var(--ink);
+}
+.sheet.note-paper {
   max-width: 640px;
   padding: 0 0 env(safe-area-inset-bottom);
   border: solid var(--leather);
@@ -5252,12 +5434,12 @@ a:hover .mark-needle,
     repeating-linear-gradient(transparent 0 31px, rgba(66, 108, 150, 0.13) 31px 32px),
     var(--card);
 }
-:root[data-theme="dark"] .sheet.note-paper {
+:root[data-theme="dark"] :is(.sheet.note-paper, .quiz, .intro) {
   --card: #ebe1cc;
   --card-2: #e2d6bd;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .sheet.note-paper {
+  :root:not([data-theme="light"]) :is(.sheet.note-paper, .quiz, .intro) {
     --card: #ebe1cc;
     --card-2: #e2d6bd;
   }
@@ -6075,6 +6257,36 @@ a:hover .mark-needle,
     transform: translate3d(0, var(--h), 0);
   }
 }
+.topbar.is-noel,
+.is-lights {
+  --lights-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='34'%3E%3Cpath d='M0 3Q72 27 144 3Q216 27 288 3' fill='none' stroke='%235b6b58' stroke-width='1.4'/%3E%3Cg transform='translate(18 8.2)'%3E%3Ccircle cy='8' r='9' fill='%23e2694a' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%23e2694a'/%3E%3C/g%3E%3Cg transform='translate(90 14.2)'%3E%3Ccircle cy='8' r='9' fill='%2386b07c' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%2386b07c'/%3E%3C/g%3E%3Cg transform='translate(162 8.2)'%3E%3Ccircle cy='8' r='9' fill='%23e2694a' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%23e2694a'/%3E%3C/g%3E%3Cg transform='translate(234 14.2)'%3E%3Ccircle cy='8' r='9' fill='%2386b07c' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%2386b07c'/%3E%3C/g%3E%3C/svg%3E");
+  --lights-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='34'%3E%3Cg transform='translate(54 14.2)'%3E%3Ccircle cy='8' r='9' fill='%23f2b84b' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%23f2b84b'/%3E%3C/g%3E%3Cg transform='translate(126 8.2)'%3E%3Ccircle cy='8' r='9' fill='%236fa3d0' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%236fa3d0'/%3E%3C/g%3E%3Cg transform='translate(198 14.2)'%3E%3Ccircle cy='8' r='9' fill='%23f2b84b' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%23f2b84b'/%3E%3C/g%3E%3Cg transform='translate(270 8.2)'%3E%3Ccircle cy='8' r='9' fill='%236fa3d0' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%236fa3d0'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* In a lesson the string is the progress: bulbs come on from the left. */
+.learn-progress.is-lights {
+  position: relative;
+  height: 34px;
+  margin-bottom: -8px;
+  border-radius: 0;
+  background: none;
+}
+.is-lights::before,
+.is-lights span {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  border-radius: 0;
+  background: var(--lights-a) 0 0 / 288px 34px repeat-x, var(--lights-b) 0 0 / 288px 34px repeat-x;
+}
+.is-lights::before {
+  filter: grayscale(1) brightness(0.75);
+  opacity: 0.6;
+}
+.is-lights span {
+  transition: clip-path 0.6s var(--ease);
+  filter: brightness(1.12) drop-shadow(0 0 5px rgb(255 190 90 / 0.55));
+}
 /* A string of lights along the bottom of the navigation; every other bulb is on the second layer. */
 .topbar.is-noel::before,
 .topbar.is-noel::after {
@@ -6082,12 +6294,12 @@ a:hover .mark-needle,
   position: absolute;
   inset: calc(100% - 3px) 0 auto;
   height: 34px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='34'%3E%3Cpath d='M0 3Q72 27 144 3Q216 27 288 3' fill='none' stroke='%235b6b58' stroke-width='1.4'/%3E%3Cg transform='translate(18 8.2)'%3E%3Ccircle cy='8' r='9' fill='%23e2694a' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%23e2694a'/%3E%3C/g%3E%3Cg transform='translate(90 14.2)'%3E%3Ccircle cy='8' r='9' fill='%2386b07c' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%2386b07c'/%3E%3C/g%3E%3Cg transform='translate(162 8.2)'%3E%3Ccircle cy='8' r='9' fill='%23e2694a' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%23e2694a'/%3E%3C/g%3E%3Cg transform='translate(234 14.2)'%3E%3Ccircle cy='8' r='9' fill='%2386b07c' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%2386b07c'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 288px 34px repeat-x;
+  background: var(--lights-a) 50% 0 / 288px 34px repeat-x;
   pointer-events: none;
   animation: twinkle 3.2s ease-in-out infinite alternate;
 }
 .topbar.is-noel::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='34'%3E%3Cg transform='translate(54 14.2)'%3E%3Ccircle cy='8' r='9' fill='%23f2b84b' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%23f2b84b'/%3E%3C/g%3E%3Cg transform='translate(126 8.2)'%3E%3Ccircle cy='8' r='9' fill='%236fa3d0' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%236fa3d0'/%3E%3C/g%3E%3Cg transform='translate(198 14.2)'%3E%3Ccircle cy='8' r='9' fill='%23f2b84b' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%23f2b84b'/%3E%3C/g%3E%3Cg transform='translate(270 8.2)'%3E%3Ccircle cy='8' r='9' fill='%236fa3d0' opacity='.22'/%3E%3Cpath d='M-1.8-.6h3.6v3.4h-3.6z' fill='%234b5749'/%3E%3Cpath d='M0 2.4C3 2.4 4 5.5 3.6 7.8 3.2 10.4 1.5 12.4 0 13.4-1.5 12.4-3.2 10.4-3.6 7.8-4 5.5-3 2.4 0 2.4z' fill='%236fa3d0'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: var(--lights-b);
   animation-delay: -3.2s;
 }
 @keyframes twinkle {
@@ -6136,5 +6348,86 @@ a:hover .mark-needle,
   .topbar.is-noel::after {
     /* The twinkle stops; going out with the scroll does not. */
     animation-play-state: paused, running;
+  }
+}
+
+/* ---------- lesson book: motion and the first meeting ---------- */
+
+@media (min-width: 860px) {
+  .quiz .cloze {
+    font-size: clamp(24px, 2.1vw, 33px);
+  }
+  .quiz .cloze-sm {
+    font-size: 20px;
+  }
+  .prompt .cloze {
+    font-size: clamp(20px, 7cqw, 27px);
+  }
+  .intro {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: var(--book);
+  }
+  .intro > .entry {
+    display: contents;
+  }
+  .intro .entry-art {
+    grid-area: 1 / 1 / 4 / 2;
+    place-self: center;
+    position: relative;
+    top: auto;
+    width: min(100% - 80px, var(--book) - 120px, 460px);
+  }
+  .intro > .stage-label {
+    grid-area: 1 / 2;
+    margin: 30px 46px 0 58px;
+  }
+  /* A long entry scrolls inside its page. */
+  .intro .entry-body {
+    grid-area: 2 / 2;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-right: 12px;
+    padding: 8px 34px 28px 58px;
+    scrollbar-width: thin;
+    mask-image: linear-gradient(transparent, #000 12px calc(100% - 32px), transparent);
+  }
+  .intro .learn-actions {
+    grid-area: 3 / 2;
+    position: static;
+    margin: 0;
+    padding: 10px 46px 28px 58px;
+    border: 0;
+    background: none;
+  }
+}
+@media (min-width: 860px) and (prefers-reduced-motion: no-preference) {
+  /* A blank leaf turns over from right to left and lands where the stamp is. */
+  .quiz::before,
+  .intro::before {
+    content: "";
+    position: absolute;
+    z-index: 6;
+    inset: 0 9px 0 50%;
+    background: linear-gradient(90deg, rgb(28 41 64 / 0.22), transparent 24%), var(--grid), var(--card);
+    transform-origin: 0 50%;
+    visibility: hidden;
+    pointer-events: none;
+    animation: turn-leaf 0.62s cubic-bezier(0.45, 0.05, 0.3, 1);
+  }
+}
+@keyframes turn-leaf {
+  from {
+    visibility: visible;
+    transform: perspective(2400px) rotateY(0);
+  }
+  85% {
+    visibility: visible;
+    opacity: 1;
+    transform: perspective(2400px) rotateY(-180deg);
+  }
+  to {
+    visibility: visible;
+    opacity: 0;
+    transform: perspective(2400px) rotateY(-180deg);
   }
 }
