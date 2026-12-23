@@ -890,8 +890,7 @@ code {
 .palette,
 .onboard-card,
 .stat-strip,
-.typing-stage,
-.quiz .prompt {
+.typing-stage {
   box-shadow: inset 0 0 0 5px var(--stock, var(--card)), inset 0 0 0 6px var(--keyline), var(--rest);
 }
 .sheet,
@@ -987,6 +986,7 @@ code {
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
   pointer-events: none;
 }
 .illo.is-deep img {
@@ -1233,7 +1233,7 @@ code {
   text-wrap: pretty;
 }
 .ex-en mark,
-.feedback-ex mark,
+.answer-ex mark,
 .wotd-ex mark {
   background: linear-gradient(transparent 58%, var(--mark) 58%);
   color: inherit;
@@ -2671,46 +2671,20 @@ code {
   }
 }
 
-/* A question is a card on the same paper; showing the meaning turns it over. */
-.learn-top,
-.learn-actions {
-  background: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-.quiz .prompt {
-  position: relative;
-  flex: 0 1 auto;
-  min-height: min(40dvh, 340px);
-  margin: auto 0;
-  padding: 32px 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--card);
-}
+/* Showing the answer turns the card over to its picture. */
 @media (prefers-reduced-motion: no-preference) {
-  .learn-stage {
-    transform-origin: 0 50%;
-    animation: card-in 0.45s var(--ease) both;
-  }
   .prompt.is-flipped {
     animation: turn-over 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
   .prompt.is-flipped::after {
     content: "";
     position: absolute;
+    z-index: 2;
     inset: 0;
-    border-radius: inherit;
-    background: var(--card);
+    background: var(--card-2);
     opacity: 0;
     pointer-events: none;
     animation: back-face 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
-  }
-}
-@keyframes card-in {
-  from {
-    opacity: 0;
-    transform: perspective(1400px) rotateY(34deg) translateX(40px);
   }
 }
 @keyframes turn-over {
@@ -2718,12 +2692,13 @@ code {
     transform: perspective(1400px) rotateY(180deg);
   }
 }
+/* The eased turn is edge-on at 19% of its time; the picture shows from there. */
 @keyframes back-face {
   0%,
-  49% {
+  18% {
     opacity: 1;
   }
-  50%,
+  19%,
   100% {
     opacity: 0;
   }
@@ -2759,14 +2734,12 @@ code {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px max(var(--gutter), calc((100vw - 980px) / 2));
-  background: color-mix(in oklab, var(--paper) 88%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  padding: 12px max(var(--gutter), calc((100vw - 1080px) / 2 + var(--gutter)));
+  background: linear-gradient(var(--paper) 55%, transparent);
 }
 .learn-progress {
   flex: 1;
-  height: 10px;
+  height: 6px;
   border-radius: 10px;
   background: var(--paper-3);
   overflow: hidden;
@@ -2776,7 +2749,7 @@ code {
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--sage), color-mix(in oklab, var(--sage) 60%, var(--ochre)));
+  background: var(--sage);
   transform-origin: left;
   transition: transform 0.6s var(--ease);
   will-change: transform;
@@ -2794,9 +2767,9 @@ code {
 .learn-stage {
   flex: 1;
   width: 100%;
-  max-width: 980px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 12px var(--gutter) 40px;
+  padding: clamp(8px, 3dvh, 32px) var(--gutter) 32px;
   display: flex;
   flex-direction: column;
   animation: stage-in 0.45s var(--ease) both;
@@ -2830,10 +2803,17 @@ code {
 .dot-retry {
   background: var(--terra);
 }
+/* One sheet holds the whole step, so nothing is set straight on the book behind it. */
+.quiz,
 .intro {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+  --pad: clamp(18px, 2.6vw, 32px);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+}
+.intro {
+  padding: var(--pad) var(--pad) 0;
 }
 .intro .entry-art .illo {
   max-width: 440px;
@@ -2842,9 +2822,12 @@ code {
 .learn-actions {
   position: sticky;
   bottom: 0;
-  margin: 28px calc(-1 * var(--gutter)) -40px;
-  padding: 16px var(--gutter) calc(16px + env(safe-area-inset-bottom));
-  background: linear-gradient(transparent, var(--paper) 32%);
+  z-index: 5;
+  margin: var(--pad) calc(-1 * var(--pad)) 0;
+  padding: 14px var(--pad) calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  background: var(--card);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -2874,49 +2857,74 @@ code {
 }
 
 .quiz {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+  display: grid;
 }
 .prompt {
-  flex: 1;
+  position: relative;
   display: grid;
   place-items: center;
-  padding: 12px 0 28px;
-  min-height: 200px;
-}
-.prompt-word {
+  align-content: center;
+  min-height: 220px;
+  margin: 12px 12px 0;
+  padding: 24px;
+  border-radius: var(--r);
+  background: var(--card-2);
+  overflow: hidden;
   text-align: center;
-  display: grid;
-  justify-items: center;
-  gap: 10px;
+  container-type: inline-size;
 }
-.prompt-word .headword {
-  font-size: clamp(48px, 11vw, 96px);
+.prompt > .illo {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-radius: inherit;
+}
+.prompt:has(> .illo) {
+  min-height: min(68vw, 28dvh);
+}
+.quiz-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: var(--pad);
+}
+.quiz-side .stage-label {
   margin: 0;
 }
-.prompt-picture {
-  width: 100%;
-  max-width: 560px;
+.prompt-word {
   display: grid;
   justify-items: center;
-  gap: 18px;
-  text-align: center;
+  gap: 12px;
+  max-width: 100%;
 }
-.prompt-picture .illo {
-  width: min(100%, 300px);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow);
+.prompt-word .headword {
+  /* Shrinks so that the longest part of the word (--n letters) fits on one line. */
+  font-size: min(clamp(40px, 5.4vw, 68px), calc(100cqw / var(--n) / 0.47));
+  margin: 0;
+}
+@media (min-width: 860px) {
+  .quiz {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(clamp(320px, 58dvh, 560px), auto) auto;
+  }
+  .prompt,
+  .prompt:has(> .illo) {
+    min-height: 0;
+    margin: 14px 0 14px 14px;
+  }
 }
 .cloze {
   font: 400 clamp(20px, 3.2vw, 26px) / 1.45 var(--serif);
   font-variation-settings: "opsz" 30;
-  text-wrap: balance;
+  text-wrap: pretty;
+}
+.quiz-side .cloze {
+  min-height: 2lh;
 }
 .cloze-sm {
   font-size: 18px;
-  text-align: left;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 .blank {
   display: inline-block;
@@ -2927,10 +2935,6 @@ code {
   font-weight: 600;
   line-height: 1.2;
 }
-.cloze-zh {
-  color: var(--ink-3);
-  font-size: 14.5px;
-}
 .prompt-listen {
   display: grid;
   justify-items: center;
@@ -2938,15 +2942,14 @@ code {
 }
 .listen-orb {
   position: relative;
-  width: 148px;
-  height: 148px;
+  width: 112px;
+  height: 112px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: var(--ink);
   color: var(--paper);
-  box-shadow: 0 24px 50px -20px rgba(30, 38, 64, 0.7);
-  transition: transform 0.3s var(--spring);
+  transition: transform 0.3s var(--ease);
 }
 .listen-orb:hover {
   transform: scale(1.04);
@@ -2971,120 +2974,76 @@ code {
     opacity: 0;
   }
 }
-.prompt-spell {
-  width: 100%;
-  max-width: 640px;
-  display: grid;
-  grid-template-columns: 132px 1fr;
-  gap: 22px;
-  align-items: center;
-}
-.spell-art {
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-}
 .spell-zh {
-  font: 600 clamp(24px, 3vw, 30px)/1.25 var(--serif);
+  font: 600 clamp(22px, 2.4vw, 28px)/1.25 var(--serif);
 }
 .spell-sub {
   font-size: 14px;
   color: var(--ink-3);
   margin-top: 2px;
 }
-.prompt-spell.is-plain {
-  grid-template-columns: 1fr;
-  text-align: center;
-}
-.prompt-spell.is-plain .cloze-sm {
-  text-align: center;
-}
 .prompt-dictation {
-  width: 100%;
-  max-width: 560px;
-  text-align: center;
-}
-.prompt-dictation .listen-orb {
-  width: 104px;
-  height: 104px;
-}
-.prompt-recall {
-  width: 100%;
-  max-width: 560px;
   display: grid;
   justify-items: center;
-  gap: 20px;
-  text-align: center;
+  gap: 22px;
+}
+.recall-ask {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 18px;
 }
 .recall-hint {
-  color: var(--ink-3);
-  font-size: 14px;
-}
-.recall-answer {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 14px;
-  align-items: start;
-  padding: 16px;
-  border-radius: 12px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  text-align: left;
-  animation: rise 0.35s var(--ease);
-}
-.recall-art {
-  width: 72px;
-  border-radius: 10px;
-}
-.recall-gloss {
-  font-weight: 600;
-  font-size: 17px;
-}
-.recall-ex {
-  margin-top: 6px;
-  font: italic 400 15px/1.45 var(--serif);
+  font: 400 20px/1.45 var(--serif);
   color: var(--ink-2);
+  text-wrap: balance;
+}
+.recall-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: auto;
+}
+.recall-actions .btn {
+  padding-inline: 14px;
 }
 .hint-rule {
-  text-align: center;
   font-size: 13px;
   color: var(--ink-3);
 }
-@media (min-width: 640px) {
-  .prompt-spell {
-    grid-template-columns: 200px 1fr;
-    gap: 32px;
-  }
-}
-
 .options {
   list-style: none;
-  margin: 0 0 24px;
+  margin: 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 @media (min-width: 640px) {
-  .options {
+  .typing-stage .options {
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+  }
+}
+@media (min-width: 860px) {
+  .quiz .options {
+    flex: 1;
+    grid-auto-rows: 1fr;
   }
 }
 .option {
   width: 100%;
-  min-height: 64px;
+  height: 100%;
+  min-height: 52px;
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 18px;
-  border-radius: 12px;
-  background: var(--card);
-  border: 1.5px solid var(--line-strong);
-  box-shadow: var(--rest);
+  padding: 10px 16px;
+  border-radius: var(--r);
+  background: var(--card-2);
+  border: 1px solid var(--line);
   text-align: left;
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 500;
-  transition: transform 0.25s var(--spring), border-color 0.2s, background-color 0.2s, opacity 0.3s;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
 }
 .options-en .option span {
   font: 500 21px var(--serif);
@@ -3099,7 +3058,6 @@ code {
 }
 .option:hover:not(:disabled) {
   border-color: var(--ink-3);
-  transform: translateY(-1px);
 }
 .option:active:not(:disabled) {
   transform: translateY(1px);
@@ -3108,7 +3066,6 @@ code {
   background: var(--sage-soft);
   border-color: var(--sage);
   color: var(--ink);
-  animation: pop 0.45s var(--spring);
 }
 .option.is-answer kbd {
   background: var(--sage);
@@ -3121,7 +3078,8 @@ code {
   animation: shake 0.4s var(--ease);
 }
 .option.is-dim {
-  opacity: 0.45;
+  background: none;
+  color: var(--ink-3);
 }
 .option-mark {
   flex: none;
@@ -3131,11 +3089,6 @@ code {
 }
 .is-chosen .option-mark {
   color: var(--terra);
-}
-@keyframes pop {
-  40% {
-    transform: scale(1.025);
-  }
 }
 @keyframes shake {
   20%,
@@ -3151,26 +3104,27 @@ code {
 .spell {
   display: grid;
   gap: 18px;
-  margin-bottom: 24px;
+  margin-block: auto;
   position: relative;
+  container-type: inline-size;
 }
 .slots {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
+  gap: 5px;
   cursor: text;
 }
 .slot {
-  width: clamp(28px, 7vw, 42px);
-  height: clamp(42px, 10vw, 56px);
-  border-radius: 10px;
+  --w: clamp(20px, calc(100cqw / var(--n) - 5px), 42px);
+  width: var(--w);
+  height: 52px;
+  border-radius: 6px;
   border: 1.5px solid var(--line-strong);
   border-bottom-width: 3px;
   background: var(--card);
   display: grid;
   place-items: center;
-  font: 600 clamp(20px, 4.6vw, 28px) var(--serif);
+  font: 600 min(26px, calc(var(--w) * 0.8)) var(--serif);
   text-transform: lowercase;
   transition: border-color 0.15s, transform 0.25s var(--spring), background-color 0.2s;
 }
@@ -3207,45 +3161,40 @@ code {
 }
 .spell-actions {
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
 .feedback {
   position: sticky;
   bottom: 0;
-  z-index: 10;
-  margin: 0 calc(-1 * var(--gutter)) -40px;
-  padding: 0 var(--gutter) env(safe-area-inset-bottom);
-  animation: rise 0.42s var(--ease);
+  z-index: 5;
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 14px 20px;
+  padding: 16px var(--pad) calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--tone);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  /* The tint is see-through in the dark theme, so it lies on a solid sheet. */
+  background: linear-gradient(var(--tint), var(--tint)), var(--card);
+  animation: rise 0.3s var(--ease);
+}
+.feedback.is-right {
+  --tone: var(--sage);
+  --tint: var(--sage-soft);
+}
+.feedback.is-wrong {
+  --tone: var(--terra);
+  --tint: var(--terra-soft);
 }
 @keyframes rise {
   from {
-    transform: translateY(30px);
+    transform: translateY(12px);
     opacity: 0;
   }
 }
-.feedback-inner {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 14px 16px;
-  align-items: center;
-  padding: 18px;
-  border-radius: 14px 14px 0 0;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-bottom: 0;
-  box-shadow: 0 -20px 50px -30px rgba(30, 38, 64, 0.4);
-}
-.feedback.is-right .feedback-inner {
-  background: color-mix(in oklab, var(--sage-soft) 70%, var(--card));
-}
-.feedback.is-wrong .feedback-inner {
-  background: color-mix(in oklab, var(--terra-soft) 70%, var(--card));
-}
 .feedback-art {
-  width: 64px;
-  border-radius: 10px;
+  display: none;
 }
 .feedback-text {
   min-width: 0;
@@ -3260,58 +3209,72 @@ code {
 .is-wrong .feedback-verdict {
   color: var(--terra-ink);
 }
-.feedback-word {
+.feedback .answer-ex {
+  display: none;
+}
+.answer {
+  display: grid;
+  gap: 4px 28px;
+}
+.answer-word {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 4px 10px;
   flex-wrap: wrap;
 }
-.feedback-word b {
-  font: 600 24px var(--serif);
+.answer-word b {
+  font: 600 26px/1.2 var(--serif);
 }
-.feedback-word .ipa {
+.answer-word .ipa {
   color: var(--ink-3);
   font-size: 14px;
 }
-.feedback-gloss {
-  font-size: 14px;
+.answer-gloss {
+  font-size: 16px;
   font-weight: 600;
 }
-.feedback-zh {
+.answer-senses {
   font-size: 14px;
   color: var(--ink-2);
 }
-.feedback-ex {
-  display: none;
+.answer-ex {
   margin-top: 4px;
-  font: italic 400 15px/1.45 var(--serif);
+  font: italic 400 15.5px/1.45 var(--serif);
   color: var(--ink-2);
 }
-.feedback .btn {
-  grid-column: 1 / -1;
-  width: 100%;
+.quiz-side .answer {
+  gap: 12px;
 }
-@media (min-width: 760px) {
+.quiz-side .answer-word b {
+  font-size: clamp(30px, 3vw, 38px);
+}
+.quiz-side .answer-gloss {
+  font-size: 19px;
+}
+.quiz-side .answer-ex {
+  margin-top: 12px;
+  font-size: 18px;
+}
+@media (min-width: 860px) {
   .feedback {
-    margin-bottom: -40px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
   }
-  .feedback-inner {
-    grid-template-columns: 84px 1fr auto;
-    border-radius: 14px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid var(--line);
-    padding: 18px 18px 18px 18px;
+  .feedback:has(> .feedback-art) {
+    grid-template-columns: 84px minmax(0, 1fr) auto;
   }
-  .feedback-art {
-    width: 84px;
-  }
-  .feedback-ex {
+  .feedback-art,
+  .feedback .answer-ex {
     display: block;
   }
-  .feedback .btn {
-    grid-column: auto;
-    width: auto;
+  .feedback .btn-xl {
     min-width: 180px;
+  }
+}
+@media (min-width: 1040px) {
+  .feedback .answer {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
   }
 }
 
