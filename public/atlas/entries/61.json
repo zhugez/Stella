@@ -212,7 +212,7 @@
       {
         "pos": "v.",
         "zh": "监考",
-        "vi": "giám sát người thi",
+        "vi": "coi thi",
         "en": "to supervise people taking an examination"
       }
     ],
@@ -343,7 +343,7 @@
       {
         "pos": "adj.",
         "zh": "生硬的；唐突的",
-        "vi": "cộc lốc, lấc cấc",
+        "vi": "cộc lốc, cụt ngủn",
         "en": "Speaking or behaving briefly in a way that seems rude."
       }
     ],
@@ -1110,13 +1110,13 @@
       {
         "pos": "n.",
         "zh": "隔热；隔音；绝缘",
-        "vi": "sự cách ly (nhiệt, âm, điện)",
+        "vi": "cách nhiệt, cách âm, cách điện",
         "en": "protection that reduces the passage of heat, sound, or electricity"
       },
       {
         "pos": "n.",
         "zh": "隔热或绝缘材料",
-        "vi": "vật liệu cách ly",
+        "vi": "vật liệu cách nhiệt, cách điện",
         "en": "material used to limit heat, sound, or electricity passing through"
       }
     ],
@@ -1153,7 +1153,7 @@
     "topic": "environment",
     "note": "",
     "m": 15,
-    "vi_word": "sự cách nhiệt, sự cách ly",
+    "vi_word": "sự cách nhiệt, cách điện",
     "zh_word": "隔热",
     "zh": "隔热；隔音；绝缘",
     "fr_word": "isolation",
@@ -1809,7 +1809,7 @@
     "topic": "daily",
     "note": "",
     "m": 15,
-    "vi_word": "ngay lập tức, không cần tra cứu",
+    "vi_word": "không cần tra cứu",
     "zh_word": "未经查证地",
     "zh": "未经查证地；不假思索地",
     "fr_word": "désinvolte",
@@ -2921,7 +2921,7 @@
       {
         "pos": "adj.",
         "zh": "可获得的",
-        "vi": "có thể có hoặc có được",
+        "vi": "có thể có được",
         "en": "possible to get or acquire"
       }
     ],
@@ -3505,7 +3505,7 @@
       {
         "pos": "adj.",
         "zh": "确凿的；决定性的",
-        "vi": "có tính kết luận, dứt khoát",
+        "vi": "xác đáng, thuyết phục, dứt khoát",
         "en": "proving something clearly and leaving no reasonable doubt"
       }
     ],
@@ -3710,7 +3710,7 @@
       {
         "pos": "v.",
         "zh": "居住；栖居",
-        "vi": "Sống ở một nơi đặc biệt.",
+        "vi": "ở, cư ngụ",
         "en": "To live in a particular place."
       },
       {
@@ -4046,7 +4046,7 @@
       {
         "pos": "adj.",
         "zh": "可口的；合口味的",
-        "vi": "đủ dễ chịu để ăn uống",
+        "vi": "ngon miệng, dễ ăn",
         "en": "pleasant enough to eat or drink"
       },
       {
@@ -6111,7 +6111,7 @@
       {
         "pos": "n.",
         "zh": "船尾",
-        "vi": "Phần sau của thuyền hoặc tàu.",
+        "vi": "đuôi tàu, đuôi thuyền",
         "en": "The back part of a boat or ship."
       }
     ],
