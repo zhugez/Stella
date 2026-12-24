@@ -250,6 +250,12 @@ export interface EngineOptions {
 /** The nebula is soft cloud, so it is drawn at 1/4 size and stretched: same look for 1/16 of the per-pixel noise. */
 const NEBULA_SCALE = 4;
 
+/** Chrome may hand out software WebGL even to a caller that refuses it (failIfMajorPerformanceCaveat). One frame of the book can then take a second. */
+export function isSoftware(gl: WebGL2RenderingContext) {
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  return /swiftshader|llvmpipe|softpipe|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
+}
+
 /** Choose a quality tier before the first frame. */
 export function detectQuality(): "high" | "low" {
   const nav = navigator as Navigator & { deviceMemory?: number };

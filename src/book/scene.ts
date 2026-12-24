@@ -1,4 +1,4 @@
-import { lookAt, multiply, perspective, program } from "../galaxy/engine";
+import { isSoftware, lookAt, multiply, perspective, program } from "../galaxy/engine";
 import { depthOf, drawRelief, loadDepth } from "../ui/relief";
 import * as geo from "./geometry";
 import { lightAt, type Light } from "./light";
@@ -299,7 +299,7 @@ export class BookScene {
     private o: SceneOptions,
   ) {
     const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
-    if (!gl) throw new Error("webgl2");
+    if (!gl || isSoftware(gl)) throw new Error("webgl2");
     this.gl = gl;
     this.maxDpr = o.low ? 1.5 : 2;
     this.still = o.reducedMotion;

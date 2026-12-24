@@ -1,5 +1,5 @@
 import { depthBundle, unpackDepth } from "../atlas/depth";
-import { program } from "../galaxy/engine";
+import { isSoftware, program } from "../galaxy/engine";
 
 /** Where the depth map of an atlas picture lives; null for any other picture. */
 export const depthOf = (src: string | null) => (src && /\/atlas\/(img|thumb)\//.test(src) ? src.replace(/\/atlas\/(img|thumb)\//, "/atlas/depth/") : null);
@@ -103,7 +103,7 @@ function studio(): Kit | null {
   try {
     const cv = document.createElement("canvas");
     const gl = cv.getContext("webgl2", { alpha: false, antialias: false, failIfMajorPerformanceCaveat: true });
-    if (!gl) return kit;
+    if (!gl || isSoftware(gl)) return kit;
     gl.bindVertexArray(gl.createVertexArray());
     const make = (fs: string) => {
       const p = program(gl, VS, fs);
