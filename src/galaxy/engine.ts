@@ -247,6 +247,9 @@ export interface EngineOptions {
   maxFps?: number;
 }
 
+/** The nebula is soft cloud, so it is drawn at 1/4 size and stretched: same look for 1/16 of the per-pixel noise. */
+const NEBULA_SCALE = 4;
+
 /** Choose a quality tier before the first frame. */
 export function detectQuality(): "high" | "low" {
   const nav = navigator as Navigator & { deviceMemory?: number };
@@ -262,6 +265,9 @@ export class GalaxyEngine {
   private ctx2d: CanvasRenderingContext2D | null = null;
   private star?: WebGLProgram;
   private neb?: WebGLProgram;
+  private nebFrame?: WebGLFramebuffer;
+  private nebW = 1;
+  private nebH = 1;
   private vao?: WebGLVertexArrayObject;
   private stateBuf?: WebGLBuffer;
   private dust?: { p: WebGLProgram; vao: WebGLVertexArrayObject; n: number; gas: number; dark: number };
@@ -314,6 +320,13 @@ export class GalaxyEngine {
     const L = this.layout;
     this.star = program(gl, STAR_VS, STAR_FS);
     this.neb = program(gl, NEBULA_VS, NEBULA_FS);
+    this.nebFrame = gl.createFramebuffer()!;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.nebFrame);
+    // The renderbuffer stays bound for resize(), its only other user.
+    const color = gl.createRenderbuffer()!;
+    gl.bindRenderbuffer(gl.RENDERBUFFER, color);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, color);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     this.vao = gl.createVertexArray()!;
     gl.bindVertexArray(this.vao);
     const attr = (name: string, data: Float32Array, size: number, usage: number = gl.STATIC_DRAW) => {
@@ -395,6 +408,9 @@ export class GalaxyEngine {
     this.h = Math.max(1, rect.height);
     this.canvas.width = Math.round(this.w * this.dpr);
     this.canvas.height = Math.round(this.h * this.dpr);
+    this.nebW = Math.ceil(this.canvas.width / NEBULA_SCALE);
+    this.nebH = Math.ceil(this.canvas.height / NEBULA_SCALE);
+    this.gl?.renderbufferStorage(this.gl.RENDERBUFFER, this.gl.RGBA8, this.nebW, this.nebH);
     if (first) this.cam.dist = this.baseDist();
   }
 
@@ -557,7 +573,9 @@ export class GalaxyEngine {
 
   private drawGL(t: number, intro: number) {
     const gl = this.gl!;
-    gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+    const { width, height } = this.canvas;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.nebFrame!);
+    gl.viewport(0, 0, this.nebW, this.nebH);
     gl.disable(gl.BLEND);
     gl.useProgram(this.neb!);
     const core = this.toScreen(0, 0, 0);
@@ -571,6 +589,10 @@ export class GalaxyEngine {
     gl.uniform1f(gl.getUniformLocation(this.neb!, "uNear"), Math.min(3, 2 / (core?.depth ?? 2)));
     gl.uniform1f(gl.getUniformLocation(this.neb!, "uDim"), this.dim * (core ? 1 : 0));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+    gl.blitFramebuffer(0, 0, this.nebW, this.nebH, 0, 0, width, height, gl.COLOR_BUFFER_BIT, gl.LINEAR);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, width, height);
 
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, this.paper ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
