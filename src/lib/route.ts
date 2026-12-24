@@ -13,6 +13,9 @@ export interface Location {
   word: string | null;
 }
 
+export const TITLE = "Stella · Illustrated IELTS Vocabulary & Skills";
+export const wordTitle = (w: { word: string; ipa: string; gloss: string }) => `${w.word} ${w.ipa} · ${w.gloss} · Stella`;
+
 /** Inline script for <head>: links from the hash-router days ("/#/atlas?w=library") go to the same page without the hash. The origin prefix keeps "#//host" on this site. */
 export const OLD_LINKS = `if(location.hash.startsWith("#/"))location.replace(location.origin+location.hash.slice(1))`;
 

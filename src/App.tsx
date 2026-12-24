@@ -12,6 +12,7 @@ import { REPO_URL, SUPPORT_URL } from "./config";
 import { isNoteId, withNotes } from "./lib/notes";
 import { isNoel } from "./lib/noel";
 import { setTheme } from "./lib/motion";
+import { TITLE, wordTitle } from "./lib/route";
 import { closeWord, currentLocation, go, openWord, useLocation, useRouterBridge, type Route } from "./lib/router";
 
 import { Onboarding } from "./views/Onboarding";
@@ -263,7 +264,14 @@ function WordSheet({ id }: { id: string | null }) {
     if (opened && store.get().settings.sfx) void cue("page");
   }, [opened]);
   const { entry, error } = useEntry(id);
+  const { route } = useLocation();
   const ref = id ? atlas.byId.get(id) : undefined;
+  // Opening a word does not ask the server for new metadata, so the tab title follows here. After every render,
+  // because Back can bring in a page that still carries the title of the word it was first loaded for.
+  const title = ref && !isNoteId(ref.id) && route.page === "atlas" ? wordTitle({ ...ref, gloss: ref.zh }) : TITLE;
+  useEffect(() => {
+    if (document.title !== title) document.title = title;
+  });
   const neighbor = useCallback(
     (d: number) => {
       if (!ref || isNoteId(ref.id)) return;

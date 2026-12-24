@@ -5,9 +5,8 @@ import "@fontsource-variable/fraunces/opsz-italic.css";
 import "../styles/app.css";
 import App from "../App";
 import { SITE } from "../atlas/server";
-import { OLD_LINKS } from "../lib/route";
+import { OLD_LINKS, TITLE } from "../lib/route";
 
-const TITLE = "Stella · Illustrated IELTS Vocabulary & Skills";
 const DESCRIPTION =
   "7,298 illustrated IELTS vocabulary words with native audio, FSRS spaced repetition, and human-crafted Vietnamese guidance. Free and open-source.";
 
