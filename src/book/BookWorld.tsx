@@ -103,7 +103,8 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
     };
     const look = () => measure.current();
     const lean = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
+      // Behind an open sheet the book is a blur, and each frame of it would have to be blurred again.
+      if (e.pointerType !== "mouse" || document.documentElement.classList.contains("is-locked")) return;
       scene.current?.setTilt((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
       // A stamp in the Atlas leans toward the pointer.
       const tile = (e.target as Element).closest?.<HTMLElement>(".tile");

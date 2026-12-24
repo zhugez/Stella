@@ -290,6 +290,8 @@ export class BookScene {
   private still: boolean;
   private maxDpr: number;
   private vp = new Float32Array(16);
+  /** What the shadow map was last drawn from. */
+  private cast = "";
   /** Called when the light changes, so the page around the canvas can follow. */
   onLight?: (l: Light) => void;
   onFrame?: () => void;
@@ -363,6 +365,7 @@ export class BookScene {
 
   private texture(img: TexImageSource) {
     const gl = this.gl;
+    this.cast = "";
     const t = gl.createTexture()!;
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, img);
@@ -413,9 +416,11 @@ export class BookScene {
 
   /** Where the page wants the book, in document pixels, and how far it has scrolled. */
   setView(frame: BookScene["frame"], scroll: number) {
+    const was = this.goal();
     this.frame = frame;
     this.scroll = scroll;
-    this.wake();
+    // Down on the paper the camera rests, so scrolling further leaves the picture as it is.
+    if (this.goal().some((v, i) => v !== was[i])) this.wake();
   }
 
   async setStamps(stamps: Stamp[]) {
@@ -692,40 +697,46 @@ export class BookScene {
       gl.bindTexture(gl.TEXTURE_2D, t);
     };
 
-    // 1. depth from the light
-    gl.bindFramebuffer(gl.FRAMEBUFFER, this.shadow.fb);
-    gl.viewport(0, 0, this.shadow.size, this.shadow.size);
+    let u: Uniforms;
     gl.enable(gl.DEPTH_TEST);
     gl.depthMask(true);
     gl.disable(gl.BLEND);
-    gl.clear(gl.DEPTH_BUFFER_BIT);
-    let u = use(prog.depth);
-    gl.uniformMatrix4fv(u.uVP, false, sunVP);
-    gl.uniform1i(u.uTex, 0);
-    gl.uniform1i(u.uCut, 0);
-    gl.uniform1f(u.uLeaf, -1);
-    gl.uniform1f(u.uBend, this.dir * 0.7);
-    bind(tex.map);
-    const solid = (m: Float32Array, ...names: string[]) => {
-      gl.uniformMatrix4fv(u.uModel, false, m);
-      names.forEach((n) => put(mesh[n]));
-    };
-    solid(left, "pageL", "blockL", "coverL");
-    solid(right, "pageR", "blockR", "coverR");
-    solid(comp, "ring");
-    if (turning) {
-      gl.uniform1f(u.uLeaf, leaf);
-      solid(I, "pageR");
+
+    // 1. depth from the light; a moving camera leaves the shadows where they are, so the last map still holds
+    const cast = [this.hour, this.openT, this.turn, this.dir, this.chapter, this.prev, wide, ...this.lift].join();
+    if (cast !== this.cast) {
+      this.cast = cast;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, this.shadow.fb);
+      gl.viewport(0, 0, this.shadow.size, this.shadow.size);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      u = use(prog.depth);
+      gl.uniformMatrix4fv(u.uVP, false, sunVP);
+      gl.uniform1i(u.uTex, 0);
+      gl.uniform1i(u.uCut, 0);
       gl.uniform1f(u.uLeaf, -1);
+      gl.uniform1f(u.uBend, this.dir * 0.7);
+      bind(tex.map);
+      const solid = (m: Float32Array, ...names: string[]) => {
+        gl.uniformMatrix4fv(u.uModel, false, m);
+        names.forEach((n) => put(mesh[n]));
+      };
+      solid(left, "pageL", "blockL", "coverL");
+      solid(right, "pageR", "blockR", "coverR");
+      solid(comp, "ring");
+      if (turning) {
+        gl.uniform1f(u.uLeaf, leaf);
+        solid(I, "pageR");
+        gl.uniform1f(u.uLeaf, -1);
+      }
+      gl.uniform1i(u.uCut, 1);
+      const cutout = (t: string, m: Float32Array) => {
+        bind(tex[t]);
+        gl.uniformMatrix4fv(u.uModel, false, m);
+        put(mesh.card);
+      };
+      cards.forEach(({ p, m }) => cutout(p.tex, m));
+      [0, 1, 2].forEach((k) => cutout("balloon", balloon(k)));
     }
-    gl.uniform1i(u.uCut, 1);
-    const cutout = (t: string, m: Float32Array) => {
-      bind(tex[t]);
-      gl.uniformMatrix4fv(u.uModel, false, m);
-      put(mesh.card);
-    };
-    cards.forEach(({ p, m }) => cutout(p.tex, m));
-    [0, 1, 2].forEach((k) => cutout("balloon", balloon(k)));
 
     // 2. sky and stars
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);

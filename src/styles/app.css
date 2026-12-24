@@ -6594,6 +6594,10 @@ a:hover .mark-needle,
   background-size: var(--w) var(--h);
   animation: snow-fall var(--t) linear infinite;
 }
+/* A sheet blurs what lies behind it; moving snow would make the browser blur the whole screen on every frame. */
+html.is-locked .snow i {
+  animation-play-state: paused;
+}
 .snow i:nth-child(1) {
   --w: 640px;
   --h: 860px;

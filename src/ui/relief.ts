@@ -196,12 +196,14 @@ export function drawRelief(out: HTMLCanvasElement, img: HTMLImageElement, depth:
   return true;
 }
 
-// Still pictures wait their turn, two a frame, so a full screen of stamps never blocks scrolling.
+// Still pictures wait their turn, two a frame, until the page stands still: a stamp that only scrolls past stays flat.
 const queue = new Set<() => void>();
 let raf = 0;
+/** When the page last moved; 0 until the first picture starts listening. */
+let scrolled = 0;
 function drain() {
   raf = 0;
-  for (const f of [...queue].slice(0, 2)) {
+  if (performance.now() - scrolled > 120) for (const f of [...queue].slice(0, 2)) {
     queue.delete(f);
     f();
   }
@@ -212,6 +214,10 @@ function drain() {
 export function relief(fig: HTMLElement, img: HTMLImageElement, src: string) {
   const size = fig.clientWidth;
   if (size < 96 || !canRelief()) return () => {};
+  if (!scrolled) {
+    scrolled = 1;
+    addEventListener("scroll", () => (scrolled = performance.now()), { passive: true, capture: true });
+  }
   const out = document.createElement("canvas");
   out.setAttribute("aria-hidden", "true");
   out.width = out.height = Math.min(900, Math.round(size * Math.min(2, Math.max(1.5, devicePixelRatio))));
