@@ -3,15 +3,18 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import { GOOGLE_CLIENT_ID } from "../config";
+import type { ReviewLog } from "../store/store";
 import { accountApi, googleUser, type Db } from "./server";
+import { cleanName, remembered, TEAM_SIZE, weekOf, type AccountState } from "./team";
 
 /** D1 over an in-memory SQLite with the real schema. */
 function database() {
   const raw = new DatabaseSync(":memory:");
-  raw.exec("PRAGMA foreign_keys = ON;" + readFileSync("migrations/0001_account.sql", "utf8"));
+  raw.exec("PRAGMA foreign_keys = ON;" + ["0001_account", "0002_team"].map((f) => readFileSync(`migrations/${f}.sql`, "utf8")).join(""));
   const prepare = (sql: string, values: (string | number)[] = []): ReturnType<Db["prepare"]> => ({
     bind: (...v) => prepare(sql, v),
     first: async <T>() => (raw.prepare(sql).get(...values) as T | undefined) ?? null,
+    all: async <T>() => ({ results: raw.prepare(sql).all(...values) as T[] }),
     run: async () => raw.prepare(sql).run(...values),
   });
   const db: Db = { prepare: (sql) => prepare(sql), batch: async (list) => { for (const s of list) await s.run(); } };
@@ -94,10 +97,84 @@ test("other sites, bad input and outages are turned away", async (t) => {
   assert.equal((await call(db, "POST", "/api/session", { body, origin: "https://evil.example" })).status, 403);
   for (const x of [{}, { credential: 1 }, null, { credential: "x".repeat(9000) }]) assert.equal((await call(db, "POST", "/api/session", { body: x })).status, 400);
   assert.equal((await call(db, "POST", "/api/session", { body: { credential: "a.b.c" } })).status, 401);
-  assert.equal((await call(db, "GET", "/api/nothing")).status, 404);
+  assert.equal((await call(db, "GET", "/api/nothing", { cookie: await signIn(db) })).status, 404);
   assert.equal(await signedIn(db, "__Host-stella=nonsense"), false);
   t.mock.method(console, "error", () => {});
   t.mock.method(globalThis, "fetch", async () => new Response("busy", { status: 500 }));
   assert.equal((await call(db, "POST", "/api/session", { body })).status, 503);
-  assert.equal(count("users"), 0);
+  assert.equal(count("users"), 1, "only the one that did sign in");
+});
+
+const team = async (res: Response) => {
+  assert.equal(res.status, 200);
+  const state = (await res.json()) as AccountState;
+  assert.ok(state.signedIn);
+  return state.team;
+};
+const board = async (db: Db, cookie: string) => (await team(await call(db, "GET", "/api/session", { cookie })))?.members.map((m) => `${m.nick}${m.me ? "*" : ""} ${m.points}/${m.last}`);
+
+test("friends join by code, and remembered words rank them", async (t) => {
+  const monday = Date.UTC(2026, 11, 20, 17); // Monday the 21st, 00:00 in Vietnam
+  t.mock.timers.enable({ apis: ["Date"], now: monday + 3600_000 });
+  const { db, count } = database();
+  const [an, binh] = [await signIn(db, { sub: "an" }), await signIn(db, { sub: "binh" })];
+  const made = (await team(await call(db, "POST", "/api/team", { cookie: an, body: { name: " Lớp  IELTS ", nick: "An" } })))!;
+  assert.equal(made.name, "Lớp IELTS");
+  assert.deepEqual(await (await call(db, "GET", `/api/team?code=${made.code}`)).json(), { name: "Lớp IELTS" });
+  await team(await call(db, "POST", "/api/member", { cookie: binh, body: { code: made.code, nick: "Bình" } }));
+
+  const now = Date.now();
+  const send = (cookie: string, words: unknown) => call(db, "POST", "/api/points", { cookie, body: { words } });
+  await send(an, [["library", now]]);
+  await send(binh, [["library", now], ["month", now], ["month", now - 1], ["zzzznotaword", now], ["u:secret", now], ["let", monday - 1], ["let", now + 3600_000], ["let"], 7, null]);
+  await send(binh, [["month", now]]);
+  assert.deepEqual(await board(db, an), ["Bình 2/0", "An* 1/0"], "each real word of this week counts once");
+  assert.equal((await send(an, "library")).status, 400);
+
+  t.mock.timers.setTime(monday + 7 * 86400_000);
+  assert.deepEqual(await board(db, an), ["An* 0/1", "Bình 0/2"], "a new week starts from zero");
+  t.mock.timers.setTime(monday + 14 * 86400_000);
+  await send(an, []);
+  assert.equal(count("points"), 0, "older weeks are deleted");
+});
+
+test("one team at a time, and nothing stays behind", async () => {
+  const { db, count } = database();
+  const an = await signIn(db, { sub: "an" });
+  const { code } = (await team(await call(db, "POST", "/api/team", { cookie: an, body: { name: "A", nick: "An" } })))!;
+  const status = async (cookie: string, path: string, body: object) => (await call(db, "POST", path, { cookie, body })).status;
+  assert.equal(await status(an, "/api/team", { name: "B", nick: "An" }), 409);
+  assert.equal(await status("", "/api/team", { name: "B", nick: "X" }), 401);
+  const friends = await Promise.all(Array.from({ length: TEAM_SIZE }, (_, i) => signIn(db, { sub: `f${i}` })));
+  assert.equal(await status(friends[0], "/api/member", { code: "0000000000000000", nick: "X" }), 404);
+  assert.equal(await status(friends[0], "/api/member", { nick: "X" }), 404);
+  assert.equal(await status(friends[0], "/api/member", { code, nick: "  " }), 400);
+  for (const [i, f] of friends.entries()) assert.equal(await status(f, "/api/member", { code, nick: `F${i}` }), i < TEAM_SIZE - 1 ? 200 : 409);
+
+  await call(db, "POST", "/api/points", { cookie: an, body: { words: [["library", Date.now()]] } });
+  assert.equal(await team(await call(db, "DELETE", "/api/member", { cookie: an })), null);
+  assert.deepEqual([count("points"), count("members"), count("teams")], [0, TEAM_SIZE - 1, 1]);
+  for (const f of friends) await call(db, "DELETE", "/api/account", { cookie: f });
+  assert.deepEqual([count("members"), count("teams"), count("users")], [0, 0, 1]);
+});
+
+test("a word earns its point when it is remembered after a night, once a week", () => {
+  const now = Date.UTC(2026, 11, 25, 3);
+  const h = 3600_000;
+  const entry = (id: string, ago: number, g: ReviewLog["g"], st: ReviewLog["st"]): ReviewLog => ({ id, t: now - ago * h, k: "recall", g, ms: 1, st });
+  const log = [
+    entry("old", 200, 3, 2), // last week
+    entry("fresh", 30, 3, 0), entry("fresh", 5, 3, 1), // met yesterday, remembered today
+    entry("new", 4, 3, 0), entry("new", 3, 3, 1), // met today
+    entry("failed", 20, 1, 2), entry("failed", 19, 3, 3), // drilled straight after a miss
+    entry("twice", 40, 3, 2), entry("twice", 10, 3, 2),
+    entry("u:note", 6, 3, 2),
+  ];
+  assert.deepEqual(remembered(log, now), [["fresh", now - 5 * h], ["twice", now - 40 * h]]);
+  assert.equal(weekOf(Date.UTC(2026, 11, 20, 17)) - weekOf(Date.UTC(2026, 11, 20, 17) - 1), 1, "Monday 00:00 in Vietnam");
+});
+
+test("names are one clean line", () => {
+  assert.equal(cleanName("  Mai \n Anh\u202e ", 24), "Mai Anh");
+  for (const bad of ["", " \u200b ", "x".repeat(25), 5, undefined]) assert.equal(cleanName(bad, 24), null);
 });

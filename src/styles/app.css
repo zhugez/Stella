@@ -4303,6 +4303,79 @@ code {
   outline: 2px solid var(--terra);
   outline-offset: 3px;
 }
+.team h4 {
+  font: 600 22px/1.25 var(--serif);
+  overflow-wrap: anywhere;
+}
+.team-invite {
+  font-weight: 600;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.team-form {
+  display: grid;
+  gap: 14px;
+}
+.team-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.team-form .btn {
+  justify-self: start;
+}
+.team-goal {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 14px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.team-goal progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--sage);
+}
+.team-board {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.team-board li {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 9px 10px;
+  border-top: 1px solid var(--line);
+}
+.team-board li.is-me {
+  background: var(--card-2);
+  border-radius: 8px;
+}
+.team-board b,
+.team-board em {
+  font-style: normal;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.team-board span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.team-board small {
+  color: var(--ink-3);
+}
+.team-account {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.team-account .link {
+  margin-right: 8px;
+  font-size: inherit;
+}
 .data-actions {
   display: flex;
   gap: 10px;

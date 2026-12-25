@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BookWorld } from "./book/BookWorld";
+import { useTeamSync } from "./account/client";
 import { AtlasContext, useAtlas, useEntry } from "./atlas/context";
 import { loadOpenAtlas, loadPrivateAtlas } from "./atlas/data";
 import type { Atlas } from "./atlas/types";
@@ -126,6 +127,7 @@ export default function App({ children }: { children: ReactNode }) {
 
 function Shell({ children }: { children: ReactNode }) {
   useRouterBridge();
+  useTeamSync();
   const { route, word } = useLocation();
   const onboarded = useStore((s) => s.settings.onboarded);
   const theme = useStore((s) => s.settings.theme);

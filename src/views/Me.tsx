@@ -183,6 +183,8 @@ export function Me() {
       </section>
 
       <div className="me-grid">
+        <Account />
+
         <section className="panel">
           <h3 className="eyebrow">{t("heatmap_title")}</h3>
           <Heatmap days={progress.days} />
@@ -207,8 +209,6 @@ export function Me() {
         <WeakWords />
 
         <NotesPanel />
-
-        <Account />
 
         <section className="panel">
           <h3 className="eyebrow">{t("data_title")}</h3>

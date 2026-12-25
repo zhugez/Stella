@@ -1,9 +1,12 @@
+import { wordMeta } from "../atlas/server";
 import { GOOGLE_CLIENT_ID } from "../config";
+import { cleanName, NICK_MAX, TEAM_NAME_MAX, TEAM_SIZE, weekOf, type AccountState, type Member } from "./team";
 
 /** The part of D1 used here; `pnpm check` runs before the Worker types are generated. */
 interface Statement {
   bind(...values: (string | number)[]): Statement;
   first<T>(): Promise<T | null>;
+  all<T>(): Promise<{ results: T[] }>;
   run(): Promise<unknown>;
 }
 export interface Db {
@@ -53,6 +56,7 @@ function answer(status: number, body: object, cookie?: { value: string; age: num
   if (cookie) headers.set("Set-Cookie", `${COOKIE}=${cookie.value}; Path=/; Max-Age=${cookie.age}; Secure; HttpOnly; SameSite=Lax`);
   return Response.json(body, { status, headers });
 }
+const refuse = (status: number, error: string) => answer(status, { error });
 const signedOut = () => answer(200, { signedIn: false }, { value: "", age: 0 });
 
 const cookieHash = async (request: Request) => {
@@ -67,54 +71,134 @@ export async function userOf(request: Request, db: Db): Promise<string | null> {
   return row ? row.user : null;
 }
 
-async function signIn(request: Request, db: Db) {
+const random = (n: number) => hex(crypto.getRandomValues(new Uint8Array(n)));
+
+/** The fields of a JSON body; none if it is not an object or too long. */
+async function fields(request: Request, max = 8192): Promise<Record<string, unknown>> {
   const text = await request.text();
-  let credential: unknown;
   try {
-    credential = text.length < 8192 && JSON.parse(text)?.credential;
+    return (text.length < max && JSON.parse(text)) || {};
   } catch {
-    /* answered below */
+    return {};
   }
-  if (typeof credential !== "string") return answer(400, { error: "credential" });
+}
+
+async function stateOf(user: string | null, db: Db): Promise<AccountState> {
+  if (!user) return { signedIn: false };
+  const team = await db.prepare("SELECT code, name FROM teams JOIN members ON team = code WHERE user = ?").bind(user).first<{ code: string; name: string }>();
+  if (!team) return { signedIn: true, team: null };
+  const points = "(SELECT count(*) FROM points WHERE week = ? AND points.user = members.user)";
+  const week = weekOf(Date.now());
+  const { results } = await db.prepare(`SELECT nick, user = ? AS me, ${points} AS points, ${points} AS last FROM members WHERE team = ? ORDER BY points DESC, joined`).bind(user, week, week - 1, team.code).all<Omit<Member, "me"> & { me: number }>();
+  return { signedIn: true, team: { ...team, members: results.map((m) => ({ ...m, me: !!m.me })) } };
+}
+
+async function signIn(request: Request, db: Db) {
+  const { credential } = await fields(request);
+  if (typeof credential !== "string") return refuse(400, "credential");
   const google = await googleUser(credential);
-  if (!google) return answer(401, { error: "credential" });
+  if (!google) return refuse(401, "credential");
   const now = Date.now();
   // The update changes nothing; it is there so that a known account is returned too.
   const user = (await db.prepare("INSERT INTO users (id, google, created) VALUES (?, ?, ?) ON CONFLICT (google) DO UPDATE SET google = excluded.google RETURNING id").bind(crypto.randomUUID(), google, now).first<{ id: string }>())!;
-  const value = hex(crypto.getRandomValues(new Uint8Array(32)));
+  const value = random(32);
   await db.batch([
     db.prepare("DELETE FROM sessions WHERE expires <= ?").bind(now),
     db.prepare("INSERT INTO sessions (hash, user, expires) VALUES (?, ?, ?)").bind(await hash(value), user.id, now + SESSION_S * 1000),
   ]);
-  return answer(200, { signedIn: true }, { value, age: SESSION_S });
+  return answer(200, await stateOf(user.id, db), { value, age: SESSION_S });
 }
 
-/** Everything under /api/: `session` is being signed in (GET, POST, DELETE), `account` is the account itself (DELETE). */
+const inTeam = (user: string, db: Db) => db.prepare("SELECT team FROM members WHERE user = ?").bind(user).first<{ team: string }>();
+/** Takes someone out of their team, points and all. A team nobody is left in goes too. */
+const leave = (user: string, db: Db) => [
+  db.prepare("DELETE FROM points WHERE user = ?").bind(user),
+  db.prepare("DELETE FROM members WHERE user = ?").bind(user),
+  db.prepare("DELETE FROM teams WHERE NOT EXISTS (SELECT 1 FROM members WHERE team = code)"),
+];
+const enter = (user: string, code: string, nick: string, db: Db) => db.prepare("INSERT INTO members (user, team, nick, joined) VALUES (?, ?, ?, ?)").bind(user, code, nick, Date.now());
+
+async function createTeam(request: Request, user: string, db: Db) {
+  const body = await fields(request);
+  const [name, nick] = [cleanName(body.name, TEAM_NAME_MAX), cleanName(body.nick, NICK_MAX)];
+  if (!name || !nick) return refuse(400, "name");
+  if (await inTeam(user, db)) return refuse(409, "in_team");
+  const code = random(8);
+  await db.batch([db.prepare("INSERT INTO teams (code, name, created) VALUES (?, ?, ?)").bind(code, name, Date.now()), enter(user, code, nick, db)]);
+  return answer(200, await stateOf(user, db));
+}
+
+const invited = (code: unknown, db: Db) =>
+  db.prepare("SELECT name, (SELECT count(*) FROM members WHERE team = code) AS size FROM teams WHERE code = ?").bind(typeof code === "string" ? code : "").first<{ name: string; size: number }>();
+
+async function joinTeam(request: Request, user: string, db: Db) {
+  const body = await fields(request);
+  const nick = cleanName(body.nick, NICK_MAX);
+  if (!nick) return refuse(400, "name");
+  if (await inTeam(user, db)) return refuse(409, "in_team");
+  const team = await invited(body.code, db);
+  if (!team) return refuse(404, "no_team");
+  if (team.size >= TEAM_SIZE) return refuse(409, "full");
+  await enter(user, body.code as string, nick, db).run();
+  return answer(200, await stateOf(user, db));
+}
+
+/**
+ * Records the words remembered this week; sending them again changes nothing.
+ * ponytail: the browser says what was remembered, so an altered one can lie. Fine among friends; a public board would need the answers checked here.
+ */
+async function addPoints(request: Request, user: string, db: Db) {
+  const { words } = await fields(request, 500_000);
+  if (!Array.isArray(words)) return refuse(400, "words");
+  if (await inTeam(user, db)) {
+    const now = Date.now();
+    const week = weekOf(now);
+    const good = words.filter((w) => Array.isArray(w) && typeof w[0] === "string" && typeof w[1] === "number" && w[1] <= now + 60_000 && weekOf(w[1]) === week && wordMeta(w[0]));
+    await db.batch([
+      db.prepare("DELETE FROM points WHERE week < ?").bind(week - 1),
+      db.prepare("INSERT OR IGNORE INTO points (week, user, word) SELECT ?, ?, value FROM json_each(?)").bind(week, user, JSON.stringify(good.map((w) => w[0]))),
+    ]);
+  }
+  return answer(200, await stateOf(user, db));
+}
+
+/** Everything under /api/. A successful change answers with the new state of the account. */
 export async function accountApi(request: Request, db: Db): Promise<Response> {
   const url = new URL(request.url);
-  // Browsers always name the page a change comes from, so no other site can sign a visitor in or out.
-  if (request.method !== "GET" && request.headers.get("Origin") !== url.origin) return answer(403, { error: "origin" });
+  // Browsers always name the page a change comes from, so no other site can act for a visitor.
+  if (request.method !== "GET" && request.headers.get("Origin") !== url.origin) return refuse(403, "origin");
+  const action = `${request.method} ${url.pathname.slice(5)}`;
   try {
-    switch (`${request.method} ${url.pathname}`) {
-      case "GET /api/session":
-        return answer(200, { signedIn: !!(await userOf(request, db)) });
-      case "POST /api/session":
-        return await signIn(request, db);
-      case "DELETE /api/session": {
-        const key = await cookieHash(request);
-        if (key) await db.prepare("DELETE FROM sessions WHERE hash = ?").bind(key).run();
-        return signedOut();
-      }
-      case "DELETE /api/account": {
-        const user = await userOf(request, db);
-        if (!user) return answer(401, { error: "signed_out" });
-        await db.batch([db.prepare("DELETE FROM sessions WHERE user = ?").bind(user), db.prepare("DELETE FROM users WHERE id = ?").bind(user)]);
-        return signedOut();
-      }
+    if (action === "POST session") return await signIn(request, db);
+    if (action === "GET team") {
+      const team = await invited(url.searchParams.get("code"), db);
+      return team ? answer(200, { name: team.name }) : refuse(404, "no_team");
     }
-    return answer(404, { error: "not_found" });
+    const user = await userOf(request, db);
+    if (action === "GET session") return answer(200, await stateOf(user, db));
+    if (action === "DELETE session") {
+      const key = await cookieHash(request);
+      if (key) await db.prepare("DELETE FROM sessions WHERE hash = ?").bind(key).run();
+      return signedOut();
+    }
+    if (!user) return refuse(401, "signed_out");
+    switch (action) {
+      case "POST team":
+        return await createTeam(request, user, db);
+      case "POST member":
+        return await joinTeam(request, user, db);
+      case "POST points":
+        return await addPoints(request, user, db);
+      case "DELETE member":
+        await db.batch(leave(user, db));
+        return answer(200, await stateOf(user, db));
+      case "DELETE account":
+        await db.batch([...leave(user, db), db.prepare("DELETE FROM sessions WHERE user = ?").bind(user), db.prepare("DELETE FROM users WHERE id = ?").bind(user)]);
+        return signedOut();
+    }
+    return refuse(404, "not_found");
   } catch (e) {
     console.error(e);
-    return answer(503, { error: "unavailable" });
+    return refuse(503, "unavailable");
   }
 }
