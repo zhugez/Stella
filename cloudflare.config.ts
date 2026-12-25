@@ -12,7 +12,7 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
-      DB: bindings.d1({ name: "stella" }),
+      DB: bindings.d1({ name: "stella", id: "0e8f5f26-e127-4913-a5ca-b18d422f03c4" }),
     },
   }),
 });
