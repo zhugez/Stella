@@ -10,6 +10,7 @@ import { go, openWord } from "../lib/router";
 import { buildSession, masteredCount, MISSED_MIN, missedStats, rememberedCount, retentionStats, streakOf } from "../store/session";
 import { formatInterval } from "../store/srs";
 import { dayKey, deleteNote, exportBackup, importBackup, resetProgress, store, useStore, type Settings } from "../store/store";
+import { Account } from "../ui/Account";
 import { Illustration } from "../ui/Illustration";
 import { openNoteSheet } from "../ui/NoteSheet";
 import { toast } from "../ui/Toast";
@@ -206,6 +207,8 @@ export function Me() {
         <WeakWords />
 
         <NotesPanel />
+
+        <Account />
 
         <section className="panel">
           <h3 className="eyebrow">{t("data_title")}</h3>

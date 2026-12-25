@@ -19,7 +19,7 @@ An illustrated IELTS vocabulary and practice app. Every word gets its own painti
 
 Stella is a local-first web app for building IELTS vocabulary. It covers 7,298 words across the six CEFR levels, each with an original illustration, a context sentence, native UK and US recordings, collocations, and a Vietnamese gloss and usage note.
 
-There is no account and no server-side state. Progress lives in the browser and can be exported as JSON.
+Progress lives in the browser and can be exported as JSON. Signing in with Google is optional; the server then stores the Google account's id and the open sessions, and nothing about learning.
 
 <table>
   <tr>
@@ -89,6 +89,12 @@ pnpm preview      # serve the production build
 pnpm test         # unit tests (node:test + tsx)
 pnpm oxlint       # lint
 pnpm check:atlas  # validate the word dataset
+```
+
+Signing in uses a D1 database. Create its tables in the local one once, with the database id from `cloudflare.config.ts`:
+
+```bash
+pnpm exec cf d1 migrations apply <database-id> --local
 ```
 
 Deploying needs a Cloudflare account and `pnpm exec cf auth login`:

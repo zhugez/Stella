@@ -19,7 +19,7 @@
 
 Stella là web app chạy cục bộ, không cần đăng ký, dùng để xây vốn từ vựng IELTS. Bộ dữ liệu gồm 7.298 từ trải đều sáu bậc CEFR. Mỗi từ có tranh minh hoạ, câu ví dụ theo ngữ cảnh, bản ghi âm giọng bản ngữ UK và US, cụm từ thường đi kèm (collocation), và phần giải nghĩa kèm ghi chú dùng từ bằng tiếng Việt.
 
-Không có tài khoản, không có dữ liệu trên server. Toàn bộ tiến độ học nằm trong trình duyệt và xuất ra được thành file JSON.
+Toàn bộ tiến độ học nằm trong trình duyệt và xuất ra được thành file JSON. Đăng nhập bằng Google là tùy chọn; khi đó server chỉ lưu mã tài khoản Google và các phiên đăng nhập, không lưu gì về việc học.
 
 <table>
   <tr>
@@ -89,6 +89,12 @@ pnpm preview      # chạy thử bản production
 pnpm test         # unit test (node:test + tsx)
 pnpm oxlint       # lint
 pnpm check:atlas  # kiểm tra tính toàn vẹn của bộ dữ liệu
+```
+
+Đăng nhập dùng một cơ sở dữ liệu D1. Tạo bảng cho bản chạy trên máy, chỉ cần một lần, với ID database trong `cloudflare.config.ts`:
+
+```bash
+pnpm exec cf d1 migrations apply <database-id> --local
 ```
 
 Deploy cần tài khoản Cloudflare và `pnpm exec cf auth login`:

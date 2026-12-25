@@ -2,9 +2,9 @@
 
 ## 数据去哪里
 
-词光没有账号、服务器端存储、统计或追踪。学习进度只保存在当前浏览器的 localStorage，可以在「我的」里导出为 JSON 备份。导入备份时会逐字段校验，畸形数据会被丢弃。
+词光没有统计或追踪。使用 Google 登录是可选的：服务器只保存 Google 账号的 ID 和登录会话，不保存姓名、邮箱或学习数据，并可在「我的」里删除账号。只有点击登录后才会连接 Google。学习进度只保存在当前浏览器的 localStorage，可以在「我的」里导出为 JSON 备份。导入备份时会逐字段校验，畸形数据会被丢弃。
 
-Word Atlas has no accounts, server-side storage, analytics or tracking. Progress lives in the browser's localStorage and can be exported as JSON. Imported backups are validated field by field.
+Word Atlas has no analytics or tracking. Signing in with Google is optional: the server stores the Google account's id and the open sessions, never a name, an email or learning data, and the account can be deleted on the profile page. Google is contacted only after pressing Sign in. Progress lives in the browser's localStorage and can be exported as JSON. Imported backups are validated field by field.
 
 ## 凭据 / Credentials
 

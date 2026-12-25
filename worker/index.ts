@@ -1,4 +1,5 @@
 import handler from "vinext/server/fetch-handler";
+import { accountApi, type Db } from "../src/account/server";
 import { bindAssets, isMissingWord } from "../src/atlas/server";
 
 // Audio has too many files to upload as static assets (20,000-file limit), so the Worker proxies it
@@ -31,6 +32,7 @@ export default {
       headers.set("X-Upstream-Cache", res.headers.get("cf-cache-status") ?? "none");
       return new Response(res.body, { status: 200, headers });
     }
+    if (url.pathname.startsWith("/api/")) return accountApi(request, (rest[0] as { DB: Db }).DB);
     // Pages stream, so by the time one runs its status is already 200: redirects and 404s are decided here.
     const shared = /^\/w\/([^/]+)\/?$/.exec(url.pathname);
     if (shared) return Response.redirect(`${url.origin}/atlas/${shared[1]}`, 301);
