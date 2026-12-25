@@ -1,4 +1,5 @@
 import { isNoteId } from "../lib/notes";
+import { hashSeed } from "../lib/text";
 import type { QuizKind, ReviewLog } from "../store/store";
 
 /** What the browser and the Worker have to agree on about teams. */
@@ -29,6 +30,42 @@ export interface Team {
   members: Member[];
   waiting: { id: string; nick: string }[];
 }
+/** Where someone stands in the race: whom to catch (and with how many words), or who is behind the leader. */
+export type Standing = { at: "start" | "alone" } | { at: "chase" | "lead" | "even"; nick: string; n: number };
+export function standing(members: Member[]): Standing {
+  const me = members.find((m) => m.me);
+  const others = members.filter((m) => !m.me);
+  if (!me || !others.length) return { at: "alone" };
+  if (members.every((m) => !m.points)) return { at: "start" };
+  const ahead = others.filter((m) => m.points > me.points).sort((a, b) => a.points - b.points)[0];
+  if (ahead) return { at: "chase", nick: ahead.nick, n: ahead.points - me.points + 1 };
+  const next = others.sort((a, b) => b.points - a.points)[0];
+  return { at: next.points === me.points ? "even" : "lead", nick: next.nick, n: me.points - next.points };
+}
+/** Places on the mountain. */
+export const CAMPS = 8;
+/** The camp each one has reached, given at most `CAMPS` scores, best first; -1 without points. Nobody shares one, and nobody stands above a better score. */
+export function campsOf(points: number[]): number[] {
+  // Early in the week a handful of words should not reach the top yet.
+  const top = Math.max(GOAL_EACH, points[0] ?? 0);
+  const climbing = points.filter((p) => p > 0).length;
+  let above = CAMPS;
+  return points.map((p, i) => (i < climbing ? (above = Math.max(climbing - 1 - i, Math.min(above - 1, Math.round((p / top) * (CAMPS - 1))))) : -1));
+}
+
+const ANIMALS = 12;
+/** Everyone's own animal. It comes from the id, so it stays when others come and go, unless two would be the same. */
+export function animalsOf(members: Member[]): Map<string, number> {
+  const taken = new Map<string, number>();
+  for (const { id } of [...members].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    let n = hashSeed(id) % ANIMALS;
+    // With more people than animals, a second round begins.
+    const used = [...taken.values()].slice(taken.size - (taken.size % ANIMALS));
+    while (used.includes(n)) n = (n + 1) % ANIMALS;
+    taken.set(id, n);
+  }
+  return taken;
+}
 export type AccountState = { signedIn: false } | { signedIn: true; id: string; team: Team | null };
 
 const DAY = 86400000;
@@ -36,6 +73,8 @@ const DAY = 86400000;
 const FIRST = 4 * DAY - 7 * 3600000;
 export const weekOf = (t: number) => Math.floor((t - FIRST) / (7 * DAY));
 export const dayOf = (t: number) => Math.floor((t - FIRST) / DAY);
+/** Days until the points start over, today included. */
+export const daysLeft = (t: number) => 7 - (dayOf(t) % 7);
 
 /** Someone may study a word again the same day; only remembering it after a night's gap earns a point. */
 const GAP = 8 * 3600000;

@@ -1,10 +1,11 @@
-import { Check, Link2, LogIn, LogOut, RefreshCw, X } from "lucide-react";
+import { Check, ChevronDown, Link2, LogIn, LogOut, RefreshCw, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { api, disown, foreign, sendPoints, sync, useSyncStatus, vacate } from "../account/client";
-import { DAY_MAX, GOAL_EACH, NICK_MAX, TEAM_NAME_MAX, type AccountState, type Team } from "../account/team";
+import { animalsOf, DAY_MAX, daysLeft, GOAL_EACH, NICK_MAX, standing, TEAM_NAME_MAX, type AccountState, type Member, type Team } from "../account/team";
 import { GOOGLE_CLIENT_ID } from "../config";
 import { LOCALE, tr, useLang, useT, type TranslationKey } from "../i18n";
 import { store } from "../store/store";
+import { Animal, Race } from "./Race";
 import { toast } from "./Toast";
 
 interface GoogleId {
@@ -50,6 +51,9 @@ async function catchUp(s: AccountState): Promise<AccountState> {
   await sync().catch(() => null);
   return s.team ? sendPoints().catch(() => s) : s;
 }
+
+/** Before there is a team, your own animal waits at the foot of the mountain. */
+const WAITING: Member[] = [{ id: "me", nick: "", me: true, points: 0, last: 0 }];
 
 /** The account, which carries progress from device to device, and the team. */
 export function Account() {
@@ -105,7 +109,12 @@ export function Account() {
 
   return (
     <section className="panel team" ref={panel} aria-busy={state === "loading"}>
-      <h3 className="eyebrow">{t("team_title")}</h3>
+      <Race
+        members={team?.admitted ? team.members : WAITING}
+        title={team?.admitted ? team.name : t("team_title")}
+        lead={team?.admitted ? standingText(team.members) : undefined}
+        note={team?.admitted ? t(daysLeft(Date.now()) === 1 ? "team_last_day" : "team_days_left").replace("{n}", String(daysLeft(Date.now()))) : undefined}
+      />
       {state === "offline" && <p className="muted">{t("account_offline")}</p>}
       {pending && <p className="team-invite">{t(team ? "team_invite_leave" : "team_invite").replace("{team}", pending)}</p>}
       {known && !known.signedIn && (
@@ -226,12 +235,19 @@ function Enter({ code, run }: { code: string | null; run: (change: Promise<Accou
   );
 }
 
+/** Whom to catch up with, in a sentence. */
+function standingText(members: Member[]) {
+  const s = standing(members);
+  return tr(`team_${s.at}`).replace("{name}", "nick" in s ? s.nick : "").replace("{n}", "n" in s ? s.n.toLocaleString() : "");
+}
+
 function Board({ team, run }: { team: Team; run: (change: Promise<AccountState>) => Promise<void> }) {
   const t = useT();
   const { members } = team;
   const goal = members.length * GOAL_EACH;
   const total = members.reduce((n, m) => n + m.points, 0);
   const best = Math.max(...members.map((m) => m.last));
+  const animals = animalsOf(members);
   const remove = (id: string) => run(api("DELETE", `member?id=${id}`));
   const share = async () => {
     const link = `${location.origin}/me?join=${team.code}`;
@@ -243,8 +259,7 @@ function Board({ team, run }: { team: Team; run: (change: Promise<AccountState>)
     }
   };
   return (
-    <>
-      <h4>{team.name}</h4>
+    <div className="team-body">
       {team.waiting.length > 0 && (
         <ul className="team-board team-waiting" aria-label={t("team_requests")}>
           {team.waiting.map(({ id, nick }) => (
@@ -260,49 +275,54 @@ function Board({ team, run }: { team: Team; run: (change: Promise<AccountState>)
           ))}
         </ul>
       )}
-      <label className="team-goal">
-        <span>{t(total >= goal ? "team_goal_met" : "team_goal").replace("{n}", total.toLocaleString()).replace("{goal}", goal.toLocaleString())}</span>
-        <progress value={Math.min(total, goal)} max={goal} />
-      </label>
-      <ol className={`team-board ${team.leader ? "is-led" : ""}`}>
-        {members.map((m) => (
-          <li key={m.id} className={m.me ? "is-me" : ""}>
-            <b>{1 + members.filter((x) => x.points > m.points).length}</b>
-            <span>
-              {m.nick}
-              {m.me && <small> · {t("team_you")}</small>}
-            </span>
-            <em>{t("team_points").replace("{n}", m.points.toLocaleString())}</em>
-            {team.leader && !m.me && (
-              <button
-                className="icon-btn"
-                onClick={() => confirm(t("team_remove_confirm").replace("{name}", m.nick)) && remove(m.id)}
-                aria-label={`${t("team_remove")}: ${m.nick}`}
-                title={t("team_remove")}
-              >
-                <X size={18} />
-              </button>
-            )}
-          </li>
-        ))}
-      </ol>
-      <p className="muted">
-        {best > 0 && <>{t("team_last").replace("{names}", members.filter((m) => m.last === best).map((m) => m.nick).join(", ")).replace("{n}", String(best))} </>}
-        {t("team_rule").replace("{max}", String(DAY_MAX))}
-      </p>
-      <div className="data-actions">
-        <button className="btn btn-ghost" onClick={share}>
+      <div className="team-goal">
+        <p>{t(total >= goal ? "team_goal_met" : "team_goal").replace("{n}", total.toLocaleString()).replace("{goal}", goal.toLocaleString())}</p>
+        <button className="btn btn-primary" onClick={share}>
           <Link2 size={18} /> {t("team_share")}
         </button>
-        {team.leader && (
-          <button className="btn btn-ghost" onClick={() => confirm(t("team_new_link_confirm")) && run(api("POST", "code").then((s) => (toast(t("team_new_link_done"), "ok"), s)))}>
-            <RefreshCw size={18} /> {t("team_new_link")}
-          </button>
-        )}
-        <button className="btn btn-ghost btn-danger" onClick={() => confirm(t("team_leave_confirm")) && run(api("DELETE", "member"))}>
-          <LogOut size={18} /> {t("team_leave")}
-        </button>
       </div>
-    </>
+      <details className="team-all">
+        <summary>
+          {t("team_all").replace("{n}", String(members.length))} <ChevronDown size={18} aria-hidden="true" />
+        </summary>
+        <ol className={`team-board ${team.leader ? "is-led" : ""}`}>
+          {members.map((m) => (
+            <li key={m.id} className={m.me ? "is-me" : ""}>
+              <b>{1 + members.filter((x) => x.points > m.points).length}</b>
+              <Animal n={animals.get(m.id)!} />
+              <span>
+                {m.nick}
+                {m.me && <small> · {t("team_you")}</small>}
+              </span>
+              <em>{t("team_points").replace("{n}", m.points.toLocaleString())}</em>
+              {team.leader && !m.me && (
+                <button
+                  className="icon-btn"
+                  onClick={() => confirm(t("team_remove_confirm").replace("{name}", m.nick)) && remove(m.id)}
+                  aria-label={`${t("team_remove")}: ${m.nick}`}
+                  title={t("team_remove")}
+                >
+                  <X size={18} />
+                </button>
+              )}
+            </li>
+          ))}
+        </ol>
+        <p className="muted">
+          {best > 0 && <>{t("team_last").replace("{names}", members.filter((m) => m.last === best).map((m) => m.nick).join(", ")).replace("{n}", String(best))} </>}
+          {t("team_rule").replace("{max}", String(DAY_MAX))}
+        </p>
+        <div className="data-actions">
+          {team.leader && (
+            <button className="btn btn-ghost" onClick={() => confirm(t("team_new_link_confirm")) && run(api("POST", "code").then((s) => (toast(t("team_new_link_done"), "ok"), s)))}>
+              <RefreshCw size={18} /> {t("team_new_link")}
+            </button>
+          )}
+          <button className="btn btn-ghost btn-danger" onClick={() => confirm(t("team_leave_confirm")) && run(api("DELETE", "member"))}>
+            <LogOut size={18} /> {t("team_leave")}
+          </button>
+        </div>
+      </details>
+    </div>
   );
 }

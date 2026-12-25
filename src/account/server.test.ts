@@ -6,7 +6,7 @@ import { wordIds } from "../atlas/server";
 import { GOOGLE_CLIENT_ID } from "../config";
 import type { ReviewLog } from "../store/store";
 import { accountApi, googleUser, type Db } from "./server";
-import { cleanName, DAY_MAX, recent, remembered, TEAM_SIZE, weekOf, type AccountState, type Answer } from "./team";
+import { cleanName, DAY_MAX, recent, remembered, TEAM_SIZE, weekOf, type AccountState, type Answer, animalsOf, CAMPS, campsOf, daysLeft, standing, type Member } from "./team";
 
 /** D1 over an in-memory SQLite with the real schema. */
 function database() {
@@ -282,4 +282,37 @@ test("progress is kept per account, and a device that is behind cannot overwrite
 test("names are one clean line", () => {
   assert.equal(cleanName("  Mai \n Anh\u202e ", 24), "Mai Anh");
   for (const bad of ["", " \u200b ", "x".repeat(25), 5, undefined]) assert.equal(cleanName(bad, 24), null);
+});
+
+const people = (...points: number[]): Member[] => points.map((p, i) => ({ id: `u${i}`, nick: `N${i}`, me: i === 0, points: p, last: 0 }));
+
+test("on the mountain nobody shares a camp or stands above a better score", () => {
+  assert.deepEqual(campsOf([62, 47, 47, 31, 18]), [7, 5, 4, 3, 2]);
+  assert.deepEqual(campsOf([3, 0]), [1, -1], "a few words early in the week are not the top");
+  assert.deepEqual(campsOf([0, 0]), [-1, -1]);
+  assert.deepEqual(campsOf([99, 99, 99, 99, 99, 99, 99, 99]), [7, 6, 5, 4, 3, 2, 1, 0]);
+  for (let x = 1, i = 0; i < 2000; i++) {
+    const roll = (n: number) => (x = (x * 48271) % 2147483647) % n;
+    const points = Array.from({ length: 1 + roll(CAMPS) }, () => roll(2) * roll(200)).sort((a, b) => b - a);
+    const camps = campsOf(points).filter((c) => c >= 0);
+    assert.equal(camps.length, points.filter(Boolean).length);
+    assert.ok(camps.every((c, k) => c < CAMPS && (k === 0 || c < camps[k - 1])), `${points} -> ${camps}`);
+  }
+});
+
+test("everyone has their own animal, whatever the order of the board", () => {
+  const all = people(...Array(12).fill(1));
+  assert.equal(new Set(animalsOf(all).values()).size, 12);
+  assert.deepEqual([...animalsOf([...all].reverse())], [...animalsOf(all)]);
+  assert.ok([...animalsOf(people(...Array(30).fill(1))).values()].every((n) => n >= 0 && n < 12));
+});
+
+test("the board says whom to catch up with", () => {
+  assert.deepEqual(standing(people(47, 62, 90)), { at: "chase", nick: "N1", n: 16 });
+  assert.deepEqual(standing(people(62, 47)), { at: "lead", nick: "N1", n: 15 });
+  assert.equal(standing(people(5, 5)).at, "even");
+  assert.equal(standing(people(0, 0)).at, "start");
+  assert.equal(standing(people(9)).at, "alone");
+  const monday = Date.parse("2026-12-21T00:00:00+07:00");
+  assert.deepEqual([daysLeft(monday), daysLeft(monday - 1)], [7, 1]);
 });
