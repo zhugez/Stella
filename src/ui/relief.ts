@@ -89,6 +89,8 @@ void main(){
 }`;
 
 const SIDE = 512;
+/** Every picture is drawn in a corner of one canvas of this size: giving a canvas another size waits for all the GPU has to do. */
+const SHEET = 1300;
 type Pass = "edge" | "clear" | "fill" | "draw";
 type Kit = { gl: WebGL2RenderingContext; cv: HTMLCanvasElement; prog: Record<Pass, WebGLProgram>; view: WebGLUniformLocation | null; lod: WebGLUniformLocation | null };
 type Ready = { img: WebGLTexture; depth: WebGLTexture; back: WebGLTexture };
@@ -102,6 +104,7 @@ function studio(): Kit | null {
   kit = null;
   try {
     const cv = document.createElement("canvas");
+    cv.width = cv.height = SHEET;
     const gl = cv.getContext("webgl2", { alpha: false, antialias: false, failIfMajorPerformanceCaveat: true });
     if (!gl || isSoftware(gl)) return kit;
     gl.bindVertexArray(gl.createVertexArray());
@@ -124,9 +127,12 @@ function studio(): Kit | null {
 }
 export const canRelief = () => !!studio();
 
-function prepare({ gl, prog }: Kit, img: HTMLImageElement, depth: HTMLImageElement): Ready {
+/** Prepares a picture piece by piece, so the work can be spread over several frames. */
+function* prepare({ gl, prog }: Kit, img: HTMLImageElement, depth: HTMLImageElement): Generator<undefined, Ready> {
+  const made: WebGLTexture[] = [];
   const make = (src?: HTMLImageElement, one = false) => {
     const t = gl.createTexture()!;
+    made.push(t);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, t);
     if (src) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
@@ -155,22 +161,36 @@ function prepare({ gl, prog }: Kit, img: HTMLImageElement, depth: HTMLImageEleme
       gl.generateMipmap(gl.TEXTURE_2D);
     }
   };
-  const out: Ready = { img: make(img), depth: make(undefined, true), back: make() };
-  const [raw, paint, far] = [make(depth), make(), make()];
-  run("edge", [out.img, raw], [out.depth]);
-  run("clear", [out.img, out.depth], [paint, far]);
-  run("fill", [paint, far], [out.back]);
-  [raw, paint, far].forEach((t) => gl.deleteTexture(t));
-  gl.deleteFramebuffer(fb);
-  return out;
+  let kept: WebGLTexture[] = [];
+  try {
+    const out: Ready = { img: make(img), depth: make(undefined, true), back: make() };
+    const [raw, paint, far] = [make(depth), make(), make()];
+    yield;
+    run("edge", [out.img, raw], [out.depth]);
+    yield;
+    run("clear", [out.img, out.depth], [paint, far]);
+    yield;
+    run("fill", [paint, far], [out.back]);
+    kept = Object.values(out);
+    return out;
+  } finally {
+    made.filter((t) => !kept.includes(t)).forEach((t) => gl.deleteTexture(t));
+    gl.deleteFramebuffer(fb);
+  }
 }
 
 /** Draw a picture in relief, seen from (x, y); past about 0.4 the gaps behind things grow too wide to fill well. */
-export function drawRelief(out: HTMLCanvasElement, img: HTMLImageElement, depth: HTMLImageElement, x: number, y: number) {
+export function drawRelief(out: HTMLCanvasElement, img: HTMLImageElement, depth: HTMLImageElement, x: number, y: number, moving = false) {
   const k = studio();
   if (!k) return false;
   const { gl, cv } = k;
-  const r = cache.get(img) ?? prepare(k, img, depth);
+  let r = cache.get(img);
+  if (!r) {
+    const job = prepare(k, img, depth);
+    let part = job.next();
+    while (!part.done) part = job.next();
+    r = part.value;
+  }
   cache.delete(img);
   cache.set(img, r);
   if (cache.size > 32) {
@@ -178,9 +198,8 @@ export function drawRelief(out: HTMLCanvasElement, img: HTMLImageElement, depth:
     [was.img, was.depth, was.back].forEach((t) => gl.deleteTexture(t));
     cache.delete(key);
   }
-  // Drawn larger than shown, so edges come out smooth.
-  const n = Math.min(1300, out.width * 2);
-  if (cv.width !== n) cv.width = cv.height = n;
+  // Drawn larger than shown, so edges come out smooth; in motion a quarter of the points will do.
+  const n = Math.min(SHEET, out.width * (moving ? 1 : 2));
   gl.viewport(0, 0, n, n);
   gl.useProgram(k.prog.draw);
   [r.img, r.depth, r.back].forEach((t, i) => {
@@ -192,20 +211,22 @@ export function drawRelief(out: HTMLCanvasElement, img: HTMLImageElement, depth:
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   const g = out.getContext("2d")!;
   g.imageSmoothingQuality = "high";
-  g.drawImage(cv, 0, 0, out.width, out.height);
+  g.drawImage(cv, 0, SHEET - n, n, n, 0, 0, out.width, out.height);
   return true;
 }
 
-// Still pictures wait their turn, two a frame, until the page stands still: a stamp that only scrolls past stays flat.
-const queue = new Set<() => void>();
+/** Pictures waiting for their depth. One gets one piece of work a frame, the nearest to the middle of the window first, and only while the page stands still. */
+const queue = new Map<HTMLElement, Generator<undefined, void>>();
+let current: HTMLElement | undefined;
 let raf = 0;
 /** When the page last moved; 0 until the first picture starts listening. */
 let scrolled = 0;
 function drain() {
   raf = 0;
-  if (performance.now() - scrolled > 120) for (const f of [...queue].slice(0, 2)) {
-    queue.delete(f);
-    f();
+  if (performance.now() - scrolled > 120) {
+    const away = (el: HTMLElement) => Math.abs(el.getBoundingClientRect().top + el.clientHeight / 2 - innerHeight / 2);
+    if (!current || !queue.has(current)) current = [...queue.keys()].reduce((a, b) => (away(b) < away(a) ? b : a));
+    if (queue.get(current)!.next().done) queue.delete(current);
   }
   if (queue.size) raf = requestAnimationFrame(drain);
 }
@@ -222,7 +243,8 @@ export function relief(fig: HTMLElement, img: HTMLImageElement, src: string) {
   out.setAttribute("aria-hidden", "true");
   out.width = out.height = Math.min(900, Math.round(size * Math.min(2, Math.max(1.5, devicePixelRatio))));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const host = fig.closest<HTMLElement>(".tile") ?? fig;
+  const tile = fig.closest<HTMLElement>(".tile");
+  const host = tile ?? fig;
   let depth: HTMLImageElement | null = null;
   let gone = false;
   let frame = 0;
@@ -231,10 +253,11 @@ export function relief(fig: HTMLElement, img: HTMLImageElement, src: string) {
   // A large one faces the reader and moves less: the scenery made up behind its edges would show.
   const big = size > 230 ? 0.3 : 1;
   const rest: [number, number] = [Math.max(-0.22, Math.min(0.22, (0.5 - mid / innerWidth) * 0.6 || 0.1)) * big, -0.1 * big];
-  const at: [number, number] = size > 230 && !calm ? [rest[0] < 0 ? 0.16 : -0.16, 0.04] : [...rest];
+  // On its own it turns into place as it appears. In the Atlas, where wide windows have large ones too, forty turning at once would stall the GPU.
+  const at: [number, number] = size > 230 && !calm && !tile ? [rest[0] < 0 ? 0.16 : -0.16, 0.04] : [...rest];
   let goal: [number, number] = rest;
-  const draw = () => {
-    if (gone || !depth || !drawRelief(out, img, depth, at[0], at[1])) return;
+  const draw = (moving: boolean) => {
+    if (gone || !depth || !drawRelief(out, img, depth, at[0], at[1], moving)) return;
     if (!out.isConnected) fig.appendChild(out);
     fig.classList.add("is-deep");
   };
@@ -243,26 +266,32 @@ export function relief(fig: HTMLElement, img: HTMLImageElement, src: string) {
     const [dx, dy] = [goal[0] - at[0], goal[1] - at[1]];
     at[0] += dx * 0.12;
     at[1] += dy * 0.12;
-    draw();
-    if (!gone && Math.abs(dx) + Math.abs(dy) > 0.004) frame = requestAnimationFrame(step);
+    const moving = Math.abs(dx) + Math.abs(dy) > 0.004;
+    draw(moving);
+    if (!gone && moving) frame = requestAnimationFrame(step);
+  };
+  const turn = (to: [number, number]) => {
+    goal = to;
+    if (queue.has(fig)) current = fig; // Not drawn yet: it goes first.
+    else frame ||= requestAnimationFrame(step);
   };
   const move = (e: PointerEvent) => {
     const r = host.getBoundingClientRect();
-    goal = [((e.clientX - r.left) / r.width - 0.5) * (big < 1 ? 0.3 : 0.76), ((e.clientY - r.top) / r.height - 0.5) * (big < 1 ? 0.24 : 0.6)];
-    frame ||= requestAnimationFrame(step);
+    turn([((e.clientX - r.left) / r.width - 0.5) * (big < 1 ? 0.3 : 0.76), ((e.clientY - r.top) / r.height - 0.5) * (big < 1 ? 0.24 : 0.6)]);
   };
-  const leave = () => {
-    goal = rest;
-    frame ||= requestAnimationFrame(step);
-  };
-  const first = () => {
-    draw();
-    if (at[0] !== rest[0]) frame ||= requestAnimationFrame(step);
+  const leave = () => turn(rest);
+  const first = function* (): Generator<undefined, void> {
+    if (kit && !cache.has(img)) {
+      cache.set(img, yield* prepare(kit, img, depth!));
+      yield;
+    }
+    draw(false);
+    if (at[0] !== goal[0]) frame ||= requestAnimationFrame(step);
   };
   void (async () => {
     depth = await loadDepth(src);
     if (gone || !depth) return; // Without its depth map the picture stays flat.
-    queue.add(first);
+    queue.set(fig, first());
     raf ||= requestAnimationFrame(drain);
     if (calm) return;
     host.addEventListener("pointermove", move);
@@ -270,7 +299,8 @@ export function relief(fig: HTMLElement, img: HTMLImageElement, src: string) {
   })();
   return () => {
     gone = true;
-    queue.delete(first);
+    queue.get(fig)?.return();
+    queue.delete(fig);
     cancelAnimationFrame(frame);
     host.removeEventListener("pointermove", move);
     host.removeEventListener("pointerleave", leave);

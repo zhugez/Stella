@@ -249,7 +249,7 @@ function useWindowRange(
   container: React.RefObject<HTMLDivElement | null>,
   rowHeight: number,
   rows: number,
-  overscan = 4,
+  overscan: number,
 ) {
   const [range, setRange] = useState<[number, number]>([0, 1]);
   useEffect(() => {
@@ -319,7 +319,7 @@ function VirtualGrid({
   const cell = (width - gap * (cols - 1)) / cols;
   const rowH = cell + (width < 560 ? 62 : 74) + gap;
   const rows = Math.ceil(items.length / cols);
-  const [a, b] = useWindowRange(box, rowH, rows);
+  const [a, b] = useWindowRange(box, rowH, rows, 2);
   const visible: React.ReactNode[] = [];
   if (width > 0)
     for (let r = a; r < b; r++)

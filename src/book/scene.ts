@@ -476,8 +476,11 @@ export class BookScene {
     const dpr = Math.min(window.devicePixelRatio || 1, this.maxDpr);
     this.w = Math.max(1, r.width);
     this.h = Math.max(1, r.height);
-    this.canvas.width = Math.round(this.w * dpr);
-    this.canvas.height = Math.round(this.h * dpr);
+    const [W, H] = [Math.round(this.w * dpr), Math.round(this.h * dpr)];
+    // Setting a size, even the same one, drops the picture and waits for the GPU to finish everything.
+    if (this.canvas.width === W && this.canvas.height === H) return;
+    this.canvas.width = W;
+    this.canvas.height = H;
     this.wake();
   }
 

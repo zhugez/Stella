@@ -1856,11 +1856,12 @@ code {
 .book-spot {
   height: 250px;
 }
-.app:not(:has(.world)) .book-spot {
+/* The book is found as a sibling, not with :has() on .app, which would restyle the whole page whenever a stamp comes or goes. */
+.main:not(.world ~ *) .book-spot {
   display: none;
 }
 @media (min-width: 900px) {
-  .app:has(.world) :is(.page-head, .atlas-head):has(.book-spot) {
+  .world ~ .main :is(.page-head, .atlas-head):has(.book-spot) {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -1868,7 +1869,7 @@ code {
     align-items: stretch;
     min-height: 360px;
   }
-  .app:has(.world) :is(.page-head, .atlas-head) > :not(.book-spot) {
+  .world ~ .main :is(.page-head, .atlas-head) > :not(.book-spot) {
     max-width: 43%;
   }
   .book-spot {
@@ -1915,7 +1916,7 @@ code {
 }
 /* Clear over the sky, solid once the page scrolls. */
 @supports (animation-timeline: scroll()) {
-  .app:has(.world) .topbar {
+  .app > .world ~ .topbar {
     animation: bar-in linear both;
     animation-timeline: scroll();
     animation-range: 0 120px;
@@ -2772,11 +2773,11 @@ code {
   height: 100%;
   padding: 13px;
   color: var(--ink);
-  background: var(--card);
+  /* The perforated edge is painted, not masked: a mask on a moving layer costs a pass of its own for every stamp, every frame. */
+  background:
+    radial-gradient(circle closest-side, var(--card) 94%, #0000) 0 0 / 11px 11px round,
+    linear-gradient(var(--card) 0 0) center / calc(100% - 11px) calc(100% - 11px) no-repeat;
   transform-origin: 50% 100%;
-  mask:
-    radial-gradient(circle closest-side, #000 94%, #0000) 0 0 / 11px 11px round,
-    linear-gradient(#000 0 0) center / calc(100% - 11px) calc(100% - 11px) no-repeat;
   transition: rotate 0.25s var(--ease), translate 0.25s var(--ease);
 }
 .tile::before {

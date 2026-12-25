@@ -48,11 +48,15 @@ export function Sheet({
       }
     };
     document.addEventListener("keydown", onKey);
-    document.documentElement.classList.add("is-locked");
+    const root = document.documentElement;
+    // Keep the scrollbar's room: a page that grows wider is laid out again, and the book behind it built to a new size.
+    if (innerWidth > root.clientWidth) root.style.scrollbarGutter = "stable";
+    root.classList.add("is-locked");
     requestAnimationFrame(() => (panel.current?.querySelector<HTMLElement>("[data-autofocus]") ?? panel.current)?.focus({ preventScroll: true }));
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.documentElement.classList.remove("is-locked");
+      root.classList.remove("is-locked");
+      root.style.scrollbarGutter = "";
       prev?.focus?.({ preventScroll: true });
     };
   }, [open, onClose, returnFocus]);
