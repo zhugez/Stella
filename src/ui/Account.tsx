@@ -1,7 +1,7 @@
-import { Link2, LogIn, LogOut } from "lucide-react";
+import { Check, Link2, LogIn, LogOut, RefreshCw, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { api, sendPoints } from "../account/client";
-import { GOAL_EACH, NICK_MAX, TEAM_NAME_MAX, type AccountState, type Member } from "../account/team";
+import { DAY_MAX, GOAL_EACH, NICK_MAX, TEAM_NAME_MAX, type AccountState, type Team } from "../account/team";
 import { GOOGLE_CLIENT_ID } from "../config";
 import { tr, useLang, useT, type TranslationKey } from "../i18n";
 import { store } from "../store/store";
@@ -47,11 +47,18 @@ export function Account() {
 
   useEffect(() => {
     let live = true;
-    api("GET", "session")
-      .then((s) => (s.signedIn && s.team ? sendPoints().catch(() => s) : s))
-      .then((s) => live && setState(s), () => live && setState("offline"));
+    // Again whenever the page comes back into view: someone may have been let in, or be waiting to be.
+    const load = () => {
+      if (document.hidden) return;
+      api("GET", "session")
+        .then((s) => (s.signedIn && s.team ? sendPoints().catch(() => s) : s))
+        .then((s) => live && setState(s), () => live && setState((old) => (old === "loading" ? "offline" : old)));
+    };
+    load();
+    document.addEventListener("visibilitychange", load);
     return () => {
       live = false;
+      document.removeEventListener("visibilitychange", load);
     };
   }, []);
   useEffect(() => {
@@ -70,11 +77,12 @@ export function Account() {
 
   const known = typeof state === "object" ? state : null;
   const team = known?.signedIn ? known.team : null;
-  // An invitation has done its work once its team is this one.
-  const pending = invite && team?.code !== code ? invite : null;
+  // An invitation has done its work once its team is this one. Someone still waiting is not told the code.
+  const arrived = !!team && (team.admitted ? team.code === code : team.name === invite);
+  const pending = arrived ? null : invite;
   useEffect(() => {
-    if (code && team?.code === code) history.replaceState(null, "", location.pathname);
-  }, [code, team]);
+    if (code && arrived) history.replaceState(null, "", location.pathname);
+  }, [code, arrived]);
 
   return (
     <section className="panel team" ref={panel} aria-busy={state === "loading"}>
@@ -88,7 +96,17 @@ export function Account() {
         </>
       )}
       {known?.signedIn && !team && <Enter key={pending ?? ""} code={pending && code} run={run} />}
-      {team && <Board team={team} run={run} />}
+      {team && !team.admitted && (
+        <>
+          <p>{t("team_waiting").replace("{team}", team.name)}</p>
+          <div className="data-actions">
+            <button className="btn btn-ghost" onClick={() => run(api("DELETE", "member"))}>
+              <X size={18} /> {t("team_withdraw")}
+            </button>
+          </div>
+        </>
+      )}
+      {team?.admitted && <Board team={team} run={run} />}
       {known?.signedIn && (
         <p className="muted team-account">
           {t("account_on")}{" "}
@@ -180,12 +198,13 @@ function Enter({ code, run }: { code: string | null; run: (change: Promise<Accou
   );
 }
 
-function Board({ team, run }: { team: { code: string; name: string; members: Member[] }; run: (change: Promise<AccountState>) => Promise<void> }) {
+function Board({ team, run }: { team: Team; run: (change: Promise<AccountState>) => Promise<void> }) {
   const t = useT();
   const { members } = team;
   const goal = members.length * GOAL_EACH;
   const total = members.reduce((n, m) => n + m.points, 0);
   const best = Math.max(...members.map((m) => m.last));
+  const remove = (id: string) => run(api("DELETE", `member?id=${id}`));
   const share = async () => {
     const link = `${location.origin}/me?join=${team.code}`;
     try {
@@ -198,30 +217,60 @@ function Board({ team, run }: { team: { code: string; name: string; members: Mem
   return (
     <>
       <h4>{team.name}</h4>
+      {team.waiting.length > 0 && (
+        <ul className="team-board team-waiting" aria-label={t("team_requests")}>
+          {team.waiting.map(({ id, nick }) => (
+            <li key={id}>
+              <span>{t("team_request").replace("{name}", nick)}</span>
+              <button className="btn btn-ghost" onClick={() => run(api("PATCH", `member?id=${id}`))}>
+                <Check size={18} /> {t("team_admit")}
+              </button>
+              <button className="icon-btn" onClick={() => remove(id)} aria-label={`${t("team_refuse")}: ${nick}`} title={t("team_refuse")}>
+                <X size={18} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       <label className="team-goal">
         <span>{t(total >= goal ? "team_goal_met" : "team_goal").replace("{n}", total.toLocaleString()).replace("{goal}", goal.toLocaleString())}</span>
         <progress value={Math.min(total, goal)} max={goal} />
       </label>
-      <ol className="team-board">
-        {members.map((m, i) => (
-          <li key={i} className={m.me ? "is-me" : ""}>
+      <ol className={`team-board ${team.leader ? "is-led" : ""}`}>
+        {members.map((m) => (
+          <li key={m.id} className={m.me ? "is-me" : ""}>
             <b>{1 + members.filter((x) => x.points > m.points).length}</b>
             <span>
               {m.nick}
               {m.me && <small> · {t("team_you")}</small>}
             </span>
             <em>{t("team_points").replace("{n}", m.points.toLocaleString())}</em>
+            {team.leader && !m.me && (
+              <button
+                className="icon-btn"
+                onClick={() => confirm(t("team_remove_confirm").replace("{name}", m.nick)) && remove(m.id)}
+                aria-label={`${t("team_remove")}: ${m.nick}`}
+                title={t("team_remove")}
+              >
+                <X size={18} />
+              </button>
+            )}
           </li>
         ))}
       </ol>
       <p className="muted">
         {best > 0 && <>{t("team_last").replace("{names}", members.filter((m) => m.last === best).map((m) => m.nick).join(", ")).replace("{n}", String(best))} </>}
-        {t("team_rule")}
+        {t("team_rule").replace("{max}", String(DAY_MAX))}
       </p>
       <div className="data-actions">
         <button className="btn btn-ghost" onClick={share}>
           <Link2 size={18} /> {t("team_share")}
         </button>
+        {team.leader && (
+          <button className="btn btn-ghost" onClick={() => confirm(t("team_new_link_confirm")) && run(api("POST", "code").then((s) => (toast(t("team_new_link_done"), "ok"), s)))}>
+            <RefreshCw size={18} /> {t("team_new_link")}
+          </button>
+        )}
         <button className="btn btn-ghost btn-danger" onClick={() => confirm(t("team_leave_confirm")) && run(api("DELETE", "member"))}>
           <LogOut size={18} /> {t("team_leave")}
         </button>

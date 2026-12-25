@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
+import { wordIds } from "../atlas/server";
 import { GOOGLE_CLIENT_ID } from "../config";
 import type { ReviewLog } from "../store/store";
 import { accountApi, googleUser, type Db } from "./server";
-import { cleanName, remembered, TEAM_SIZE, weekOf, type AccountState } from "./team";
+import { cleanName, DAY_MAX, recent, remembered, TEAM_SIZE, weekOf, type AccountState, type Answer } from "./team";
 
 /** D1 over an in-memory SQLite with the real schema. */
 function database() {
@@ -113,64 +114,148 @@ const team = async (res: Response) => {
 };
 const board = async (db: Db, cookie: string) => (await team(await call(db, "GET", "/api/session", { cookie })))?.members.map((m) => `${m.nick}${m.me ? "*" : ""} ${m.points}/${m.last}`);
 
-test("friends join by code, and remembered words rank them", async (t) => {
+const reply = (db: Db, cookie: string, method: string, path: string, body?: unknown) => call(db, method, path, { cookie, body });
+/** A good answer to a review, given at `t`. */
+const right = (word: string, t: number, change: Partial<{ g: number; st: number; k: Answer[4]; ms: number }> = {}): Answer => {
+  const { g, st, k, ms } = { g: 3, st: 2, k: "listen" as const, ms: 2000, ...change };
+  return [word, t, g, st, k, ms];
+};
+async function join(db: Db, leader: string, code: string, sub: string) {
+  const cookie = await signIn(db, { sub });
+  await team(await reply(db, cookie, "POST", "/api/member", { code, nick: sub }));
+  const { waiting } = (await team(await reply(db, leader, "GET", "/api/session")))!;
+  await team(await reply(db, leader, "PATCH", `/api/member?id=${waiting.find((w) => w.nick === sub)!.id}`));
+  return cookie;
+}
+
+test("the leader decides who gets in and who goes", async () => {
+  const { db, count } = database();
+  const an = await signIn(db, { sub: "an" });
+  const made = (await team(await reply(db, an, "POST", "/api/team", { name: " Lớp  IELTS ", nick: "An" })))!;
+  assert.deepEqual([made.name, made.leader, made.admitted], ["Lớp IELTS", true, true]);
+  assert.deepEqual(await (await call(db, "GET", `/api/team?code=${made.code}`)).json(), { name: "Lớp IELTS" });
+
+  const binh = await signIn(db, { sub: "binh" });
+  const asked = (await team(await reply(db, binh, "POST", "/api/member", { code: made.code, nick: "Bình" })))!;
+  assert.deepEqual(asked, { code: "", name: "Lớp IELTS", admitted: false, leader: false, members: [], waiting: [] }, "someone waiting sees nobody");
+  await reply(db, binh, "POST", "/api/points", { now: Date.now(), answers: [right("library", Date.now())] });
+  assert.equal(count("points"), 0, "and earns nothing");
+  const { waiting, members } = (await team(await reply(db, an, "GET", "/api/session")))!;
+  assert.deepEqual([waiting.map((w) => w.nick), members.map((m) => m.nick)], [["Bình"], ["An"]]);
+  const id = waiting[0].id;
+  assert.equal((await reply(db, binh, "PATCH", `/api/member?id=${id}`)).status, 403, "nobody lets themselves in");
+  await team(await reply(db, an, "PATCH", `/api/member?id=${id}`));
+  assert.deepEqual(await board(db, binh), ["An 0/0", "Bình* 0/0"]);
+
+  const boss = members[0].id;
+  for (const [method, path] of [["DELETE", `/api/member?id=${boss}`], ["POST", "/api/code"]]) assert.equal((await reply(db, binh, method, path)).status, 403, path);
+  const outsider = await signIn(db, { sub: "outsider" });
+  await reply(db, outsider, "POST", "/api/team", { name: "Other", nick: "O" });
+  assert.equal((await reply(db, outsider, "DELETE", `/api/member?id=${id}`)).status, 404, "a leader rules only their own team");
+
+  const { code } = (await team(await reply(db, an, "POST", "/api/code")))!;
+  assert.notEqual(code, made.code);
+  assert.equal((await call(db, "GET", `/api/team?code=${made.code}`)).status, 404, "the old link is dead");
+  assert.deepEqual(await board(db, binh), ["An 0/0", "Bình* 0/0"], "and the team is still together");
+
+  await team(await reply(db, an, "DELETE", `/api/member?id=${id}`));
+  assert.equal(await team(await reply(db, binh, "GET", "/api/session")), null);
+  await join(db, an, code, "chi");
+  const dung = await signIn(db, { sub: "dung" });
+  await reply(db, dung, "POST", "/api/member", { code, nick: "Dung" });
+  const chi = (await team(await reply(db, an, "GET", "/api/session")))!.members.find((m) => m.nick === "chi")!;
+  assert.equal(await team(await reply(db, an, "DELETE", "/api/member")), null);
+  const heir = await signIn(db, { sub: "chi" });
+  assert.equal((await team(await reply(db, heir, "GET", "/api/session")))!.leader, true, `${chi.nick} was next`);
+  await reply(db, heir, "DELETE", "/api/account");
+  assert.equal(await team(await reply(db, dung, "GET", "/api/session")), null, "a team of people waiting is no team");
+});
+
+test("answers earn points that rank the team, week by week", async (t) => {
   const monday = Date.UTC(2026, 11, 20, 17); // Monday the 21st, 00:00 in Vietnam
   t.mock.timers.enable({ apis: ["Date"], now: monday + 3600_000 });
   const { db, count } = database();
-  const [an, binh] = [await signIn(db, { sub: "an" }), await signIn(db, { sub: "binh" })];
-  const made = (await team(await call(db, "POST", "/api/team", { cookie: an, body: { name: " Lớp  IELTS ", nick: "An" } })))!;
-  assert.equal(made.name, "Lớp IELTS");
-  assert.deepEqual(await (await call(db, "GET", `/api/team?code=${made.code}`)).json(), { name: "Lớp IELTS" });
-  await team(await call(db, "POST", "/api/member", { cookie: binh, body: { code: made.code, nick: "Bình" } }));
-
+  const an = await signIn(db, { sub: "an" });
+  const { code } = (await team(await reply(db, an, "POST", "/api/team", { name: "A", nick: "An" })))!;
+  const binh = await join(db, an, code, "binh");
+  const send = (cookie: string, answers: unknown, now = Date.now()) => reply(db, cookie, "POST", "/api/points", { now, answers });
   const now = Date.now();
-  const send = (cookie: string, words: unknown) => call(db, "POST", "/api/points", { cookie, body: { words } });
-  await send(an, [["library", now]]);
-  await send(binh, [["library", now], ["month", now], ["month", now - 1], ["zzzznotaword", now], ["u:secret", now], ["let", monday - 1], ["let", now + 3600_000], ["let"], 7, null]);
-  await send(binh, [["month", now]]);
-  assert.deepEqual(await board(db, an), ["Bình 2/0", "An* 1/0"], "each real word of this week counts once");
-  assert.equal((await send(an, "library")).status, 400);
+  await send(an, [right("library", now)]);
+  const some = [right("library", now - 60_000), right("month", now - 30_000), right("zzzznotaword", now - 20_000), right("u:secret", now - 10_000), ["let"], 7, null];
+  await send(binh, some);
+  await send(binh, some);
+  assert.deepEqual(await board(db, an), ["binh 2/0", "An* 1/0"], "each real word counts once");
+  for (const bad of ["library", undefined]) assert.equal((await send(an, bad)).status, 400);
+
+  t.mock.timers.setTime(now + 3600_000);
+  await send(binh, [right("let", now - 90_000)]);
+  assert.deepEqual(await board(db, an), ["binh 2/0", "An* 1/0"], "nothing can be added to a time already counted");
+  const wrongClock = Date.now() - 86400_000;
+  await send(an, [right("let", wrongClock - 5000)], wrongClock);
+  assert.deepEqual(await board(db, an), ["An* 2/0", "binh 2/0"], "a device a day behind is counted right");
 
   t.mock.timers.setTime(monday + 7 * 86400_000);
-  assert.deepEqual(await board(db, an), ["An* 0/1", "Bình 0/2"], "a new week starts from zero");
+  assert.deepEqual(await board(db, an), ["An* 0/2", "binh 0/2"], "a new week starts from zero");
   t.mock.timers.setTime(monday + 14 * 86400_000);
   await send(an, []);
   assert.equal(count("points"), 0, "older weeks are deleted");
 });
 
+test("nobody earns more than the daily limit, even all at once", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.UTC(2026, 11, 25, 3) });
+  const { db } = database();
+  const an = await signIn(db, { sub: "an" });
+  await reply(db, an, "POST", "/api/team", { name: "A", nick: "An" });
+  const flood = (from: number) => reply(db, an, "POST", "/api/points", { now: Date.now(), answers: wordIds().slice(from, from + 300).map((w, i) => right(w, Date.now() - (300 - i) * 3000 - 1)) });
+  await Promise.all([flood(0), flood(0), flood(300)]);
+  assert.deepEqual(await board(db, an), [`An* ${DAY_MAX}/0`]);
+  t.mock.timers.setTime(Date.now() + 86400_000);
+  await flood(600);
+  assert.deepEqual(await board(db, an), [`An* ${2 * DAY_MAX}/0`]);
+});
+
 test("one team at a time, and nothing stays behind", async () => {
   const { db, count } = database();
   const an = await signIn(db, { sub: "an" });
-  const { code } = (await team(await call(db, "POST", "/api/team", { cookie: an, body: { name: "A", nick: "An" } })))!;
-  const status = async (cookie: string, path: string, body: object) => (await call(db, "POST", path, { cookie, body })).status;
+  const { code } = (await team(await reply(db, an, "POST", "/api/team", { name: "A", nick: "An" })))!;
+  const status = async (cookie: string, path: string, body: object) => (await reply(db, cookie, "POST", path, body)).status;
   assert.equal(await status(an, "/api/team", { name: "B", nick: "An" }), 409);
   assert.equal(await status("", "/api/team", { name: "B", nick: "X" }), 401);
-  const friends = await Promise.all(Array.from({ length: TEAM_SIZE }, (_, i) => signIn(db, { sub: `f${i}` })));
-  assert.equal(await status(friends[0], "/api/member", { code: "0000000000000000", nick: "X" }), 404);
-  assert.equal(await status(friends[0], "/api/member", { nick: "X" }), 404);
-  assert.equal(await status(friends[0], "/api/member", { code, nick: "  " }), 400);
-  for (const [i, f] of friends.entries()) assert.equal(await status(f, "/api/member", { code, nick: `F${i}` }), i < TEAM_SIZE - 1 ? 200 : 409);
+  const friend = await join(db, an, code, "f0");
+  const others = await Promise.all(Array.from({ length: TEAM_SIZE - 1 }, (_, i) => signIn(db, { sub: `o${i}` })));
+  for (const body of [{ code: "0000000000000000", nick: "X" }, { nick: "X" }]) assert.equal(await status(others[0], "/api/member", body), 404);
+  assert.equal(await status(others[0], "/api/member", { code, nick: "  " }), 400);
+  for (const [i, f] of others.entries()) assert.equal(await status(f, "/api/member", { code, nick: `O${i}` }), i < TEAM_SIZE - 2 ? 200 : 409);
 
-  await call(db, "POST", "/api/points", { cookie: an, body: { words: [["library", Date.now()]] } });
-  assert.equal(await team(await call(db, "DELETE", "/api/member", { cookie: an })), null);
+  await reply(db, an, "POST", "/api/points", { now: Date.now(), answers: [right("library", Date.now())] });
+  assert.equal(count("points"), 1);
+  assert.equal(await team(await reply(db, an, "DELETE", "/api/member")), null);
   assert.deepEqual([count("points"), count("members"), count("teams")], [0, TEAM_SIZE - 1, 1]);
-  for (const f of friends) await call(db, "DELETE", "/api/account", { cookie: f });
-  assert.deepEqual([count("members"), count("teams"), count("users")], [0, 0, 1]);
+  await reply(db, friend, "DELETE", "/api/account");
+  assert.deepEqual([count("members"), count("teams"), count("users")], [0, 0, TEAM_SIZE]);
 });
 
-test("a word earns its point when it is remembered after a night, once a week", () => {
+test("a point takes a rest, a question the app marks, and the time to answer it", () => {
   const now = Date.UTC(2026, 11, 25, 3);
   const h = 3600_000;
-  const entry = (id: string, ago: number, g: ReviewLog["g"], st: ReviewLog["st"]): ReviewLog => ({ id, t: now - ago * h, k: "recall", g, ms: 1, st });
+  const entry = (id: string, ago: number, g: ReviewLog["g"], st: ReviewLog["st"], k: ReviewLog["k"] = "listen", ms = 2000): ReviewLog => ({ id, t: now - ago * h, k, g, ms, st });
   const log = [
-    entry("old", 200, 3, 2), // last week
+    entry("old", 150, 3, 2), // last week
     entry("fresh", 30, 3, 0), entry("fresh", 5, 3, 1), // met yesterday, remembered today
     entry("new", 4, 3, 0), entry("new", 3, 3, 1), // met today
     entry("failed", 20, 1, 2), entry("failed", 19, 3, 3), // drilled straight after a miss
     entry("twice", 40, 3, 2), entry("twice", 10, 3, 2),
+    entry("judged", 9, 3, 2, "recall"), // "I remembered it"
+    entry("instant", 8, 3, 2, "listen", 50),
     entry("u:note", 6, 3, 2),
   ];
-  assert.deepEqual(remembered(log, now), [["fresh", now - 5 * h], ["twice", now - 40 * h]]);
+  const answers = recent(log, now);
+  assert.ok(!JSON.stringify(answers).includes("u:"), "notes stay on the device");
+  assert.deepEqual(remembered(answers, now, 0).sort(), ["fresh", "twice"]);
+  assert.deepEqual(remembered(answers, now, now - 6 * h), ["fresh"], "only what is new");
+  // Three answers of ten seconds each cannot fit in two seconds.
+  assert.deepEqual(remembered([right("a", now - 2000, { ms: 10_000 }), right("b", now - 1000, { ms: 10_000 }), right("c", now, { ms: 10_000 })], now, 0), ["a"]);
+  assert.deepEqual(remembered([right("a", now + 1)], now, 0), [], "not from the future");
   assert.equal(weekOf(Date.UTC(2026, 11, 20, 17)) - weekOf(Date.UTC(2026, 11, 20, 17) - 1), 1, "Monday 00:00 in Vietnam");
 });
 

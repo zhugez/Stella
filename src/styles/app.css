@@ -4344,15 +4344,24 @@ code {
 }
 .team-board li {
   display: grid;
-  grid-template-columns: 28px 1fr auto;
+  grid-template-columns: 28px 1fr auto auto;
   gap: 8px;
-  align-items: baseline;
-  padding: 9px 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
   border-top: 1px solid var(--line);
 }
 .team-board li.is-me {
   background: var(--card-2);
   border-radius: 8px;
+}
+/* Room for the remove button in every row, so the points line up. */
+.team-board.is-led li {
+  grid-template-columns: 28px 1fr auto 44px;
+}
+.team-waiting li {
+  grid-template-columns: 1fr auto auto;
+  padding-block: 6px;
 }
 .team-board b,
 .team-board em {

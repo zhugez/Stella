@@ -19,7 +19,7 @@ An illustrated IELTS vocabulary and practice app. Every word gets its own painti
 
 Stella is a local-first web app for building IELTS vocabulary. It covers 7,298 words across the six CEFR levels, each with an original illustration, a context sentence, native UK and US recordings, collocations, and a Vietnamese gloss and usage note.
 
-Progress lives in the browser and can be exported as JSON. Signing in with Google is optional and only needed to compete in a team of friends. The server then stores the Google account's id, the open sessions, the team with its nicknames, and which words were remembered this week and last week.
+Progress lives in the browser and can be exported as JSON. Signing in with Google is optional and only needed to compete in a team of friends. The server then stores the Google account's id, the open sessions, the team with its nicknames, and which words earned a point this week and last week.
 
 <table>
   <tr>

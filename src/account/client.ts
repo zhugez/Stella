@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { store, useStore } from "../store/store";
-import { remembered, type AccountState } from "./team";
+import { recent, type AccountState } from "./team";
 
 /** Set while this browser is signed in and in a team; without it nothing is ever sent. */
 const IN_TEAM = "stella:team";
@@ -20,10 +20,10 @@ export async function api<T = AccountState>(method: string, path: string, body?:
   return data;
 }
 
-/** Sends the words remembered this week. The private word list is not part of the game. */
+/** Sends the recent answers for the Worker to count. The private word list is not part of the game. */
 export function sendPoints() {
   const { progress, settings } = store.get();
-  return api("POST", "points", { words: settings.dataset === "open" ? remembered(progress.log) : [] });
+  return api("POST", "points", { now: Date.now(), answers: settings.dataset === "open" ? recent(progress.log) : [] });
 }
 
 /** Keeps the team's board up to date: half a minute after the app opens, and after the last answer. */

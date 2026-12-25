@@ -2,9 +2,9 @@
 
 ## 数据去哪里
 
-词光没有统计或追踪。使用 Google 登录是可选的，仅用于和朋友组队比赛：服务器保存 Google 账号的 ID、登录会话、队伍和昵称，以及本周和上周记住的单词，不保存 Google 姓名或邮箱，并可在「我的」里删除账号。只有点击登录后才会连接 Google。学习进度只保存在当前浏览器的 localStorage，可以在「我的」里导出为 JSON 备份。导入备份时会逐字段校验，畸形数据会被丢弃。
+词光没有统计或追踪。使用 Google 登录是可选的，仅用于和朋友组队比赛：服务器保存 Google 账号的 ID、登录会话、队伍和昵称，以及本周和上周得分的单词（近期作答只用于计分，不保存），不保存 Google 姓名或邮箱，并可在「我的」里删除账号。只有点击登录后才会连接 Google。学习进度只保存在当前浏览器的 localStorage，可以在「我的」里导出为 JSON 备份。导入备份时会逐字段校验，畸形数据会被丢弃。
 
-Word Atlas has no analytics or tracking. Signing in with Google is optional: it is only needed to compete in a team of friends. The server stores the Google account's id, the open sessions, the team with its nicknames, and the words remembered this week and last week, never the Google name or email, and the account can be deleted on the profile page. Google is contacted only after pressing Sign in. Progress lives in the browser's localStorage and can be exported as JSON. Imported backups are validated field by field.
+Word Atlas has no analytics or tracking. Signing in with Google is optional: it is only needed to compete in a team of friends. The server stores the Google account's id, the open sessions, the team with its nicknames, and the words that earned a point this week and last week (recent answers are sent to be counted and not kept), never the Google name or email, and the account can be deleted on the profile page. Google is contacted only after pressing Sign in. Progress lives in the browser's localStorage and can be exported as JSON. Imported backups are validated field by field.
 
 ## 凭据 / Credentials
 

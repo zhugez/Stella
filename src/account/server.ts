@@ -1,6 +1,6 @@
 import { wordMeta } from "../atlas/server";
 import { GOOGLE_CLIENT_ID } from "../config";
-import { cleanName, NICK_MAX, TEAM_NAME_MAX, TEAM_SIZE, weekOf, type AccountState, type Member } from "./team";
+import { cleanName, DAY_MAX, dayOf, NICK_MAX, remembered, TEAM_NAME_MAX, TEAM_SIZE, weekOf, type AccountState, type Member } from "./team";
 
 /** The part of D1 used here; `pnpm check` runs before the Worker types are generated. */
 interface Statement {
@@ -83,14 +83,34 @@ async function fields(request: Request, max = 8192): Promise<Record<string, unkn
   }
 }
 
+/** The code of the team someone leads, or null. The leader is whoever was let in first, so a team is never without one. */
+const led = async (user: string, db: Db) =>
+  (await db
+    .prepare("SELECT team FROM members AS me WHERE user = ? AND joined > 0 AND NOT EXISTS (SELECT 1 FROM members AS other WHERE other.team = me.team AND other.joined > 0 AND (other.joined, other.user) < (me.joined, me.user))")
+    .bind(user)
+    .first<{ team: string }>())?.team ?? null;
+
 async function stateOf(user: string | null, db: Db): Promise<AccountState> {
   if (!user) return { signedIn: false };
-  const team = await db.prepare("SELECT code, name FROM teams JOIN members ON team = code WHERE user = ?").bind(user).first<{ code: string; name: string }>();
+  const team = await db.prepare("SELECT code, name, joined FROM teams JOIN members ON team = code WHERE user = ?").bind(user).first<{ code: string; name: string; joined: number }>();
   if (!team) return { signedIn: true, team: null };
+  const { code, name } = team;
+  if (!team.joined) return { signedIn: true, team: { code: "", name, admitted: false, leader: false, members: [], waiting: [] } };
   const points = "(SELECT count(*) FROM points WHERE week = ? AND points.user = members.user)";
   const week = weekOf(Date.now());
-  const { results } = await db.prepare(`SELECT nick, user = ? AS me, ${points} AS points, ${points} AS last FROM members WHERE team = ? ORDER BY points DESC, joined`).bind(user, week, week - 1, team.code).all<Omit<Member, "me"> & { me: number }>();
-  return { signedIn: true, team: { ...team, members: results.map((m) => ({ ...m, me: !!m.me })) } };
+  const { results } = await db.prepare(`SELECT user AS id, nick, joined, ${points} AS points, ${points} AS last FROM members WHERE team = ? ORDER BY points DESC, joined`).bind(week, week - 1, code).all<Omit<Member, "me"> & { joined: number }>();
+  const leader = (await led(user, db)) !== null;
+  return {
+    signedIn: true,
+    team: {
+      code,
+      name,
+      admitted: true,
+      leader,
+      members: results.filter((m) => m.joined).map(({ joined: _, ...m }) => ({ ...m, me: m.id === user })),
+      waiting: leader ? results.filter((m) => !m.joined).map(({ id, nick }) => ({ id, nick })) : [],
+    },
+  };
 }
 
 async function signIn(request: Request, db: Db) {
@@ -110,13 +130,13 @@ async function signIn(request: Request, db: Db) {
 }
 
 const inTeam = (user: string, db: Db) => db.prepare("SELECT team FROM members WHERE user = ?").bind(user).first<{ team: string }>();
-/** Takes someone out of their team, points and all. A team nobody is left in goes too. */
+/** Takes someone out of their team, points and all. A team with only people waiting left goes too. */
 const leave = (user: string, db: Db) => [
   db.prepare("DELETE FROM points WHERE user = ?").bind(user),
   db.prepare("DELETE FROM members WHERE user = ?").bind(user),
-  db.prepare("DELETE FROM teams WHERE NOT EXISTS (SELECT 1 FROM members WHERE team = code)"),
+  db.prepare("DELETE FROM teams WHERE NOT EXISTS (SELECT 1 FROM members WHERE team = code AND joined > 0)"),
 ];
-const enter = (user: string, code: string, nick: string, db: Db) => db.prepare("INSERT INTO members (user, team, nick, joined) VALUES (?, ?, ?, ?)").bind(user, code, nick, Date.now());
+const enter = (user: string, code: string, nick: string, joined: number, db: Db) => db.prepare("INSERT INTO members (user, team, nick, joined) VALUES (?, ?, ?, ?)").bind(user, code, nick, joined);
 
 async function createTeam(request: Request, user: string, db: Db) {
   const body = await fields(request);
@@ -124,13 +144,14 @@ async function createTeam(request: Request, user: string, db: Db) {
   if (!name || !nick) return refuse(400, "name");
   if (await inTeam(user, db)) return refuse(409, "in_team");
   const code = random(8);
-  await db.batch([db.prepare("INSERT INTO teams (code, name, created) VALUES (?, ?, ?)").bind(code, name, Date.now()), enter(user, code, nick, db)]);
+  await db.batch([db.prepare("INSERT INTO teams (code, name, created) VALUES (?, ?, ?)").bind(code, name, Date.now()), enter(user, code, nick, Date.now(), db)]);
   return answer(200, await stateOf(user, db));
 }
 
 const invited = (code: unknown, db: Db) =>
   db.prepare("SELECT name, (SELECT count(*) FROM members WHERE team = code) AS size FROM teams WHERE code = ?").bind(typeof code === "string" ? code : "").first<{ name: string; size: number }>();
 
+/** Asks to join; the leader decides. */
 async function joinTeam(request: Request, user: string, db: Db) {
   const body = await fields(request);
   const nick = cleanName(body.nick, NICK_MAX);
@@ -139,24 +160,43 @@ async function joinTeam(request: Request, user: string, db: Db) {
   const team = await invited(body.code, db);
   if (!team) return refuse(404, "no_team");
   if (team.size >= TEAM_SIZE) return refuse(409, "full");
-  await enter(user, body.code as string, nick, db).run();
+  await enter(user, body.code as string, nick, 0, db).run();
+  return answer(200, await stateOf(user, db));
+}
+
+/** What only the leader may do: let someone in, turn away or remove a member, and change the invite link. */
+async function manage(action: string, id: string | null, user: string, db: Db) {
+  const team = await led(user, db);
+  if (!team) return refuse(403, "not_leader");
+  if (action === "POST code") await db.prepare("UPDATE teams SET code = ? WHERE code = ?").bind(random(8), team).run();
+  else {
+    const member = await db.prepare("SELECT joined FROM members WHERE user = ? AND team = ?").bind(id ?? "", team).first<{ joined: number }>();
+    if (!member) return refuse(404, "no_member");
+    if (action === "DELETE member") await db.batch(leave(id!, db));
+    else if (!member.joined) await db.prepare("UPDATE members SET joined = ? WHERE user = ?").bind(Date.now(), id!).run();
+  }
   return answer(200, await stateOf(user, db));
 }
 
 /**
- * Records the words remembered this week; sending them again changes nothing.
- * ponytail: the browser says what was remembered, so an altered one can lie. Fine among friends; a public board would need the answers checked here.
+ * Counts the answers that are new since the last time; the browser only reports what was answered.
+ * ponytail: every answer is in the public word data, so a script that plays along in real time still scores, up to the daily limit. A board with prizes would need more than this.
  */
 async function addPoints(request: Request, user: string, db: Db) {
-  const { words } = await fields(request, 500_000);
-  if (!Array.isArray(words)) return refuse(400, "words");
-  if (await inTeam(user, db)) {
+  const body = await fields(request, 1_000_000);
+  if (!Array.isArray(body.answers) || typeof body.now !== "number") return refuse(400, "answers");
+  const member = await db.prepare("SELECT synced FROM members WHERE user = ? AND joined > 0").bind(user).first<{ synced: number }>();
+  if (member) {
     const now = Date.now();
-    const week = weekOf(now);
-    const good = words.filter((w) => Array.isArray(w) && typeof w[0] === "string" && typeof w[1] === "number" && w[1] <= now + 60_000 && weekOf(w[1]) === week && wordMeta(w[0]));
+    const [week, day, skew] = [weekOf(now), dayOf(now), now - body.now];
+    // Moved to this clock, so a device whose own is wrong is counted right. Ten seconds are for a slow connection.
+    const words = remembered(body.answers.map((a) => (Array.isArray(a) ? [a[0], a[1] + skew, ...a.slice(2)] : a)), now, member.synced - 10_000).filter((w) => wordMeta(w));
     await db.batch([
       db.prepare("DELETE FROM points WHERE week < ?").bind(week - 1),
-      db.prepare("INSERT OR IGNORE INTO points (week, user, word) SELECT ?, ?, value FROM json_each(?)").bind(week, user, JSON.stringify(good.map((w) => w[0]))),
+      db
+        .prepare("INSERT OR IGNORE INTO points (week, user, word, day) SELECT ?1, ?2, value, ?3 FROM json_each(?4) WHERE value NOT IN (SELECT word FROM points WHERE week = ?1 AND user = ?2) LIMIT max(0, ?5 - (SELECT count(*) FROM points WHERE user = ?2 AND week >= ?1 - 1 AND day = ?3))")
+        .bind(week, user, day, JSON.stringify(words), DAY_MAX),
+      db.prepare("UPDATE members SET synced = ? WHERE user = ?").bind(now, user),
     ]);
   }
   return answer(200, await stateOf(user, db));
@@ -182,6 +222,7 @@ export async function accountApi(request: Request, db: Db): Promise<Response> {
       return signedOut();
     }
     if (!user) return refuse(401, "signed_out");
+    const id = url.searchParams.get("id");
     switch (action) {
       case "POST team":
         return await createTeam(request, user, db);
@@ -189,7 +230,11 @@ export async function accountApi(request: Request, db: Db): Promise<Response> {
         return await joinTeam(request, user, db);
       case "POST points":
         return await addPoints(request, user, db);
+      case "POST code":
+      case "PATCH member":
+        return await manage(action, id, user, db);
       case "DELETE member":
+        if (id && id !== user) return await manage(action, id, user, db);
         await db.batch(leave(user, db));
         return answer(200, await stateOf(user, db));
       case "DELETE account":

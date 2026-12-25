@@ -19,7 +19,7 @@
 
 Stella là web app chạy cục bộ, không cần đăng ký, dùng để xây vốn từ vựng IELTS. Bộ dữ liệu gồm 7.298 từ trải đều sáu bậc CEFR. Mỗi từ có tranh minh hoạ, câu ví dụ theo ngữ cảnh, bản ghi âm giọng bản ngữ UK và US, cụm từ thường đi kèm (collocation), và phần giải nghĩa kèm ghi chú dùng từ bằng tiếng Việt.
 
-Toàn bộ tiến độ học nằm trong trình duyệt và xuất ra được thành file JSON. Đăng nhập bằng Google là tùy chọn, chỉ cần khi muốn thi đua cùng nhóm bạn. Khi đó server lưu mã tài khoản Google, các phiên đăng nhập, nhóm và biệt danh, cùng những từ đã nhớ đúng trong tuần này và tuần trước.
+Toàn bộ tiến độ học nằm trong trình duyệt và xuất ra được thành file JSON. Đăng nhập bằng Google là tùy chọn, chỉ cần khi muốn thi đua cùng nhóm bạn. Khi đó server lưu mã tài khoản Google, các phiên đăng nhập, nhóm và biệt danh, cùng những từ được điểm trong tuần này và tuần trước.
 
 <table>
   <tr>
