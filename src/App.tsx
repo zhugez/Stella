@@ -164,13 +164,14 @@ function Shell({ children }: { children: ReactNode }) {
   return (
     <div className={`app ${focus ? "is-focus" : ""}`}>
       <BookWorld page={route.page} dark={dark} word={word} />
-      {noel && (
-        <div className="snow" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
-      )}
+      {noel &&
+        ["left", "words", "right"].map((strip) => (
+          <div key={strip} className="snow" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+        ))}
       {!focus && (
         <header className={`topbar ${noel ? "is-noel" : ""}`}>
           <Link className="topbar-logo" href="/">
