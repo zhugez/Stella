@@ -5,7 +5,7 @@ import { animalsOf, DAY_MAX, daysLeft, GOAL_EACH, NICK_MAX, standing, TEAM_NAME_
 import { GOOGLE_CLIENT_ID } from "../config";
 import { LOCALE, tr, useLang, useT, type TranslationKey } from "../i18n";
 import { store } from "../store/store";
-import { Animal, Race } from "./Race";
+import { Animal, AnimalPicker, Race } from "./Race";
 import { toast } from "./Toast";
 
 interface GoogleId {
@@ -33,7 +33,7 @@ const loadGoogle = () =>
     document.head.appendChild(s);
   }));
 
-const WHY: Record<string, TranslationKey> = { full: "team_full", no_team: "team_gone", in_team: "team_already", name: "team_bad_name" };
+const WHY: Record<string, TranslationKey> = { full: "team_full", no_team: "team_gone", in_team: "team_already", name: "team_bad_name", animal_taken: "team_animal_taken" };
 const explain = (e: Error) => toast(tr(WHY[e.message] ?? "account_failed"), "warn");
 
 /** Signs in. Progress made here with another account is never mixed into this one. */
@@ -52,9 +52,6 @@ async function catchUp(s: AccountState): Promise<AccountState> {
   return s.team ? sendPoints().catch(() => s) : s;
 }
 
-/** Before there is a team, your own animal waits at the foot of the mountain. */
-const WAITING: Member[] = [{ id: "me", nick: "", me: true, points: 0, last: 0 }];
-
 /** The account, which carries progress from device to device, and the team. */
 export function Account() {
   const t = useT();
@@ -62,6 +59,8 @@ export function Account() {
   const [state, setState] = useState<AccountState | "loading" | "offline">("loading");
   const [code, setCode] = useState(() => new URLSearchParams(location.search).get("join"));
   const [invite, setInvite] = useState<string | null>(null);
+  /** The animal chosen before there is a team. */
+  const [animal, setAnimal] = useState(-1);
   /** Runs a change; the answer is the new state. */
   const run = useCallback((change: Promise<AccountState>) => change.then(setState, explain), []);
 
@@ -100,6 +99,8 @@ export function Account() {
 
   const known = typeof state === "object" ? state : null;
   const team = known?.signedIn ? known.team : null;
+  // Before there is a team, your own animal waits at the foot of the mountain.
+  const crew: Member[] = team?.members ?? [{ id: known?.signedIn ? known.id : "me", nick: "", me: true, points: 0, last: 0, animal }];
   // An invitation has done its work once its team is this one. Someone still waiting is not told the code.
   const arrived = !!team && (team.admitted ? team.code === code : team.name === invite);
   const pending = arrived ? null : invite;
@@ -110,7 +111,7 @@ export function Account() {
   return (
     <section className="panel team" ref={panel} aria-busy={state === "loading"}>
       <Race
-        members={team?.admitted ? team.members : WAITING}
+        members={crew}
         title={team?.admitted ? team.name : t("team_title")}
         lead={team?.admitted ? standingText(team.members) : undefined}
         note={team?.admitted ? t(daysLeft(Date.now()) === 1 ? "team_last_day" : "team_days_left").replace("{n}", String(daysLeft(Date.now()))) : undefined}
@@ -123,7 +124,7 @@ export function Account() {
           <SignIn onCredential={(credential) => run(enter(credential))} />
         </>
       )}
-      {known?.signedIn && !team && <Enter key={pending ?? ""} code={pending && code} run={run} />}
+      {known?.signedIn && !team && <Enter key={pending ?? ""} code={pending && code} animal={animal} shown={animalsOf(crew).get(crew[0].id)!} onAnimal={setAnimal} run={run} />}
       {team && !team.admitted && (
         <>
           <p>{t("team_waiting").replace("{team}", team.name)}</p>
@@ -201,7 +202,8 @@ function SignIn({ onCredential }: { onCredential: (credential: string) => void }
 }
 
 /** Join the team of an invitation, or make one. */
-function Enter({ code, run }: { code: string | null; run: (change: Promise<AccountState>) => Promise<void> }) {
+/** `shown` is the animal on the mountain, also while none is chosen. */
+function Enter({ code, animal, shown, onAnimal, run }: { code: string | null; animal: number; shown: number; onAnimal: (n: number) => void; run: (change: Promise<AccountState>) => Promise<void> }) {
   const t = useT();
   const [name, setName] = useState("");
   const [nick, setNick] = useState(() => [...store.get().settings.name].slice(0, NICK_MAX).join(""));
@@ -209,7 +211,7 @@ function Enter({ code, run }: { code: string | null; run: (change: Promise<Accou
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setBusy(true);
-    await run((code ? api("POST", "member", { code, nick }) : api("POST", "team", { name, nick })).then((s) => sendPoints().catch(() => s)));
+    await run((code ? api("POST", "member", { code, nick, animal }) : api("POST", "team", { name, nick, animal })).then((s) => sendPoints().catch(() => s)));
     setBusy(false);
   };
   return (
@@ -227,6 +229,11 @@ function Enter({ code, run }: { code: string | null; run: (change: Promise<Accou
         {t("team_nick")}
         <input className="onboard-name" value={nick} maxLength={NICK_MAX} required onChange={(e) => setNick(e.target.value)} />
       </label>
+      <div className="team-animal">
+        <span>{t("team_animal")}</span>
+        <AnimalPicker mine={shown} onPick={onAnimal} />
+        {code && <p className="muted">{t("team_animal_note")}</p>}
+      </div>
       <p className="muted">{t("team_consent")}</p>
       <button className="btn btn-primary" disabled={busy}>
         {t(code ? "team_join" : "team_make")}
@@ -248,6 +255,7 @@ function Board({ team, run }: { team: Team; run: (change: Promise<AccountState>)
   const total = members.reduce((n, m) => n + m.points, 0);
   const best = Math.max(...members.map((m) => m.last));
   const animals = animalsOf(members);
+  const mine = animals.get(members.find((m) => m.me)!.id)!;
   const remove = (id: string) => run(api("DELETE", `member?id=${id}`));
   const share = async () => {
     const link = `${location.origin}/me?join=${team.code}`;
@@ -281,6 +289,12 @@ function Board({ team, run }: { team: Team; run: (change: Promise<AccountState>)
           <Link2 size={18} /> {t("team_share")}
         </button>
       </div>
+      <details className="team-all">
+        <summary>
+          <Animal n={mine} /> {t("team_animal_change")} <ChevronDown size={18} aria-hidden="true" />
+        </summary>
+        <AnimalPicker mine={mine} taken={new Map(members.filter((m) => !m.me && m.animal >= 0).map((m) => [m.animal, m.nick]))} onPick={(animal) => run(api("POST", "animal", { animal }))} />
+      </details>
       <details className="team-all">
         <summary>
           {t("team_all").replace("{n}", String(members.length))} <ChevronDown size={18} aria-hidden="true" />

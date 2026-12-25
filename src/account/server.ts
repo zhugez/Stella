@@ -1,6 +1,6 @@
 import { wordMeta } from "../atlas/server";
 import { GOOGLE_CLIENT_ID } from "../config";
-import { cleanName, DAY_MAX, dayOf, NICK_MAX, remembered, TEAM_NAME_MAX, TEAM_SIZE, weekOf, type AccountState, type Member } from "./team";
+import { cleanName, DAY_MAX, dayOf, NICK_MAX, remembered, TEAM_NAME_MAX, TEAM_SIZE, weekOf, type AccountState, type Member, isAnimal } from "./team";
 
 /** The part of D1 used here; `pnpm check` runs before the Worker types are generated. */
 interface Statement {
@@ -92,13 +92,13 @@ const led = async (user: string, db: Db) =>
 
 async function stateOf(user: string | null, db: Db): Promise<AccountState> {
   if (!user) return { signedIn: false };
-  const team = await db.prepare("SELECT code, name, joined FROM teams JOIN members ON team = code WHERE user = ?").bind(user).first<{ code: string; name: string; joined: number }>();
+  const team = await db.prepare("SELECT code, name, joined, nick, animal FROM teams JOIN members ON team = code WHERE user = ?").bind(user).first<{ code: string; name: string; joined: number; nick: string; animal: number }>();
   if (!team) return { signedIn: true, id: user, team: null };
-  const { code, name } = team;
-  if (!team.joined) return { signedIn: true, id: user, team: { code: "", name, admitted: false, leader: false, members: [], waiting: [] } };
+  const { code, name, nick, animal } = team;
+  if (!team.joined) return { signedIn: true, id: user, team: { code: "", name, admitted: false, leader: false, members: [{ id: user, nick, animal, me: true, points: 0, last: 0 }], waiting: [] } };
   const points = "(SELECT count(*) FROM points WHERE week = ? AND points.user = members.user)";
   const week = weekOf(Date.now());
-  const { results } = await db.prepare(`SELECT user AS id, nick, joined, ${points} AS points, ${points} AS last FROM members WHERE team = ? ORDER BY points DESC, joined`).bind(week, week - 1, code).all<Omit<Member, "me"> & { joined: number }>();
+  const { results } = await db.prepare(`SELECT user AS id, nick, animal, joined, ${points} AS points, ${points} AS last FROM members WHERE team = ? ORDER BY points DESC, joined`).bind(week, week - 1, code).all<Omit<Member, "me"> & { joined: number }>();
   const leader = (await led(user, db)) !== null;
   return {
     signedIn: true,
@@ -137,7 +137,10 @@ const leave = (user: string, db: Db) => [
   db.prepare("DELETE FROM members WHERE user = ?").bind(user),
   db.prepare("DELETE FROM teams WHERE NOT EXISTS (SELECT 1 FROM members WHERE team = code AND joined > 0)"),
 ];
-const enter = (user: string, code: string, nick: string, joined: number, db: Db) => db.prepare("INSERT INTO members (user, team, nick, joined) VALUES (?, ?, ?, ?)").bind(user, code, nick, joined);
+const enter = (user: string, code: string, nick: string, animal: unknown, joined: number, db: Db) =>
+  db.prepare("INSERT INTO members (user, team, nick, animal, joined) VALUES (?, ?, ?, ?, ?)").bind(user, code, nick, isAnimal(animal) ? animal : -1, joined);
+/** Whether someone in the team has already chosen an animal; `members` is the one who would like it. */
+const chosen = "EXISTS (SELECT 1 FROM members AS other WHERE other.team = members.team AND other.user <> members.user AND other.joined > 0 AND other.animal = ?1)";
 
 async function createTeam(request: Request, user: string, db: Db) {
   const body = await fields(request);
@@ -145,7 +148,7 @@ async function createTeam(request: Request, user: string, db: Db) {
   if (!name || !nick) return refuse(400, "name");
   if (await inTeam(user, db)) return refuse(409, "in_team");
   const code = random(8);
-  await db.batch([db.prepare("INSERT INTO teams (code, name, created) VALUES (?, ?, ?)").bind(code, name, Date.now()), enter(user, code, nick, Date.now(), db)]);
+  await db.batch([db.prepare("INSERT INTO teams (code, name, created) VALUES (?, ?, ?)").bind(code, name, Date.now()), enter(user, code, nick, body.animal, Date.now(), db)]);
   return answer(200, await stateOf(user, db));
 }
 
@@ -161,7 +164,15 @@ async function joinTeam(request: Request, user: string, db: Db) {
   const team = await invited(body.code, db);
   if (!team) return refuse(404, "no_team");
   if (team.size >= TEAM_SIZE) return refuse(409, "full");
-  await enter(user, body.code as string, nick, 0, db).run();
+  await enter(user, body.code as string, nick, body.animal, 0, db).run();
+  return answer(200, await stateOf(user, db));
+}
+
+/** Changes your animal, unless someone else in the team chose it first. */
+async function chooseAnimal(request: Request, user: string, db: Db) {
+  const { animal } = await fields(request);
+  if (!isAnimal(animal)) return refuse(400, "animal");
+  if (!(await db.prepare(`UPDATE members SET animal = ?1 WHERE user = ?2 AND joined > 0 AND NOT ${chosen} RETURNING animal`).bind(animal, user).first())) return refuse(409, "animal_taken");
   return answer(200, await stateOf(user, db));
 }
 
@@ -171,10 +182,11 @@ async function manage(action: string, id: string | null, user: string, db: Db) {
   if (!team) return refuse(403, "not_leader");
   if (action === "POST code") await db.prepare("UPDATE teams SET code = ? WHERE code = ?").bind(random(8), team).run();
   else {
-    const member = await db.prepare("SELECT joined FROM members WHERE user = ? AND team = ?").bind(id ?? "", team).first<{ joined: number }>();
+    const member = await db.prepare("SELECT joined, animal FROM members WHERE user = ? AND team = ?").bind(id ?? "", team).first<{ joined: number; animal: number }>();
     if (!member) return refuse(404, "no_member");
     if (action === "DELETE member") await db.batch(leave(id!, db));
-    else if (!member.joined) await db.prepare("UPDATE members SET joined = ? WHERE user = ?").bind(Date.now(), id!).run();
+    // The animal they asked for may be gone by now; then the app finds them another.
+    else if (!member.joined) await db.prepare(`UPDATE members SET joined = ?2, animal = CASE WHEN ${chosen} THEN -1 ELSE animal END WHERE user = ?3`).bind(member.animal, Date.now(), id!).run();
   }
   return answer(200, await stateOf(user, db));
 }
@@ -251,6 +263,8 @@ export async function accountApi(request: Request, db: Db): Promise<Response> {
         return await createTeam(request, user, db);
       case "POST member":
         return await joinTeam(request, user, db);
+      case "POST animal":
+        return await chooseAnimal(request, user, db);
       case "POST points":
         return await addPoints(request, user, db);
       case "POST code":

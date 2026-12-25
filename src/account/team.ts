@@ -18,8 +18,10 @@ export interface Member {
   points: number;
   /** Points of the week before. */
   last: number;
+  /** The one they chose, or -1. `animalsOf` knows what everyone ends up with. */
+  animal: number;
 }
-/** `waiting` is for the leader's eyes only; `members` starts empty for someone still waiting to be let in. */
+/** `waiting` is for the leader's eyes only; someone still waiting to be let in finds only themselves in `members`. */
 export interface Team {
   /** For the invite link; empty until you are let in. */
   code: string;
@@ -53,18 +55,19 @@ export function campsOf(points: number[]): number[] {
   return points.map((p, i) => (i < climbing ? (above = Math.max(climbing - 1 - i, Math.min(above - 1, Math.round((p / top) * (CAMPS - 1))))) : -1));
 }
 
-const ANIMALS = 12;
-/** Everyone's own animal. It comes from the id, so it stays when others come and go, unless two would be the same. */
-export function animalsOf(members: Member[]): Map<string, number> {
-  const taken = new Map<string, number>();
-  for (const { id } of [...members].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+export const ANIMALS = 20;
+export const isAnimal = (n: unknown): n is number => Number.isInteger(n) && (n as number) >= 0 && (n as number) < ANIMALS;
+/** Everyone's animal: the one they chose, else one that comes from their id and that nobody has, as long as there are enough. */
+export function animalsOf(members: Pick<Member, "id" | "animal">[]): Map<string, number> {
+  const out = new Map(members.filter((m) => isAnimal(m.animal)).map((m) => [m.id, m.animal]));
+  const uses = Array.from({ length: ANIMALS }, (_, n) => [...out.values()].filter((x) => x === n).length);
+  for (const { id } of members.filter((m) => !out.has(m.id)).sort((a, b) => (a.id < b.id ? -1 : 1))) {
     let n = hashSeed(id) % ANIMALS;
-    // With more people than animals, a second round begins.
-    const used = [...taken.values()].slice(taken.size - (taken.size % ANIMALS));
-    while (used.includes(n)) n = (n + 1) % ANIMALS;
-    taken.set(id, n);
+    while (uses[n] > Math.min(...uses)) n = (n + 1) % ANIMALS;
+    uses[n]++;
+    out.set(id, n);
   }
-  return taken;
+  return out;
 }
 export type AccountState = { signedIn: false } | { signedIn: true; id: string; team: Team | null };
 

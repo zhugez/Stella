@@ -4412,7 +4412,7 @@ code {
 .animal {
   display: block;
   aspect-ratio: 1;
-  background: url("/brand/climbers.webp") 0 0 / 400% 300%;
+  background: url("/brand/animals.webp") 0 0 / 400% 500%;
 }
 .race-art .animal {
   position: absolute;
@@ -4699,6 +4699,73 @@ code {
 }
 .me-grid > .team::before {
   display: none;
+}
+.team-animal {
+  display: grid;
+  gap: 8px;
+}
+.team-animal > span {
+  font-size: 14px;
+  font-weight: 600;
+}
+.team-animal > p {
+  margin: 0;
+}
+.animal-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 8px;
+}
+@media (min-width: 900px) {
+  .animal-picker {
+    grid-template-columns: repeat(10, 1fr);
+  }
+}
+.animal-picker button {
+  min-width: 0;
+  padding: 8px 6px 6px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r);
+  background: var(--card-2);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    translate 0.2s var(--ease);
+}
+.animal-picker .animal {
+  max-width: 72px;
+  margin-inline: auto;
+}
+.animal-picker small {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.animal-picker button[aria-pressed="true"] {
+  border-color: var(--ochre);
+  background: var(--ochre-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+.animal-picker button:disabled {
+  cursor: not-allowed;
+  background: none;
+  border-style: dashed;
+}
+.animal-picker button:disabled .animal {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .animal-picker button:enabled:hover {
+    translate: 0 -3px;
+  }
+}
+.team-all > summary > .animal {
+  width: 32px;
 }
 .team-board .animal {
   width: 38px;

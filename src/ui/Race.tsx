@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { animalsOf, CAMPS, campsOf, GOAL_EACH, type Member } from "../account/team";
+import { ANIMALS, animalsOf, CAMPS, campsOf, GOAL_EACH, type Member } from "../account/team";
 import { useT } from "../i18n";
 
 /** The eight camps on the trail, in percent of the picture, lowest first. `left`: the flag points away from the mountain. */
@@ -17,9 +17,29 @@ const TRAIL: { x: number; y: number; left?: boolean }[] = [
 const PAGE = [52, 61.5, 71, 42.5, 80.5, 90, 23, 33].map((x) => ({ x, y: 85.5 }));
 const at = ({ x, y }: { x: number; y: number }) => `${x}cqw ${y}cqh`;
 
-/** One of the twelve paper animals. */
+/** One of the twenty paper animals. */
 export function Animal({ n }: { n: number }) {
-  return <i className="animal" aria-hidden="true" style={{ backgroundPosition: `${((n % 4) / 3) * 100}% ${(Math.floor(n / 4) / 2) * 100}%` }} />;
+  return <i className="animal" aria-hidden="true" style={{ backgroundPosition: `${((n % 4) / 3) * 100}% ${(Math.floor(n / 4) / 4) * 100}%` }} />;
+}
+
+/** All twenty to choose from. The ones in `taken` belong to the people named there. */
+export function AnimalPicker({ mine, taken, onPick }: { mine: number; taken?: Map<number, string>; onPick: (n: number) => void }) {
+  const t = useT();
+  const names = t("animals").split(",");
+  return (
+    <div className="animal-picker" role="group" aria-label={t("team_animal")}>
+      {Array.from({ length: ANIMALS }, (_, n) => {
+        const owner = taken?.get(n);
+        const label = owner ? t("team_animal_of").replace("{animal}", names[n]).replace("{name}", owner) : names[n];
+        return (
+          <button key={n} type="button" aria-pressed={n === mine} aria-label={label} title={label} disabled={!!owner} onClick={() => onPick(n)}>
+            <Animal n={n} />
+            <small aria-hidden="true">{owner ?? names[n]}</small>
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 /**

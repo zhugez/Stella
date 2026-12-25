@@ -4,14 +4,17 @@ import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import { wordIds } from "../atlas/server";
 import { GOOGLE_CLIENT_ID } from "../config";
+import { en } from "../i18n/en";
+import { vi } from "../i18n/vi";
+import { zh } from "../i18n/zh";
 import type { ReviewLog } from "../store/store";
 import { accountApi, googleUser, type Db } from "./server";
-import { cleanName, DAY_MAX, recent, remembered, TEAM_SIZE, weekOf, type AccountState, type Answer, animalsOf, CAMPS, campsOf, daysLeft, standing, type Member } from "./team";
+import { ANIMALS, cleanName, DAY_MAX, recent, remembered, TEAM_SIZE, weekOf, type AccountState, type Answer, animalsOf, CAMPS, campsOf, daysLeft, standing, type Member } from "./team";
 
 /** D1 over an in-memory SQLite with the real schema. */
 function database() {
   const raw = new DatabaseSync(":memory:");
-  raw.exec("PRAGMA foreign_keys = ON;" + ["0001_account", "0002_team", "0003_save"].map((f) => readFileSync(`migrations/${f}.sql`, "utf8")).join(""));
+  raw.exec("PRAGMA foreign_keys = ON;" + ["0001_account", "0002_team", "0003_save", "0004_animal"].map((f) => readFileSync(`migrations/${f}.sql`, "utf8")).join(""));
   const prepare = (sql: string, values: (string | number)[] = []): ReturnType<Db["prepare"]> => ({
     bind: (...v) => prepare(sql, v),
     first: async <T>() => (raw.prepare(sql).get(...values) as T | undefined) ?? null,
@@ -137,7 +140,7 @@ test("the leader decides who gets in and who goes", async () => {
 
   const binh = await signIn(db, { sub: "binh" });
   const asked = (await team(await reply(db, binh, "POST", "/api/member", { code: made.code, nick: "Bình" })))!;
-  assert.deepEqual(asked, { code: "", name: "Lớp IELTS", admitted: false, leader: false, members: [], waiting: [] }, "someone waiting sees nobody");
+  assert.deepEqual({ ...asked, members: asked!.members.map((m) => m.nick) }, { code: "", name: "Lớp IELTS", admitted: false, leader: false, members: ["Bình"], waiting: [] }, "someone waiting sees nobody else");
   await reply(db, binh, "POST", "/api/points", { now: Date.now(), answers: [right("library", Date.now())] });
   assert.equal(count("points"), 0, "and earns nothing");
   const { waiting, members } = (await team(await reply(db, an, "GET", "/api/session")))!;
@@ -279,12 +282,36 @@ test("progress is kept per account, and a device that is behind cannot overwrite
   assert.equal(count("saves"), 0);
 });
 
+test("an animal belongs to whoever chose it first", async () => {
+  const { db } = database();
+  const [an, binh, chi] = [await signIn(db, { sub: "an" }), await signIn(db, { sub: "binh" }), await signIn(db, { sub: "chi" })];
+  type In = { id: string; team: { code: string; members: Member[]; waiting: { id: string }[] } };
+  const send = async (cookie: string, method: string, path: string, body?: object) => (await call(db, method, path, { cookie, body })).json() as Promise<In & { error?: string }>;
+  const animals = async () => Object.fromEntries((await send(an, "GET", "/api/session")).team.members.map((m) => [m.nick, m.animal]));
+  const { code } = (await send(an, "POST", "/api/team", { name: "T", nick: "An", animal: 3 })).team;
+  assert.equal((await send(binh, "POST", "/api/member", { code, nick: "Binh", animal: 3 })).team.members[0].animal, 3, "a wish, until the leader lets them in");
+  await send(chi, "POST", "/api/member", { code, nick: "Chi", animal: 99 });
+  assert.equal((await send(binh, "POST", "/api/animal", { animal: 5 })).error, "animal_taken", "not in the team yet");
+  for (const { id } of (await send(an, "GET", "/api/session")).team.waiting) await send(an, "PATCH", `/api/member?id=${id}`);
+  assert.deepEqual(await animals(), { An: 3, Binh: -1, Chi: -1 });
+  assert.equal((await send(binh, "POST", "/api/animal", { animal: 3 })).error, "animal_taken");
+  await send(binh, "POST", "/api/animal", { animal: 5 });
+  await send(an, "POST", "/api/animal", { animal: 0 });
+  await send(chi, "POST", "/api/animal", { animal: 3 });
+  assert.deepEqual(await animals(), { An: 0, Binh: 5, Chi: 3 });
+  for (const animal of [ANIMALS, -1, 1.5, "3", null]) assert.equal((await send(an, "POST", "/api/animal", { animal })).error, "animal");
+});
+
+test("every animal has a name in every language", () => {
+  for (const { animals } of [vi, en, zh]) assert.equal(new Set(animals!.split(",")).size, ANIMALS);
+});
+
 test("names are one clean line", () => {
   assert.equal(cleanName("  Mai \n Anh\u202e ", 24), "Mai Anh");
   for (const bad of ["", " \u200b ", "x".repeat(25), 5, undefined]) assert.equal(cleanName(bad, 24), null);
 });
 
-const people = (...points: number[]): Member[] => points.map((p, i) => ({ id: `u${i}`, nick: `N${i}`, me: i === 0, points: p, last: 0 }));
+const people = (...points: number[]): Member[] => points.map((p, i) => ({ id: `u${i}`, nick: `N${i}`, me: i === 0, points: p, last: 0, animal: -1 }));
 
 test("on the mountain nobody shares a camp or stands above a better score", () => {
   assert.deepEqual(campsOf([62, 47, 47, 31, 18]), [7, 5, 4, 3, 2]);
@@ -301,10 +328,16 @@ test("on the mountain nobody shares a camp or stands above a better score", () =
 });
 
 test("everyone has their own animal, whatever the order of the board", () => {
-  const all = people(...Array(12).fill(1));
-  assert.equal(new Set(animalsOf(all).values()).size, 12);
+  const all = people(...Array(ANIMALS).fill(1));
+  assert.equal(new Set(animalsOf(all).values()).size, ANIMALS);
   assert.deepEqual([...animalsOf([...all].reverse())], [...animalsOf(all)]);
-  assert.ok([...animalsOf(people(...Array(30).fill(1))).values()].every((n) => n >= 0 && n < 12));
+  const crowd = [...animalsOf(people(...Array(30).fill(1))).values()];
+  assert.ok(crowd.every((n) => n >= 0 && n < ANIMALS) && new Set(crowd).size === ANIMALS);
+  // Whoever chose keeps theirs; the others make room.
+  const wish = animalsOf(all)[Symbol.iterator]().next().value![1];
+  const after = animalsOf(all.map((m, i) => (i === 7 ? { ...m, animal: wish } : m)));
+  assert.equal(after.get("u7"), wish);
+  assert.equal(new Set(after.values()).size, ANIMALS);
 });
 
 test("the board says whom to catch up with", () => {
