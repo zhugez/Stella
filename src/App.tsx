@@ -9,6 +9,7 @@ import { AtlasContext, useAtlas, useEntry } from "./atlas/context";
 import { loadOpenAtlas, loadPrivateAtlas } from "./atlas/data";
 import type { Atlas } from "./atlas/types";
 import { REPO_URL, SUPPORT_URL } from "./config";
+import { play } from "./lib/audio";
 import { isNoteId, withNotes } from "./lib/notes";
 import { isNoel } from "./lib/noel";
 import { setTheme } from "./lib/motion";
@@ -277,7 +278,10 @@ function WordSheet({ id }: { id: string | null }) {
     (d: number) => {
       if (!ref || isNoteId(ref.id)) return;
       const n = atlas.words[ref.order + d];
-      if (n) go(currentLocation().route, n.id, true);
+      if (!n) return;
+      go(currentLocation().route, n.id, true);
+      const { autoplay, accent } = store.get().settings;
+      if (autoplay) void play(atlas.audio(n, accent), n.word, accent);
     },
     [atlas, ref],
   );
