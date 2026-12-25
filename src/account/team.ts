@@ -29,7 +29,7 @@ export interface Team {
   members: Member[];
   waiting: { id: string; nick: string }[];
 }
-export type AccountState = { signedIn: false } | { signedIn: true; team: Team | null };
+export type AccountState = { signedIn: false } | { signedIn: true; id: string; team: Team | null };
 
 const DAY = 86400000;
 // Weeks begin on Monday at 00:00 in Vietnam, for everyone. 5 January 1970 was a Monday.

@@ -1,9 +1,9 @@
 import { Check, Link2, LogIn, LogOut, RefreshCw, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { api, sendPoints } from "../account/client";
+import { api, disown, foreign, sendPoints, sync, useSyncStatus, vacate } from "../account/client";
 import { DAY_MAX, GOAL_EACH, NICK_MAX, TEAM_NAME_MAX, type AccountState, type Team } from "../account/team";
 import { GOOGLE_CLIENT_ID } from "../config";
-import { tr, useLang, useT, type TranslationKey } from "../i18n";
+import { LOCALE, tr, useLang, useT, type TranslationKey } from "../i18n";
 import { store } from "../store/store";
 import { toast } from "./Toast";
 
@@ -35,7 +35,23 @@ const loadGoogle = () =>
 const WHY: Record<string, TranslationKey> = { full: "team_full", no_team: "team_gone", in_team: "team_already", name: "team_bad_name" };
 const explain = (e: Error) => toast(tr(WHY[e.message] ?? "account_failed"), "warn");
 
-/** Signing in, and the team it is for. */
+/** Signs in. Progress made here with another account is never mixed into this one. */
+async function enter(credential: string): Promise<AccountState> {
+  const s = await api("POST", "session", { credential });
+  if (s.signedIn && foreign(s.id)) {
+    if (!confirm(tr("sync_other"))) return api("DELETE", "session");
+    await vacate();
+  }
+  return catchUp(s);
+}
+/** Brings progress in step, then the points; neither stops the page from showing the account. */
+async function catchUp(s: AccountState): Promise<AccountState> {
+  if (!s.signedIn) return s;
+  await sync().catch(() => null);
+  return s.team ? sendPoints().catch(() => s) : s;
+}
+
+/** The account, which carries progress from device to device, and the team. */
 export function Account() {
   const t = useT();
   const panel = useRef<HTMLElement>(null);
@@ -51,7 +67,10 @@ export function Account() {
     const load = () => {
       if (document.hidden) return;
       api("GET", "session")
-        .then((s) => (s.signedIn && s.team ? sendPoints().catch(() => s) : s))
+        .then((s) => {
+          if (live) setState(s);
+          return catchUp(s);
+        })
         .then((s) => live && setState(s), () => live && setState((old) => (old === "loading" ? "offline" : old)));
     };
     load();
@@ -92,7 +111,7 @@ export function Account() {
       {known && !known.signedIn && (
         <>
           <p className="muted">{t("team_note")}</p>
-          <SignIn onCredential={(credential) => run(api("POST", "session", { credential }))} />
+          <SignIn onCredential={(credential) => run(enter(credential))} />
         </>
       )}
       {known?.signedIn && !team && <Enter key={pending ?? ""} code={pending && code} run={run} />}
@@ -109,17 +128,26 @@ export function Account() {
       {team?.admitted && <Board team={team} run={run} />}
       {known?.signedIn && (
         <p className="muted team-account">
-          {t("account_on")}{" "}
-          <button className="link" onClick={() => run(api("DELETE", "session"))}>
+          <SyncLine />{" "}
+          <button className="link" onClick={() => run(sync().catch(() => null).then(() => api("DELETE", "session")))}>
             {t("account_sign_out")}
           </button>{" "}
-          <button className="link" onClick={() => confirm(t("account_delete_confirm")) && run(api("DELETE", "account"))}>
+          <button className="link" onClick={() => confirm(t("account_delete_confirm")) && run(api("DELETE", "account").then((s) => (disown(), s)))}>
             {t("account_delete")}
           </button>
         </p>
       )}
     </section>
   );
+}
+
+function SyncLine() {
+  const t = useT();
+  const lang = useLang();
+  const status = useSyncStatus();
+  if (status === "never") return <>{t("sync_busy")}</>;
+  if (status === "failed") return <>{t("sync_failed")}</>;
+  return <>{t("sync_done").replace("{time}", new Date(status).toLocaleTimeString(LOCALE[lang], { hour: "2-digit", minute: "2-digit" }))}</>;
 }
 
 function SignIn({ onCredential }: { onCredential: (credential: string) => void }) {

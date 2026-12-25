@@ -11,7 +11,7 @@ import { cleanName, DAY_MAX, recent, remembered, TEAM_SIZE, weekOf, type Account
 /** D1 over an in-memory SQLite with the real schema. */
 function database() {
   const raw = new DatabaseSync(":memory:");
-  raw.exec("PRAGMA foreign_keys = ON;" + ["0001_account", "0002_team"].map((f) => readFileSync(`migrations/${f}.sql`, "utf8")).join(""));
+  raw.exec("PRAGMA foreign_keys = ON;" + ["0001_account", "0002_team", "0003_save"].map((f) => readFileSync(`migrations/${f}.sql`, "utf8")).join(""));
   const prepare = (sql: string, values: (string | number)[] = []): ReturnType<Db["prepare"]> => ({
     bind: (...v) => prepare(sql, v),
     first: async <T>() => (raw.prepare(sql).get(...values) as T | undefined) ?? null,
@@ -257,6 +257,26 @@ test("a point takes a rest, a question the app marks, and the time to answer it"
   assert.deepEqual(remembered([right("a", now - 2000, { ms: 10_000 }), right("b", now - 1000, { ms: 10_000 }), right("c", now, { ms: 10_000 })], now, 0), ["a"]);
   assert.deepEqual(remembered([right("a", now + 1)], now, 0), [], "not from the future");
   assert.equal(weekOf(Date.UTC(2026, 11, 20, 17)) - weekOf(Date.UTC(2026, 11, 20, 17) - 1), 1, "Monday 00:00 in Vietnam");
+});
+
+test("progress is kept per account, and a device that is behind cannot overwrite it", async () => {
+  const { db, count } = database();
+  const [an, binh] = [await signIn(db, { sub: "an" }), await signIn(db, { sub: "binh" })];
+  const id = async (cookie: string) => ((await (await reply(db, cookie, "GET", "/api/session")).json()) as { id: string }).id;
+  const ids = { [an]: await id(an), [binh]: await id(binh) };
+  const get = async (cookie: string, rev = 0) => (await reply(db, cookie, "GET", `/api/progress?user=${ids[cookie]}&rev=${rev}`)).json();
+  const put = (cookie: string, rev: number, data: string, user = ids[cookie]) => accountApi(new Request(`${SITE}/api/progress?user=${user}&rev=${rev}`, { method: "PUT", headers: { Origin: SITE, Cookie: cookie }, body: data }), db);
+  assert.deepEqual(await get(an), { rev: 0, data: null });
+  assert.deepEqual(await (await put(an, 0, "AAAA")).json(), { rev: 1 });
+  assert.deepEqual([(await put(an, 0, "BBBB")).status, (await put(an, 7, "BBBB")).status], [409, 409]);
+  assert.deepEqual(await (await put(an, 1, "BBBB")).json(), { rev: 2 });
+  assert.deepEqual([await get(an, 1), await get(an, 2), await get(binh)], [{ rev: 2, data: "BBBB" }, { rev: 2, data: null }, { rev: 0, data: null }]);
+  assert.deepEqual([(await put(an, 2, "<script>")).status, (await put(an, 2, "")).status, (await put(an, 2, "A".repeat(1_900_001))).status], [400, 400, 413]);
+  assert.equal((await reply(db, "", "GET", "/api/progress")).status, 401);
+  assert.deepEqual([(await put(binh, 0, "AAAA", ids[an])).status, (await reply(db, binh, "GET", `/api/progress?user=${ids[an]}`)).status], [409, 409], "sent for one account, arriving with the cookie of another");
+  assert.equal(count("saves"), 1);
+  await reply(db, an, "DELETE", "/api/account");
+  assert.equal(count("saves"), 0);
 });
 
 test("names are one clean line", () => {

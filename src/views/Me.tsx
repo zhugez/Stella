@@ -1,6 +1,7 @@
 "use client";
 import { Download, Pencil, Plus, RotateCcw, Sparkles, Trash2, Upload } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
+import { replaced, signedIn } from "../account/client";
 import { useAtlas } from "../atlas/context";
 import type { Atlas } from "../atlas/types";
 import { topicLabel, tr, useT, type TranslationKey } from "../i18n";
@@ -79,7 +80,10 @@ export function Me() {
   };
   const restore = async (f: File) => {
     if (f.size > 30 * 1024 * 1024) return toast(t("backup_too_large"), "warn");
-    const r = importBackup(await f.text());
+    const text = await f.text();
+    if (signedIn() && !confirm(t("sync_import_confirm"))) return;
+    const r = importBackup(text);
+    if (r.ok) replaced();
     toast(r.ok ? t("backup_restored").replace("{n}", String(r.cards)) : tr(r.error), r.ok ? "ok" : "warn");
   };
   const maxF = Math.max(1, ...stats.forecast);
@@ -225,8 +229,9 @@ export function Me() {
             <button
               className="btn btn-ghost btn-danger"
               onClick={() => {
-                if (confirm(t("reset_confirm"))) {
+                if (confirm(t(signedIn() ? "sync_reset_confirm" : "reset_confirm"))) {
                   resetProgress();
+                  replaced();
                   toast(t("reset_done"));
                 }
               }}

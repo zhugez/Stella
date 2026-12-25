@@ -95,6 +95,14 @@ export const readingStore = {
     if (a?.submitted !== undefined) return;
     save({ ...data, attempts: { ...data.attempts, [key]: { ...(a ?? { passageId: p.id, version: contentVersion(p), answers: {}, started: Date.now() }), assisted: true } } });
   },
+  subscribe(l: () => void) {
+    listeners.add(l);
+    return () => void listeners.delete(l);
+  },
+  /** Take over progress that already contains this device's own. */
+  adopt(next: ReadingProgress) {
+    if (JSON.stringify(next) !== JSON.stringify(data)) save(sanitizeReading(next, library));
+  },
   export: () => error ? localStorage.getItem(KEY) ?? JSON.stringify(data, null, 2) : JSON.stringify(data, null, 2),
   import(text: string) {
     const imported = sanitizeReading(JSON.parse(text), library);

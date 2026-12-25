@@ -93,15 +93,16 @@ const led = async (user: string, db: Db) =>
 async function stateOf(user: string | null, db: Db): Promise<AccountState> {
   if (!user) return { signedIn: false };
   const team = await db.prepare("SELECT code, name, joined FROM teams JOIN members ON team = code WHERE user = ?").bind(user).first<{ code: string; name: string; joined: number }>();
-  if (!team) return { signedIn: true, team: null };
+  if (!team) return { signedIn: true, id: user, team: null };
   const { code, name } = team;
-  if (!team.joined) return { signedIn: true, team: { code: "", name, admitted: false, leader: false, members: [], waiting: [] } };
+  if (!team.joined) return { signedIn: true, id: user, team: { code: "", name, admitted: false, leader: false, members: [], waiting: [] } };
   const points = "(SELECT count(*) FROM points WHERE week = ? AND points.user = members.user)";
   const week = weekOf(Date.now());
   const { results } = await db.prepare(`SELECT user AS id, nick, joined, ${points} AS points, ${points} AS last FROM members WHERE team = ? ORDER BY points DESC, joined`).bind(week, week - 1, code).all<Omit<Member, "me"> & { joined: number }>();
   const leader = (await led(user, db)) !== null;
   return {
     signedIn: true,
+    id: user,
     team: {
       code,
       name,
@@ -178,6 +179,21 @@ async function manage(action: string, id: string | null, user: string, db: Db) {
   return answer(200, await stateOf(user, db));
 }
 
+async function loadSave(user: string, rev: number, db: Db) {
+  const row = await db.prepare("SELECT rev, CASE WHEN rev = ? THEN NULL ELSE data END AS data FROM saves WHERE user = ?").bind(rev, user).first<{ rev: number; data: string | null }>();
+  return answer(200, row ?? { rev: 0, data: null });
+}
+
+/** Keeps progress as the browser packed it; its content is checked where it is read. `rev` is the version it was made from. */
+async function storeSave(request: Request, user: string, rev: number, db: Db) {
+  const data = await request.text();
+  // D1 takes two million bytes a row. All 7,298 words learned come to a small part of that.
+  if (data.length > 1_900_000) return refuse(413, "too_large");
+  if (!data || !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) return refuse(400, "data");
+  const row = await db.prepare("INSERT INTO saves (user, rev, data) VALUES (?1, 1, ?2) ON CONFLICT (user) DO UPDATE SET rev = rev + 1, data = excluded.data WHERE rev = ?3 RETURNING rev").bind(user, data, rev).first<{ rev: number }>();
+  return row ? answer(200, row) : refuse(409, "stale");
+}
+
 /**
  * Counts the answers that are new since the last time; the browser only reports what was answered.
  * ponytail: every answer is in the public word data, so a script that plays along in real time still scores, up to the daily limit. A board with prizes would need more than this.
@@ -223,7 +239,14 @@ export async function accountApi(request: Request, db: Db): Promise<Response> {
     }
     if (!user) return refuse(401, "signed_out");
     const id = url.searchParams.get("id");
+    const rev = Number(url.searchParams.get("rev")) || 0;
+    // A request begun before someone else signed in on that browser carries the new cookie: it must not reach their progress.
+    if (action.endsWith(" progress") && url.searchParams.get("user") !== user) return refuse(409, "other_account");
     switch (action) {
+      case "GET progress":
+        return await loadSave(user, rev, db);
+      case "PUT progress":
+        return await storeSave(request, user, rev, db);
       case "POST team":
         return await createTeam(request, user, db);
       case "POST member":
@@ -238,7 +261,7 @@ export async function accountApi(request: Request, db: Db): Promise<Response> {
         await db.batch(leave(user, db));
         return answer(200, await stateOf(user, db));
       case "DELETE account":
-        await db.batch([...leave(user, db), db.prepare("DELETE FROM sessions WHERE user = ?").bind(user), db.prepare("DELETE FROM users WHERE id = ?").bind(user)]);
+        await db.batch([...leave(user, db), db.prepare("DELETE FROM saves WHERE user = ?").bind(user), db.prepare("DELETE FROM sessions WHERE user = ?").bind(user), db.prepare("DELETE FROM users WHERE id = ?").bind(user)]);
         return signedOut();
     }
     return refuse(404, "not_found");
