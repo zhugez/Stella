@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Link2, LogIn, LogOut, RefreshCw, X } from "lucide-react";
+import { Check, ChevronDown, Link2, LogOut, RefreshCw, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { api, disown, foreign, sendPoints, sync, useSyncStatus, vacate } from "../account/client";
 import { animalsOf, DAY_MAX, daysLeft, GOAL_EACH, NICK_MAX, standing, TEAM_NAME_MAX, type AccountState, type Member, type Team } from "../account/team";
@@ -175,7 +175,7 @@ function SignIn({ onCredential }: { onCredential: (credential: string) => void }
         if (!live || !box.current || !window.google) return;
         const { id } = window.google.accounts;
         id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: ({ credential }) => done.current(credential) });
-        id.renderButton(box.current, { theme: "outline", size: "large", shape: "pill", text: "signin_with", locale: lang });
+        id.renderButton(box.current, { theme: "outline", size: "large", shape: "pill", text: "continue_with", locale: lang });
       },
       (e: Error) => {
         if (!live) return;
@@ -194,7 +194,7 @@ function SignIn({ onCredential }: { onCredential: (credential: string) => void }
         <div ref={box} style={{ colorScheme: "light" }} />
       ) : (
         <button className="btn btn-ghost" onClick={() => setAsking(true)}>
-          <LogIn size={18} /> {t("account_sign_in")}
+          <Link2 size={18} /> {t("account_sign_in")}
         </button>
       )}
     </div>
