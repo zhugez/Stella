@@ -62,7 +62,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (req.headers.has("range")) return;
-  const isShell = req.mode === "navigate" || url.pathname.endsWith("/index.json") || url.pathname.includes("/entries/");
+  const isShell = req.mode === "navigate" || url.pathname.endsWith("/index.json") || /\/atlas\/(entries|reading)\//.test(url.pathname);
   if (isShell) {
     event.respondWith(
       fetch(req)
@@ -85,7 +85,7 @@ self.addEventListener("fetch", (event) => {
         fetch(req).then((res) => {
           if (res.ok && res.type === "basic") {
             const copy = res.clone();
-            const name = /\/atlas\/(img|thumb|audio)\//.test(url.pathname) ? MEDIA : SHELL;
+            const name = /\/atlas\/(img|thumb)\//.test(url.pathname) ? MEDIA : SHELL;
             caches.open(name).then((c) => c.put(req, copy)).then(() => name === MEDIA && trim(MEDIA, 1500));
           }
           return res;
