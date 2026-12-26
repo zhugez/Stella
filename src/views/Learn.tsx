@@ -58,6 +58,10 @@ export function Learn() {
   }, [atlas, ids]);
 
   useEffect(() => () => stopAudio(), []);
+  // Finished here, or closed by another tab, another device or a reset.
+  useEffect(() => {
+    if (ready && !session) go({ page: "today" });
+  }, [ready, session]);
 
   if (!session || !ready) return <div className="learn learn-loading"><span className="spinner" /></div>;
   if (session.finished || session.index >= session.steps.length) return <Summary session={session} />;
@@ -587,10 +591,7 @@ function Summary({ session }: { session: ActiveSession }) {
   const words = ids.map((id) => atlas.byId.get(id)!).filter(Boolean);
   const wrong = words.filter((w) => session.graded[w.id] === Rating.Again);
   const minutes = session.secs === undefined ? null : Math.max(1, Math.round(session.secs / 60));
-  const done = () => {
-    store.progress((p) => ({ ...p, session: null }));
-    go({ page: "today" });
-  };
+  const done = () => store.progress((p) => ({ ...p, session: null }));
   const again = () => {
     const { progress, settings } = store.get();
     store.progress((p) => ({ ...p, session: buildSession(atlas, progress, settings, { ids: wrong.map((w) => w.id) }) }));

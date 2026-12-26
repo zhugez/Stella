@@ -41,9 +41,9 @@ export function Today() {
 
   const learning = useMemo(() => Object.values(progress.cards).filter((c) => c.st === 1 || c.st === 3).sort((a, b) => a.due - b.due), [progress.cards]);
   const waiting = learning.filter((c) => c.due > now);
-  const nextDue = waiting[0]?.due;
-  // A card that falls due changes `nextDue`, and with it the plan.
-  const plan = useMemo(() => todayPlan(atlas, progress, settings), [atlas, progress, settings, nextDue]);
+  const nextDue = Object.values(progress.cards).reduce((next, c) => (c.due > now ? Math.min(next, c.due) : next), Infinity);
+  // A card that falls due changes `nextDue`, and with it the plan; so does a new day.
+  const plan = useMemo(() => todayPlan(atlas, progress, settings), [atlas, progress, settings, nextDue, dayKey()]);
   const total = plan.due.length + plan.fresh.length;
   // Warm the first cards of today's journey so the session opens instantly.
   const firstIds = [...plan.due.slice(0, 4), ...plan.fresh.slice(0, 6)].join(",");
@@ -54,7 +54,6 @@ export function Today() {
   }, [atlas, firstIds]);
 
   useEffect(() => {
-    if (!nextDue) return;
     const timer = window.setTimeout(() => setTick((n) => n + 1), Math.max(500, Math.min(3600000, nextDue - Date.now() + 500)));
     return () => window.clearTimeout(timer);
   }, [nextDue, now]);
