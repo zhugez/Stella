@@ -210,69 +210,78 @@ function validNote(v: unknown): Note | null {
   return note;
 }
 
+const isString = (v: unknown): v is string => typeof v === "string";
+/** The items of a stored list that pass. */
+const sound = <T>(v: unknown, ok: (x: unknown) => x is T): T[] => (Array.isArray(v) ? v.filter(ok) : []);
+const oneOf = (...allowed: unknown[]) => (v: unknown) => allowed.includes(v);
+
+function validDay(d: unknown): DayStat | null {
+  if (!isObj(d) || !num(d.n, 0) || !num(d.r, 0) || !num(d.c, 0) || !num(d.t, 0)) return null;
+  return { n: d.n as number, r: d.r as number, c: d.c as number, t: d.t as number, ...(num(d.s, 0) ? { s: d.s as number } : {}) };
+}
+const isKind = oneOf(...QUIZ_KINDS);
+const validLog = (l: unknown): l is ReviewLog =>
+  isObj(l) && isString(l.id) && num(l.t, 0) && isKind(l.k) && [1, 2, 3, 4].includes(l.g as number) && num(l.ms, 0) && [0, 1, 2, 3].includes(l.st as number);
+const isTypingMode = oneOf("word", "sentence", "dictation", "cloze");
+const validTyping = (t: unknown): t is TypingRound => isObj(t) && num(t.at, 0) && isTypingMode(t.mode) && num(t.items, 0) && num(t.wpm, 0, 400) && num(t.accuracy, 0, 100);
+const validSession = (s: unknown): s is ActiveSession => isObj(s) && isString(s.id) && Array.isArray(s.steps) && num(s.index, 0) && isObj(s.graded);
+
+/** Sound notes, the first of each word, up to the limit. */
+function validNotes(v: unknown) {
+  const notes = new Map<string, Note>();
+  for (const raw of Array.isArray(v) ? v : []) {
+    const note = validNote(raw);
+    if (note && !notes.has(note.id) && notes.size < NOTE_MAX) notes.set(note.id, note);
+  }
+  return [...notes.values()];
+}
+
 export function sanitizeProgress(v: unknown, datasetId: string): Progress {
   const out = emptyProgress(datasetId);
   if (!isObj(v) || v.version !== 2) return out;
   if (isObj(v.cards)) for (const [k, c] of Object.entries(v.cards)) if (validCard(c)) out.cards[k] = c;
-  if (Array.isArray(v.bookmarks)) out.bookmarks = v.bookmarks.filter((x): x is string => typeof x === "string").slice(0, 20000);
-  if (Array.isArray(v.mistakes)) out.mistakes = v.mistakes.filter((x): x is string => typeof x === "string").slice(0, 300);
-  if (Array.isArray(v.notes)) {
-    const seen = new Set<string>();
-    for (const raw of v.notes) {
-      const note = validNote(raw);
-      if (note && !seen.has(note.id) && seen.size < NOTE_MAX) {
-        seen.add(note.id);
-        out.notes.push(note);
-      }
-    }
-  }
   if (isObj(v.days))
-    for (const [k, d] of Object.entries(v.days))
-      if (/^\d{4}-\d{2}-\d{2}$/.test(k) && isObj(d) && num(d.n, 0) && num(d.r, 0) && num(d.c, 0) && num(d.t, 0))
-        out.days[k] = { n: d.n as number, r: d.r as number, c: d.c as number, t: d.t as number, ...(num(d.s, 0) ? { s: d.s as number } : {}) };
-  if (Array.isArray(v.log))
-    out.log = v.log
-      .filter(
-        (l): l is ReviewLog =>
-          isObj(l) && typeof l.id === "string" && num(l.t, 0) && QUIZ_KINDS.includes(l.k as QuizKind) && [1, 2, 3, 4].includes(l.g as number) && num(l.ms, 0) && [0, 1, 2, 3].includes(l.st as number),
-      )
-      .slice(-5000);
-  if (Array.isArray(v.typing))
-    out.typing = v.typing
-      .filter(
-        (t): t is TypingRound =>
-          isObj(t) && num(t.at, 0) && ["word", "sentence", "dictation", "cloze"].includes(t.mode as string) && num(t.items, 0) && num(t.wpm, 0, 400) && num(t.accuracy, 0, 100),
-      )
-      .slice(-500);
-  const s = v.session;
-  if (isObj(s) && typeof s.id === "string" && Array.isArray(s.steps) && num(s.index, 0) && isObj(s.graded))
-    out.session = s as unknown as ActiveSession;
-  return out;
+    for (const [k, d] of Object.entries(v.days)) {
+      const day = /^\d{4}-\d{2}-\d{2}$/.test(k) && validDay(d);
+      if (day) out.days[k] = day;
+    }
+  return {
+    ...out,
+    bookmarks: sound(v.bookmarks, isString).slice(0, 20000),
+    mistakes: sound(v.mistakes, isString).slice(0, 300),
+    notes: validNotes(v.notes),
+    log: sound(v.log, validLog).slice(-5000),
+    typing: sound(v.typing, validTyping).slice(-500),
+    session: validSession(v.session) ? v.session : null,
+  };
 }
 
+const isFlag = (v: unknown) => typeof v === "boolean";
+const SETTING: Record<keyof Settings, (v: unknown) => boolean> = {
+  lang: oneOf("en", "vi", "zh"),
+  name: isString,
+  langPair: oneOf("en-vi", "vi-en", "zh-vi", "vi-zh", "fr-vi", "vi-fr"),
+  accent: oneOf("uk", "us"),
+  autoplay: isFlag,
+  dailyNew: (v) => num(v, 0, 100),
+  retention: (v) => num(v, 0.7, 0.97),
+  theme: oneOf("system", "light", "dark"),
+  sfx: isFlag,
+  spell: isFlag,
+  startLevel: (v) => num(v, 0, 5),
+  onboarded: isFlag,
+  dataset: oneOf("open", "private"),
+  ambience: oneOf("off", "stars", "rain", "sea", "forest", "fire", "voyage", "cafe"),
+  ambienceVolume: (v) => num(v, 0, 1),
+  splash: isFlag,
+  supportPrompted: isFlag,
+};
+
 export function sanitizeSettings(v: unknown): Settings {
-  const s = { ...defaultSettings };
-  if (!isObj(v)) return s;
-  if (v.lang === "en" || v.lang === "vi" || v.lang === "zh") s.lang = v.lang;
-  if (typeof v.name === "string") s.name = v.name.trim().slice(0, 30);
-  if (["en-vi", "vi-en", "zh-vi", "vi-zh", "fr-vi", "vi-fr"].includes(v.langPair as string)) {
-    s.langPair = v.langPair as LangPair;
-  }
-  if (v.accent === "uk" || v.accent === "us") s.accent = v.accent;
-  if (typeof v.autoplay === "boolean") s.autoplay = v.autoplay;
-  if (num(v.dailyNew, 0, 100)) s.dailyNew = Math.round(v.dailyNew as number);
-  if (num(v.retention, 0.7, 0.97)) s.retention = v.retention as number;
-  if (v.theme === "system" || v.theme === "light" || v.theme === "dark") s.theme = v.theme;
-  if (typeof v.sfx === "boolean") s.sfx = v.sfx;
-  if (typeof v.spell === "boolean") s.spell = v.spell;
-  if (num(v.startLevel, 0, 5)) s.startLevel = Math.round(v.startLevel as number);
-  if (typeof v.onboarded === "boolean") s.onboarded = v.onboarded;
-  if (v.dataset === "open" || v.dataset === "private") s.dataset = v.dataset;
-  if (["off", "stars", "rain", "sea", "forest", "fire", "voyage", "cafe"].includes(v.ambience as string)) s.ambience = v.ambience as Settings["ambience"];
-  if (num(v.ambienceVolume, 0, 1)) s.ambienceVolume = v.ambienceVolume as number;
-  if (typeof v.splash === "boolean") s.splash = v.splash;
-  if (typeof v.supportPrompted === "boolean") s.supportPrompted = v.supportPrompted;
-  return s;
+  if (!isObj(v)) return { ...defaultSettings };
+  const kept = Object.entries(SETTING).flatMap(([k, ok]) => (ok(v[k]) ? [[k, v[k]]] : []));
+  const s: Settings = { ...defaultSettings, ...Object.fromEntries(kept) };
+  return { ...s, name: s.name.trim().slice(0, 30), dailyNew: Math.round(s.dailyNew), startLevel: Math.round(s.startLevel) };
 }
 
 /* ---------- store ---------- */

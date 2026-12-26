@@ -16,17 +16,19 @@ const KEY = "stella:reading:v1";
 const empty = (): ReadingProgress => ({ version: 1, attempts: {} });
 export const readingKey = (p: ReadingPassage) => `${p.id}:${contentVersion(p)}`;
 
+const isRecord = (v: unknown) => !!v && typeof v === "object" && !Array.isArray(v);
+const storedAnswer = ([k, n]: [string, ReadingAnswer]) => /^\d+$/.test(k) && (typeof n === "string" ? n.length <= GAP_MAX_CHARS : Number.isInteger(n) && n >= 0 && n <= 20);
+const validResult = (a: ReadingAttempt) => Number.isFinite(a.submitted) && a.submitted! >= a.started && Number.isInteger(a.correct) && a.correct! >= 0 && a.correct! <= Object.keys(a.answers).length;
+const validAttempt = (key: string, a: ReadingAttempt) =>
+  !!a && typeof a.passageId === "string" && typeof a.version === "string" && key === `${a.passageId}:${a.version}` &&
+  Number.isFinite(a.started) && a.started >= 0 && typeof a.assisted === "boolean" && isRecord(a.answers) && Object.entries(a.answers).every(storedAnswer) &&
+  (a.submitted === undefined || validResult(a));
+
 export function sanitizeReading(value: unknown, passages: ReadingPassage[] = []): ReadingProgress {
   if (!value || typeof value !== "object") throw new Error(tr("reading_err_invalid_backup"));
   const v = value as ReadingProgress;
-  if (v.version !== 1 || !v.attempts || typeof v.attempts !== "object" || Array.isArray(v.attempts)) throw new Error(tr("reading_err_unsupported_backup"));
-  for (const [key, a] of Object.entries(v.attempts)) {
-    if (!a || typeof a.passageId !== "string" || typeof a.version !== "string" || key !== `${a.passageId}:${a.version}` ||
-      !Number.isFinite(a.started) || a.started < 0 || typeof a.assisted !== "boolean" || !a.answers || typeof a.answers !== "object" || Array.isArray(a.answers) ||
-      Object.entries(a.answers).some(([k, n]) => !/^\d+$/.test(k) || !(typeof n === "string" ? n.length <= GAP_MAX_CHARS : Number.isInteger(n) && n >= 0 && n <= 20)) ||
-      (a.submitted !== undefined && (!Number.isFinite(a.submitted) || a.submitted < a.started || !Number.isInteger(a.correct) || a.correct! < 0 || a.correct! > Object.keys(a.answers).length)))
-      throw new Error(tr("reading_err_invalid_attempt"));
-  }
+  if (v.version !== 1 || !isRecord(v.attempts)) throw new Error(tr("reading_err_unsupported_backup"));
+  if (!Object.entries(v.attempts).every(([key, a]) => validAttempt(key, a))) throw new Error(tr("reading_err_invalid_attempt"));
   for (const p of passages) {
     const a = v.attempts[readingKey(p)];
     if (!a) continue;
@@ -77,9 +79,8 @@ if (typeof window !== "undefined") window.addEventListener("storage", (e) => {
 });
 
 export function useReadingProgress() {
-  const progress = useSyncExternalStore((l) => { listeners.add(l); return () => { listeners.delete(l); }; }, () => data);
-  const saveError = useSyncExternalStore((l) => { listeners.add(l); return () => { listeners.delete(l); }; }, () => error);
-  return { progress, error: saveError };
+  const progress = useSyncExternalStore(readingStore.subscribe, () => data);
+  return { progress, error: useSyncExternalStore(readingStore.subscribe, () => error) };
 }
 export const readingStore = {
   status: () => ({ progress: data, error }),

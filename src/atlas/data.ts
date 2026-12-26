@@ -128,13 +128,8 @@ interface PrivateWord {
 }
 
 export async function loadPrivateAtlas(open: Atlas | null): Promise<Atlas | null> {
-  let res: Response;
-  try {
-    res = await fetch("/local/catalog.json", { cache: "no-store" });
-  } catch {
-    return null;
-  }
-  if (!res.ok || !(res.headers.get("content-type") || "").includes("json")) return null;
+  const res = await fetch("/local/catalog.json", { cache: "no-store" }).catch(() => null);
+  if (!res?.ok || !res.headers.get("content-type")?.includes("json")) return null;
   const cat = (await res.json()) as { id: string; name: string; words: PrivateWord[] };
   const entries = new Map<string, Entry>();
   const twins = new Map(open?.words.map((o) => [o.word.toLowerCase(), o]) ?? []);
@@ -142,6 +137,7 @@ export async function loadPrivateAtlas(open: Atlas | null): Promise<Atlas | null
     const twin = twins.get(w.word.toLowerCase());
     const pos = (w.meaning.match(/·\s*([a-z]+\.)\s*$/) || [])[1] || "";
     const zh = w.meaning.replace(/\s*·\s*[a-z]+\.\s*$/, "");
+    const media = (w.image ? MEDIA.img : 0) | (w.uk ? MEDIA.uk : 0) | (w.us ? MEDIA.us : 0) | (w.sentenceAudio ? MEDIA.ex : 0);
     entries.set(w.id, {
       id: w.id,
       w: w.word,
@@ -154,21 +150,12 @@ export async function loadPrivateAtlas(open: Atlas | null): Promise<Atlas | null
       syn: [],
       ant: [],
       tip: w.hint,
-      cefr: twin ? (open?.cefr[twin.cefr] ?? "B1") : "B1",
-      topic: twin ? (open?.topics[twin.topic]?.[0] ?? "thinking") : "thinking",
-      m: (w.image ? MEDIA.img : 0) | (w.uk ? MEDIA.uk : 0) | (w.us ? MEDIA.us : 0) | (w.sentenceAudio ? MEDIA.ex : 0),
+      m: media,
+      cefr: open?.cefr[twin?.cefr ?? -1] ?? "B1",
+      topic: open?.topics[twin?.topic ?? -1]?.[0] ?? "thinking",
       media: { img: w.image, uk: w.uk, us: w.us, ex: w.sentenceAudio },
     });
-    return {
-      id: w.id,
-      word: w.word,
-      zh: `${pos} ${zh}`.trim(),
-      ipa: w.phonetic,
-      cefr: twin?.cefr ?? 2,
-      topic: twin?.topic ?? 16,
-      media: entries.get(w.id)!.m,
-      order,
-    };
+    return { id: w.id, word: w.word, zh: `${pos} ${zh}`.trim(), ipa: w.phonetic, cefr: twin?.cefr ?? 2, topic: twin?.topic ?? 16, media, order };
   });
   const byId = new Map(words.map((w) => [w.id, w]));
   const pick = (ref: WordRef | Entry) => entries.get(ref.id)?.media;

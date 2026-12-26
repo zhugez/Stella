@@ -103,10 +103,8 @@ export function collocationQuestion(
   const chosen = shuffle(targetMasked, seed)[0];
   const targetFrames = new Set(targetMasked.map((c) => c.masked.toLowerCase()));
 
-  const targetRelated = new Set([
-    ...target.syn.map((s) => splitPair(s).en.toLowerCase()),
-    ...target.ant.map((s) => splitPair(s).en.toLowerCase()),
-  ]);
+  const plain = (e: Entry) => [...e.syn, ...e.ant].map((s) => splitPair(s).en.toLowerCase());
+  const targetRelated = new Set(plain(target));
 
   const targetW = target.w.toLowerCase();
   const targetPos = target.senses[0]?.pos;
@@ -118,43 +116,16 @@ export function collocationQuestion(
     if (entry.id === target.id) continue;
     const entryW = entry.w.toLowerCase();
     if (targetRelated.has(entryW)) continue;
-    const entryRelated = [
-      ...entry.syn.map((s) => splitPair(s).en.toLowerCase()),
-      ...entry.ant.map((s) => splitPair(s).en.toLowerCase()),
-    ];
-    if (entryRelated.includes(targetW)) continue;
+    if (plain(entry).includes(targetW)) continue;
 
-    const isSamePos = !!targetPos && entry.senses[0]?.pos === targetPos;
-
+    const bucket = !!targetPos && entry.senses[0]?.pos === targetPos ? samePosCandidates : otherPosCandidates;
     for (const c of entry.col || []) {
       const m = maskCol(entry, c);
-      if (!m) continue;
-      const lower = m.masked.toLowerCase();
-      if (targetFrames.has(lower)) continue;
-      if (isSamePos) samePosCandidates.push(m.masked);
-      else otherPosCandidates.push(m.masked);
+      if (m && !targetFrames.has(m.masked.toLowerCase())) bucket.push(m.masked);
     }
   }
 
-  const seen = new Set<string>();
-  const distractors: string[] = [];
-
-  const addUnique = (list: string[]) => {
-    for (const item of list) {
-      const lower = item.toLowerCase();
-      if (!seen.has(lower)) {
-        seen.add(lower);
-        distractors.push(item);
-        if (distractors.length === 3) break;
-      }
-    }
-  };
-
-  addUnique(shuffle(samePosCandidates, seed + 7));
-  if (distractors.length < 3) {
-    addUnique(shuffle(otherPosCandidates, seed + 11));
-  }
-
+  const distractors = firstThree([...shuffle(samePosCandidates, seed + 7), ...shuffle(otherPosCandidates, seed + 11)], [], (s) => s.toLowerCase());
   if (distractors.length < 3) return null;
   return {
     answer: chosen.masked,
@@ -208,9 +179,9 @@ export function paraphraseQuestion(
 }
 
 /** Three different words that are not `taken`, or fewer if there are not that many. */
-function firstThree(words: string[], taken: Iterable<string>): string[] {
+function firstThree(words: string[], taken: Iterable<string>, by = key): string[] {
   const seen = new Set(taken);
-  return words.filter((w) => !seen.has(key(w)) && seen.add(key(w))).slice(0, 3);
+  return words.filter((w) => !seen.has(by(w)) && seen.add(by(w))).slice(0, 3);
 }
 
 export type Pos = "n" | "v" | "adj" | "adv";

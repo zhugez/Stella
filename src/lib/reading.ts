@@ -75,10 +75,15 @@ export function parsePassages(value: unknown): ReadingPassage[] {
   return value as ReadingPassage[];
 }
 
+const versions = new WeakMap<ReadingPassage, string>();
+/** Fingerprint of a passage, made once: every answer is checked against all passages. */
 export function contentVersion(p: ReadingPassage) {
+  const known = versions.get(p);
+  if (known) return known;
   // ponytail: deterministic 64-bit content fingerprint, use SHA-256 if collision resistance becomes a trust requirement.
   let hash = 14695981039346656037n;
   for (const c of JSON.stringify([p.paragraphs, p.questions, evidence[p.topic]])) hash = BigInt.asUintN(64, (hash ^ BigInt(c.codePointAt(0)!)) * 1099511628211n);
+  versions.set(p, hash.toString(16));
   return hash.toString(16);
 }
 
