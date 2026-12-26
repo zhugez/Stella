@@ -187,7 +187,7 @@ test("family question needs another POS and three distractors", () => {
 });
 
 test("sentence check accepts every regular form of the word", () => {
-  for (const [w, s] of [["make", "My mother is making a cake"], ["use", "She was using my old phone"], ["die", "The plants are dying without water"], ["shelf", "Put the books on those shelves"], ["cheque/check", "He paid me with a cheque"], ["cheque/check", "He paid me with a check"]])
+  for (const [w, s] of [["make", "My mother is making a cake"], ["use", "She was using my old phone"], ["die", "The plants are dying without water"], ["shelf", "Put the books on those shelves"], ["goose", "We saw wild geese there"], ["cheque/check", "He paid me with a cheque"], ["cheque/check", "He paid me with a check"]])
     assert.deepEqual(sentenceCheck(s, word(w, {})), { ok: true, reason: "ok" }, s);
   assert.equal(sentenceCheck("My mother is baking a cake", word("make", {})).reason, "missing");
 });

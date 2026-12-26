@@ -151,6 +151,42 @@ test("readings: finished beats unfinished, then more answers", () => {
   assert.deepEqual(Object.entries(got.attempts).map(([k, a]) => [k, Object.keys(a.answers).length, a.submitted]), [["x", 2, 8], ["y", 1, 9], ["z", 3, undefined], ["w", 1, undefined]]);
 });
 
+test("an unfinished reading takes up what was answered on either device", async () => {
+  const { a, b, sync } = await setup();
+  const answer = (d: Laptop, answers: Record<string, string | number>, done?: { submitted: number; correct: number }) =>
+    (d.local = { ...d.local, reading: { version: 1, attempts: { p: { passageId: "p", version: "1", assisted: false, started: 1, answers: { ...d.local.reading.attempts.p?.answers, ...answers }, ...done } } } });
+  const both = () => [a, b].map((d) => copy(d.local.reading.attempts.p.answers));
+  answer(a, { 0: "c" });
+  await sync(a);
+  await sync(b);
+  answer(a, { 0: "cat" });
+  await sync(a);
+  await sync(b);
+  assert.deepEqual(both(), [{ 0: "cat" }, { 0: "cat" }], "a corrected answer travels");
+  answer(a, { 1: 3 });
+  answer(b, { 2: 0 });
+  for (const d of [a, b, a]) await sync(d);
+  assert.deepEqual(both(), [{ 0: "cat", 1: 3, 2: 0 }, { 0: "cat", 1: 3, 2: 0 }]);
+  answer(a, {}, { submitted: 20, correct: 1 });
+  answer(b, { 1: 2 }, { submitted: 30, correct: 2 });
+  for (const d of [a, b, a]) await sync(d);
+  assert.deepEqual([a, b].map((d) => d.local.reading.attempts.p.submitted), [20, 20], "handed in on both: the first one counts");
+});
+
+test("a word answered on one device is not asked again on the other", async () => {
+  const { a, b, sync } = await setup();
+  const s: ActiveSession = { id: "s1", started: 1, steps: [{ id: "x", kind: "listen" }], index: 0, graded: {}, newIds: [], reviewIds: [] };
+  a.set({ session: s });
+  await sync(a);
+  await sync(b);
+  a.set({ session: { ...s, graded: { x: 3 }, pending: { correct: true, value: "x" } } });
+  await sync(a);
+  await sync(b);
+  assert.equal(b.p.session?.pending?.correct, true);
+  await sync(a);
+  assert.equal(a.p.session?.pending?.correct, true);
+});
+
 test("three devices on a bad network lose nothing and count nothing twice", async () => {
   for (let seed = 1; seed <= 300; seed++) {
     let x = seed * 7919;

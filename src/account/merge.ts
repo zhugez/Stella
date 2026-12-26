@@ -1,7 +1,7 @@
 import { isNoteId } from "../lib/notes";
 import { hashSeed } from "../lib/text";
 import type { ReadingProgress } from "../store/reading";
-import type { DayStat, Note, Progress, Settings } from "../store/store";
+import type { ActiveSession, DayStat, Note, Progress, Settings } from "../store/store";
 
 /** The settings that belong to the learner and not to the device. */
 const SHARED = ["name", "langPair", "accent", "autoplay", "dailyNew", "retention", "spell", "startLevel"] as const;
@@ -29,6 +29,8 @@ export interface Base {
   days: Progress["days"];
   session: string | null;
   settings: Shared;
+  /** Missing in what was agreed on before single answers were compared. */
+  reading?: ReadingProgress["attempts"];
 }
 export interface Meta {
   user: string;
@@ -48,19 +50,22 @@ export const hashOf = (l: Local) => {
   const text = JSON.stringify([l.progress, l.settings, l.reading]);
   return `${text.length}:${hashSeed(text)}`;
 };
-export const baseOf = ({ progress: p, settings }: Local): Base => ({
+export const baseOf = ({ progress: p, settings, reading }: Local): Base => ({
   bookmarks: p.bookmarks,
   notes: Object.fromEntries(p.notes.map((n) => [n.id, noteHash(n)])),
   days: p.days,
   session: p.session?.id ?? null,
   settings,
+  reading: reading.attempts,
 });
 
 function mergeSession(l: Progress["session"], r: Progress["session"], base: Base | null, studying: boolean) {
   // Closed on the other device: what is left of it here has been answered there.
   if (!studying && l && l.id === base?.session && l.id !== r?.id) l = null;
   if (!r || studying) return l;
-  if (l?.id === r.id) return (r.finished ? Infinity : r.index) > (l.finished ? Infinity : l.index) ? r : l;
+  // An answered step is further than the same step unanswered.
+  const at = (s: ActiveSession) => (s.finished ? Infinity : s.index + (s.pending ? 0.5 : 0));
+  if (l?.id === r.id) return at(r) > at(l) ? r : l;
   if (l && !l.finished) return l;
   // Take over a session begun on another device, unless it was closed here.
   return !r.finished && r.id !== base?.session && r.started > (l?.finished ?? 0) ? r : l;
@@ -124,11 +129,18 @@ export function mergeProgress(l: Progress, r: Progress, base: Base | null, study
 /** What was changed here wins; on a new device everything comes from the account. */
 export const mergeSettings = (l: Shared, r: Shared, base: Base | null) => Object.fromEntries(SHARED.map((k) => [k, base && l[k] !== base.settings[k] ? l[k] : r[k]])) as unknown as Shared;
 
-/** A finished reading beats an unfinished one, then the one with more answers. */
-export function mergeReading(l: ReadingProgress, r: ReadingProgress): ReadingProgress {
+/** The reading handed in first wins. In an unfinished one, answers changed here win and the rest come from the account. */
+export function mergeReading(l: ReadingProgress, r: ReadingProgress, base: Base | null = null): ReadingProgress {
   const attempts = { ...l.attempts };
-  const done = (a: ReadingProgress["attempts"][string]) => (a.submitted === undefined ? Object.keys(a.answers).length : Infinity);
-  for (const [key, a] of Object.entries(r.attempts)) if (!attempts[key] || done(a) > done(attempts[key])) attempts[key] = a;
+  for (const [key, a] of Object.entries(r.attempts)) {
+    const mine = attempts[key];
+    if (!mine || (a.submitted ?? Infinity) < (mine.submitted ?? Infinity)) attempts[key] = a;
+    else if (mine.submitted === undefined) {
+      const was = base?.reading?.[key]?.answers;
+      const changed = Object.entries(mine.answers).filter(([i, x]) => x !== was?.[i]);
+      attempts[key] = { ...a, assisted: mine.assisted || a.assisted, answers: { ...a.answers, ...Object.fromEntries(changed) } };
+    }
+  }
   return { version: 1, attempts };
 }
 
@@ -160,7 +172,7 @@ export async function syncOnce(device: Device, server: Server, user: string): Pr
       const base = meta?.sent && theirs.ids.includes(meta.sent.id) ? meta.sent.base : (meta?.base ?? null);
       const reset = meta?.reset ?? theirs.reset;
       const progress = reset === theirs.reset ? mergeProgress(local.progress, theirs.progress, base, device.studying()) : reset > theirs.reset ? local.progress : theirs.progress;
-      device.apply({ progress, settings: mergeSettings(local.settings, theirs.settings, base), reading: mergeReading(local.reading, theirs.reading) });
+      device.apply({ progress, settings: mergeSettings(local.settings, theirs.settings, base), reading: mergeReading(local.reading, theirs.reading, base) });
       local = device.read();
       meta = { user, rev: got.rev, base: baseOf(theirs), reset: Math.max(reset, theirs.reset), ids: theirs.ids, hash: changed ? "" : hashOf(local), at: Date.now() };
     } else meta = { ...(meta ?? { user, base: null, reset: 0, ids: [], hash: "" }), rev: got.rev, at: Date.now() };
