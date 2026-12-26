@@ -91,11 +91,10 @@ export const recent = (log: ReviewLog[], now = Date.now()): Answer[] => log.filt
 const isAnswer = (a: unknown): a is Answer => Array.isArray(a) && a.length === 6 && typeof a[0] === "string" && typeof a[4] === "string" && [a[1], a[2], a[3], a[5]].every(Number.isFinite);
 
 /**
- * The words that earned a point: remembered this week after a rest, in a question the app marks itself. "Recall" is left out, because there the learner is the judge.
+ * The words that earned a point in a week: remembered in it after a rest, in a question the app marks itself. "Recall" is left out, because there the learner is the judge.
  * Answers must be new since `since`, and given one at a time by someone who took the time to read. `t` is in the Worker's time.
  */
-export function remembered(answers: unknown[], now: number, since: number): string[] {
-  const week = weekOf(now);
+export function remembered(answers: unknown[], now: number, since: number, week = weekOf(now)): string[] {
   const before = new Map<string, number>();
   const out = new Set<string>();
   let last = -Infinity;

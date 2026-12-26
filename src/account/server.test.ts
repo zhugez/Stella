@@ -204,6 +204,23 @@ test("answers earn points that rank the team, week by week", async (t) => {
   assert.equal(count("points"), 0, "older weeks are deleted");
 });
 
+test("an answer counts in the week it was given, also when it is sent after midnight", async (t) => {
+  const monday = Date.UTC(2026, 11, 27, 17); // Monday the 28th, 00:00 in Vietnam
+  t.mock.timers.enable({ apis: ["Date"], now: monday - 3600_000 });
+  const { db } = database();
+  const an = await signIn(db, { sub: "an" });
+  const { code } = (await team(await reply(db, an, "POST", "/api/team", { name: "A", nick: "An" })))!;
+  const send = (cookie: string, answers: unknown) => reply(db, cookie, "POST", "/api/points", { now: Date.now(), answers });
+  await send(an, []);
+  t.mock.timers.setTime(monday + 20_000);
+  const binh = await join(db, an, code, "binh");
+  const answers = [right("library", monday - 10_000), right("month", monday + 10_000)];
+  await send(an, answers);
+  await send(an, answers);
+  await send(binh, answers);
+  assert.deepEqual(await board(db, an), ["An* 1/1", "binh 1/0"], "and nobody brings points from before they joined");
+});
+
 test("nobody earns more than the daily limit, even all at once", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: Date.UTC(2026, 11, 25, 3) });
   const { db } = database();

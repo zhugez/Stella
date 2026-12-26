@@ -213,17 +213,20 @@ async function storeSave(request: Request, user: string, rev: number, db: Db) {
 async function addPoints(request: Request, user: string, db: Db) {
   const body = await fields(request, 1_000_000);
   if (!Array.isArray(body.answers) || typeof body.now !== "number") return refuse(400, "answers");
-  const member = await db.prepare("SELECT synced FROM members WHERE user = ? AND joined > 0").bind(user).first<{ synced: number }>();
+  const member = await db.prepare("SELECT synced, joined FROM members WHERE user = ? AND joined > 0").bind(user).first<{ synced: number; joined: number }>();
   if (member) {
     const now = Date.now();
     const [week, day, skew] = [weekOf(now), dayOf(now), now - body.now];
     // Moved to this clock, so a device whose own is wrong is counted right. Ten seconds are for a slow connection.
-    const words = remembered(body.answers.map((a) => (Array.isArray(a) ? [a[0], a[1] + skew, ...a.slice(2)] : a)), now, member.synced - 10_000).filter((w) => wordMeta(w));
+    const answers = body.answers.map((a) => (Array.isArray(a) ? [a[0], a[1] + skew, ...a.slice(2)] : a));
+    const since = member.synced - 10_000;
+    const words = (w: number) => remembered(answers, now, w < week ? Math.max(since, member.joined) : since, w).filter((id) => wordMeta(id));
     await db.batch([
       db.prepare("DELETE FROM points WHERE week < ?").bind(week - 1),
-      db
+      // Sunday's last answers arrive on Monday, or later from a device that was offline.
+      ...[week - 1, week].map((w) => db
         .prepare("INSERT OR IGNORE INTO points (week, user, word, day) SELECT ?1, ?2, value, ?3 FROM json_each(?4) WHERE value NOT IN (SELECT word FROM points WHERE week = ?1 AND user = ?2) AND EXISTS (SELECT 1 FROM members WHERE user = ?2 AND joined > 0) LIMIT max(0, ?5 - (SELECT count(*) FROM points WHERE user = ?2 AND week >= ?1 - 1 AND day = ?3))")
-        .bind(week, user, day, JSON.stringify(words), DAY_MAX),
+        .bind(w, user, day, JSON.stringify(words(w)), DAY_MAX)),
       db.prepare("UPDATE members SET synced = ? WHERE user = ?").bind(now, user),
     ]);
   }
