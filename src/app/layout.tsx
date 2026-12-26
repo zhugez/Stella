@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   alternates: { types: { "application/json": "/ai-catalog.json" } },
   openGraph: { type: "website", title: TITLE, description: DESCRIPTION },
-  twitter: { card: "summary_large_image", title: "Stella · Illustrated IELTS Ecosystem" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#0D1120", viewportFit: "cover", width: "device-width", initialScale: 1 };
