@@ -74,7 +74,8 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match(new URL("./", self.registration.scope).href))),
+        // Page data that is not here must fail: the app then opens the page itself. Given the home page instead, it would go there.
+        .catch(() => caches.match(req).then((hit) => hit || (url.searchParams.has("_rsc") ? Response.error() : caches.match(new URL("./", self.registration.scope).href)))),
     );
     return;
   }
