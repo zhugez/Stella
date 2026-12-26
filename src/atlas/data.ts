@@ -39,6 +39,8 @@ const TOPIC_NAMES_EN: Record<string, string> = {
   history: "History",
 };
 
+const mediaOf = (ref: WordRef | Entry) => ("m" in ref ? ref.m : ref.media);
+
 export async function loadOpenAtlas(): Promise<Atlas> {
   const res = await fetch(url("index.json?v=stella-v2"));
   if (!res.ok) throw new Error(tr("err_index_load").replace("{status}", String(res.status)));
@@ -100,14 +102,10 @@ export async function loadOpenAtlas(): Promise<Atlas> {
       return e;
     },
     img: (ref, size = "full") =>
-      ("media" in ref && typeof ref.media === "number" ? ref.media : (ref as Entry).m) & MEDIA.img
+      mediaOf(ref) & MEDIA.img
         ? url(`${size === "thumb" ? "thumb" : "img"}/${ref.id}.webp${size === "thumb" ? "?v=200" : ""}`)
         : null,
-    audio(ref, kind) {
-      const m = "media" in ref && typeof ref.media === "number" ? ref.media : (ref as Entry).m;
-      const bit = MEDIA[kind];
-      return m & bit ? url(`audio/${kind}/${ref.id}.mp3`) : null;
-    },
+    audio: (ref, kind) => (mediaOf(ref) & MEDIA[kind] ? url(`audio/${kind}/${ref.id}.mp3`) : null),
   };
 }
 

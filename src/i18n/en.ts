@@ -258,7 +258,6 @@ export const en = {
   next_word: "Next word",
   play_audio: "Play audio",
   play_audio_of: "Play audio: {text}",
-  play_audio_kbd: "Play audio ({kbd})",
   close: "Close",
   study_heatmap: "Study heatmap",
   day_answered: "{day} · {n} answered",

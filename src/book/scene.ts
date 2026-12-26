@@ -2,7 +2,7 @@ import { isSoftware, linked, lookAt, multiply, perspective, type Linked, type Un
 import { depthOf } from "../atlas/depth";
 import { drawRelief, loadDepth } from "../ui/relief";
 import * as geo from "./geometry";
-import { lightAt, type Light } from "./light";
+import { lightAt } from "./light";
 import { BEAM_FS, BEAM_VS, DEPTH_FS, DEPTH_VS, LIT_FS, LIT_VS, SKY_FS, SKY_VS, STAR_FS, STAR_VS } from "./shaders";
 
 export interface Stamp {
@@ -292,8 +292,6 @@ export class BookScene {
   private vp = new Float32Array(16);
   /** What the shadow map was last drawn from. */
   private cast = "";
-  /** Called when the light changes, so the page around the canvas can follow. */
-  onLight?: (l: Light) => void;
   onFrame?: () => void;
 
   constructor(
@@ -490,7 +488,7 @@ export class BookScene {
     this.pause();
     this.gone = true;
     this.ready = false;
-    this.onLight = this.onFrame = undefined;
+    this.onFrame = undefined;
     this.gl.getExtension("WEBGL_lose_context")?.loseContext();
   }
 
@@ -661,7 +659,6 @@ export class BookScene {
     const { gl, prog, mesh, tex } = this;
     const L = lightAt(this.hour);
     this.night = L.night;
-    this.onLight?.(L);
     const { eye, wide } = this.camera();
     const rad = Math.PI / 180;
     const sun = [Math.sin(L.az * rad) * Math.cos(L.el * rad), Math.sin(L.el * rad), Math.cos(L.az * rad) * Math.cos(L.el * rad)];

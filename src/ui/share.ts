@@ -86,7 +86,7 @@ async function renderWordCard(atlas: Atlas, e: Entry) {
   ctx.restore();
 
   const ink = "#1E2640";
-  const zh = sideOf(store.get().settings.langPair || "en-vi") === "zh";
+  const zh = sideOf(store.get().settings.langPair) === "zh";
   let y = pad + art * 0.78 + 120;
   write(ctx, e.w, pad, y, `600 ${e.w.length > 12 ? 92 : 120}px ${SERIF}`, ink);
   y += 62;

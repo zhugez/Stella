@@ -99,7 +99,8 @@ async function stateOf(user: string | null, db: Db): Promise<AccountState> {
   const points = "(SELECT count(*) FROM points WHERE week = ? AND points.user = members.user)";
   const week = weekOf(Date.now());
   const { results } = await db.prepare(`SELECT user AS id, nick, animal, joined, ${points} AS points, ${points} AS last FROM members WHERE team = ? ORDER BY points DESC, joined`).bind(week, week - 1, code).all<Omit<Member, "me"> & { joined: number }>();
-  const leader = (await led(user, db)) !== null;
+  // As in `led`: whoever was let in first.
+  const leader = results.every((m) => !m.joined || m.joined > team.joined || (m.joined === team.joined && m.id >= user));
   return {
     signedIn: true,
     id: user,

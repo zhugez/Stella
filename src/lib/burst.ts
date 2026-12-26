@@ -13,7 +13,7 @@ function ensure() {
   return canvas;
 }
 
-export function burst(x: number, y: number, count = 34) {
+export function burst(x: number, y: number) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = ensure();
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -21,7 +21,7 @@ export function burst(x: number, y: number, count = 34) {
     cv.width = innerWidth * dpr;
     cv.height = innerHeight * dpr;
   }
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < 34; i++) {
     const a = Math.random() * Math.PI * 2;
     const sp = 2.5 + Math.random() * 5.5;
     parts.push({

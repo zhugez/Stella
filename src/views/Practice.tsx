@@ -323,7 +323,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ty
       <RoundEnd label={t("round_complete")} score={<>{m.wpm} <small>WPM</small></>} lede={t("round_accuracy").replace("{acc}", String(m.accuracy)).replace("{n}", String(entries.length))} onExit={onExit} onAgain={onAgain} />
     );
 
-  const meaning = meaningOf(e, mode, sideOf(settings.langPair || "en-vi"));
+  const meaning = meaningOf(e, mode, sideOf(settings.langPair));
 
   return (
     <div className="page practice typing">

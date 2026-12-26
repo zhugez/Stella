@@ -259,7 +259,6 @@ export const vi: Record<keyof typeof en, string> = {
   next_word: "Từ tiếp theo",
   play_audio: "Phát âm thanh",
   play_audio_of: "Phát âm thanh: {text}",
-  play_audio_kbd: "Phát âm thanh ({kbd})",
   close: "Đóng",
   study_heatmap: "Biểu đồ nhiệt học tập",
   day_answered: "{day} · {n} câu",

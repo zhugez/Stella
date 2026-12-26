@@ -1,20 +1,10 @@
 import { AudioLines, Check, CloudRain, Coffee, Flame, Sailboat, Sparkles, Trees, VolumeX, Waves } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useT, type TranslationKey } from "../i18n";
+import { useT } from "../i18n";
 import { AMBIENCE, primeCues, setAmbience, type AmbienceId } from "../lib/sound";
 import { store, useStore } from "../store/store";
 
 const ICONS: Record<AmbienceId, typeof CloudRain> = { stars: Sparkles, rain: CloudRain, sea: Waves, forest: Trees, fire: Flame, voyage: Sailboat, cafe: Coffee };
-
-const LABEL: Record<AmbienceId, TranslationKey> = {
-  stars: "ambience_stars",
-  rain: "ambience_rain",
-  sea: "ambience_sea",
-  forest: "ambience_forest",
-  fire: "ambience_fire",
-  voyage: "ambience_voyage",
-  cafe: "ambience_cafe",
-};
 
 /** Keeps the ambience in sync with settings; browsers only allow audio after a user gesture. */
 export function AmbienceController() {
@@ -68,14 +58,14 @@ export function AmbiencePicker() {
         <div className="amb-pop" role="dialog" aria-label={t("ambience")}>
           <p className="eyebrow">{t("ambience_focus")}</p>
           <ul>
-            {AMBIENCE.map(({ id }) => {
+            {AMBIENCE.map((id) => {
               const Icon = ICONS[id];
               const sel = ambience === id;
               return (
                 <li key={id}>
                   <button className={sel ? "is-on" : ""} onClick={() => store.settings({ ambience: sel ? "off" : id })} aria-pressed={sel}>
                     <Icon size={18} strokeWidth={1.7} />
-                    <span>{t(LABEL[id])}</span>
+                    <span>{t(`ambience_${id}`)}</span>
                     {sel && <Check size={16} />}
                   </button>
                 </li>

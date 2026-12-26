@@ -64,17 +64,10 @@ function Name() {
   const t = useT();
   const name = useStore((s) => s.settings.name);
   const [naming, setNaming] = useState(false);
-  const [draftName, setDraftName] = useState("");
-  const draft = useRef("");
   const editButton = useRef<HTMLButtonElement>(null);
 
-  const openName = () => {
-    draft.current = name;
-    setDraftName(name);
-    setNaming(true);
-  };
-  const commitName = (refocus = false) => {
-    store.settings({ name: draft.current.trim() });
+  const commitName = (value: string, refocus = false) => {
+    store.settings({ name: value.trim() });
     setNaming(false);
     if (refocus) requestAnimationFrame(() => editButton.current?.focus());
   };
@@ -83,26 +76,21 @@ function Name() {
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        commitName(true);
+        commitName((e.currentTarget.elements[0] as HTMLInputElement).value, true);
       }}
     >
       <input
         className="display name-input"
         autoFocus
         maxLength={30}
-        value={draftName}
+        defaultValue={name}
         placeholder={t("me_default_name")}
         aria-label={t("your_name")}
-        onChange={(e) => {
-          draft.current = e.target.value;
-          setDraftName(e.target.value);
-        }}
-        onBlur={() => commitName()}
+        onBlur={(e) => commitName(e.target.value)}
         onKeyDown={(e) => {
           if (e.key !== "Escape") return;
-          draft.current = name;
-          setDraftName(name);
-          commitName(true);
+          e.currentTarget.value = name; // Losing the focus saves what the field holds.
+          commitName(name, true);
         }}
       />
     </form>
@@ -114,7 +102,7 @@ function Name() {
         ref={editButton}
         aria-label={t("edit_name")}
         title={t("edit_name")}
-        onClick={openName}
+        onClick={() => setNaming(true)}
       >
         <Pencil size={16} />
       </button>
@@ -198,7 +186,10 @@ function Forecast() {
   const days = useMemo(() => {
     const due = Object.values(cards).map((c) => c.due);
     const midnight = (i: number) => new Date().setHours(24 * i, 0, 0, 0);
-    return Array.from({ length: 7 }, (_, i) => due.filter((at) => at < midnight(i + 1) && (!i || at >= midnight(i))).length);
+    return Array.from({ length: 7 }, (_, i) => {
+      const [from, to] = [i && midnight(i), midnight(i + 1)];
+      return due.filter((at) => at >= from && at < to).length;
+    });
   }, [cards]);
   const most = Math.max(1, ...days);
   return (

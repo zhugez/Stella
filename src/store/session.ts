@@ -296,19 +296,12 @@ export function rememberedCount(p: Progress, now = Date.now(), retention = 0.9) 
 }
 
 export function retentionStats(log: Progress["log"], now = Date.now(), days = 30) {
-  const since = now - days * 86400000;
-  const recall: { ok: boolean }[] = [];
-  const choice: { ok: boolean }[] = [];
-  for (const entry of log) {
-    if (entry.t < since || entry.st !== 2) continue;
-    const ok = entry.g !== Rating.Again;
-    if (RECALL_KINDS.includes(entry.k)) recall.push({ ok });
-    else if (CHOICE_KINDS.includes(entry.k)) choice.push({ ok });
-  }
-  return {
-    recall: { n: recall.length, ok: recall.filter((x) => x.ok).length },
-    choice: { n: choice.length, ok: choice.filter((x) => x.ok).length },
+  const recent = log.filter((x) => x.t >= now - days * 86400000 && x.st === 2);
+  const split = (kinds: QuizKind[]) => {
+    const group = recent.filter((x) => kinds.includes(x.k));
+    return { n: group.length, ok: group.filter((x) => x.g !== Rating.Again).length };
   };
+  return { recall: split(RECALL_KINDS), choice: split(CHOICE_KINDS) };
 }
 
 /** Below 10 attempts a single answer moves the rate by more than 10 points, so a kind or topic is not shown yet. */

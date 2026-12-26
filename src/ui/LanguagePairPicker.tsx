@@ -14,24 +14,13 @@ export const PAIRS: { id: LangPair; label: string; desc: TranslationKey; from: s
 
 export function LanguagePairPicker() {
   const t = useT();
-  const currentPair = useStore((s) => s.settings.langPair || "en-vi");
+  const currentPair = useStore((s) => s.settings.langPair);
   const [open, setOpen] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
 
   const active = PAIRS.find((p) => p.id === currentPair) || PAIRS[0];
 
-  const swap = () => {
-    let next: LangPair = "en-vi";
-    switch (currentPair) {
-      case "en-vi": next = "vi-en"; break;
-      case "vi-en": next = "en-vi"; break;
-      case "zh-vi": next = "vi-zh"; break;
-      case "vi-zh": next = "zh-vi"; break;
-      case "fr-vi": next = "vi-fr"; break;
-      case "vi-fr": next = "fr-vi"; break;
-    }
-    store.settings({ langPair: next });
-  };
+  const swap = () => store.settings({ langPair: currentPair.split("-").reverse().join("-") as LangPair });
 
   useEffect(() => {
     if (!open) return;

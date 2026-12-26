@@ -132,7 +132,6 @@ export const zh: Partial<Record<keyof typeof en, string>> = {
   next_word: "下一个",
   play_audio: "朗读",
   play_audio_of: "朗读 {text}",
-  play_audio_kbd: "朗读（{kbd}）",
   close: "关闭",
   study_heatmap: "学习热力图",
   day_answered: "{day} · {n} 题",

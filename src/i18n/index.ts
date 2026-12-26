@@ -12,16 +12,15 @@ export const dict: { en: Record<TranslationKey, string>; vi: Record<TranslationK
 
 export const LOCALE: Record<Lang, string> = { en: "en-US", vi: "vi-VN", zh: "zh-CN" };
 
-const pick = (lang: string | undefined): Lang => (lang === "en" ? "en" : lang === "zh" ? "zh" : "vi");
 const lookup = (lang: Lang, key: TranslationKey): string => dict[lang][key] ?? dict.en[key];
 
 /** UI language for code outside React (canvas share images, toasts). */
-export const uiLang = (): Lang => pick(store.get().settings.lang);
+export const uiLang = (): Lang => store.get().settings.lang;
 
 /** Translate outside React. Components use useT() so they re-render when the language changes. */
 export const tr = (key: TranslationKey): string => lookup(uiLang(), key);
 
-export const useLang = (): Lang => useStore((s) => pick(s.settings.lang));
+export const useLang = (): Lang => useStore((s) => s.settings.lang);
 
 export function useT() {
   const lang = useLang();

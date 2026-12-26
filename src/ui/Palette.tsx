@@ -15,7 +15,7 @@ function lowerCased(words: WordRef[]) {
   return list;
 }
 
-export function searchAtlas(atlas: Atlas, raw: string, limit = 40): WordRef[] {
+export function searchAtlas(atlas: Atlas, raw: string, limit: number): WordRef[] {
   const q = raw.trim().toLowerCase();
   if (!q) return [];
   const hits: [number, WordRef][] = [];

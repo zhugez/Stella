@@ -1,7 +1,6 @@
 import { WIND, type GalaxyLayout } from "./layout";
 
 /** 0 unseen dust · 1 learning · 2 mastered · 3 highlighted (today / this session). */
-export type StarState = 0 | 1 | 2 | 3;
 
 export interface Camera {
   yaw: number;
@@ -252,10 +251,10 @@ export function linked(gl: WebGL2RenderingContext, vs: string, fs: string): Link
 export interface EngineOptions {
   quality: "high" | "low";
   reducedMotion: boolean;
-  preserve?: boolean;
-  autoRotate?: number;
+  preserve: boolean;
+  autoRotate: number;
   /** Move the picture sideways, as a share of half the width. */
-  shift?: number;
+  shift: number;
   /** Skip rAF frames above this rate. Decorative canvases don't need the display's refresh rate. */
   maxFps?: number;
 }
@@ -317,8 +316,8 @@ export class GalaxyEngine {
   ) {
     this.states = new Float32Array(layout.n);
     this.screen = new Float32Array(layout.n * 3);
-    this.autoRotate = opts.autoRotate ?? 0.035;
-    const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: !!opts.preserve, powerPreference: "high-performance" });
+    this.autoRotate = opts.autoRotate;
+    const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: opts.preserve, powerPreference: "high-performance" });
     if (gl) {
       try {
         this.initGL(gl);
@@ -396,7 +395,7 @@ export class GalaxyEngine {
     }
   }
 
-  setState(i: number, s: StarState) {
+  setState(i: number, s: number) {
     this.states[i] = s;
     const gl = this.gl;
     if (gl && this.stateBuf) {
@@ -434,7 +433,7 @@ export class GalaxyEngine {
   }
 
   /** Frame a set of stars immediately (no animation). */
-  frameStars(indices: number[], dist = 1.15) {
+  frameStars(indices: number[]) {
     if (!indices.length) return;
     const p = this.layout.positions;
     let x = 0;
@@ -446,13 +445,13 @@ export class GalaxyEngine {
       z += p[i * 3 + 2];
     });
     const n = indices.length;
-    Object.assign(this.cam, { tx: (x / n) * 0.6, ty: y / n, tz: (z / n) * 0.6, dist });
+    Object.assign(this.cam, { tx: (x / n) * 0.6, ty: y / n, tz: (z / n) * 0.6, dist: 1.15 });
   }
 
   /** Smoothly move the camera toward a word. */
-  flyTo(i: number, dist = 0.75) {
+  flyTo(i: number) {
     const p = this.layout.positions;
-    this.goal = { tx: p[i * 3], ty: p[i * 3 + 1], tz: p[i * 3 + 2], dist };
+    this.goal = { tx: p[i * 3], ty: p[i * 3 + 1], tz: p[i * 3 + 2], dist: 0.75 };
   }
 
   /** Bring one topic out and move to it. */
@@ -505,7 +504,7 @@ export class GalaxyEngine {
     const ey = c.ty + c.dist * Math.sin(c.pitch);
     const ez = c.tz + c.dist * Math.cos(c.pitch) * Math.cos(c.yaw);
     const proj = perspective(0.75, this.w / this.h, 0.02, 20);
-    proj[8] = -(this.opts.shift ?? 0);
+    proj[8] = -this.opts.shift;
     proj[9] = -0.08; // the near side of the disc needs more room than the far one
     this.vp = multiply(proj, lookAt(ex, ey, ez, c.tx, c.ty, c.tz));
   }

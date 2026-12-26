@@ -1,6 +1,6 @@
 "use client";
 import { ArrowRight, BookOpen, Pause, Play, RefreshCw, Square } from "lucide-react";
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { prefetch, useAtlas } from "../atlas/context";
 import type { Entry } from "../atlas/types";
 import { topicLabel, tr, useT } from "../i18n";
@@ -131,7 +131,7 @@ export function Reading() {
 }
 
 /** Every word of 3+ letters is a button: a known headword opens its card, any other word opens the note sheet. `vocab` maps the highlighted forms to atlas ids. */
-function Words({ text, vocab, source }: { text: string; vocab?: Map<string, string>; source?: string }) {
+const Words = memo(function Words({ text, vocab, source }: { text: string; vocab?: Map<string, string>; source?: string }) {
   const t = useT();
   const atlas = useAtlas();
   const pick = (word: string, at: number, known?: string) => {
@@ -149,7 +149,7 @@ function Words({ text, vocab, source }: { text: string; vocab?: Map<string, stri
     const known = vocab?.get(part.toLowerCase());
     return <button key={j} className={known ? "passage-word" : "passage-token"} onClick={() => pick(part, start, known)} title={known ? t("open_card").replace("{word}", part) : undefined}>{part}</button>;
   })}</>;
-}
+});
 
 /** Listen, or pause and stop. */
 function ReaderAudio({ voice, paragraphs }: { voice: Voice; paragraphs: string[] }) {

@@ -277,14 +277,14 @@ function EntryActions({ entry }: { entry: Entry }) {
   );
 }
 
-export function EntryView({ entry, mode = "detail", eager = true }: { entry: Entry; mode?: "detail" | "intro" | "reveal"; eager?: boolean }) {
+export function EntryView({ entry, mode = "detail" }: { entry: Entry; mode?: "detail" | "intro" }) {
   const t = useT();
   const atlas = useAtlas();
   const ref = atlas.byId.get(entry.id);
   const card = useStore((s) => s.progress.cards[entry.id]);
   const note = useStore((s) => s.progress.notes.find((n) => n.id === entry.id));
   const accent = useStore((s) => s.settings.accent);
-  const pair = useStore((s) => s.settings.langPair || "en-vi");
+  const pair = useStore((s) => s.settings.langPair);
   const side = sideOf(pair);
   const topicIdx = atlas.topics.findIndex((tp) => tp[0] === entry.topic);
   const topic = atlas.topics[topicIdx];
@@ -302,7 +302,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
   return (
     <article className={`entry entry-${mode}`}>
       <div className="entry-art">
-        <Illustration src={atlas.img(entry)} word={entry.w} topic={Math.max(0, topicIdx)} eager={eager} alt={t("illustration_alt").replace("{word}", wordIn(entry, side))} />
+        <Illustration src={atlas.img(entry)} word={entry.w} topic={Math.max(0, topicIdx)} eager alt={t("illustration_alt").replace("{word}", wordIn(entry, side))} />
       </div>
       <div className="entry-body">
         <header className="entry-head">

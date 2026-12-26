@@ -83,10 +83,7 @@ export function findHeadword(atlas: Atlas, word: string): string | undefined {
   const key = normalize(word);
   const exact = index.exact.get(key);
   if (exact || key.length < 3) return exact;
-  return index.byStart.get(key.slice(0, 3))?.find((w) => {
-    const m = headwordPattern(w.word).exec(key);
-    return m && m.index === 0 && m[0].length === key.length && inflects(w.word, key);
-  })?.id;
+  return index.byStart.get(key.slice(0, 3))?.find((w) => headwordPattern(w.word).exec(key)?.[0] === key && inflects(w.word, key))?.id;
 }
 
 /** The sentence of `text` that contains character `index`; sentences end at . ! ? followed by a space. */

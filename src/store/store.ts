@@ -436,10 +436,6 @@ export function exportBackup() {
   return JSON.stringify({ app: "word-atlas", version: 2, exported: new Date().toISOString(), progress: { ...progress, session: null }, settings }, null, 1);
 }
 
-function markDirty() {
-  dirty = true;
-}
-
 export function importBackup(text: string): { ok: true; cards: number } | { ok: false; error: TranslationKey } {
   let data: unknown;
   try {
@@ -452,16 +448,13 @@ export function importBackup(text: string): { ok: true; cards: number } | { ok: 
   const id = state.progress.datasetId;
   if (data.progress.datasetId !== id) return { ok: false, error: "backup_other_dataset" };
   const progress = sanitizeProgress({ ...data.progress, session: null }, id);
-  state = { ...state, progress, settings: { ...sanitizeSettings(data.settings), onboarded: true } };
-  emit();
-  markDirty();
+  store.progress(() => progress);
+  store.settings({ ...sanitizeSettings(data.settings), onboarded: true });
   flush();
   return { ok: true, cards: Object.keys(progress.cards).length };
 }
 
 export function resetProgress() {
-  state = { ...state, progress: emptyProgress(state.progress.datasetId) };
-  emit();
-  markDirty();
+  store.progress((p) => emptyProgress(p.datasetId));
   flush();
 }

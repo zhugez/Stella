@@ -38,8 +38,6 @@ export function useRouterBridge() {
   }, [word]);
 }
 
-type VTDocument = Document & { startViewTransition?: (cb: () => Promise<void>) => unknown };
-
 export function go(route: Route, word?: string | null, replace = false) {
   const h = href(route, word);
   // Same page: every view reads the address, so only the URL has to change. A router push would first wait for a server render.
@@ -47,11 +45,10 @@ export function go(route: Route, word?: string | null, replace = false) {
     return history[replace || h === location.pathname + location.search ? "replaceState" : "pushState"](null, "", h);
   if (!nav) return;
   if (replace) return nav.replace(h, KEEP);
-  const d = document as VTDocument;
-  if (word || !d.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return nav.push(h, KEEP);
+  if (word || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return nav.push(h, KEEP);
   // Crossfade between pages: the transition ends once the new route has committed.
   const n = nav;
-  d.startViewTransition(
+  document.startViewTransition(
     () =>
       new Promise<void>((done) => {
         settle = done;

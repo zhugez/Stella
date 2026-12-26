@@ -7,16 +7,8 @@ import { store } from "../store/store";
 const BASE = `${import.meta.env.BASE_URL}sfx/`;
 
 export type Cue = "correct" | "wrong" | "flip" | "page" | "complete" | "streak" | "start" | "tap" | "key" | "twinkle" | "fly" | "ignite";
-export const AMBIENCE = [
-  { id: "stars", label: "Starlight Music" },
-  { id: "rain", label: "Rainy Library" },
-  { id: "sea", label: "Morning Coast" },
-  { id: "forest", label: "Morning Forest" },
-  { id: "fire", label: "Evening Fireplace" },
-  { id: "voyage", label: "Cabin at Sea" },
-  { id: "cafe", label: "Quiet Cafe" },
-] as const;
-export type AmbienceId = (typeof AMBIENCE)[number]["id"];
+export const AMBIENCE = ["stars", "rain", "sea", "forest", "fire", "voyage", "cafe"] as const;
+export type AmbienceId = (typeof AMBIENCE)[number];
 
 const CUE_GAIN: Record<Cue, number> = {
   correct: 0.55,

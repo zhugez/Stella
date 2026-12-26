@@ -372,12 +372,8 @@ function Controls({ engine, canvas, layout, lit, onReset }: { engine: RefObject<
         className="icon-btn"
         onClick={() => {
           const ids = Object.keys(store.get().progress.cards).filter((id) => layout.index.has(id));
-          const pick = ids[Math.floor(Math.random() * ids.length)] ?? layout.ids[0];
-          const i = layout.index.get(pick);
-          if (i !== undefined) {
-            engine.current?.flyTo(i);
-            void cue("fly");
-          }
+          engine.current?.flyTo(layout.index.get(ids[Math.floor(Math.random() * ids.length)] ?? layout.ids[0])!);
+          void cue("fly");
         }}
         aria-label={t("fly_to_lit_star")}
       >
@@ -461,9 +457,10 @@ export function Galaxy({
   const lit = useMemo(() => countLit(layout.ids, cards), [layout, cards]);
   // The counter follows the chosen topic.
   const own = useMemo(() => {
-    const ids = topic < 0 ? layout.ids : layout.ids.filter((_, i) => layout.topics[i] === topic);
+    if (topic < 0) return { n: layout.n, lit };
+    const ids = layout.ids.filter((_, i) => layout.topics[i] === topic);
     return { n: ids.length, lit: countLit(ids, cards) };
-  }, [layout, cards, topic]);
+  }, [layout, cards, topic, lit]);
 
   if (mode === "mini")
     return (
