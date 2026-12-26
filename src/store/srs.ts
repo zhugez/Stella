@@ -83,7 +83,6 @@ export function retrievability(c: CardState, now: number, retention = 0.9) {
 /** Long-term memory: the card would still be recalled with 90% odds three weeks after review. */
 export const MASTERED_STABILITY = 21;
 export const isMastered = (c?: CardState) => !!c && c.st === 2 && c.s >= MASTERED_STABILITY;
-export const isLearning = (c?: CardState) => !!c && !isMastered(c);
 
 export function formatInterval(ms: number, t: (k: TranslationKey) => string) {
   const m = Math.round(ms / 60000);

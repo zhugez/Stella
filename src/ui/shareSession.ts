@@ -3,10 +3,9 @@ import { sessionStats } from "../store/session";
 import { LOCALE, tr, uiLang } from "../i18n";
 import { Rating } from "../store/srs";
 import type { ActiveSession } from "../store/store";
+import { SANS, SERIF, sharePng } from "./share";
 import { toast } from "./Toast";
 
-const SERIF = '"Fraunces Variable", "Songti SC", "Noto Serif SC", Georgia, serif';
-const SANS = '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
 const load = (src: string) =>
   new Promise<HTMLImageElement | null>((r) => {
@@ -45,7 +44,6 @@ export async function shareSession(atlas: Atlas, s: ActiveSession) {
       ctx.fillRect(x, y, cell, cell);
       const img = imgs[i];
       if (img) ctx.drawImage(img, x, y, cell, cell);
-      ctx.fillStyle = "rgba(20,24,40,.0)";
       ctx.restore();
       ctx.font = `600 30px ${SERIF}`;
       ctx.fillStyle = "#FBF8F2";
@@ -82,19 +80,7 @@ export async function shareSession(atlas: Atlas, s: ActiveSession) {
     ctx.fillStyle = "#8A8C96";
     const tag = tr("share_tagline");
     ctx.fillText(tag, W - pad - ctx.measureText(tag).width, H - 60);
-    const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/png"));
-    if (!blob) throw new Error();
-    const file = new File([blob], `stella-${d.toISOString().slice(0, 10)}.png`, { type: "image/png" });
-    if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file] }).catch(() => null);
-      return;
-    }
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = file.name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast(tr("result_card_saved"), "ok");
+    await sharePng(c, `stella-${d.toISOString().slice(0, 10)}.png`, "result_card_saved");
   } catch {
     toast(tr("result_card_failed"), "warn");
   }

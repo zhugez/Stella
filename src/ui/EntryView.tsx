@@ -3,7 +3,7 @@ import type { Entry, WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
 import { topicLabel, useT } from "../i18n";
 import { isNoteId } from "../lib/notes";
-import { bareWord, splitHighlight, splitPair } from "../lib/text";
+import { bareWord, splitHighlight, splitPair, viText } from "../lib/text";
 import { formatInterval, isMastered } from "../store/srs";
 import { deleteNote, toggleBookmark, useStore } from "../store/store";
 import { Illustration } from "./Illustration";
@@ -55,6 +55,22 @@ export function Pronounce({ entry, refw }: { entry: Entry; refw: WordRef | Entry
   );
 }
 
+function WordChips({ title, words }: { title: string; words: string[] }) {
+  if (!words.length) return null;
+  return (
+    <div>
+      <h3 className="eyebrow">{title}</h3>
+      <p>
+        {words.map((s) => (
+          <span key={s} style={{ display: "inline-block", background: "rgba(255,255,255,0.06)", padding: "2px 8px", borderRadius: "4px", marginRight: "6px", marginBottom: "4px" }}>
+            {s}
+          </span>
+        ))}
+      </p>
+    </div>
+  );
+}
+
 export function EntryView({ entry, mode = "detail", eager = true }: { entry: Entry; mode?: "detail" | "intro" | "reveal"; eager?: boolean }) {
   const t = useT();
   const atlas = useAtlas();
@@ -83,6 +99,8 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
   };
   const status = card ? (isMastered(card) ? "mastered" : "learning") : null;
 
+  const badge = status && <span className={`chip chip-status ${status === "mastered" ? "is-done" : ""}`}>{t(status === "mastered" ? "status_mastered" : "status_learning")}</span>;
+
   const langPair = useStore((s) => s.settings.langPair || "en-vi");
   const isZh = langPair === "zh-vi" || langPair === "vi-zh";
   const isFr = langPair === "fr-vi" || langPair === "vi-fr";
@@ -103,7 +121,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
           <h2 lang="en">{note.w}</h2>
           <div className="note-page-controls">
             <Speak url={null} text={note.w} accent={accent} size="sm" label={<span>{t("note_listen")}</span>} />
-            {status && <span className={`chip chip-status ${status === "mastered" ? "is-done" : ""}`}>{t(status === "mastered" ? "status_mastered" : "status_learning")}</span>}
+            {badge}
           </div>
         </header>
         {note.en && (
@@ -155,7 +173,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
           <div className="entry-tags">
             {note ? <span className="chip">{t("note_chip")}</span> : <span className={`chip chip-level lv-${entry.cefr}`}>{entry.cefr}</span>}
             {topic && <span className="chip">{topicLabel(t, topic[1])}</span>}
-            {status && <span className={`chip chip-status ${status === "mastered" ? "is-done" : ""}`}>{t(status === "mastered" ? "status_mastered" : "status_learning")}</span>}
+            {badge}
           </div>
           {mode === "detail" && (
             <div className="entry-actions">
@@ -176,7 +194,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
           </p>
         )}
         <h2 className="headword" lang="en">
-          {langPair === "vi-en" || langPair === "vi-zh" || langPair === "vi-fr"
+          {langPair.startsWith("vi-")
             ? (entry.vi_word || entry.senses[0]?.vi || entry.w)
             : langPair === "zh-vi"
             ? (entry.zh_word || entry.senses[0]?.zh || entry.w)
@@ -184,18 +202,16 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
             ? (entry.fr_word || entry.w)
             : entry.w}
         </h2>
-        {(langPair === "en-vi" || langPair === "zh-vi" || langPair === "fr-vi") && entry.vi_word && (
+        {langPair.endsWith("-vi") && entry.vi_word && (
           <p className="entry-gloss" lang="vi">
             {entry.vi_word}
           </p>
         )}
-        {(langPair === "vi-en" || langPair === "vi-zh" || langPair === "vi-fr" || langPair === "zh-vi" || langPair === "fr-vi") && (
+        {langPair !== "en-vi" && (
           <p style={{ fontSize: "1.05rem", fontWeight: 600, color: "var(--terra)", marginTop: "-6px", marginBottom: "8px" }}>
-            {langPair === "vi-en" && <>English: <b>{entry.w}</b></>}
             {langPair === "vi-zh" && <>中文: <b>{entry.zh_word || entry.senses[0]?.zh}</b> (EN: {entry.w})</>}
             {langPair === "vi-fr" && <>Français: <b>{entry.fr_word || entry.w}</b> (EN: {entry.w})</>}
-            {langPair === "zh-vi" && <>English: <b>{entry.w}</b></>}
-            {langPair === "fr-vi" && <>English: <b>{entry.w}</b></>}
+            {langPair !== "vi-zh" && langPair !== "vi-fr" && <>English: <b>{entry.w}</b></>}
           </p>
         )}
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px" }}>
@@ -215,7 +231,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
                 ) : isFr ? (
                   <><b>{s.vi || s.en}</b> {s.en && <span className="en" lang="en">({s.en})</span>}</>
                 ) : (
-                  <><b>{s.vi || (!/[\u4e00-\u9fff]/.test(s.zh) ? s.zh : "")}</b> {s.en && <span className="en" lang="en">({s.en})</span>}</>
+                  <><b>{viText(s)}</b> {s.en && <span className="en" lang="en">({s.en})</span>}</>
                 )}
               </span>
             </li>
@@ -237,7 +253,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
                       <Speak url={audioUrl} text={mainSent} accent={i === 1 && exUrls[1] ? "us" : accent} size="sm" className="ex-speak" />
                     </p>
                     <p className="ex-zh">
-                      {x.vi || (x.zh && !/[\u4e00-\u9fff]/.test(x.zh) ? x.zh : "")}
+                      {viText(x)}
                       {(isFr || isZh) && x.en && <small style={{ display: "block", color: "var(--ink-4)", marginTop: "2px" }}>EN: {x.en}</small>}
                     </p>
                   </li>
@@ -282,30 +298,8 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
                 </p>
               </div>
             )}
-            {entry.syn.length > 0 && (
-              <div>
-                <h3 className="eyebrow">{t("synonyms")}</h3>
-                <p>
-                  {entry.syn.map((s) => (
-                    <span key={s} style={{ display: "inline-block", background: "rgba(255,255,255,0.06)", padding: "2px 8px", borderRadius: "4px", marginRight: "6px", marginBottom: "4px" }}>
-                      {s}
-                    </span>
-                  ))}
-                </p>
-              </div>
-            )}
-            {entry.ant.length > 0 && (
-              <div>
-                <h3 className="eyebrow">{t("antonyms")}</h3>
-                <p>
-                  {entry.ant.map((s) => (
-                    <span key={s} style={{ display: "inline-block", background: "rgba(255,255,255,0.06)", padding: "2px 8px", borderRadius: "4px", marginRight: "6px", marginBottom: "4px" }}>
-                      {s}
-                    </span>
-                  ))}
-                </p>
-              </div>
-            )}
+            <WordChips title={t("synonyms")} words={entry.syn} />
+            <WordChips title={t("antonyms")} words={entry.ant} />
           </section>
         )}
 

@@ -81,4 +81,8 @@ export const splitPair = (s: string) => {
   return { en: (en || "").trim(), zh: safe, vi: safe };
 };
 
-export const plural = (n: number) => n.toLocaleString("en-US");
+export const hasCjk = (s: string) => ZH_RE.test(s);
+/** Vietnamese text of a word, sense or example; Chinese-only data is not shown. */
+export const viText = (x: { vi?: string; zh?: string }) => x.vi || (x.zh && !hasCjk(x.zh) ? x.zh : "");
+/** How a word sounds in an accent, or in the other one if only that is known. */
+export const ipaOf = (e: { uk: string; us: string }, accent: "uk" | "us") => (accent === "us" ? e.us || e.uk : e.uk || e.us);

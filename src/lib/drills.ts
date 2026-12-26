@@ -202,16 +202,15 @@ export function paraphraseQuestion(
     }
   }
 
-  const seen = new Set(blocked);
-  const distractors: string[] = [];
-  for (const word of [...shuffle(samePos, seed + 7), ...shuffle(otherPos, seed + 11)]) {
-    if (distractors.length === 3) break;
-    if (seen.has(key(word))) continue;
-    seen.add(key(word));
-    distractors.push(word);
-  }
+  const distractors = firstThree([...shuffle(samePos, seed + 7), ...shuffle(otherPos, seed + 11)], blocked);
   if (distractors.length < 3) return null;
   return { sentence, kind, answer, options: shuffle([answer, ...distractors], seed + 13), all };
+}
+
+/** Three different words that are not `taken`, or fewer if there are not that many. */
+function firstThree(words: string[], taken: Iterable<string>): string[] {
+  const seen = new Set(taken);
+  return words.filter((w) => !seen.has(key(w)) && seen.add(key(w))).slice(0, 3);
 }
 
 export type Pos = "n" | "v" | "adj" | "adv";
@@ -241,19 +240,9 @@ export function familyQuestion(
   )[0];
   if (!chosen) return null;
 
-  const seen = new Set([key(chosen.word)]);
-  const distractors: string[] = [];
-  const add = (words: string[]) => {
-    for (const word of words) {
-      if (distractors.length === 3) break;
-      if (seen.has(key(word))) continue;
-      seen.add(key(word));
-      distractors.push(word);
-    }
-  };
-  add(shuffle([...family.filter((m) => m.pos !== chosen.pos).map((m) => m.word), ...(targetPos !== chosen.pos ? [target.w] : [])], seed + 7));
-  const others = pool.filter((e) => e.id !== target.id).flatMap((e) => parseFamily(e).filter((m) => m.pos !== chosen.pos));
-  add(shuffle(others.map((m) => m.word), seed + 11));
+  const own = [...family.filter((m) => m.pos !== chosen.pos).map((m) => m.word), ...(targetPos !== chosen.pos ? [target.w] : [])];
+  const others = pool.filter((e) => e.id !== target.id).flatMap((e) => parseFamily(e).filter((m) => m.pos !== chosen.pos).map((m) => m.word));
+  const distractors = firstThree([...shuffle(own, seed + 7), ...shuffle(others, seed + 11)], [key(chosen.word)]);
   if (distractors.length < 3) return null;
   return { pos: chosen.pos, answer: chosen.word, options: shuffle([chosen.word, ...distractors], seed + 13), family };
 }

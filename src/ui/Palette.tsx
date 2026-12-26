@@ -5,6 +5,7 @@ import { useAtlas } from "../atlas/context";
 import { useT } from "../i18n";
 import { openWord } from "../lib/router";
 import { Illustration } from "./Illustration";
+import { viText } from "../lib/text";
 
 export function searchAtlas(atlas: Atlas, raw: string, limit = 40): WordRef[] {
   const q = raw.trim().toLowerCase();
@@ -90,7 +91,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
               <span className="palette-word" lang="en">
                 {w.word}
               </span>
-              <span className="palette-zh">{w.vi || (!/[\u4e00-\u9fff]/.test(w.zh) ? w.zh : "")}</span>
+              <span className="palette-zh">{viText(w)}</span>
               {i === sel && <CornerDownLeft size={15} className="palette-enter" />}
             </li>
           ))}

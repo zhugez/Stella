@@ -1,10 +1,10 @@
 import type { Atlas, Entry } from "../atlas/types";
-import { tr } from "../i18n";
+import { tr, type TranslationKey } from "../i18n";
 import { store } from "../store/store";
 import { toast } from "./Toast";
 
-const SERIF = '"Fraunces Variable", "Songti SC", "Noto Serif SC", Georgia, serif';
-const SANS = '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
+export const SERIF = '"Fraunces Variable", "Songti SC", "Noto Serif SC", Georgia, serif';
+export const SANS = '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
 
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
@@ -121,22 +121,24 @@ export async function renderWordCard(atlas: Atlas, e: Entry) {
   return c;
 }
 
+/** Hands a picture to the system's share sheet, or downloads it where there is none. */
+export async function sharePng(canvas: HTMLCanvasElement, name: string, saved: TranslationKey, title?: string) {
+  const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/png"));
+  if (!blob) throw new Error("no blob");
+  const file = new File([blob], name, { type: "image/png" });
+  if (navigator.canShare?.({ files: [file] })) return void (await navigator.share({ files: [file], title }).catch(() => null));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast(tr(saved), "ok");
+}
+
 export async function shareWord(atlas: Atlas, e: Entry) {
   try {
     const canvas = await renderWordCard(atlas, e);
-    const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/png"));
-    if (!blob) throw new Error("no blob");
-    const file = new File([blob], `stella-${e.id}.png`, { type: "image/png" });
-    if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: e.w }).catch(() => null);
-      return;
-    }
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = file.name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast(tr("card_saved"), "ok");
+    await sharePng(canvas, `stella-${e.id}.png`, "card_saved", e.w);
   } catch {
     toast(tr("card_failed"), "warn");
   }

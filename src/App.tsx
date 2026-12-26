@@ -164,6 +164,7 @@ function Shell({ children }: { children: ReactNode }) {
 
   const noel = isNoel();
 
+  const linkTo = (page: string) => ({ href: page === "today" ? "/" : `/${page}`, className: route.page === page ? "is-on" : "", "aria-current": route.page === page ? ("page" as const) : undefined });
   return (
     <div className={`app ${focus ? "is-focus" : ""}`}>
       <BookWorld page={route.page} dark={dark} word={word} />
@@ -182,7 +183,7 @@ function Shell({ children }: { children: ReactNode }) {
           </Link>
           <nav className="topnav" aria-label={t("main_navigation")}>
             {NAV_ITEMS.map(({ page, key }) => (
-              <Link key={page} href={page === "today" ? "/" : `/${page}`} className={route.page === page ? "is-on" : ""} aria-current={route.page === page ? "page" : undefined}>
+              <Link key={page} {...linkTo(page)}>
                 {t(key)}
               </Link>
             ))}
@@ -240,7 +241,7 @@ function Shell({ children }: { children: ReactNode }) {
       {!focus && (
         <nav className="tabbar" aria-label={t("main_navigation")}>
           {NAV_ITEMS.map(({ page, key, icon: Icon }) => (
-            <Link key={page} href={page === "today" ? "/" : `/${page}`} className={route.page === page ? "is-on" : ""} aria-current={route.page === page ? "page" : undefined}>
+            <Link key={page} {...linkTo(page)}>
               <Icon size={22} strokeWidth={route.page === page ? 2.1 : 1.7} />
               <span>{t(key)}</span>
             </Link>

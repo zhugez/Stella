@@ -1,8 +1,7 @@
 import { tr } from "../i18n";
+import { SANS, SERIF, sharePng } from "../ui/share";
 import { toast } from "../ui/Toast";
 
-const SERIF = '"Fraunces Variable", "Songti SC", "Noto Serif SC", Georgia, serif';
-const SANS = '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
 /** "My word galaxy": the live render framed as a 4:5 poster. */
 export async function shareGalaxy(source: HTMLCanvasElement, lit: number, total: number, paper: boolean) {
@@ -49,19 +48,7 @@ export async function shareGalaxy(source: HTMLCanvasElement, lit: number, total:
     g.fillStyle = muted;
     const tag = tr("share_galaxy_tagline");
     g.fillText(tag, W - pad - g.measureText(tag).width, H - 28);
-    const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/png"));
-    if (!blob) throw new Error("no blob");
-    const file = new File([blob], "stella-galaxy.png", { type: "image/png" });
-    if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file] }).catch(() => null);
-      return;
-    }
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = file.name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast(tr("galaxy_saved"), "ok");
+    await sharePng(c, "stella-galaxy.png", "galaxy_saved");
   } catch {
     toast(tr("galaxy_failed"), "warn");
   }

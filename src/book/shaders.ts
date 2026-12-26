@@ -2,16 +2,20 @@ const COMMON = `#version 300 es
 precision highp float;
 `;
 
-export const LIT_VS = `${COMMON}
-layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor; layout(location=2) in vec2 aUv;
-uniform mat4 uVP, uModel, uSunVP;
-uniform float uLeaf, uBend; // a page being turned: 0 lies right, 1 lies left, below 0 is not a leaf
+const HASH = `float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+`;
+const LEAF = `uniform float uLeaf, uBend; // a page being turned: 0 lies right, 1 lies left, below 0 is not a leaf
 vec3 leaf(vec3 p){
   if (uLeaf < 0.0) return p;
   float t = p.x / 1.5, a = clamp(3.14159 * uLeaf - uBend * sin(3.14159 * uLeaf) * t * t, 0.0, 3.14159), y = p.y * (1.0 - 2.0 * uLeaf);
   return vec3(cos(a) * p.x - sin(a) * y, sin(a) * p.x + cos(a) * y + 0.004, p.z);
 }
-uniform float uShells;   // sheets stacked behind a card to give it thickness
+`;
+
+export const LIT_VS = `${COMMON}
+layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor; layout(location=2) in vec2 aUv;
+uniform mat4 uVP, uModel, uSunVP;
+${LEAF}uniform float uShells;   // sheets stacked behind a card to give it thickness
 out vec3 vPos, vNor; out vec2 vUv; out vec4 vSun; flat out float vShell;
 void main(){
   vShell = uShells - 1.0 - float(gl_InstanceID);
@@ -36,8 +40,7 @@ uniform vec4 uFeet[14];  // x, z, half width, strength of each card's contact sh
 uniform float uSnow;      // on a page how much snow lies, on a card how deep it lies on its top edges (share of its height)
 uniform vec4 uGlow;      // lit window in texture space: x, y, radius, strength
 out vec4 o;
-float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+${HASH}float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
   return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
 float shadow(){
   vec3 p = vSun.xyz * 0.5 + 0.5;
@@ -121,13 +124,7 @@ void main(){
 export const DEPTH_VS = `${COMMON}
 layout(location=0) in vec3 aPos; layout(location=2) in vec2 aUv;
 uniform mat4 uVP, uModel; out vec2 vUv;
-uniform float uLeaf, uBend; // a page being turned: 0 lies right, 1 lies left, below 0 is not a leaf
-vec3 leaf(vec3 p){
-  if (uLeaf < 0.0) return p;
-  float t = p.x / 1.5, a = clamp(3.14159 * uLeaf - uBend * sin(3.14159 * uLeaf) * t * t, 0.0, 3.14159), y = p.y * (1.0 - 2.0 * uLeaf);
-  return vec3(cos(a) * p.x - sin(a) * y, sin(a) * p.x + cos(a) * y + 0.004, p.z);
-}
-void main(){ vUv = aUv; gl_Position = uVP * uModel * vec4(leaf(aPos), 1.0); }`;
+${LEAF}void main(){ vUv = aUv; gl_Position = uVP * uModel * vec4(leaf(aPos), 1.0); }`;
 export const DEPTH_FS = `${COMMON}
 in vec2 vUv; uniform sampler2D uTex; uniform bool uCut;
 void main(){ if (uCut && texture(uTex, vUv).a < 0.5) discard; }`;
@@ -138,8 +135,7 @@ out vec2 vUv; void main(){ vUv = P[gl_VertexID] * 0.5 + 0.5; gl_Position = vec4(
 /** The page itself: flat where the text sits, opening into sky behind the book. */
 export const SKY_FS = `${COMMON}
 in vec2 vUv; out vec4 o; uniform vec3 uPage, uAir, uHorizon; uniform vec2 uCentre; uniform float uAspect;
-float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-void main(){
+${HASH}void main(){
   vec2 d = (vUv - uCentre) * vec2(uAspect, 1.15);
   float k = exp(-dot(d, d) * 2.3), low = exp(-pow((vUv.y - uCentre.y + 0.06) * 3.4, 2.0));
   vec3 c = mix(uPage, uAir, k * 0.92); c = mix(c, uHorizon, k * low * 0.8);

@@ -149,5 +149,3 @@ export function duck(on: boolean) {
   ducked = on;
   if (amb) fadeTo(amb.gain, level(), on ? 0.15 : 0.6);
 }
-
-export const ambienceId = () => amb?.id ?? null;

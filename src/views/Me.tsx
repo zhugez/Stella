@@ -15,6 +15,7 @@ import { Account } from "../ui/Account";
 import { Illustration } from "../ui/Illustration";
 import { openNoteSheet } from "../ui/NoteSheet";
 import { toast } from "../ui/Toast";
+import { viText } from "../lib/text";
 
 export function Me() {
   const t = useT();
@@ -326,7 +327,7 @@ function WordRows({ rows }: { rows: { id: string; count: string }[] }) {
             <button onClick={() => openWord(id)}>
               <Illustration src={atlas.img(ref, "thumb")} word={ref.word} topic={ref.topic} />
               <span lang="en">{ref.word}</span>
-              <small>{ref.vi || (!/[\u4e00-\u9fff]/.test(ref.zh) ? ref.zh : "")}</small>
+              <small>{viText(ref)}</small>
               <em>{count}</em>
             </button>
           </li>

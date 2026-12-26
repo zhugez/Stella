@@ -1,6 +1,6 @@
 "use client";
 import { ArrowRight, Check, RotateCcw, Square, Volume2, X } from "lucide-react";
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { prefetch, useAtlas } from "../atlas/context";
 import type { Entry } from "../atlas/types";
 import { cheer, useLessonScene } from "../book/BookWorld";
@@ -8,11 +8,13 @@ import { clozeTarget, collocationQuestion, familyQuestion, gapCorrect, listening
 import { hasDeviceVoice, play, stopAudio } from "../lib/audio";
 import { useT, type TranslationKey } from "../i18n";
 import { cue } from "../lib/sound";
-import { gap, hashSeed, shuffle, splitHighlight, splitPair } from "../lib/text";
+import { gap, hashSeed, ipaOf, shuffle, splitPair, viText } from "../lib/text";
 import { correctCharacterCount, hidesAnswer, isComplete, maskChar, same, typingDelta, typingMetrics } from "../lib/typing";
 import { store, useStore } from "../store/store";
 import { AmbiencePicker } from "../ui/Ambience";
+import { Highlight } from "../ui/EntryView";
 import { Illustration } from "../ui/Illustration";
+import { Options } from "../ui/Options";
 import { Speak } from "../ui/Speak";
 
 type ChoiceMode = "collocation" | "paraphrase" | "family";
@@ -159,7 +161,49 @@ export function Practice() {
   );
 }
 
-function TypingRound({ mode, entries, onExit, onAgain }: { mode: TypeMode; entries: Entry[]; onExit: () => void; onAgain: () => void }) {
+type RoundProps = { entries: Entry[]; onExit: () => void; onAgain: () => void };
+
+/** The bar above a round: the way out, how far along it is, and the score. */
+function RoundTop({ done, tools, onExit, children }: { done: number; tools?: ReactNode; onExit: () => void; children: ReactNode }) {
+  const t = useT();
+  return (
+    <header className="typing-top">
+      <button className="btn btn-ghost" onClick={onExit}>
+        {t("exit")}
+      </button>
+      {tools}
+      <div className="learn-progress">
+        <span style={{ transform: `scaleX(${Math.max(0.01, done)})` }} />
+      </div>
+      <span className="typing-meter">{children}</span>
+    </header>
+  );
+}
+
+function RoundEnd({ label, score, lede, onExit, onAgain }: { label: string; score?: ReactNode; lede: string; onExit: () => void; onAgain?: () => void }) {
+  const t = useT();
+  return (
+    <div className="page practice">
+      <section className="panel typing-done">
+        <p className="eyebrow">{label}</p>
+        {score && <h1 className="display">{score}</h1>}
+        <p className="lede">{lede}</p>
+        <div className="summary-actions">
+          <button className="btn btn-ghost" onClick={onExit}>
+            {t("back")}
+          </button>
+          {onAgain && (
+            <button className="btn btn-primary btn-xl" onClick={onAgain} autoFocus>
+              <RotateCcw size={18} /> {t("practice_again")}
+            </button>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: TypeMode }) {
   const t = useT();
   const atlas = useAtlas();
   const settings = useStore((s) => s.settings);
@@ -234,49 +278,24 @@ function TypingRound({ mode, entries, onExit, onAgain }: { mode: TypeMode; entri
 
   if (done)
     return (
-      <div className="page practice">
-        <section className="panel typing-done">
-          <p className="eyebrow">{t("round_complete")}</p>
-          <h1 className="display">
-            {m.wpm} <small>WPM</small>
-          </h1>
-          <p className="lede">{t("round_accuracy").replace("{acc}", String(m.accuracy)).replace("{n}", String(entries.length))}</p>
-          <div className="summary-actions">
-            <button className="btn btn-ghost" onClick={onExit}>
-              {t("back")}
-            </button>
-            <button className="btn btn-primary btn-xl" onClick={onAgain} autoFocus>
-              <RotateCcw size={18} /> {t("practice_again")}
-            </button>
-          </div>
-        </section>
-      </div>
+      <RoundEnd label={t("round_complete")} score={<>{m.wpm} <small>WPM</small></>} lede={t("round_accuracy").replace("{acc}", String(m.accuracy)).replace("{n}", String(entries.length))} onExit={onExit} onAgain={onAgain} />
     );
 
   const cueSense = isZh
     ? `${e.zh_word || e.senses[0].zh} · ${e.senses[0].vi || ""}`
     : isFr
     ? `${e.fr_word || ""} · ${e.senses[0].vi || ""}`
-    : (e.vi_word || e.senses[0].vi || (!/[\u4e00-\u9fff]/.test(e.senses[0].zh) ? e.senses[0].zh : ""));
+    : (e.vi_word || viText(e.senses[0]));
 
   const cueSentence = isZh
     ? `${e.ex[0].zh} · ${e.ex[0].vi || ""}`
-    : (e.ex[0].vi || (!/[\u4e00-\u9fff]/.test(e.ex[0].zh) ? e.ex[0].zh : ""));
+    : (viText(e.ex[0]));
 
   return (
     <div className="page practice typing">
-      <header className="typing-top">
-        <button className="btn btn-ghost" onClick={onExit}>
-          {t("exit")}
-        </button>
-        <AmbiencePicker />
-        <div className="learn-progress">
-          <span style={{ transform: `scaleX(${Math.max(0.01, i / Math.max(1, entries.length))})` }} />
-        </div>
-        <span className="typing-meter">
-          <b>{m.wpm}</b> WPM · <b>{m.accuracy}%</b>
-        </span>
-      </header>
+      <RoundTop done={i / entries.length} tools={<AmbiencePicker />} onExit={onExit}>
+        <b>{m.wpm}</b> WPM · <b>{m.accuracy}%</b>
+      </RoundTop>
       <section className="typing-stage" onClick={() => input.current?.focus()}>
         {mode === "word" && (
           <div className="typing-cue">
@@ -376,7 +395,7 @@ function buildQuestions(mode: ChoiceMode, entries: Entry[]): Question[] {
   });
 }
 
-function ChoiceRound({ mode, entries, onExit, onAgain }: { mode: ChoiceMode; entries: Entry[]; onExit: () => void; onAgain: () => void }) {
+function ChoiceRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: ChoiceMode }) {
   const t = useT();
   const settings = useStore((s) => s.settings);
   const questions = useMemo(() => buildQuestions(mode, entries), [mode, entries]);
@@ -424,55 +443,21 @@ function ChoiceRound({ mode, entries, onExit, onAgain }: { mode: ChoiceMode; ent
 
   if (done)
     return (
-      <div className="page practice">
-        <section className="panel typing-done">
-          <p className="eyebrow">{t("round_complete")}</p>
-          <h1 className="display">
-            {score} <small>/ {questions.length}</small>
-          </h1>
-          <p className="lede">{t(CHOICE_COPY[mode].done)}</p>
-          <div className="summary-actions">
-            <button className="btn btn-ghost" onClick={onExit}>
-              {t("back")}
-            </button>
-            <button className="btn btn-primary btn-xl" onClick={onAgain} autoFocus>
-              <RotateCcw size={18} /> {t("practice_again")}
-            </button>
-          </div>
-        </section>
-      </div>
+      <RoundEnd label={t("round_complete")} score={<>{score} <small>/ {questions.length}</small></>} lede={t(CHOICE_COPY[mode].done)} onExit={onExit} onAgain={onAgain} />
     );
 
   if (!q)
     return (
-      <div className="page practice">
-        <section className="panel typing-done">
-          <p className="eyebrow">{t(CHOICE_COPY[mode].none)}</p>
-          <p className="lede">{t(CHOICE_COPY[mode].noneNote)}</p>
-          <div className="summary-actions">
-            <button className="btn btn-ghost" onClick={onExit}>
-              {t("back")}
-            </button>
-          </div>
-        </section>
-      </div>
+      <RoundEnd label={t(CHOICE_COPY[mode].none)} lede={t(CHOICE_COPY[mode].noneNote)} onExit={onExit} />
     );
 
-  const entryGloss = q.entry.vi_word || q.entry.senses[0]?.vi || (!/[\u4e00-\u9fff]/.test(q.entry.senses[0]?.zh ?? "") ? q.entry.senses[0]?.zh : "");
+  const entryGloss = q.entry.vi_word || viText(q.entry.senses[0] ?? {});
 
   return (
     <div className="page practice typing">
-      <header className="typing-top">
-        <button className="btn btn-ghost" onClick={onExit}>
-          {t("exit")}
-        </button>
-        <div className="learn-progress">
-          <span style={{ transform: `scaleX(${Math.max(0.01, i / Math.max(1, questions.length))})` }} />
-        </div>
-        <span className="typing-meter">
-          <b>{score}</b> / {questions.length}
-        </span>
-      </header>
+      <RoundTop done={i / questions.length} onExit={onExit}>
+        <b>{score}</b> / {questions.length}
+      </RoundTop>
       <section className="typing-stage">
         <p className="stage-label">
           <span className="dot dot-review" />{" "}
@@ -498,23 +483,7 @@ function ChoiceRound({ mode, entries, onExit, onAgain }: { mode: ChoiceMode; ent
           )}
           {entryGloss && q.mode === "collocation" && <p className="muted">{entryGloss}</p>}
         </div>
-        <ul className="options options-en">
-          {q.options.map((option, k) => {
-            const isAnswer = option === q.answer;
-            const chosen = picked === option;
-            const cls = picked ? (isAnswer ? "is-answer" : chosen ? "is-chosen" : "is-dim") : "";
-            return (
-              <li key={option}>
-                <button className={`option ${cls}`} data-option={option} onClick={() => pick(option)} disabled={!!picked}>
-                  <kbd>{k + 1}</kbd>
-                  <span lang="en">{option}</span>
-                  {picked && isAnswer && <Check size={20} className="option-mark" />}
-                  {picked && chosen && !isAnswer && <X size={20} className="option-mark" />}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        <Options items={q.options.map((o) => ({ id: o, label: o }))} answer={q.answer} picked={picked} lang="en" className="options-en" onPick={pick} />
         {picked && (
           <p className="collocation-reveal" lang="en">
             {q.mode === "collocation" && (
@@ -554,7 +523,7 @@ const REASON_KEY: Record<SentenceCheck["reason"], TranslationKey> = {
   copied: "write_reason_copied",
 };
 
-function WriteRound({ entries, onExit, onAgain }: { entries: Entry[]; onExit: () => void; onAgain: () => void }) {
+function WriteRound({ entries, onExit, onAgain }: RoundProps) {
   const t = useT();
   const atlas = useAtlas();
   const settings = useStore((s) => s.settings);
@@ -577,23 +546,7 @@ function WriteRound({ entries, onExit, onAgain }: { entries: Entry[]; onExit: ()
 
   if (done)
     return (
-      <div className="page practice">
-        <section className="panel typing-done">
-          <p className="eyebrow">{t("round_complete")}</p>
-          <h1 className="display">
-            {good} <small>/ {entries.length}</small>
-          </h1>
-          <p className="lede">{t("write_done").replace("{n}", String(good)).replace("{m}", String(entries.length))}</p>
-          <div className="summary-actions">
-            <button className="btn btn-ghost" onClick={onExit}>
-              {t("back")}
-            </button>
-            <button className="btn btn-primary btn-xl" onClick={onAgain} autoFocus>
-              <RotateCcw size={18} /> {t("practice_again")}
-            </button>
-          </div>
-        </section>
-      </div>
+      <RoundEnd label={t("round_complete")} score={<>{good} <small>/ {entries.length}</small></>} lede={t("write_done").replace("{n}", String(good)).replace("{m}", String(entries.length))} onExit={onExit} onAgain={onAgain} />
     );
 
   const gloss = e.vi_word || e.senses[0]?.vi || "";
@@ -602,17 +555,9 @@ function WriteRound({ entries, onExit, onAgain }: { entries: Entry[]; onExit: ()
 
   return (
     <div className="page practice typing">
-      <header className="typing-top">
-        <button className="btn btn-ghost" onClick={onExit}>
-          {t("exit")}
-        </button>
-        <div className="learn-progress">
-          <span style={{ transform: `scaleX(${Math.max(0.01, i / Math.max(1, entries.length))})` }} />
-        </div>
-        <span className="typing-meter">
-          <b>{good}</b> / {entries.length}
-        </span>
-      </header>
+      <RoundTop done={i / entries.length} onExit={onExit}>
+        <b>{good}</b> / {entries.length}
+      </RoundTop>
       <section className="typing-stage write-stage">
         <p className="stage-label">
           <span className="dot dot-review" /> {t("write_prompt")}
@@ -622,7 +567,7 @@ function WriteRound({ entries, onExit, onAgain }: { entries: Entry[]; onExit: ()
             {e.w}
           </h2>
           {gloss && <p className="muted">{gloss}</p>}
-          <Speak url={atlas.audio(e, settings.accent)} text={e.w} accent={settings.accent} label={<span className="ipa">{settings.accent === "us" ? e.us || e.uk : e.uk || e.us}</span>} />
+          <Speak url={atlas.audio(e, settings.accent)} text={e.w} accent={settings.accent} label={<span className="ipa">{ipaOf(e, settings.accent)}</span>} />
           {!accepted && cols.length > 0 && (
             <p className="muted" lang="en">
               {t("write_hint")} {cols.slice(0, 2).join(" · ")}
@@ -656,22 +601,11 @@ function WriteRound({ entries, onExit, onAgain }: { entries: Entry[]; onExit: ()
           <>
             <div className="write-models" lang="en">
               <p className="muted">{t("write_models")}</p>
-              {e.ex.slice(0, 2).map((x) => {
-                const parts = splitHighlight(x.en, e.w);
-                return (
-                  <p key={x.en}>
-                    {parts ? (
-                      <>
-                        {parts[0]}
-                        <mark>{parts[1]}</mark>
-                        {parts[2]}
-                      </>
-                    ) : (
-                      x.en
-                    )}
-                  </p>
-                );
-              })}
+              {e.ex.slice(0, 2).map((x) => (
+                <p key={x.en}>
+                  <Highlight text={x.en} word={e.w} />
+                </p>
+              ))}
               {cols.length > 0 && <p className="muted">{cols.join(" · ")}</p>}
             </div>
             <div className="summary-actions">
@@ -694,7 +628,7 @@ function WriteRound({ entries, onExit, onAgain }: { entries: Entry[]; onExit: ()
 
 const SPEEDS = [0.75, 1, 1.25];
 
-function ListeningRound({ entries, onExit, onAgain }: { entries: Entry[]; onExit: () => void; onAgain: () => void }) {
+function ListeningRound({ entries, onExit, onAgain }: RoundProps) {
   const t = useT();
   const questions = useMemo(
     () =>
@@ -712,42 +646,20 @@ function ListeningRound({ entries, onExit, onAgain }: { entries: Entry[]; onExit
 
   if (!q)
     return (
-      <div className="page practice">
-        <section className="panel typing-done">
-          <p className="eyebrow">{t(questions.length ? "round_complete" : "no_questions")}</p>
-          {score.total > 0 && (
-            <h1 className="display">
-              {score.right} <small>/ {score.total}</small>
-            </h1>
-          )}
-          <p className="lede">{t(!questions.length ? "no_questions_note" : score.total ? "listening_done" : "listening_none_checked")}</p>
-          <div className="summary-actions">
-            <button className="btn btn-ghost" onClick={onExit}>
-              {t("back")}
-            </button>
-            {questions.length > 0 && (
-              <button className="btn btn-primary btn-xl" onClick={onAgain} autoFocus>
-                <RotateCcw size={18} /> {t("practice_again")}
-              </button>
-            )}
-          </div>
-        </section>
-      </div>
+      <RoundEnd
+        label={t(questions.length ? "round_complete" : "no_questions")}
+        score={score.total > 0 && <>{score.right} <small>/ {score.total}</small></>}
+        lede={t(!questions.length ? "no_questions_note" : score.total ? "listening_done" : "listening_none_checked")}
+        onExit={onExit}
+        onAgain={questions.length ? onAgain : undefined}
+      />
     );
 
   return (
     <div className="page practice typing">
-      <header className="typing-top">
-        <button className="btn btn-ghost" onClick={onExit}>
-          {t("exit")}
-        </button>
-        <div className="learn-progress">
-          <span style={{ transform: `scaleX(${Math.max(0.01, i / questions.length)})` }} />
-        </div>
-        <span className="typing-meter">
-          <b>{score.right}</b> / {score.total}
-        </span>
-      </header>
+      <RoundTop done={i / questions.length} onExit={onExit}>
+        <b>{score.right}</b> / {score.total}
+      </RoundTop>
       <ListeningItem
         key={i}
         entry={q.entry}

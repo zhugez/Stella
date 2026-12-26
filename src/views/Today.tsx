@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { prefetch, useAtlas, useEntry } from "../atlas/context";
 import { go, openWord } from "../lib/router";
 import { cue } from "../lib/sound";
-import { hashSeed } from "../lib/text";
+import { hashSeed, viText } from "../lib/text";
 import { buildSession, isDayActive, masteredCount, rememberedCount, streakOf, todayPlan } from "../store/session";
 import { formatInterval, isMastered } from "../store/srs";
 import { dayKey, store, useStore } from "../store/store";
@@ -277,7 +277,7 @@ function WordOfDay() {
             <Pronounce entry={entry} refw={pick} />
           </div>
         )}
-        <p className="wotd-zh">{pick.vi || (!/[\u4e00-\u9fff]/.test(pick.zh) ? pick.zh : "")}</p>
+        <p className="wotd-zh">{viText(pick)}</p>
         {entry?.ex[0] && (
           <p className="wotd-ex" lang="en">
             <Highlight text={entry.ex[0].en} word={entry.w} />
