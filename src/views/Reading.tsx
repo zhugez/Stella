@@ -114,7 +114,7 @@ export function Reading() {
     </div>
     <div className="chips chips-scroll reading-topics" role="group" aria-label={t("topic_group")}>{atlas.topics.map(([key, name]) => <Choice key={key} on={topic === key} onPick={() => { voice.stop(); setTopic(key); setSelected(null); }}>{topicLabel(t, name)}</Choice>)}</div>
     {mode === "passage" ? <>
-      {loadError ? <section className="panel" role="alert"><p>{loadError} {t("reading_no_grading")}</p><button className="btn btn-primary" onClick={() => setReload((n) => n + 1)}>{t("reading_retry")}</button></section> : passages === null ? <p role="status">{t("reading_loading")}</p> : !current ? <p>{t("reading_no_passages")}</p> : <>
+      {loadError ? <section className="panel" role="alert"><p>{loadError} {t("reading_no_grading")}</p><button className="btn btn-primary" onClick={() => setReload((n) => n + 1)}>{t("reading_retry")}</button></section> : passages === null ? <p role="status" style={{ minHeight: "100vh" }}>{t("reading_loading")}</p> : !current ? <p>{t("reading_no_passages")}</p> : <>
         <div className="chips reading-topics">{topicPassages.map((p, i) => <Choice key={p.id} on={current.id === p.id} onPick={() => { voice.stop(); setSelected(p.id); }}>{t("reading_article").replace("{n}", String(i + 1)).replace("{name}", p.author ?? t("reading_academic_overview"))}</Choice>)}</div>
         <Reader key={readingKey(current)} passage={current} voice={voice} />
       </>}
