@@ -1,5 +1,5 @@
 import { CornerDownLeft, Search } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import type { Atlas, WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
 import { useT } from "../i18n";
@@ -31,22 +31,12 @@ export function searchAtlas(atlas: Atlas, raw: string, limit = 40): WordRef[] {
   return hits.slice(0, limit).map((h) => h[1]);
 }
 
-export function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function Palette({ onClose }: { onClose: () => void }) {
   const t = useT();
   const atlas = useAtlas();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
-  const input = useRef<HTMLInputElement>(null);
   const results = useMemo(() => searchAtlas(atlas, q, 30), [atlas, q]);
-  useEffect(() => {
-    if (open) {
-      setQ("");
-      setSel(0);
-      requestAnimationFrame(() => input.current?.focus());
-    }
-  }, [open]);
-  useEffect(() => setSel(0), [q]);
-  if (!open) return null;
   const pick = (w: WordRef) => {
     onClose();
     openWord(w.id);
@@ -57,10 +47,13 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
         <label className="palette-input">
           <Search size={20} />
           <input
-            ref={input}
+            autoFocus
             value={q}
             placeholder={t("palette_placeholder")}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setSel(0);
+            }}
             onKeyDown={(e) => {
               if (e.key === "Escape") onClose();
               if (e.key === "ArrowDown") {

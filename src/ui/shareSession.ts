@@ -2,7 +2,7 @@ import type { Atlas } from "../atlas/types";
 import { sessionStats } from "../store/session";
 import { LOCALE, tr, uiLang } from "../i18n";
 import { Rating } from "../store/srs";
-import type { ActiveSession } from "../store/store";
+import { dayKey, type ActiveSession } from "../store/store";
 import { loadImage, poster, SANS, SERIF, sharePng, sign, write } from "./share";
 import { toast } from "./Toast";
 
@@ -54,7 +54,7 @@ export async function shareSession(atlas: Atlas, s: ActiveSession) {
     ctx.fillStyle = "rgba(30,38,64,.14)";
     ctx.fillRect(pad, H - 116, W - pad * 2, 2);
     sign(ctx, { pad, y: H - 58, name: 34, motto: 26, text: tr("share_tagline"), ink: "#1E2640", muted: "#8A8C96" });
-    await sharePng(canvas, `stella-${d.toISOString().slice(0, 10)}.png`, "result_card_saved");
+    await sharePng(canvas, `stella-${dayKey(d)}.png`, "result_card_saved");
   } catch {
     toast(tr("result_card_failed"), "warn");
   }

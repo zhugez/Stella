@@ -268,7 +268,7 @@ function Shell({ children }: { children: ReactNode }) {
       <WordSheet id={word} />
       <NoteSheet />
       {!focus && !palette && onboarded && !splash && <NoteBadge page={pageName} />}
-      <Palette open={palette} onClose={() => setPalette(false)} />
+      {palette && <Palette onClose={() => setPalette(false)} />}
       {!onboarded && route.page !== "about" && !splash && <Onboarding />}
       {splash && <Splash onDone={() => setSplash(false)} />}
       <Toasts />
@@ -353,8 +353,9 @@ function SupportPrompt() {
 
   useEffect(() => {
     if (!onboarded || supportPrompted || page !== "today") return;
-    const id = setTimeout(() => setOpen(true), 12_000);
-    return () => clearTimeout(id);
+    // Not over a card, a note or a search in use: it would take the focus, and Escape would close both.
+    const id = setInterval(() => !document.querySelector(".sheet-root, .palette-root") && setOpen(true), 12_000);
+    return () => clearInterval(id);
   }, [onboarded, supportPrompted, page]);
 
   const dismiss = useCallback(() => {

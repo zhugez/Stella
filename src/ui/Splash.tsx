@@ -258,8 +258,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
     const key = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.key === "Tab") return;
       e.preventDefault();
-      if (e.key === "Escape") open(false);
-      else open();
+      open(e.key !== "Escape" && !(e.target as Element).closest(".splash-skip"));
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);

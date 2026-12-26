@@ -29,7 +29,8 @@ export function Sheet({
     if (!open) return;
     const prev = returnFocus ?? (document.activeElement as HTMLElement | null);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      // The search can lie over a sheet; Escape closes only what is on top.
+      if (e.key === "Escape" && !(e.target as Element).closest(".palette")) {
         e.preventDefault();
         onClose();
       }

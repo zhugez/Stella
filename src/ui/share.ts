@@ -120,7 +120,12 @@ export async function sharePng(canvas: HTMLCanvasElement, name: string, saved: T
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/png"));
   if (!blob) throw new Error("no blob");
   const file = new File([blob], name, { type: "image/png" });
-  if (navigator.canShare?.({ files: [file] })) return void (await navigator.share({ files: [file], title }).catch(() => null));
+  if (navigator.canShare?.({ files: [file] }))
+    try {
+      return await navigator.share({ files: [file], title });
+    } catch (e) {
+      if ((e as Error).name === "AbortError") return; // Closed by the learner. Anything else, such as a tap too long ago: download it.
+    }
   saveFile(blob, name);
   toast(tr(saved), "ok");
 }

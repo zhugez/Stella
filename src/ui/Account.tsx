@@ -63,9 +63,10 @@ function useAccountState() {
       api("GET", "session")
         .then((s) => {
           if (live) setState(s);
-          return catchUp(s);
+          // Unless the account was changed meanwhile: that answer is newer.
+          return catchUp(s).then((next) => live && setState((old) => (old === s ? next : old)));
         })
-        .then((s) => live && setState(s), () => live && setState((old) => (old === "loading" ? "offline" : old)));
+        .catch(() => live && setState((old) => (old === "loading" ? "offline" : old)));
     };
     load();
     document.addEventListener("visibilitychange", load);
