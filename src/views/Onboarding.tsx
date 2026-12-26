@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useAtlas } from "../atlas/context";
 import { useT, type TranslationKey } from "../i18n";
 import { store } from "../store/store";
+import { DailyNew } from "../ui/DailyNew";
 
 const LEVELS: [string, TranslationKey, TranslationKey][] = [
   ["A1", "level_beginner", "level_desc_a1"],
@@ -72,6 +73,7 @@ export function Onboarding() {
                   </button>
                 ))}
               </div>
+              <DailyNew value={goal} onPick={setGoal} />
             </fieldset>
             <button className="btn btn-primary btn-xl" type="submit">
               {t("start_exploring")} <ArrowRight size={20} />

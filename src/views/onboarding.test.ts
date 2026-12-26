@@ -11,7 +11,7 @@ import { store } from "../store/store";
 test("onboarding offers A1, keeps B1 selected, and does not convert IELTS bands", async () => {
   const source = readFileSync(new URL("./Onboarding.tsx", import.meta.url), "utf8").replaceAll("import.meta.env.BASE_URL", '"/"');
   const compiled = ts.transpileModule(source, { compilerOptions: { jsx: ts.JsxEmit.React, jsxFactory: "React.createElement", module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
-  const target = (p: string) => (p === "../i18n" ? "../i18n/index.ts" : p + (p.endsWith("context") ? ".tsx" : ".ts"));
+  const target = (p: string) => (p === "../i18n" ? "../i18n/index.ts" : p + (/context$|\/ui\//.test(p) ? ".tsx" : ".ts"));
   const imports = compiled.replace(/from "(\.\.[^"]+)"/g, (_, p) => `from "${new URL(target(p), import.meta.url).href}"`);
   const moduleSource = `import * as React from "react";\n${imports}`;
   const { Onboarding } = await import(`data:text/javascript,${encodeURIComponent(moduleSource.replace(/from "react"/g, `from "${import.meta.resolve("react")}"`).replace(/from "lucide-react"/g, `from "${import.meta.resolve("lucide-react")}"`))}`);
@@ -25,6 +25,7 @@ test("onboarding offers A1, keeps B1 selected, and does not convert IELTS bands"
   assert.match(html, /aria-pressed="true"><span[^>]*>B1/);
   assert.doesNotMatch(html, /Target IELTS|Aiming for IELTS/);
   assert.match(html, /not a certified level or IELTS score/);
+  assert.match(html, /<input type="number"[^>]*min="1" max="100" value="10"/);
   store.settings({ lang: "vi" });
   const vi = render();
   assert.match(vi, /không phải trình độ được chứng nhận hay điểm IELTS/);

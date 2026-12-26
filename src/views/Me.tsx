@@ -12,6 +12,7 @@ import { buildSession, masteredCount, MISSED_MIN, missedStats, rememberedCount, 
 import { formatInterval } from "../store/srs";
 import { dayKey, exportBackup, importBackup, resetProgress, store, useStore } from "../store/store";
 import { Account } from "../ui/Account";
+import { DailyNew } from "../ui/DailyNew";
 import { Illustration } from "../ui/Illustration";
 import { editNote, openNoteSheet, removeNote } from "../ui/NoteSheet";
 import { saveFile } from "../ui/share";
@@ -273,6 +274,7 @@ function SettingsPanel() {
       <h3 className="eyebrow">{t("settings_title")}</h3>
       <Field label={t("setting_daily_new")} hint={t("setting_daily_new_hint")}>
         <Pick options={[5, 10, 15, 20, 30].map((n) => [n, n])} value={settings.dailyNew} onPick={(dailyNew) => set({ dailyNew })} />
+        <DailyNew value={settings.dailyNew} onPick={(dailyNew) => set({ dailyNew })} />
       </Field>
       <Field label={t("setting_start_level")} hint={t("setting_start_level_hint")}>
         <Pick options={atlas.cefr.map((l, i) => [i, l])} value={settings.startLevel} onPick={(startLevel) => set({ startLevel })} />

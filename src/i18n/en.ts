@@ -173,6 +173,7 @@ export const en = {
   level_desc_c1: "Complex texts and nuanced meanings",
   level_desc_c2: "Subtle distinctions and idiomatic language",
   daily_goal: "Daily goal (new words):",
+  daily_custom: "Or type a number, 1–100:",
   goal_words: "{n} words",
   goal_recommended: "Rec",
   start_exploring: "Start Exploring",

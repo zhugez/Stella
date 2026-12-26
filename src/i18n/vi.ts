@@ -174,6 +174,7 @@ export const vi: Record<keyof typeof en, string> = {
   level_desc_c1: "Văn bản phức tạp và sắc thái nghĩa",
   level_desc_c2: "Khác biệt tinh tế và ngôn ngữ thành ngữ",
   daily_goal: "Mục tiêu mỗi ngày (từ mới):",
+  daily_custom: "Hoặc tự nhập, từ 1 đến 100:",
   goal_words: "{n} từ",
   goal_recommended: "Đề xuất",
   start_exploring: "Bắt đầu khám phá",

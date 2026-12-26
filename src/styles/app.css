@@ -4162,6 +4162,26 @@ code {
   color: var(--ink-3);
   font-size: 12.5px;
 }
+.daily-new {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+.daily-new input {
+  width: 76px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 16px var(--sans);
+}
+.onboard .daily-new {
+  margin-bottom: 20px;
+}
 .toggle {
   cursor: pointer;
   position: relative;
