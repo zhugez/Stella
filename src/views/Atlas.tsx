@@ -348,7 +348,7 @@ function VirtualList({
             onClick={() => openWord(w.id)}
             role="button"
             tabIndex={0}
-            onKeyDown={(e) => e.key === "Enter" && openWord(w.id)}
+            onKeyDown={(e) => e.key === "Enter" && e.target === e.currentTarget && openWord(w.id)}
           >
             <Illustration
               src={atlas.img(w, "thumb")}

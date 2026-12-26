@@ -35,7 +35,16 @@ export function Today() {
   const [, setTick] = useState(0);
   // Without WebGL the painted hero takes the book's place.
   const flat = useBookFailed();
-  const plan = useMemo(() => todayPlan(atlas, progress, settings), [atlas, progress, settings]);
+  const now = Date.now();
+  const today = progress.days[dayKey()];
+  const active = progress.session && !progress.session.finished ? progress.session : null;
+
+  const learning = useMemo(() => Object.values(progress.cards).filter((c) => c.st === 1 || c.st === 3).sort((a, b) => a.due - b.due), [progress.cards]);
+  const waiting = learning.filter((c) => c.due > now);
+  const nextDue = waiting[0]?.due;
+  // A card that falls due changes `nextDue`, and with it the plan.
+  const plan = useMemo(() => todayPlan(atlas, progress, settings), [atlas, progress, settings, nextDue]);
+  const total = plan.due.length + plan.fresh.length;
   // Warm the first cards of today's journey so the session opens instantly.
   const firstIds = [...plan.due.slice(0, 4), ...plan.fresh.slice(0, 6)].join(",");
   useEffect(() => {
@@ -43,14 +52,6 @@ export function Today() {
     const t = window.setTimeout(() => void prefetch(atlas, ids), 800);
     return () => window.clearTimeout(t);
   }, [atlas, firstIds]);
-  const now = Date.now();
-  const today = progress.days[dayKey()];
-  const active = progress.session && !progress.session.finished ? progress.session : null;
-  const total = plan.due.length + plan.fresh.length;
-
-  const learning = useMemo(() => Object.values(progress.cards).filter((c) => c.st === 1 || c.st === 3).sort((a, b) => a.due - b.due), [progress.cards]);
-  const waiting = learning.filter((c) => c.due > now);
-  const nextDue = waiting[0]?.due;
 
   useEffect(() => {
     if (!nextDue) return;
@@ -266,7 +267,7 @@ function WordOfDay() {
   const { entry } = useEntry(pick?.id);
   if (!pick) return null;
   return (
-    <div className="panel wotd" onClick={() => openWord(pick.id)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && openWord(pick.id)} aria-label={t("word_of_day_aria").replace("{word}", pick.word)}>
+    <div className="panel wotd" onClick={() => openWord(pick.id)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && e.target === e.currentTarget && openWord(pick.id)} aria-label={t("word_of_day_aria").replace("{word}", pick.word)}>
       <Illustration src={atlas.img(pick)} word={pick.word} topic={pick.topic} className="wotd-art" />
       <div className="wotd-body">
         <Postmark />
