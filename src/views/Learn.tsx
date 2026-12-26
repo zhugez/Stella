@@ -34,6 +34,11 @@ export function Learn() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    // Finished here, or closed by another tab or a reset. Only a first visit starts a lesson.
+    if (ready) {
+      if (!session) go({ page: "today" });
+      return;
+    }
     const { progress, settings } = store.get();
     if (!progress.session) {
       const s = buildSession(atlas, progress, settings);
@@ -43,7 +48,7 @@ export function Learn() {
       }
       store.progress((p) => ({ ...p, session: s }));
     }
-  }, [atlas]);
+  }, [atlas, ready, session]);
 
   const ids = useMemo(() => [...new Set(session?.steps.map((s) => s.id) ?? [])], [session?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
@@ -58,10 +63,6 @@ export function Learn() {
   }, [atlas, ids]);
 
   useEffect(() => () => stopAudio(), []);
-  // Finished here, or closed by another tab, another device or a reset.
-  useEffect(() => {
-    if (ready && !session) go({ page: "today" });
-  }, [ready, session]);
 
   if (!session || !ready) return <div className="learn learn-loading"><span className="spinner" /></div>;
   if (session.finished || session.index >= session.steps.length) return <Summary session={session} />;
@@ -534,7 +535,8 @@ function Recall({ step, session }: { step: QuizStep; session: ActiveSession }) {
 function Answer({ entry, refw, example, translated = false }: { entry: Entry; refw: WordRef; example?: Example; translated?: boolean }) {
   const atlas = useAtlas();
   const accent = useStore((s) => s.settings.accent);
-  const senses = isNoteId(entry.id) ? "" : senseLine(entry, refw);
+  // A note's gloss is its meaning, but a Chinese one is not shown as a gloss.
+  const senses = !isNoteId(entry.id) ? senseLine(entry, refw) : shortGloss(refw) ? "" : senseText(entry, entry.senses[0]);
   return (
     <div className="answer">
       <p className="answer-word">
