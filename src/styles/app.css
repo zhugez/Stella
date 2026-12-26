@@ -365,6 +365,12 @@ code {
   background: var(--sage);
   color: #10140f;
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-sage {
+    background: var(--sage);
+    color: #10140f;
+  }
+}
 .btn-ghost {
   background: var(--card);
   border: 1px solid var(--line-strong);
@@ -5919,7 +5925,7 @@ a:hover .mark-needle,
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 .passage-line.is-speaking {
-  color: var(--ink-1);
+  color: var(--ink);
   background: var(--mark);
   border-radius: 4px;
 }
@@ -6050,7 +6056,7 @@ a:hover .mark-needle,
   margin: 16px 0 0;
 }
 .collocation-reveal b {
-  color: var(--ink-1);
+  color: var(--ink);
 }
 .typing-bottom {
   display: flex;
