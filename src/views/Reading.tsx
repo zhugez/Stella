@@ -4,6 +4,7 @@ import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "
 import { prefetch, useAtlas } from "../atlas/context";
 import type { Entry } from "../atlas/types";
 import { topicLabel, tr, useT } from "../i18n";
+import { stopAudio } from "../lib/audio";
 import { passage } from "../lib/drills";
 import { evidenceParagraph, GAP_MAX_CHARS, gapCorrect, isAnswered, optionOrder, parsePassages, type ReadingAnswer, type ReadingPassage } from "../lib/reading";
 import { findHeadword, sentenceAt } from "../lib/notes";
@@ -24,15 +25,15 @@ function useReadAloud() {
   const [paused, setPaused] = useState(false);
   const [at, setAt] = useState(-1);
   const utterances = useRef<SpeechSynthesisUtterance[]>([]);
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+  useEffect(() => stopAudio, []);
   const ended = () => {
     setSpeaking(false);
     setPaused(false);
     setAt(-1);
   };
   const stop = () => {
-    window.speechSynthesis?.cancel();
     utterances.current = [];
+    stopAudio();
     ended();
   };
   const read = (paragraphs: string[]) => {
@@ -46,6 +47,8 @@ function useReadAloud() {
         scrollToParagraph(index + 1);
       };
       if (index === paragraphs.length - 1) utterance.onend = ended;
+      // The sound of a word cuts the reading short, which is reported as an error.
+      utterance.onerror = () => utterances.current.includes(utterance) && ended();
       return utterance;
     });
     setSpeaking(true);

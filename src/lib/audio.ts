@@ -7,16 +7,23 @@ export function stopAudio() {
   token++;
   current?.pause();
   current = null;
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  duck(false);
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  // Cancelling leaves a paused voice paused, and the next text silent.
+  speechSynthesis.resume();
 }
 
 /** Play a recording, falling back to the device voice. Resolves when playback ends. */
 export async function play(url: string | null | undefined, text: string, accent: "uk" | "us" = "uk", rate = 1, deviceFallback = true) {
+  const spoken = speak(url, text, accent, rate, deviceFallback);
+  const mine = token;
   duck(true);
   try {
-    return await speak(url, text, accent, rate, deviceFallback);
+    return await spoken;
   } finally {
-    duck(false);
+    // Not when another sound has taken over: it is still being heard.
+    if (mine === token) duck(false);
   }
 }
 

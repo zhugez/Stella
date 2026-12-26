@@ -90,22 +90,14 @@ export async function playFile(file: string, gain = 0.6, delay = 0) {
 
 /** Plays a short sound, if the learner wants sounds. */
 export async function cue(name: Cue) {
-  if (!store.get().settings.sfx) return;
-  const c = audio();
-  if (!c || !master) return;
-  const buf = await load(`${name}.mp3`);
-  if (!buf) return;
-  const src = c.createBufferSource();
-  const g = c.createGain();
-  g.gain.value = CUE_GAIN[name];
-  src.buffer = buf;
-  src.connect(g).connect(master);
-  src.start();
+  if (store.get().settings.sfx) await playFile(`${name}.mp3`, CUE_GAIN[name]);
 }
 
 /* ---------- ambience ---------- */
 
 let amb: { id: AmbienceId; src: AudioBufferSourceNode; gain: GainNode } | null = null;
+/** What was last asked for; the one playing may still be on its way out, or this one still loading. */
+let wanted: AmbienceId | null = null;
 let ambVolume = 0.5;
 let ducked = false;
 const level = () => ambVolume * (ducked ? 0.35 : 1) * 0.9;
@@ -118,6 +110,7 @@ function fadeTo(g: GainNode, v: number, seconds: number) {
 }
 
 export async function setAmbience(id: AmbienceId | null, volume = ambVolume) {
+  wanted = id;
   ambVolume = volume;
   if (amb && amb.id === id) {
     fadeTo(amb.gain, level(), 0.4);
@@ -133,7 +126,7 @@ export async function setAmbience(id: AmbienceId | null, volume = ambVolume) {
   const c = audio();
   if (!c || !master) return;
   const buf = await load(`amb-${id}.mp3`);
-  if (!buf || amb) return;
+  if (!buf || amb || wanted !== id) return;
   const src = c.createBufferSource();
   src.buffer = buf;
   src.loop = true;
