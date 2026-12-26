@@ -16,7 +16,7 @@ registerHooks({
   resolve: (name, context, next) =>
     name === "next/navigation" ? { url: "data:text/javascript,export const usePathname=0,useRouter=0,useSearchParams=0", shortCircuit: true } : next(name, context),
 });
-const { pack, sync, unpack } = await import("./client");
+const { pack, sync, unpack, vacate } = await import("./client");
 const { readingStore } = await import("../store/reading");
 const { bumpDay, dayKey, defaultSettings, emptyProgress, store } = await import("../store/store");
 
@@ -46,6 +46,9 @@ test("readings that cannot be kept here are not wiped from the account, and noth
   await sync();
   assert.deepEqual(Object.keys(((await unpack(kept)) as Save).reading.attempts).sort(), ["p:1", "q:1"]);
   assert.equal(today(), 5);
+
+  await vacate();
+  assert.deepEqual([today(), readingStore.status().progress.attempts, disk.get("stella:sync")], [undefined, {}, undefined]);
 });
 
 test("a page brought back by Back takes what later pages saved before it writes again", () => {
