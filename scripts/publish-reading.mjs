@@ -15,5 +15,4 @@ if (ids.filter((id) => id.endsWith("-01")).length !== 19) throw new Error("Expec
 const out = new URL("public/atlas/reading/", root);
 await mkdir(out, { recursive: true });
 await writeFile(new URL("passages.json", out), JSON.stringify(passages, null, 2) + "\n");
-await writeFile(new URL("index.json", out), JSON.stringify(passages.map(({ id, topic, title, cefr, wordCount }) => ({ id, topic, title, cefr, wordCount, status: "draft-practice" })), null, 2) + "\n");
 console.log(`Published ${passages.length} draft practice passages to ${fileURLToPath(out)}; imported extracts excluded.`);
