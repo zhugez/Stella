@@ -57,6 +57,8 @@ export const baseOf = ({ progress: p, settings }: Local): Base => ({
 });
 
 function mergeSession(l: Progress["session"], r: Progress["session"], base: Base | null, studying: boolean) {
+  // Closed on the other device: what is left of it here has been answered there.
+  if (!studying && l && l.id === base?.session && l.id !== r?.id) l = null;
   if (!r || studying) return l;
   if (l?.id === r.id) return (r.finished ? Infinity : r.index) > (l.finished ? Infinity : l.index) ? r : l;
   if (l && !l.finished) return l;

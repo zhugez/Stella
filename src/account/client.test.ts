@@ -58,3 +58,35 @@ test("a page brought back by Back takes what later pages saved before it writes 
   page.dispatchEvent(Object.assign(new Event("pageshow"), { persisted: true }));
   assert.equal(today(), later.days[dayKey()].r);
 });
+
+test("while storage is full, trying again does not count the other device's answers again", async () => {
+  const mine = bumpDay(emptyProgress(DATASET), { r: 5 });
+  const saved = (r: number): Save => ({ v: 1, ids: [], reset: 0, progress: bumpDay(emptyProgress(DATASET), { r }), settings: defaultSettings, reading: { version: 1, attempts: {} } });
+  let kept = await pack(saved(5));
+  let rev = 1;
+  globalThis.fetch = async (_url, init) => {
+    if (init?.method === "PUT") [kept, rev] = [init.body as string, rev + 1];
+    return Response.json({ rev, data: kept });
+  };
+  disk.set(`word-atlas:v2:${DATASET}`, JSON.stringify(mine));
+  store.useDataset(DATASET);
+  await sync();
+  assert.equal(today(), 5);
+  [kept, rev] = [await pack(saved(10)), rev + 1];
+  const { setItem } = localStorage;
+  localStorage.setItem = (k, v) => {
+    if (k.startsWith("word-atlas:v2")) throw new Error("full");
+    setItem(k, v);
+  };
+  for (let i = 0; i < 3; i++) await assert.rejects(sync(), /storage/);
+  localStorage.setItem = setItem;
+  await sync();
+  assert.equal(today(), 10);
+});
+
+test("a page brought back by Back takes the readings that later pages saved", () => {
+  const theirs = { version: 1, attempts: { "z:1": attempt("z") } };
+  disk.set("stella:reading:v1", JSON.stringify(theirs));
+  page.dispatchEvent(Object.assign(new Event("pageshow"), { persisted: true }));
+  assert.deepEqual(readingStore.status(), { progress: theirs, error: "" });
+});

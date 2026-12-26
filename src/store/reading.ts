@@ -18,7 +18,7 @@ export const readingKey = (p: ReadingPassage) => `${p.id}:${contentVersion(p)}`;
 
 const isRecord = (v: unknown) => !!v && typeof v === "object" && !Array.isArray(v);
 const storedAnswer = ([k, n]: [string, ReadingAnswer]) => /^\d+$/.test(k) && (typeof n === "string" ? n.length <= GAP_MAX_CHARS : Number.isInteger(n) && n >= 0 && n <= 20);
-const validResult = (a: ReadingAttempt) => Number.isFinite(a.submitted) && a.submitted! >= a.started && Number.isInteger(a.correct) && a.correct! >= 0 && a.correct! <= Object.keys(a.answers).length;
+const validResult = (a: ReadingAttempt) => Number.isFinite(a.submitted) && a.submitted! >= 0 && Number.isInteger(a.correct) && a.correct! >= 0 && a.correct! <= Object.keys(a.answers).length;
 const validAttempt = (key: string, a: ReadingAttempt) =>
   !!a && typeof a.passageId === "string" && typeof a.version === "string" && key === `${a.passageId}:${a.version}` &&
   Number.isFinite(a.started) && a.started >= 0 && typeof a.assisted === "boolean" && isRecord(a.answers) && Object.entries(a.answers).every(storedAnswer) &&
@@ -49,7 +49,7 @@ export function submitReading(progress: ReadingProgress, p: ReadingPassage): Rea
   const key = readingKey(p), a = progress.attempts[key];
   if (!a || a.submitted !== undefined) return progress;
   const correct = gradeReading(p, a.answers);
-  return { ...progress, attempts: { ...progress.attempts, [key]: { ...a, correct, submitted: Date.now() } } };
+  return { ...progress, attempts: { ...progress.attempts, [key]: { ...a, correct, submitted: Math.max(Date.now(), a.started) } } };
 }
 
 let library: ReadingPassage[] = [];
@@ -72,11 +72,15 @@ function save(next: ReadingProgress) {
   } catch { error = tr("reading_err_save"); }
   listeners.forEach((l) => l());
 }
-if (typeof window !== "undefined") window.addEventListener("storage", (e) => {
-  if (e.key !== KEY) return;
-  try { data = e.newValue ? sanitizeReading(JSON.parse(e.newValue), library) : empty(); error = ""; } catch { error = tr("reading_err_other_tab_invalid"); }
+function take(raw: string | null) {
+  try { data = raw ? sanitizeReading(JSON.parse(raw), library) : empty(); error = ""; } catch { error = tr("reading_err_other_tab_invalid"); }
   listeners.forEach((l) => l());
-});
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (e) => e.key === KEY && take(e.newValue));
+  // A page brought back by Back heard nothing from the pages after it.
+  window.addEventListener("pageshow", (e) => e.persisted && take(localStorage.getItem(KEY)));
+}
 
 export function useReadingProgress() {
   const progress = useSyncExternalStore(readingStore.subscribe, () => data);

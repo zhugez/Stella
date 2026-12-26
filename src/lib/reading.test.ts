@@ -202,3 +202,12 @@ test("a full -02 passage grades with its own answer key", () => {
   assert.equal(state.attempts[readingKey(long)].correct, 13);
   assert.deepEqual(sanitizeReading(JSON.parse(JSON.stringify(state)), [long]), state);
 });
+
+test("a reading begun by a clock that is ahead can be finished here, and one saved wrongly before still loads", () => {
+  const begun = recordAnswer(recordAnswer(empty(), p, 0, 1), p, 1, 1);
+  const a = begun.attempts[readingKey(p)];
+  a.started = Date.now() + 600_000;
+  const done = submitReading(begun, p).attempts[readingKey(p)];
+  assert.ok(done.submitted! >= a.started);
+  assert.doesNotThrow(() => sanitizeReading({ version: 1, attempts: { [readingKey(p)]: { ...done, submitted: a.started - 1 } } }));
+});

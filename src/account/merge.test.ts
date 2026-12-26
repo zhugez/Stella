@@ -197,3 +197,17 @@ test("three devices on a bad network lose nothing and count nothing twice", asyn
     }
   }
 });
+
+test("a lesson finished and closed on one device is not left open on the other", async () => {
+  const { a, b, sync } = await setup();
+  a.set({ session: { id: "s1", started: 1, steps: [{ id: "x", kind: "intro" }], index: 0, graded: {}, newIds: [], reviewIds: [] } });
+  await sync(a);
+  await sync(b);
+  assert.equal(b.p.session?.id, "s1");
+  a.set({ session: null });
+  await sync(a);
+  await sync(b);
+  assert.equal(b.p.session, null);
+  await sync(a);
+  assert.equal(a.p.session, null);
+});

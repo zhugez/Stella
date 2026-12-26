@@ -77,11 +77,14 @@ function read(): Local {
 /** While a merge is written, so that it does not count as something new to send. */
 let applying = false;
 function apply(next: Local) {
+  const { progress } = store.get();
   applying = true;
   try {
     store.progress(() => next.progress);
     store.settings(next.settings);
     flush();
+    // Not on disk: take it back, or the next try counts the same days twice.
+    if (store.get().saveError) store.progress(() => progress);
   } finally {
     applying = false;
   }
