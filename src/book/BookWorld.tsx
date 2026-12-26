@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useAtlas } from "../atlas/context";
-import type { WordRef } from "../atlas/types";
+import type { Atlas, WordRef } from "../atlas/types";
 import type { GalaxyLayout } from "../galaxy/layout";
 import { useT } from "../i18n";
 import { setTheme } from "../lib/motion";
@@ -8,7 +8,7 @@ import { isNoel } from "../lib/noel";
 import { openWord, type Route } from "../lib/router";
 import { store } from "../store/store";
 import { hourFor } from "./light";
-import type { BookScene, Chapter } from "./scene";
+import type { BookScene, Chapter, Stamp } from "./scene";
 
 type Page = Route["page"];
 const ORDER: Page[] = ["today", "atlas", "practice", "reading", "me", "about", "learn"];
@@ -85,6 +85,28 @@ function placeButtons(s: BookScene, stamps: (HTMLElement | null)[], compass: HTM
   if (compass) compass.style.cssText = `transform:translate(${c.x - c.r}px,${c.y - c.r}px);width:${c.r * 2}px;height:${c.r * 2}px`;
 }
 
+/** What the page wants of the book now. */
+type Latest = { atlas: Atlas; dark: boolean; page: Page; print: (words: WordRef[]) => Stamp[] };
+
+/** The scene, opened at the page and hour of the moment; null if the page has gone meanwhile. */
+async function createScene(cv: HTMLCanvasElement, latest: { readonly current: Latest }, gone: () => boolean) {
+  // Fetched and worked out only now, so that the page itself does not wait for them.
+  const [{ BookScene }, { layoutOf }, { detectQuality }] = await Promise.all([import("./scene"), import("../galaxy/layout"), import("../galaxy/engine")]);
+  if (gone()) return null;
+  const { atlas, dark, page, print } = latest.current;
+  const s = new BookScene(cv, {
+    art: `${import.meta.env.BASE_URL}brand/book`,
+    stamps: print(printed),
+    stars: sky(layoutOf(atlas), Object.keys(store.get().progress.cards).length),
+    low: detectQuality() === "low",
+    reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+    noel: isNoel(),
+  });
+  s.go(chapterOf(page), 1);
+  s.setHour(hourFor(dark, clock()));
+  return s;
+}
+
 /** The one book behind every page. A page places it with a [data-book] box; without one the camera rests on the paper. */
 export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; word: string | null }) {
   const t = useT();
@@ -99,7 +121,7 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
   const compass = useRef<HTMLButtonElement>(null);
   const measure = useRef(() => {});
   const print = (list: WordRef[]) => list.map((w) => ({ id: w.id, word: w.word, level: atlas.cefr[w.cefr], img: atlas.img(w) }));
-  const latest = useRef({ atlas, dark, page: shown, print });
+  const latest = useRef<Latest>({ atlas, dark, page: shown, print });
   latest.current = { atlas, dark, page: shown, print };
 
   useEffect(() => {
@@ -128,17 +150,8 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
     const ro = new ResizeObserver(look);
     const size = new ResizeObserver(() => scene.current?.resize());
     void (async () => {
-      // Fetched and worked out only now, so that the page itself does not wait for them.
-      const [{ BookScene }, { layoutOf }, { detectQuality }] = await Promise.all([import("./scene"), import("../galaxy/layout"), import("../galaxy/engine")]);
-      if (gone) return;
-      const s = new BookScene(cv, {
-        art: `${import.meta.env.BASE_URL}brand/book`,
-        stamps: latest.current.print(printed),
-        stars: sky(layoutOf(latest.current.atlas), Object.keys(store.get().progress.cards).length),
-        low: detectQuality() === "low",
-        reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
-        noel: isNoel(),
-      });
+      const s = await createScene(cv, latest, () => gone);
+      if (!s) return;
       scene.current = live = s;
       cv.addEventListener("webglcontextlost", fail);
       s.onFrame = () => {
@@ -146,8 +159,6 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
         host.classList.toggle("is-hot", s.hot);
         if (s.hot) placeButtons(s, stamps.current, compass.current);
       };
-      s.go(chapterOf(latest.current.page), 1);
-      s.setHour(hourFor(latest.current.dark, clock()));
       s.resize();
       look();
       size.observe(cv);
