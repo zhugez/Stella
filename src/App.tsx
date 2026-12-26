@@ -15,7 +15,7 @@ import { isNoteId, withNotes } from "./lib/notes";
 import { isNoel } from "./lib/noel";
 import { setTheme } from "./lib/motion";
 import { TITLE, wordTitle } from "./lib/route";
-import { closeWord, currentLocation, go, openWord, useLocation, useRouterBridge, type Route } from "./lib/router";
+import { closeWord, currentLocation, go, useLocation, useRouterBridge, type Route } from "./lib/router";
 
 import { Onboarding } from "./views/Onboarding";
 import { cue } from "./lib/sound";
@@ -125,13 +125,91 @@ export default function App({ children }: { children: ReactNode }) {
   );
 }
 
+const linkTo = (page: string, now: string) => ({ href: page === "today" ? "/" : `/${page}`, className: now === page ? "is-on" : "", "aria-current": now === page ? ("page" as const) : undefined });
+
+function TopBar({ page: now, dark, noel, onSearch }: { page: Route["page"]; dark: boolean; noel: boolean; onSearch: () => void }) {
+  const t = useT();
+  const lang = useLang();
+  return (
+    <header className={`topbar ${noel ? "is-noel" : ""}`}>
+      <Link className="topbar-logo" href="/">
+        <Logo />
+      </Link>
+      <nav className="topnav" aria-label={t("main_navigation")}>
+        {NAV_ITEMS.map(({ page, key }) => (
+          <Link key={page} {...linkTo(page, now)}>
+            {t(key)}
+          </Link>
+        ))}
+      </nav>
+      <div className="topbar-tools">
+        <button className="search-pill" onClick={onSearch} aria-label={`${t("search_word")} ⌘K`}>
+          <Search size={17} />
+          <span>{t("search_word")}</span>
+          <kbd aria-hidden="true">⌘K</kbd>
+        </button>
+        <AmbiencePicker />
+        <LanguagePairPicker />
+        <button
+          className="icon-btn"
+          onClick={() => store.settings({ lang: NEXT_LANG[lang] })}
+          title="Ngôn ngữ giao diện · Interface language · 界面语言"
+          aria-label={`${t("interface_language")}: ${lang.toUpperCase()}`}
+          style={{ fontWeight: 600, fontSize: "0.82rem" }}
+        >
+          {lang.toUpperCase()}
+        </button>
+        <button className="icon-btn hide-sm" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? t("toggle_theme_light") : t("toggle_theme_dark")}>
+          {dark ? <Sun size={19} /> : <Moon size={19} />}
+        </button>
+        <Link className="icon-btn hide-sm" href="/about" aria-label={t("about_open_source")} title={t("about_open_source")}>
+          <Github size={19} />
+        </Link>
+      </div>
+    </header>
+  );
+}
+
+function Footer() {
+  const t = useT();
+  return (
+    <footer className="footer">
+      <Logo compact />
+      <p>
+        {t("footer_text")} ·{" "}
+        <a href={REPO_URL} target="_blank" rel="noreferrer">
+          GitHub
+        </a>{" "}
+        · <Link href="/about">{t("about")}</Link>{" "}
+        ·{" "}
+        <a href={SUPPORT_URL} target="_blank" rel="noreferrer">
+          {t("support")}
+        </a>
+      </p>
+    </footer>
+  );
+}
+
+function TabBar({ page: now }: { page: Route["page"] }) {
+  const t = useT();
+  return (
+    <nav className="tabbar" aria-label={t("main_navigation")}>
+      {NAV_ITEMS.map(({ page, key, icon: Icon }) => (
+        <Link key={page} {...linkTo(page, now)}>
+          <Icon size={22} strokeWidth={now === page ? 2.1 : 1.7} />
+          <span>{t(key)}</span>
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 function Shell({ children }: { children: ReactNode }) {
   useRouterBridge();
   useAccountSync();
   const { route, word } = useLocation();
   const onboarded = useStore((s) => s.settings.onboarded);
   const theme = useStore((s) => s.settings.theme);
-  const lang = useLang();
   const t = useT();
   const [palette, setPalette] = useState(false);
   const [splash, setSplash] = useState(shouldShowSplash);
@@ -164,7 +242,6 @@ function Shell({ children }: { children: ReactNode }) {
 
   const noel = isNoel();
 
-  const linkTo = (page: string) => ({ href: page === "today" ? "/" : `/${page}`, className: route.page === page ? "is-on" : "", "aria-current": route.page === page ? ("page" as const) : undefined });
   return (
     <div className={`app ${focus ? "is-focus" : ""}`}>
       <BookWorld page={route.page} dark={dark} word={word} />
@@ -176,78 +253,17 @@ function Shell({ children }: { children: ReactNode }) {
             <i />
           </div>
         ))}
-      {!focus && (
-        <header className={`topbar ${noel ? "is-noel" : ""}`}>
-          <Link className="topbar-logo" href="/">
-            <Logo />
-          </Link>
-          <nav className="topnav" aria-label={t("main_navigation")}>
-            {NAV_ITEMS.map(({ page, key }) => (
-              <Link key={page} {...linkTo(page)}>
-                {t(key)}
-              </Link>
-            ))}
-          </nav>
-          <div className="topbar-tools">
-            <button className="search-pill" onClick={() => setPalette(true)} aria-label={`${t("search_word")} ⌘K`}>
-              <Search size={17} />
-              <span>{t("search_word")}</span>
-              <kbd aria-hidden="true">⌘K</kbd>
-            </button>
-            <AmbiencePicker />
-            <LanguagePairPicker />
-            <button
-              className="icon-btn"
-              onClick={() => store.settings({ lang: NEXT_LANG[lang] })}
-              title="Ngôn ngữ giao diện · Interface language · 界面语言"
-              aria-label={`${t("interface_language")}: ${lang.toUpperCase()}`}
-              style={{ fontWeight: 600, fontSize: "0.82rem" }}
-            >
-              {lang.toUpperCase()}
-            </button>
-            <button className="icon-btn hide-sm" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? t("toggle_theme_light") : t("toggle_theme_dark")}>
-              {dark ? <Sun size={19} /> : <Moon size={19} />}
-            </button>
-            <Link className="icon-btn hide-sm" href="/about" aria-label={t("about_open_source")} title={t("about_open_source")}>
-              <Github size={19} />
-            </Link>
-          </div>
-        </header>
-      )}
+      {!focus && <TopBar page={route.page} dark={dark} noel={noel} onSearch={() => setPalette(true)} />}
 
       <main className="main" id="main">
         {children}
       </main>
 
-      {!focus && (
-        <footer className="footer">
-          <Logo compact />
-          <p>
-            {t("footer_text")} ·{" "}
-            <a href={REPO_URL} target="_blank" rel="noreferrer">
-              GitHub
-            </a>{" "}
-            · <Link href="/about">{t("about")}</Link>{" "}
-            ·{" "}
-            <a href={SUPPORT_URL} target="_blank" rel="noreferrer">
-              {t("support")}
-            </a>
-          </p>
-        </footer>
-      )}
+      {!focus && <Footer />}
 
       {!focus && <SupportPrompt />}
 
-      {!focus && (
-        <nav className="tabbar" aria-label={t("main_navigation")}>
-          {NAV_ITEMS.map(({ page, key, icon: Icon }) => (
-            <Link key={page} {...linkTo(page)}>
-              <Icon size={22} strokeWidth={route.page === page ? 2.1 : 1.7} />
-              <span>{t(key)}</span>
-            </Link>
-          ))}
-        </nav>
-      )}
+      {!focus && <TabBar page={route.page} />}
 
       <WordSheet id={word} />
       <NoteSheet />
@@ -323,8 +339,6 @@ function WordSheet({ id }: { id: string | null }) {
     </Sheet>
   );
 }
-
-export { openWord };
 
 /**
  * One-time Ko-fi prompt. Skipped during onboarding, focus mode, and after dismissal.

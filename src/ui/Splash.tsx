@@ -99,6 +99,122 @@ function targets(w: number, h: number, count: number) {
   return { pts, cy: cy + R, wordTop: cy + R + zh * 1.3 };
 }
 
+const pickColor = () => {
+  let r = Math.random();
+  for (const [c, p] of PALETTE) if ((r -= p) <= 0) return c;
+  return PALETTE[0][0];
+};
+
+/** The dust that will form the name, spread across (and slightly beyond) the screen. */
+function grains(w: number, h: number, count: number) {
+  const { pts, wordTop } = targets(w, h, count);
+  const ps: P[] = [];
+  const cx = w / 2;
+  const cy = h / 2;
+  for (let i = 0; i < count; i++) {
+    const [tx, ty] = pts.length ? pts[i % pts.length] : [cx, cy];
+    const sx = -0.1 * w + Math.random() * 1.2 * w;
+    const sy = -0.1 * h + Math.random() * 1.2 * h;
+    ps.push({
+      x: sx,
+      y: sy,
+      sx,
+      sy,
+      tx: tx + (Math.random() - 0.5) * 1.2,
+      ty: ty + (Math.random() - 0.5) * 1.2,
+      vx: 0,
+      vy: 0,
+      c: pickColor(),
+      // A few large glowing grains, but keep the small wordmark crisp.
+      r: ty < wordTop && Math.random() < 0.06 ? 2.2 + Math.random() * 1.4 : 0.7 + Math.random() * 1.2,
+      d: Math.random() * 0.55,
+      a: 0.55 + Math.random() * 0.45,
+      tw: Math.random() * Math.PI * 2,
+    });
+  }
+  return ps;
+}
+
+function scatter(p: P, cx: number, cy: number) {
+  const dx = p.x - cx;
+  const dy = p.y - cy * 0.95;
+  const len = Math.hypot(dx, dy) || 1;
+  const sp = 4 + Math.random() * 9;
+  p.vx = (dx / len) * sp + (Math.random() - 0.5) * 3;
+  p.vy = (dy / len) * sp + (Math.random() - 0.5) * 3 - 1;
+}
+
+function fly(p: P) {
+  p.x += p.vx;
+  p.y += p.vy;
+  p.vx *= 0.985;
+  p.vy = p.vy * 0.985 + 0.04;
+}
+
+/** Spirals in to its place in the name, then hovers there. */
+function gather(p: P, t: number) {
+  const k = ease((t - 0.15 - p.d) / 1.7);
+  // Spiral in: the swirl offset shrinks as the particle arrives.
+  const sw = (1 - k) * (90 + p.tw * 12);
+  const ang = (1 - k) * 3.2 + p.tw;
+  p.x = p.sx + (p.tx - p.sx) * k + Math.cos(ang) * sw;
+  p.y = p.sy + (p.ty - p.sy) * k + Math.sin(ang) * sw;
+  if (k >= 1) {
+    p.x += Math.sin(t * 2 + p.tw) * 0.35;
+    p.y += Math.cos(t * 1.7 + p.tw) * 0.35;
+  }
+}
+
+/** Draws the dust until it is stopped; it bursts apart once `opening` is set. */
+function drawDust(cv: HTMLCanvasElement, opening: { readonly current: boolean }) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  cv.width = w * dpr;
+  cv.height = h * dpr;
+  const g = cv.getContext("2d")!;
+  g.scale(dpr, dpr);
+  const ps = grains(w, h, w < 700 ? 2600 : 5200);
+  const cx = w / 2;
+  const cy = h / 2;
+  const stars = Array.from({ length: Math.round((w * h) / 9000) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 0.9 + 0.2, tw: Math.random() * 6 }));
+  let raf = 0;
+  const t0 = performance.now();
+  let openAt = 0;
+  const frame = (now: number) => {
+    const t = (now - t0) / 1000;
+    g.clearRect(0, 0, w, h);
+    g.globalCompositeOperation = "lighter";
+    for (const s of stars) {
+      g.fillStyle = `rgba(243,236,223,${0.15 + 0.25 * (0.5 + 0.5 * Math.sin(t * 1.3 + s.tw))})`;
+      g.fillRect(s.x, s.y, s.r, s.r);
+    }
+    if (opening.current && !openAt) {
+      openAt = t;
+      ps.forEach((p) => scatter(p, cx, cy));
+    }
+    const fade = openAt ? Math.max(0, 1 - (t - openAt) / 1.1) : 1;
+    for (const p of ps) {
+      if (openAt) fly(p);
+      else gather(p, t);
+      const twinkle = 0.75 + 0.25 * Math.sin(t * 3 + p.tw * 3);
+      const alpha = p.a * twinkle * fade;
+      if (p.r > 2) {
+        g.fillStyle = `rgba(${p.c},${alpha * 0.12})`;
+        g.beginPath();
+        g.arc(p.x, p.y, p.r * 2.6, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.fillStyle = `rgba(${p.c},${alpha})`;
+      g.fillRect(p.x - p.r / 2, p.y - p.r / 2, p.r, p.r);
+    }
+    g.globalCompositeOperation = "source-over";
+    if (!openAt || t - openAt < 1.4) raf = requestAnimationFrame(frame);
+  };
+  raf = requestAnimationFrame(frame);
+  return () => cancelAnimationFrame(raf);
+}
+
 export function Splash({ onDone }: { onDone: () => void }) {
   const t = useT();
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -115,103 +231,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
   useEffect(() => {
     const cv = canvas.current;
     if (!cv || reduce) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    cv.width = w * dpr;
-    cv.height = h * dpr;
-    const g = cv.getContext("2d")!;
-    g.scale(dpr, dpr);
-    const N = w < 700 ? 2600 : 5200;
-    const { pts, wordTop } = targets(w, h, N);
-    const pick = (): string => {
-      let r = Math.random();
-      for (const [c, p] of PALETTE) if ((r -= p) <= 0) return c;
-      return PALETTE[0][0];
-    };
-    const ps: P[] = [];
-    const cx = w / 2;
-    const cy = h / 2;
-    for (let i = 0; i < N; i++) {
-      const [tx, ty] = pts.length ? pts[i % pts.length] : [cx, cy];
-      // Start as a drifting dust cloud across (and slightly beyond) the screen.
-      const sx = -0.1 * w + Math.random() * 1.2 * w;
-      const sy = -0.1 * h + Math.random() * 1.2 * h;
-      ps.push({
-        x: sx,
-        y: sy,
-        sx,
-        sy,
-        tx: tx + (Math.random() - 0.5) * 1.2,
-        ty: ty + (Math.random() - 0.5) * 1.2,
-        vx: 0,
-        vy: 0,
-        c: pick(),
-        // A few large glowing grains, but keep the small wordmark crisp.
-        r: ty < wordTop && Math.random() < 0.06 ? 2.2 + Math.random() * 1.4 : 0.7 + Math.random() * 1.2,
-        d: Math.random() * 0.55,
-        a: 0.55 + Math.random() * 0.45,
-        tw: Math.random() * Math.PI * 2,
-      });
-    }
-    const stars = Array.from({ length: Math.round((w * h) / 9000) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 0.9 + 0.2, tw: Math.random() * 6 }));
-    let raf = 0;
-    const t0 = performance.now();
-    let openAt = 0;
-    const frame = (now: number) => {
-      const t = (now - t0) / 1000;
-      g.clearRect(0, 0, w, h);
-      g.globalCompositeOperation = "lighter";
-      for (const s of stars) {
-        g.fillStyle = `rgba(243,236,223,${0.15 + 0.25 * (0.5 + 0.5 * Math.sin(t * 1.3 + s.tw))})`;
-        g.fillRect(s.x, s.y, s.r, s.r);
-      }
-      if (opening.current && !openAt) {
-        openAt = t;
-        for (const p of ps) {
-          const dx = p.x - cx;
-          const dy = p.y - cy * 0.95;
-          const len = Math.hypot(dx, dy) || 1;
-          const sp = 4 + Math.random() * 9;
-          p.vx = (dx / len) * sp + (Math.random() - 0.5) * 3;
-          p.vy = (dy / len) * sp + (Math.random() - 0.5) * 3 - 1;
-        }
-      }
-      const fade = openAt ? Math.max(0, 1 - (t - openAt) / 1.1) : 1;
-      for (const p of ps) {
-        if (openAt) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vx *= 0.985;
-          p.vy = p.vy * 0.985 + 0.04;
-        } else {
-          const k = ease((t - 0.15 - p.d) / 1.7);
-          // Spiral in: the swirl offset shrinks as the particle arrives.
-          const sw = (1 - k) * (90 + p.tw * 12);
-          const ang = (1 - k) * 3.2 + p.tw;
-          p.x = p.sx + (p.tx - p.sx) * k + Math.cos(ang) * sw;
-          p.y = p.sy + (p.ty - p.sy) * k + Math.sin(ang) * sw;
-          if (k >= 1) {
-            p.x += Math.sin(t * 2 + p.tw) * 0.35;
-            p.y += Math.cos(t * 1.7 + p.tw) * 0.35;
-          }
-        }
-        const twinkle = 0.75 + 0.25 * Math.sin(t * 3 + p.tw * 3);
-        const alpha = p.a * twinkle * fade;
-        if (p.r > 2) {
-          g.fillStyle = `rgba(${p.c},${alpha * 0.12})`;
-          g.beginPath();
-          g.arc(p.x, p.y, p.r * 2.6, 0, Math.PI * 2);
-          g.fill();
-        }
-        g.fillStyle = `rgba(${p.c},${alpha})`;
-        g.fillRect(p.x - p.r / 2, p.y - p.r / 2, p.r, p.r);
-      }
-      g.globalCompositeOperation = "source-over";
-      if (!openAt || t - openAt < 1.4) raf = requestAnimationFrame(frame);
-    };
-    raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
+    return drawDust(cv, opening);
   }, [reduce]);
 
   const open = (sound = true) => {

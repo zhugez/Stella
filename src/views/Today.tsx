@@ -45,26 +45,18 @@ export function Today() {
   }, [atlas, firstIds]);
   const now = Date.now();
   const today = progress.days[dayKey()];
-  const streak = streakOf(progress.days);
   const active = progress.session && !progress.session.finished ? progress.session : null;
   const total = plan.due.length + plan.fresh.length;
-  const goal = settings.dailyNew + Math.min(plan.due.length, 60);
-  const doneToday = today?.r ?? 0;
 
-  const waiting = useMemo(
-    () =>
-      Object.values(progress.cards)
-        .filter((c) => (c.st === 1 || c.st === 3) && c.due > now)
-        .sort((a, b) => a.due - b.due),
-    [progress.cards, now],
-  );
+  const learning = useMemo(() => Object.values(progress.cards).filter((c) => c.st === 1 || c.st === 3).sort((a, b) => a.due - b.due), [progress.cards]);
+  const waiting = learning.filter((c) => c.due > now);
+  const nextDue = waiting[0]?.due;
 
   useEffect(() => {
-    if (!waiting.length) return;
-    const delay = Math.max(500, Math.min(3600000, waiting[0].due - Date.now() + 500));
-    const timer = window.setTimeout(() => setTick((n) => n + 1), delay);
+    if (!nextDue) return;
+    const timer = window.setTimeout(() => setTick((n) => n + 1), Math.max(500, Math.min(3600000, nextDue - Date.now() + 500)));
     return () => window.clearTimeout(timer);
-  }, [waiting]);
+  }, [nextDue, now]);
 
   const start = (opts?: { reviewOnly?: boolean; extra?: number }) => {
     if (!active) {
@@ -76,16 +68,7 @@ export function Today() {
     go({ page: "learn" });
   };
 
-  const week = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (6 - i));
-    const k = dayKey(d);
-    return { k, label: d.toLocaleDateString(LOCALE[lang], { weekday: "short" }), v: progress.days[k]?.r ?? 0, on: isDayActive(progress.days[k]), today: i === 6 };
-  });
 
-  const learned = Object.keys(progress.cards).length;
-  const mastered = masteredCount(progress);
-  const remembered = rememberedCount(progress, now, settings.retention);
   const teaser = [...(active ? active.newIds : plan.fresh), ...plan.due].slice(0, 5).map((id) => atlas.byId.get(id)!).filter(Boolean);
   useBookStamps(teaser);
 
@@ -147,48 +130,67 @@ export function Today() {
       <div className="today-grid">
         <WordOfDay />
 
-        <section className="panel streak-panel">
-          <div className="panel-head">
-            <h3 className="eyebrow">{t("weekly_progress")}</h3>
-            <span className={`streak ${streak ? "is-on" : ""}`} title={t("streak_rule")}>
-              <Flame size={16} /> {t("streak_days").replace("{n}", String(streak))}
-            </span>
-          </div>
-          <div className="streak-body">
-            <Ring value={goal ? doneToday / goal : 0} size={136} stroke={11} tone="terra">
-              <b>{doneToday}</b>
-              <small>{t("answered")}</small>
-            </Ring>
-            <ol className="week">
-              {week.map((d) => (
-                <li key={d.k} className={`${d.on ? "is-on" : ""} ${d.today ? "is-today" : ""}`} title={t("week_day_answered").replace("{day}", d.k).replace("{n}", String(d.v))}>
-                  <span style={{ "--h": Math.min(1, d.v / 40) } as React.CSSProperties} />
-                  <small>{d.label}</small>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <dl className="mini-stats">
-            <div title={t("remembering_hint")}>
-              <dt>{t("remembering")}</dt>
-              <dd>{remembered.toLocaleString()}</dd>
-            </div>
-            <div title={t("mastered_hint")}>
-              <dt>{t("mastered")}</dt>
-              <dd>{mastered.toLocaleString()}</dd>
-            </div>
-            <div title={t("seen_hint")}>
-              <dt>{t("lit_stars")}</dt>
-              <dd>{learned.toLocaleString()}</dd>
-            </div>
-          </dl>
-        </section>
+        <StreakPanel now={now} due={plan.due.length} />
 
         <LevelPath />
-        <GalaxyPanel learned={learned} total={atlas.count} />
+        <GalaxyPanel total={atlas.count} />
         <Topics />
       </div>
     </div>
+  );
+}
+
+function StreakPanel({ now, due }: { now: number; due: number }) {
+  const t = useT();
+  const lang = useLang();
+  const progress = useStore((s) => s.progress);
+  const { dailyNew, retention } = useStore((s) => s.settings);
+  const streak = streakOf(progress.days);
+  const goal = dailyNew + Math.min(due, 60);
+  const doneToday = progress.days[dayKey()]?.r ?? 0;
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (6 - i));
+    const k = dayKey(d);
+    return { k, label: d.toLocaleDateString(LOCALE[lang], { weekday: "short" }), v: progress.days[k]?.r ?? 0, on: isDayActive(progress.days[k]), today: i === 6 };
+  });
+  return (
+    <section className="panel streak-panel">
+      <div className="panel-head">
+        <h3 className="eyebrow">{t("weekly_progress")}</h3>
+        <span className={`streak ${streak ? "is-on" : ""}`} title={t("streak_rule")}>
+          <Flame size={16} /> {t("streak_days").replace("{n}", String(streak))}
+        </span>
+      </div>
+      <div className="streak-body">
+        <Ring value={goal ? doneToday / goal : 0} size={136} stroke={11} tone="terra">
+          <b>{doneToday}</b>
+          <small>{t("answered")}</small>
+        </Ring>
+        <ol className="week">
+          {week.map((d) => (
+            <li key={d.k} className={`${d.on ? "is-on" : ""} ${d.today ? "is-today" : ""}`} title={t("week_day_answered").replace("{day}", d.k).replace("{n}", String(d.v))}>
+              <span style={{ "--h": Math.min(1, d.v / 40) } as React.CSSProperties} />
+              <small>{d.label}</small>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <dl className="mini-stats">
+        <div title={t("remembering_hint")}>
+          <dt>{t("remembering")}</dt>
+          <dd>{rememberedCount(progress, now, retention).toLocaleString()}</dd>
+        </div>
+        <div title={t("mastered_hint")}>
+          <dt>{t("mastered")}</dt>
+          <dd>{masteredCount(progress).toLocaleString()}</dd>
+        </div>
+        <div title={t("seen_hint")}>
+          <dt>{t("lit_stars")}</dt>
+          <dd>{Object.keys(progress.cards).length.toLocaleString()}</dd>
+        </div>
+      </dl>
+    </section>
   );
 }
 
@@ -225,9 +227,10 @@ function JourneyCopy({ active, plan, waiting, now }: { active: ActiveSession | n
   );
 }
 
-function GalaxyPanel({ learned, total }: { learned: number; total: number }) {
+function GalaxyPanel({ total }: { total: number }) {
   const t = useT();
   const ids = useStore((s) => s.progress.cards);
+  const learned = Object.keys(ids).length;
   const todayIds = useMemo(() => {
     const start = new Date();
     start.setHours(0, 0, 0, 0);

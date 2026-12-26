@@ -242,64 +242,38 @@ function useHello(on: boolean) {
 function Hud({ lit, total, topic }: { lit: number; total: number; topic?: string }) {
   const t = useT();
   return (
-  <div className="galaxy-hud">
-    <p>
-      <b>{lit.toLocaleString()}</b> / {total.toLocaleString()} {t("galaxy_stars_lit")}
-      {topic && <> · {topicLabel(t, topic)}</>}
-    </p>
-    <ul className="galaxy-legend" aria-hidden="true">
-      <li>
-        <i className="lg-dust" />
-        {t("status_unlearned")}
-      </li>
-      <li>
-        <i className="lg-learning" />
-        {t("status_learning")}
-      </li>
-      <li>
-        <i className="lg-mastered" />
-        {t("status_mastered")}
-      </li>
-    </ul>
-  </div>
+    <div className="galaxy-hud">
+      <p>
+        <b>{lit.toLocaleString()}</b> / {total.toLocaleString()} {t("galaxy_stars_lit")}
+        {topic && <> · {topicLabel(t, topic)}</>}
+      </p>
+      <ul className="galaxy-legend" aria-hidden="true">
+        <li>
+          <i className="lg-dust" />
+          {t("status_unlearned")}
+        </li>
+        <li>
+          <i className="lg-learning" />
+          {t("status_learning")}
+        </li>
+        <li>
+          <i className="lg-mastered" />
+          {t("status_mastered")}
+        </li>
+      </ul>
+    </div>
   );
 }
 
-export function Galaxy({
-  mode = "full",
-  highlight,
-  ignite,
-  className = "",
-  focus,
-}: {
-  mode?: "full" | "mini";
-  /** Words to show as today's gold stars. */
-  highlight?: string[];
-  /** Light the highlighted stars one by one (session summary). */
-  ignite?: boolean;
-  className?: string;
-  /** Fly to this word once ready. */
-  focus?: string | null;
-}) {
-  const t = useT();
-  const atlas = useAtlas();
-  const layout = layoutOf(atlas);
-  const cards = useStore((s) => s.progress.cards);
-  const theme = useStore((s) => s.settings.theme);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const engine = useRef<GalaxyEngine | null>(null);
-  const labels = useRef<HTMLDivElement>(null);
-  const [hover, setHover] = useState<Hover | null>(null);
-  const [fallback, setFallback] = useState(false);
-  const [topic, setTopic] = useState(-1);
-  const visit = (ti: number) => {
-    setTopic(ti);
-    if (ti < 0) engine.current?.reset();
-    else engine.current?.visit(ti);
-    void cue("fly");
-  };
-  const highlightSet = useMemo(() => new Set(highlight ?? []), [highlight]);
+const countLit = (ids: string[], cards: Record<string, unknown>) => ids.reduce((n, id) => n + (cards[id] ? 1 : 0), 0);
 
+type Mode = "full" | "mini";
+
+/** The engine that draws on the canvas, for as long as the canvas is there. */
+function useEngine(canvas: RefObject<HTMLCanvasElement | null>, labels: RefObject<HTMLElement | null>, layout: GalaxyLayout, mode: Mode, ignite?: boolean) {
+  const engine = useRef<GalaxyEngine | null>(null);
+  const [fallback, setFallback] = useState(false);
+  const theme = useStore((s) => s.settings.theme);
   useEffect(() => {
     const cv = canvas.current;
     if (!cv) return;
@@ -338,7 +312,7 @@ export function Galaxy({
       eng.destroy();
       engine.current = null;
     };
-  }, [layout, mode, ignite]);
+  }, [canvas, labels, layout, mode, ignite]);
 
   useEffect(() => {
     const eng = engine.current;
@@ -350,6 +324,102 @@ export function Galaxy({
     system.addEventListener("change", sync);
     return () => system.removeEventListener("change", sync);
   }, [theme, layout, mode, ignite]);
+  return { engine, fallback };
+}
+
+function Tip({ hover, width }: { hover: Hover; width: number }) {
+  const atlas = useAtlas();
+  return (
+    <button
+      className="galaxy-tip"
+      style={{ transform: `translate(${Math.min(hover.x + 18, width - 260)}px, ${Math.max(8, hover.y - 46)}px)` }}
+      onClick={() => openWord(hover.ref.id)}
+    >
+      <Illustration src={atlas.img(hover.ref, "thumb")} word={hover.ref.word} topic={hover.ref.topic} />
+      <span>
+        <b lang="en">{hover.ref.word}</b>
+        <small>{hover.ref.zh}</small>
+      </span>
+    </button>
+  );
+}
+
+function Controls({ engine, canvas, layout, lit, onReset }: { engine: RefObject<GalaxyEngine | null>; canvas: RefObject<HTMLCanvasElement | null>; layout: GalaxyLayout; lit: number; onReset: () => void }) {
+  const t = useT();
+  return (
+    <div className="galaxy-controls">
+      <button className="icon-btn" onClick={() => engine.current && zoom(engine.current, 0.8)} aria-label={t("zoom_in")}>
+        <Plus size={18} />
+      </button>
+      <button className="icon-btn" onClick={() => engine.current && zoom(engine.current, 1.25)} aria-label={t("zoom_out")}>
+        <Minus size={18} />
+      </button>
+      <button
+        className="icon-btn"
+        onClick={() => {
+          onReset();
+          engine.current?.reset();
+          engine.current?.replayIntro();
+          void cue("fly");
+        }}
+        aria-label={t("reset_view")}
+      >
+        <RotateCcw size={17} />
+      </button>
+      <button
+        className="icon-btn"
+        onClick={() => {
+          const ids = Object.keys(store.get().progress.cards).filter((id) => layout.index.has(id));
+          const pick = ids[Math.floor(Math.random() * ids.length)] ?? layout.ids[0];
+          const i = layout.index.get(pick);
+          if (i !== undefined) {
+            engine.current?.flyTo(i);
+            void cue("fly");
+          }
+        }}
+        aria-label={t("fly_to_lit_star")}
+      >
+        <Crosshair size={17} />
+      </button>
+      <button className="icon-btn" onClick={() => canvas.current && shareGalaxy(canvas.current, lit, layout.n, engine.current?.paper ?? false)} aria-label={t("share_my_galaxy")}>
+        <Share2 size={17} />
+      </button>
+    </div>
+  );
+}
+
+export function Galaxy({
+  mode = "full",
+  highlight,
+  ignite,
+  className = "",
+  focus,
+}: {
+  mode?: Mode;
+  /** Words to show as today's gold stars. */
+  highlight?: string[];
+  /** Light the highlighted stars one by one (session summary). */
+  ignite?: boolean;
+  className?: string;
+  /** Fly to this word once ready. */
+  focus?: string | null;
+}) {
+  const t = useT();
+  const atlas = useAtlas();
+  const layout = layoutOf(atlas);
+  const cards = useStore((s) => s.progress.cards);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const labels = useRef<HTMLDivElement>(null);
+  const { engine, fallback } = useEngine(canvas, labels, layout, mode, ignite);
+  const [hover, setHover] = useState<Hover | null>(null);
+  const [topic, setTopic] = useState(-1);
+  const visit = (ti: number) => {
+    setTopic(ti);
+    if (ti < 0) engine.current?.reset();
+    else engine.current?.visit(ti);
+    void cue("fly");
+  };
+  const highlightSet = useMemo(() => new Set(highlight ?? []), [highlight]);
 
   // Brightness follows memory state; in ignite mode today's stars start dark.
   useEffect(() => {
@@ -362,7 +432,7 @@ export function Galaxy({
     });
     eng.setStates(states);
     eng.setLinks(ignite ? [] : constellations(layout, states));
-  }, [layout, cards, highlightSet, ignite]);
+  }, [engine, layout, cards, highlightSet, ignite]);
 
   useIgnition(engine, layout, highlightSet, ignite);
   useHello(mode === "full");
@@ -374,7 +444,7 @@ export function Galaxy({
       engine.current?.flyTo(i);
       void cue("fly");
     }
-  }, [focus, layout]);
+  }, [engine, focus, layout]);
 
   const pointer = usePointer(canvas, engine, hover?.ref.id, setHover);
   useEffect(() => {
@@ -386,11 +456,11 @@ export function Galaxy({
     return () => cv.removeEventListener("wheel", stop);
   }, [mode]);
 
-  const lit = useMemo(() => layout.ids.reduce((n, id) => n + (cards[id] ? 1 : 0), 0), [layout, cards]);
+  const lit = useMemo(() => countLit(layout.ids, cards), [layout, cards]);
   // The counter follows the chosen topic.
   const own = useMemo(() => {
     const ids = topic < 0 ? layout.ids : layout.ids.filter((_, i) => layout.topics[i] === topic);
-    return { n: ids.length, lit: ids.reduce((n, id) => n + (cards[id] ? 1 : 0), 0) };
+    return { n: ids.length, lit: countLit(ids, cards) };
   }, [layout, cards, topic]);
 
   if (mode === "mini")
@@ -418,58 +488,9 @@ export function Galaxy({
           </button>
         ))}
       </div>
-      {hover && (
-        <button
-          className="galaxy-tip"
-          style={{ transform: `translate(${Math.min(hover.x + 18, (canvas.current?.clientWidth ?? 0) - 260)}px, ${Math.max(8, hover.y - 46)}px)` }}
-          onClick={() => openWord(hover.ref.id)}
-        >
-          <Illustration src={atlas.img(hover.ref, "thumb")} word={hover.ref.word} topic={hover.ref.topic} />
-          <span>
-            <b lang="en">{hover.ref.word}</b>
-            <small>{hover.ref.zh}</small>
-          </span>
-        </button>
-      )}
+      {hover && <Tip hover={hover} width={canvas.current?.clientWidth ?? 0} />}
       <Hud lit={own.lit} total={own.n} topic={topic < 0 ? undefined : atlas.topics[topic][1]} />
-      <div className="galaxy-controls">
-        <button className="icon-btn" onClick={() => engine.current && zoom(engine.current, 0.8)} aria-label={t("zoom_in")}>
-          <Plus size={18} />
-        </button>
-        <button className="icon-btn" onClick={() => engine.current && zoom(engine.current, 1.25)} aria-label={t("zoom_out")}>
-          <Minus size={18} />
-        </button>
-        <button
-          className="icon-btn"
-          onClick={() => {
-            setTopic(-1);
-            engine.current?.reset();
-            engine.current?.replayIntro();
-            void cue("fly");
-          }}
-          aria-label={t("reset_view")}
-        >
-          <RotateCcw size={17} />
-        </button>
-        <button
-          className="icon-btn"
-          onClick={() => {
-            const ids = Object.keys(cards).filter((id) => layout.index.has(id));
-            const pick = ids[Math.floor(Math.random() * ids.length)] ?? atlas.words[0].id;
-            const i = layout.index.get(pick);
-            if (i !== undefined) {
-              engine.current?.flyTo(i);
-              void cue("fly");
-            }
-          }}
-          aria-label={t("fly_to_lit_star")}
-        >
-          <Crosshair size={17} />
-        </button>
-        <button className="icon-btn" onClick={() => canvas.current && shareGalaxy(canvas.current, lit, layout.n, engine.current?.paper ?? false)} aria-label={t("share_my_galaxy")}>
-          <Share2 size={17} />
-        </button>
-      </div>
+      <Controls engine={engine} canvas={canvas} layout={layout} lit={lit} onReset={() => setTopic(-1)} />
       <p className="galaxy-hint">{t("galaxy_controls_hint")}</p>
     </div>
   );

@@ -22,6 +22,9 @@ const STATUS: [Status, TranslationKey][] = [
   ["saved", "status_bookmarked"],
 ];
 
+const STAR = { new: "", learning: "is-learning", mastered: "is-mastered" };
+const starClass = (card?: CardState) => (card ? (isMastered(card) ? "is-mastered" : "is-learning") : "");
+
 type View = "grid" | "list" | "galaxy";
 const VIEWS: [View, TranslationKey, typeof List][] = [
   ["grid", "view_grid", Grid3x3],
@@ -31,7 +34,7 @@ const VIEWS: [View, TranslationKey, typeof List][] = [
 function readView(): View {
   try {
     const v = localStorage.getItem("word-atlas:view");
-    return v === "list" || v === "galaxy" ? v : "grid";
+    return isView(v) ? v : "grid";
   } catch {
     return "grid";
   }
@@ -42,40 +45,16 @@ export function AtlasPage() {
   return useContext(AtlasContext) ? <LiveAtlas /> : null;
 }
 
-function LiveAtlas() {
-  const { route: loc } = useLocation();
-  const route = loc as Extract<Route, { page: "atlas" }>;
-  const t = useT();
-  const atlas = useAtlas();
-  const cards = useStore((s) => s.progress.cards);
-  const bookmarks = useStore((s) => s.progress.bookmarks);
-  const [q, setQ] = useState(route.q ?? "");
-  const [status, setStatus] = useState<Status>("all");
-  const [view, setViewState] = useState<View>(() =>
-    route.view === "galaxy" || route.view === "list" || route.view === "grid"
-      ? route.view
-      : readView(),
-  );
+type AtlasRoute = Extract<Route, { page: "atlas" }>;
+const isView = (v: unknown): v is View => VIEWS.some(([k]) => k === v);
+
+/** The way the words are shown: from the link, or else as it was left. */
+function useView(route: AtlasRoute) {
+  const [view, setView] = useState<View>(() => (isView(route.view) ? route.view : readView()));
   // Follow the URL when a link switches views while this page is already open.
   useEffect(() => {
-    if (route.view === "grid" || route.view === "list" || route.view === "galaxy") setViewState(route.view);
+    if (isView(route.view)) setView(route.view);
   }, [route.view]);
-  const setView = (v: View) => {
-    setViewState(v);
-    go(
-      {
-        page: "atlas",
-        topic: route.topic,
-        level: route.level,
-        view: v === "grid" ? undefined : v,
-      },
-      null,
-      true,
-    );
-  };
-  const topic = route.topic;
-  const level = route.level;
-
   useEffect(() => {
     try {
       localStorage.setItem("word-atlas:view", view);
@@ -83,25 +62,34 @@ function LiveAtlas() {
       /* optional */
     }
   }, [view]);
+  const choose = (v: View) => {
+    setView(v);
+    go({ page: "atlas", topic: route.topic, level: route.level, view: v === "grid" ? undefined : v }, null, true);
+  };
+  return [view, choose] as const;
+}
+
+function LiveAtlas() {
+  const { route: loc } = useLocation();
+  const route = loc as AtlasRoute;
+  const t = useT();
+  const atlas = useAtlas();
+  const cards = useStore((s) => s.progress.cards);
+  const bookmarks = useStore((s) => s.progress.bookmarks);
+  const [q, setQ] = useState(route.q ?? "");
+  const [status, setStatus] = useState<Status>("all");
+  const [view, setView] = useView(route);
+  const { topic, level } = route;
 
   const list = useMemo(() => {
     const saved = new Set(bookmarks);
     const ti = topic ? atlas.topics.findIndex((t) => t[0] === topic) : -1;
     const li = level ? atlas.cefr.indexOf(level) : -1;
     const base = q.trim() ? searchAtlas(atlas, q, 5000) : atlas.words;
-    return base.filter((w) => {
-      if (ti >= 0 && w.topic !== ti) return false;
-      if (li >= 0 && w.cefr !== li) return false;
-      const c = cards[w.id];
-      if (status === "new") return !c;
-      if (status === "learning") return !!c && !isMastered(c);
-      if (status === "mastered") return isMastered(c);
-      if (status === "saved") return saved.has(w.id);
-      return true;
-    });
+    return base.filter((w) => (ti < 0 || w.topic === ti) && (li < 0 || w.cefr === li) && (status === "saved" ? saved.has(w.id) : status === "all" || starClass(cards[w.id]) === STAR[status]));
   }, [atlas, q, topic, level, status, cards, bookmarks]);
 
-  const setFilter = (patch: Partial<Extract<Route, { page: "atlas" }>>) =>
+  const setFilter = (patch: Partial<AtlasRoute>) =>
     go({ page: "atlas", topic, level, view: route.view, ...patch }, null, true);
 
   return (
@@ -210,8 +198,6 @@ function Chips({ label, all, items, on, onPick }: { label: string; all: string; 
     </div>
   );
 }
-
-const starClass = (card?: CardState) => (card ? (isMastered(card) ? "is-mastered" : "is-learning") : "");
 
 function useWindowRange(
   container: React.RefObject<HTMLDivElement | null>,

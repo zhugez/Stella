@@ -127,6 +127,31 @@ interface PrivateWord {
   sentenceAudio?: string | null;
 }
 
+/** A private word in the shape of the open atlas; its level and topic are those of the same word there. */
+function privateWord(w: PrivateWord, order: number, twin: WordRef | undefined, open: Atlas | null) {
+  const pos = (w.meaning.match(/·\s*([a-z]+\.)\s*$/) || [])[1] || "";
+  const zh = w.meaning.replace(/\s*·\s*[a-z]+\.\s*$/, "");
+  const media = (w.image ? MEDIA.img : 0) | (w.uk ? MEDIA.uk : 0) | (w.us ? MEDIA.us : 0) | (w.sentenceAudio ? MEDIA.ex : 0);
+  const entry: Entry = {
+    id: w.id,
+    w: w.word,
+    uk: w.phonetic,
+    us: "",
+    senses: [{ pos, zh, en: "" }],
+    ex: w.sentence ? [{ en: w.sentence, zh: w.translation }] : [],
+    col: [],
+    fam: [],
+    syn: [],
+    ant: [],
+    tip: w.hint,
+    m: media,
+    cefr: open?.cefr[twin?.cefr ?? -1] ?? "B1",
+    topic: open?.topics[twin?.topic ?? -1]?.[0] ?? "thinking",
+    media: { img: w.image, uk: w.uk, us: w.us, ex: w.sentenceAudio },
+  };
+  return { entry, ref: { id: w.id, word: w.word, zh: `${pos} ${zh}`.trim(), ipa: w.phonetic, cefr: twin?.cefr ?? 2, topic: twin?.topic ?? 16, media, order } satisfies WordRef };
+}
+
 export async function loadPrivateAtlas(open: Atlas | null): Promise<Atlas | null> {
   const res = await fetch("/local/catalog.json", { cache: "no-store" }).catch(() => null);
   if (!res?.ok || !res.headers.get("content-type")?.includes("json")) return null;
@@ -134,28 +159,9 @@ export async function loadPrivateAtlas(open: Atlas | null): Promise<Atlas | null
   const entries = new Map<string, Entry>();
   const twins = new Map(open?.words.map((o) => [o.word.toLowerCase(), o]) ?? []);
   const words: WordRef[] = cat.words.map((w, order) => {
-    const twin = twins.get(w.word.toLowerCase());
-    const pos = (w.meaning.match(/·\s*([a-z]+\.)\s*$/) || [])[1] || "";
-    const zh = w.meaning.replace(/\s*·\s*[a-z]+\.\s*$/, "");
-    const media = (w.image ? MEDIA.img : 0) | (w.uk ? MEDIA.uk : 0) | (w.us ? MEDIA.us : 0) | (w.sentenceAudio ? MEDIA.ex : 0);
-    entries.set(w.id, {
-      id: w.id,
-      w: w.word,
-      uk: w.phonetic,
-      us: "",
-      senses: [{ pos, zh, en: "" }],
-      ex: w.sentence ? [{ en: w.sentence, zh: w.translation }] : [],
-      col: [],
-      fam: [],
-      syn: [],
-      ant: [],
-      tip: w.hint,
-      m: media,
-      cefr: open?.cefr[twin?.cefr ?? -1] ?? "B1",
-      topic: open?.topics[twin?.topic ?? -1]?.[0] ?? "thinking",
-      media: { img: w.image, uk: w.uk, us: w.us, ex: w.sentenceAudio },
-    });
-    return { id: w.id, word: w.word, zh: `${pos} ${zh}`.trim(), ipa: w.phonetic, cefr: twin?.cefr ?? 2, topic: twin?.topic ?? 16, media, order };
+    const { entry, ref } = privateWord(w, order, twins.get(w.word.toLowerCase()), open);
+    entries.set(w.id, entry);
+    return ref;
   });
   const byId = new Map(words.map((w) => [w.id, w]));
   const pick = (ref: WordRef | Entry) => entries.get(ref.id)?.media;

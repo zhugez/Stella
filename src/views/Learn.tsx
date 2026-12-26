@@ -1,6 +1,6 @@
 "use client";
 import { ArrowRight, Lightbulb, RotateCcw, Share2, Volume2, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { prefetch, useAtlas, useEntry } from "../atlas/context";
 import type { Atlas, Entry, Example, WordRef } from "../atlas/types";
 import { useT, type TranslationKey } from "../i18n";
@@ -198,7 +198,7 @@ function Cloze({ sentence, shown, className = "cloze" }: { sentence: NonNullable
 }
 
 /** What is asked about: a picture, a word, a sound or a sentence. */
-function Prompt({ step, entry, refw, answered, pictured, second, cloze, gapped }: { step: QuizStep; entry: Entry; refw: WordRef; answered: boolean; pictured: boolean; second: boolean; cloze: React.ReactNode; gapped: boolean }) {
+function Prompt({ step, entry, refw, answered, pictured, second, cloze, gapped }: { step: QuizStep; entry: Entry; refw: WordRef; answered: boolean; pictured: boolean; second: boolean; cloze: ReactNode; gapped: boolean }) {
   const atlas = useAtlas();
   const accent = useStore((s) => s.settings.accent);
   if (pictured) return <Illustration src={atlas.img(entry)} word={answered ? entry.w : ""} topic={refw.topic} eager />;
@@ -242,6 +242,19 @@ function layOut(step: QuizStep, entry: Entry, atlas: Atlas, answered: boolean) {
   };
 }
 
+/** The sentence beside a prompt that shows something else; spelling also gives the meaning there. */
+function SideCloze({ step, entry, refw, answered, layout, cloze }: { step: QuizStep; entry: Entry; refw: WordRef; answered: boolean; layout: ReturnType<typeof layOut>; cloze: ReactNode }) {
+  const { sentence, pictured, turned } = layout;
+  if (step.kind === "spell")
+    return (
+      <div className="cloze-block">
+        {pictured && <SpellMeaning entry={entry} refw={refw} />}
+        {sentence && <Cloze sentence={sentence} shown={answered} className="cloze cloze-sm" />}
+      </div>
+    );
+  return (step.kind === "picture" && pictured) || (step.kind === "dictation" && turned && sentence) ? cloze : null;
+}
+
 function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
   const { entry } = useEntry(step.id);
   const elapsed = useStepTimer();
@@ -255,7 +268,8 @@ function Question({ step, session, entry, elapsed }: { step: QuizStep; session: 
   const pending = session.pending;
   const [hints, setHints] = useState(0);
   const options = useMemo(() => (step.options ?? []).map((id) => atlas.byId.get(id)!).filter(Boolean), [atlas, step.options]);
-  const { second, example, sentence, typed, meanings, pictured, turned, target } = layOut(step, entry, atlas, !!pending);
+  const layout = layOut(step, entry, atlas, !!pending);
+  const { second, example, sentence, typed, meanings, pictured, turned, target } = layout;
 
   const submit = useCallback(
     (value: string, correct: boolean) => {
@@ -304,13 +318,7 @@ function Question({ step, session, entry, elapsed }: { step: QuizStep; session: 
 
       <div className="quiz-side">
         <StageLabel step={step} session={session} />
-        {((step.kind === "picture" && pictured) || (step.kind === "dictation" && turned && sentence)) && cloze}
-        {step.kind === "spell" && (
-          <div className="cloze-block">
-            {pictured && <SpellMeaning entry={entry} refw={ref} />}
-            {sentence && <Cloze sentence={sentence} shown={!!pending} className="cloze cloze-sm" />}
-          </div>
-        )}
+        <SideCloze step={step} entry={entry} refw={ref} answered={!!pending} layout={layout} cloze={cloze} />
         {typed ? (
           <SpellInput target={target} pending={pending} hints={hints} onHint={() => setHints((h) => Math.min(target.split("/")[0].length - 1, h + 1))} onSubmit={(v) => submit(v, accepts(v, target))} />
         ) : (
@@ -343,7 +351,7 @@ function Question({ step, session, entry, elapsed }: { step: QuizStep; session: 
 }
 
 /** The word itself as the question, with its sound. */
-function PromptWord({ entry, label }: { entry: Entry; label?: React.ReactNode }) {
+function PromptWord({ entry, label }: { entry: Entry; label?: ReactNode }) {
   const atlas = useAtlas();
   const accent = useStore((s) => s.settings.accent);
   return (
@@ -384,7 +392,7 @@ function ListenOrb({ play }: { play: (rate?: number) => void }) {
   );
 }
 
-function DictationPrompt({ url, text, accent, children }: { url: string | null; text: string; accent: "uk" | "us"; children: React.ReactNode }) {
+function DictationPrompt({ url, text, accent, children }: { url: string | null; text: string; accent: "uk" | "us"; children: ReactNode }) {
   useEffect(() => {
     void play(url, text, accent);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps

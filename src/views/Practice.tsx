@@ -50,6 +50,16 @@ const SOURCES: [Source, TranslationKey][] = [
   ["path", "pool_path"],
 ];
 
+const hasExample = (e: Entry) => e.ex.length > 0;
+/** The words each mode can ask about; the others need an example sentence and no more. */
+const USABLE: Partial<Record<Mode, (e: Entry) => boolean>> = {
+  word: () => true,
+  family: (e) => parseFamily(e).length > 0,
+  collocation: (e) => hasExample(e) && e.col.length > 0,
+  paraphrase: (e) => hasExample(e) && e.syn.length + e.ant.length > 0,
+  cloze: (e) => hasExample(e) && !!clozeTarget(e),
+};
+
 export function Practice() {
   const t = useT();
   const atlas = useAtlas();
@@ -72,31 +82,18 @@ export function Practice() {
 
   const start = async () => {
     const ids = shuffle(pool.slice(0, 60), hashSeed(String(Date.now()))).slice(0, 10);
-    const entries = (await prefetch(atlas, ids)).filter(
-      (e): e is Entry =>
-        !!e &&
-        (mode === "word" || mode === "family" || e.ex.length > 0) &&
-        (mode !== "collocation" || e.col.length > 0) &&
-        (mode !== "paraphrase" || e.syn.length > 0 || e.ant.length > 0) &&
-        (mode !== "family" || parseFamily(e).length > 0) &&
-        (mode !== "cloze" || !!clozeTarget(e)),
-    );
+    const entries = (await prefetch(atlas, ids)).filter((e): e is Entry => !!e && (USABLE[mode] ?? hasExample)(e));
     if (entries.length) setRound({ entries, key: Date.now() });
   };
 
-  if (round)
-    return mode === "collocation" || mode === "paraphrase" || mode === "family" ? (
-      <ChoiceRound key={round.key} mode={mode} entries={round.entries} onExit={() => setRound(null)} onAgain={start} />
-    ) : mode === "listening" ? (
-      <ListeningRound key={round.key} entries={round.entries} onExit={() => setRound(null)} onAgain={start} />
-    ) : mode === "write" ? (
-      <WriteRound key={round.key} entries={round.entries} onExit={() => setRound(null)} onAgain={start} />
-    ) : (
-      <TypingRound key={round.key} mode={mode} entries={round.entries} onExit={() => setRound(null)} onAgain={start} />
-    );
+  if (round) {
+    const props = { entries: round.entries, onExit: () => setRound(null), onAgain: start };
+    if (mode === "collocation" || mode === "paraphrase" || mode === "family") return <ChoiceRound key={round.key} mode={mode} {...props} />;
+    if (mode === "listening") return <ListeningRound key={round.key} {...props} />;
+    if (mode === "write") return <WriteRound key={round.key} {...props} />;
+    return <TypingRound key={round.key} mode={mode} {...props} />;
+  }
 
-  const note = NOTES[mode];
-  const best = progress.typing.filter((r) => r.mode === mode).reduce((m, r) => Math.max(m, r.wpm), 0);
   return (
     <div className="page practice">
       <header className="page-head">
@@ -139,25 +136,36 @@ export function Practice() {
             {t("start_round")}
           </button>
         </section>
-        <section className="panel practice-side">
-          <img src={`${import.meta.env.BASE_URL}brand/${mode === "dictation" || mode === "listening" ? "listen" : "typing"}.webp`} alt="" />
-          <dl className="mini-stats">
-            <div>
-              <dt>{note ? t("pool_words") : t("best_speed")}</dt>
-              <dd>
-                {note ? pool.length : best}
-                {!note && <small>WPM</small>}
-              </dd>
-            </div>
-            <div>
-              <dt>{t("completed_rounds")}</dt>
-              <dd>{progress.typing.length}</dd>
-            </div>
-          </dl>
-          <p className="muted">{note ? t(note) : t("wpm_note")}</p>
-        </section>
+        <PracticeSide mode={mode} words={pool.length} />
       </div>
     </div>
+  );
+}
+
+/** The picture and figures beside the modes. */
+function PracticeSide({ mode, words }: { mode: Mode; words: number }) {
+  const t = useT();
+  const typing = useStore((s) => s.progress.typing);
+  const note = NOTES[mode];
+  const best = Math.max(0, ...typing.filter((r) => r.mode === mode).map((r) => r.wpm));
+  return (
+    <section className="panel practice-side">
+      <img src={`${import.meta.env.BASE_URL}brand/${mode === "dictation" || mode === "listening" ? "listen" : "typing"}.webp`} alt="" />
+      <dl className="mini-stats">
+        <div>
+          <dt>{note ? t("pool_words") : t("best_speed")}</dt>
+          <dd>
+            {note ? words : best}
+            {!note && <small>WPM</small>}
+          </dd>
+        </div>
+        <div>
+          <dt>{t("completed_rounds")}</dt>
+          <dd>{typing.length}</dd>
+        </div>
+      </dl>
+      <p className="muted">{note ? t(note) : t("wpm_note")}</p>
+    </section>
   );
 }
 
@@ -228,6 +236,25 @@ function meaningOf(e: Entry, mode: TypeMode, side: Side) {
   return side === "fr" ? `${e.fr_word || ""} · ${vi}` : e.vi_word || viText(text);
 }
 
+/** The text to type, each character marked once it is typed. */
+function TypedText({ target, value, masked, word }: { target: string; value: string; masked: boolean; word: boolean }) {
+  const typed = Array.from(value);
+  return (
+    <p className={`typing-text ${word ? "is-word" : ""}`} lang="en" aria-hidden="true">
+      {Array.from(target).map((ch, k) => {
+        const tc = typed[k];
+        const waiting = tc === undefined;
+        const cls = waiting ? (k === typed.length ? "is-caret" : "") : same(tc, ch) ? "is-ok" : "is-bad";
+        return (
+          <span key={k} className={cls}>
+            {waiting && masked ? maskChar(ch) : ch}
+          </span>
+        );
+      })}
+    </p>
+  );
+}
+
 function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: TypeMode }) {
   const t = useT();
   const atlas = useAtlas();
@@ -288,8 +315,6 @@ function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ty
   };
 
   const m = typingMetrics(totals.correct, totals.typed, totals.accepted, totals.ms);
-  const chars = Array.from(target);
-  const typed = Array.from(value);
 
   if (done)
     return (
@@ -322,18 +347,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ty
             {mode === "cloze" ? <ClozeSentence entry={e} /> : meaning}
           </p>
         )}
-        <p className={`typing-text ${mode === "word" || mode === "cloze" ? "is-word" : ""}`} lang="en" aria-hidden="true">
-          {chars.map((ch, k) => {
-            const tc = typed[k];
-            const cls = tc === undefined ? (k === typed.length ? "is-caret" : "") : same(tc, ch) ? "is-ok" : "is-bad";
-            const show = tc === undefined && masked ? maskChar(ch) : ch;
-            return (
-              <span key={k} className={cls}>
-                {show}
-              </span>
-            );
-          })}
-        </p>
+        <TypedText target={target} value={value} masked={masked} word={mode === "word" || mode === "cloze"} />
         <input
           ref={input}
           className="typing-input"

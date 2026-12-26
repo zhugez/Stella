@@ -65,6 +65,26 @@ function sky(g: GalaxyLayout, met: number) {
   };
 }
 
+/** A stamp in the Atlas leans toward the pointer. */
+function leanTile(e: PointerEvent) {
+  const tile = (e.target as Element).closest?.<HTMLElement>(".tile");
+  if (!tile) return;
+  const r = tile.getBoundingClientRect();
+  tile.style.setProperty("--ax", (0.5 - (e.clientY - r.top) / r.height).toFixed(3));
+  tile.style.setProperty("--ay", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+}
+
+/** Lays the real buttons over the stamps and the compass in the picture. */
+function placeButtons(s: BookScene, stamps: (HTMLElement | null)[], compass: HTMLElement | null) {
+  stamps.forEach((el, i) => {
+    if (!el) return;
+    const b = s.stampBox(i);
+    el.style.cssText = `transform:translate(${b.x}px,${b.y}px);width:${b.w}px;height:${b.h}px`;
+  });
+  const c = s.compassScreen();
+  if (compass) compass.style.cssText = `transform:translate(${c.x - c.r}px,${c.y - c.r}px);width:${c.r * 2}px;height:${c.r * 2}px`;
+}
+
 /** The one book behind every page. A page places it with a [data-book] box; without one the camera rests on the paper. */
 export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; word: string | null }) {
   const t = useT();
@@ -103,12 +123,7 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
       // Behind an open sheet the book is a blur, and each frame of it would have to be blurred again.
       if (e.pointerType !== "mouse" || document.documentElement.classList.contains("is-locked")) return;
       scene.current?.setTilt((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
-      // A stamp in the Atlas leans toward the pointer.
-      const tile = (e.target as Element).closest?.<HTMLElement>(".tile");
-      if (!tile) return;
-      const r = tile.getBoundingClientRect();
-      tile.style.setProperty("--ax", (0.5 - (e.clientY - r.top) / r.height).toFixed(3));
-      tile.style.setProperty("--ay", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      leanTile(e);
     };
     const ro = new ResizeObserver(look);
     const size = new ResizeObserver(() => scene.current?.resize());
@@ -129,14 +144,7 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
       s.onFrame = () => {
         host.style.setProperty("--desk", s.desk.toFixed(3));
         host.classList.toggle("is-hot", s.hot);
-        if (!s.hot) return;
-        stamps.current.forEach((el, i) => {
-          if (!el) return;
-          const b = s.stampBox(i);
-          el.style.cssText = `transform:translate(${b.x}px,${b.y}px);width:${b.w}px;height:${b.h}px`;
-        });
-        const c = s.compassScreen();
-        if (compass.current) compass.current.style.cssText = `transform:translate(${c.x - c.r}px,${c.y - c.r}px);width:${c.r * 2}px;height:${c.r * 2}px`;
+        if (s.hot) placeButtons(s, stamps.current, compass.current);
       };
       s.go(chapterOf(latest.current.page), 1);
       s.setHour(hourFor(latest.current.dark, clock()));

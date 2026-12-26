@@ -39,19 +39,25 @@ function readSelection(): Picked | null {
   return { word, ctx: selectionSentence(block.textContent ?? "", before.toString().length), title: title || undefined, at: Date.now() };
 }
 
-/** Opens the notebook or, when text is selected, the prefilled note form. `page` names where the learner is.
- * `compact` is the header button used inside a learning session; `disabled` keeps its slot but hides it and its shortcut. */
-export function NoteBadge({ page, compact = false, disabled = false }: { page: string; compact?: boolean; disabled?: boolean }) {
-  const t = useT();
-  const loc = useLocation();
-  const count = useStore((s) => unlearnedCount(s.progress.notes, s.progress.cards));
-  const button = useRef<HTMLButtonElement>(null);
-  const remembered = useRef<Picked | null>(null);
-  const grabbed = useRef<Picked | null>(null);
+/** Shift+N, unless something is being typed. `run` says whether it took the key. */
+function useNoteKey(run: () => boolean) {
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      if (!e.shiftKey || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.key.toLowerCase() !== "n") return;
+      const target = e.target as HTMLElement;
+      if (!target.isContentEditable && !target.closest("input, textarea, select") && run()) e.preventDefault();
+    };
+    document.addEventListener("keydown", on);
+    return () => document.removeEventListener("keydown", on);
+  });
+}
 
+/** The selected phrase, also for a few seconds after a click has cleared it, but not on the next page. */
+function useSelection(page: unknown) {
+  const remembered = useRef<Picked | null>(null);
   useEffect(() => {
     remembered.current = null;
-  }, [loc]);
+  }, [page]);
 
   useEffect(() => {
     const keep = () => {
@@ -66,6 +72,18 @@ export function NoteBadge({ page, compact = false, disabled = false }: { page: s
     const old = remembered.current;
     return readSelection() ?? (old && Date.now() - old.at < REMEMBER_MS ? old : null);
   };
+  return { remembered, grab };
+}
+
+/** Opens the notebook or, when text is selected, the prefilled note form. `page` names where the learner is.
+ * `compact` is the header button used inside a learning session; `disabled` keeps its slot but hides it and its shortcut. */
+export function NoteBadge({ page, compact = false, disabled = false }: { page: string; compact?: boolean; disabled?: boolean }) {
+  const t = useT();
+  const loc = useLocation();
+  const count = useStore((s) => unlearnedCount(s.progress.notes, s.progress.cards));
+  const button = useRef<HTMLButtonElement>(null);
+  const { remembered, grab } = useSelection(loc);
+  const grabbed = useRef<Picked | null>(null);
 
   const open = (picked: Picked | null) => {
     remembered.current = null;
@@ -78,17 +96,11 @@ export function NoteBadge({ page, compact = false, disabled = false }: { page: s
     noteWord(picked.word, picked.ctx, picked.title ?? page);
   };
 
-  useEffect(() => {
-    const on = (e: KeyboardEvent) => {
-      if (!e.shiftKey || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.key.toLowerCase() !== "n") return;
-      const target = e.target as HTMLElement;
-      // The badge is hidden under other sheets; the shortcut follows it. The compact one stays visible there, so it checks the sheet itself.
-      if (target.isContentEditable || target.closest("input, textarea, select") || !button.current?.checkVisibility() || button.current.disabled || (compact && sheetOpen())) return;
-      e.preventDefault();
-      open(grab());
-    };
-    document.addEventListener("keydown", on);
-    return () => document.removeEventListener("keydown", on);
+  useNoteKey(() => {
+    // The badge is hidden under other sheets; the shortcut follows it. The compact one stays visible there, so it checks the sheet itself.
+    if (!button.current?.checkVisibility() || button.current.disabled || (compact && sheetOpen())) return false;
+    open(grab());
+    return true;
   });
 
   return (
