@@ -35,7 +35,8 @@ export function useServerT() {
 }
 
 /** Atlas topic names arrive as English text from the data layer; show them in the UI language. */
+const TOPIC_KEYS = new Map((Object.keys(en) as TranslationKey[]).filter((k) => k.startsWith("topic_")).map((k) => [en[k] as string, k]));
 export function topicLabel(t: (key: TranslationKey) => string, name: string): string {
-  const key = (Object.keys(en) as TranslationKey[]).find((k) => k.startsWith("topic_") && en[k] === name);
+  const key = TOPIC_KEYS.get(name);
   return key ? t(key) : name;
 }

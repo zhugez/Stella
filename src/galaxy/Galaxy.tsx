@@ -44,18 +44,29 @@ function starStates(layout: GalaxyLayout, cards: Record<string, { st: number; s:
 /** Learned words of a topic form its constellation: each star joins the nearest one already in it. */
 function constellations(layout: GalaxyLayout, states: Float32Array) {
   const groups = new Map<number, number[]>();
-  states.forEach((s, i) => s > 0 && groups.set(layout.topics[i], [...(groups.get(layout.topics[i]) ?? []), i]));
+  states.forEach((s, i) => {
+    if (s <= 0) return;
+    const group = groups.get(layout.topics[i]);
+    if (group) group.push(i);
+    else groups.set(layout.topics[i], [i]);
+  });
   const p = layout.positions;
-  const far = (a: number, b: number) => Math.hypot(p[a * 3] - p[b * 3], p[a * 3 + 1] - p[b * 3 + 1], p[a * 3 + 2] - p[b * 3 + 2]);
+  /** Distance squared. */
+  const far = (a: number, b: number) => (p[a * 3] - p[b * 3]) ** 2 + (p[a * 3 + 1] - p[b * 3 + 1]) ** 2 + (p[a * 3 + 2] - p[b * 3 + 2]) ** 2;
   const pairs: number[] = [];
   // ponytail: quadratic per topic, fine for the few hundred words a topic holds.
-  for (const [first, ...rest] of groups.values()) {
-    const best = new Map(rest.map((i) => [i, { to: first, d: far(i, first) }]));
-    while (best.size) {
-      const [i, link] = [...best].reduce((a, b) => (b[1].d < a[1].d ? b : a));
-      best.delete(i);
-      if (link.d < 0.22) pairs.push(i, link.to);
-      for (const [j, l] of best) if (far(i, j) < l.d) best.set(j, { to: i, d: far(i, j) });
+  for (const group of groups.values()) {
+    const left = group.map((i) => ({ i, to: i, d: Infinity }));
+    let [last] = left.splice(0, 1);
+    while (left.length) {
+      let next = 0;
+      left.forEach((star, k) => {
+        const d = far(star.i, last.i);
+        if (d < star.d) [star.to, star.d] = [last.i, d];
+        if (star.d < left[next].d) next = k;
+      });
+      [last] = left.splice(next, 1);
+      if (last.d < 0.22 ** 2) pairs.push(last.i, last.to);
     }
   }
   return pairs;

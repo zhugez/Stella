@@ -20,9 +20,11 @@ const REMEMBER_MS = 10_000;
 const BLOCK = "p, li, blockquote, h1, h2, h3, h4, h5, h6, td, dd, figcaption";
 
 function readSelection(): Picked | null {
-  const sel = getSelection();
   const active = document.activeElement;
-  if (!sel?.rangeCount || sel.isCollapsed || active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement) return null;
+  // First, because asking for the selection makes the browser lay the page out, and typing moves it on every key.
+  if (active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement) return null;
+  const sel = getSelection();
+  if (!sel?.rangeCount || sel.isCollapsed) return null;
   const word = selectionWord(sel.toString());
   if (!word) return null;
   const range = sel.getRangeAt(0);

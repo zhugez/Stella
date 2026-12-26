@@ -17,11 +17,11 @@ export function newToday(p: Progress) {
   return p.days[dayKey()]?.n ?? 0;
 }
 
-const wordIds = new WeakMap<Atlas, Map<string, string>>();
-/** Id of the headword spelled `word`; the index is built once per atlas. */
+const wordIds = new WeakMap<WordRef[], Map<string, string>>();
+/** Id of the headword spelled `word`; the index is built once per word list. */
 function idOfWord(atlas: Atlas, word: string) {
-  let ids = wordIds.get(atlas);
-  if (!ids) wordIds.set(atlas, (ids = new Map(atlas.words.map((w) => [normalize(w.word), w.id]))));
+  let ids = wordIds.get(atlas.words);
+  if (!ids) wordIds.set(atlas.words, (ids = new Map(atlas.words.map((w) => [normalize(w.word), w.id]))));
   return ids.get(normalize(word));
 }
 
@@ -76,6 +76,14 @@ const glossSegments = (zh: string) =>
     .map((x) => x.trim().toLowerCase())
     .filter(Boolean);
 
+const traits = new WeakMap<WordRef, { word: string; pos: string; senses: string[] }>();
+/** What choosing wrong answers compares, made once per word: a long session goes through 800 words for each question. */
+function traitsOf(w: WordRef) {
+  let x = traits.get(w);
+  if (!x) traits.set(w, (x = { word: normalize(w.word), pos: w.zh.split(" ")[0], senses: glossSegments(w.zh) }));
+  return x;
+}
+
 /** Recognition only: used for new and fragile memories, and for the check right after an intro. */
 function recognitionKind(ref: WordRef, roll: number): QuizKind {
   if (roll < 40) return ref.media & MEDIA.img ? "picture" : "meaning";
@@ -117,33 +125,31 @@ export function quizKind(ref: WordRef, p: Progress, s: Settings, salt: number): 
 
 /** Plausible wrong answers: same part of speech and level, never a second correct answer. */
 export function distractors(atlas: Atlas, ref: WordRef, kind: QuizKind, seed: number) {
-  const target = normalize(ref.word);
-  const own = new Set(glossSegments(ref.zh));
-  const pos = ref.zh.split(" ")[0];
+  const target = traitsOf(ref);
   const posBonus = kind === "picture" ? 80 : 60;
   const scored: [number, WordRef][] = [];
   const pool = atlas.words;
   const start = Math.max(0, ref.order - 400);
   for (let i = start; i < Math.min(pool.length, ref.order + 400); i++) {
     const w = pool[i];
-    if (w.id === ref.id || normalize(w.word) === target) continue;
-    if (glossSegments(w.zh).some((x) => own.has(x))) continue;
+    const { word, pos, senses } = traitsOf(w);
+    if (w.id === ref.id || word === target.word) continue;
+    if (senses.some((x) => target.senses.includes(x))) continue;
     let score = hashSeed(w.id + seed) % 100;
-    if (w.zh.split(" ")[0] === pos) score += posBonus;
+    if (pos === target.pos) score += posBonus;
     if (w.cefr === ref.cefr) score += 40;
     scored.push([score, w]);
   }
-  scored.sort((a, b) => b[0] - a[0]);
-  const seen = new Set<string>();
-  const picks: string[] = [];
-  for (const [, w] of scored) {
-    const key = kind === "picture" ? normalize(w.word) : w.zh;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    picks.push(w.id);
-    if (picks.length === 3) break;
+  const keyOf = (w: WordRef) => (kind === "picture" ? traitsOf(w).word : w.zh);
+  // The best three, by looking through the list three times: sorting it takes far longer.
+  const picks = new Map<string, string>();
+  for (let n = 0; n < 3; n++) {
+    let best: WordRef | undefined;
+    let top = -1;
+    for (const [score, w] of scored) if (score > top && !picks.has(keyOf(w))) [top, best] = [score, w];
+    if (best) picks.set(keyOf(best), best.id);
   }
-  return shuffle([ref.id, ...picks], seed);
+  return shuffle([ref.id, ...picks.values()], seed);
 }
 
 const CHOICE_KINDS: QuizKind[] = ["meaning", "picture", "listen"];

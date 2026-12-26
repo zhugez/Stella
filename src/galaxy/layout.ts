@@ -7,7 +7,7 @@ export const TOPIC_COLORS = [
   "#ffb38a", "#86e0b5", "#d8c3a5", "#b5e48c", "#ffe6b0", "#ff8fc3", "#a8d8ff", "#ffcf7a", "#e0b0ff",
 ];
 
-const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+const TOPIC_RGB = TOPIC_COLORS.map((hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255));
 
 /** Deterministic pseudo-random numbers per word, so the galaxy looks the same everywhere. */
 function rand(seed: number) {
@@ -70,8 +70,7 @@ export function layoutGalaxy(atlas: Atlas): GalaxyLayout {
     positions[i * 3] = Math.cos(angle) * radius;
     positions[i * 3 + 1] = gauss() * thick;
     positions[i * 3 + 2] = Math.sin(angle) * radius;
-    const [cr, cg, cb] = rgb(TOPIC_COLORS[w.topic % TOPIC_COLORS.length]);
-    colors.set([cr, cg, cb], i * 3);
+    colors.set(TOPIC_RGB[w.topic % TOPIC_RGB.length], i * 3);
     seeds[i] = r();
   });
   // Label each arm where it is widest, half-way out.

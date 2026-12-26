@@ -7,21 +7,25 @@ import { openWord } from "../lib/router";
 import { Illustration } from "./Illustration";
 import { viText } from "../lib/text";
 
+const lowered = new WeakMap<WordRef[], { word: string; def: string; zh: string; fr: string }[]>();
+/** Every word in lower case, made once per word list: a search runs on each key press. */
+function lowerCased(words: WordRef[]) {
+  let list = lowered.get(words);
+  if (!list) lowered.set(words, (list = words.map((w) => ({ word: w.word.toLowerCase(), def: (w.zh || "").toLowerCase(), zh: (w.zh_word || "").toLowerCase(), fr: (w.fr_word || "").toLowerCase() }))));
+  return list;
+}
+
 export function searchAtlas(atlas: Atlas, raw: string, limit = 40): WordRef[] {
   const q = raw.trim().toLowerCase();
   if (!q) return [];
   const hits: [number, WordRef][] = [];
-  for (const w of atlas.words) {
+  for (const [i, { word, def, zh, fr }] of lowerCased(atlas.words).entries()) {
     let score = 0;
-    const word = w.word.toLowerCase();
-    const def = (w.zh || "").toLowerCase();
-    const zh = (w.zh_word || "").toLowerCase();
-    const fr = (w.fr_word || "").toLowerCase();
     if (word === q || zh === q || fr === q) score = 1000;
     else if (word.startsWith(q) || zh.startsWith(q) || fr.startsWith(q)) score = 500 - word.length;
     else if (word.includes(q) || zh.includes(q) || fr.includes(q)) score = 200 - word.length;
     else if (def.includes(q)) score = 150 - Math.min(50, def.indexOf(q));
-    if (score > 0) hits.push([score, w]);
+    if (score > 0) hits.push([score, atlas.words[i]]);
   }
   hits.sort((a, b) => b[0] - a[0] || a[1].order - b[1].order);
   return hits.slice(0, limit).map((h) => h[1]);
