@@ -72,7 +72,7 @@ Cloudflare accepts at most 20,000 files per deployment and the audio set is 22,9
 
 ## Getting started
 
-Requires Node.js 20+ and pnpm 10+.
+Requires Node.js 24.22+ and pnpm 10+.
 
 ```bash
 git clone https://github.com/zhugez/stella.git
@@ -100,7 +100,7 @@ pnpm exec cf d1 migrations apply <database-id> --local
 Deploying needs a Cloudflare account and `pnpm exec cf auth login`:
 
 ```bash
-pnpm deploy
+pnpm run deploy
 ```
 
 ## Roadmap

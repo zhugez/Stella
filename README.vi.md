@@ -72,7 +72,7 @@ Cloudflare nhận tối đa 20.000 file mỗi lần deploy, trong khi bộ audio
 
 ## Chạy thử
 
-Cần Node.js 20+ và pnpm 10+.
+Cần Node.js 24.22+ và pnpm 10+.
 
 ```bash
 git clone https://github.com/zhugez/stella.git
@@ -100,7 +100,7 @@ pnpm exec cf d1 migrations apply <database-id> --local
 Deploy cần tài khoản Cloudflare và `pnpm exec cf auth login`:
 
 ```bash
-pnpm deploy
+pnpm run deploy
 ```
 
 ## Lộ trình

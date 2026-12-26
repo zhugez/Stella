@@ -82,6 +82,8 @@ def main():
     for p in sorted((FORGE / "text").glob("*.json")):
         for e in json.loads(p.read_text()):
             raw[e["hid"]] = e
+    if not raw:
+        raise SystemExit(f"no source text in {FORGE / 'text'}: the atlas would be written empty")
 
     entries, warnings, seen = [], [], set()
     for hid, e in sorted(raw.items()):
