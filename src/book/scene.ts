@@ -561,7 +561,8 @@ export class BookScene {
       this.dirty = false;
       this.draw(now / 1000);
       this.onFrame?.();
-      this.raf = requestAnimationFrame((t) => this.tick(t));
+      // resize() above may have asked for the next frame already.
+      this.raf ||= requestAnimationFrame((t) => this.tick(t));
     } else this.last = 0;
   }
 

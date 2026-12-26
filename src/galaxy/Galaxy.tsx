@@ -125,7 +125,8 @@ function usePointer(canvas: RefObject<HTMLCanvasElement | null>, engine: RefObje
         const [a, b] = [...ps.values()];
         const dist = Math.hypot(a.x - b.x, a.y - b.y);
         if (drag.current?.pinch) zoom(eng, drag.current.pinch / dist);
-        if (drag.current) drag.current.pinch = dist;
+        // Never a tap, however little the last finger moves.
+        if (drag.current) Object.assign(drag.current, { pinch: dist, moved: Infinity });
         return;
       }
       if (drag.current) {
@@ -195,6 +196,7 @@ function usePointer(canvas: RefObject<HTMLCanvasElement | null>, engine: RefObje
   };
 
   const onLeave = () => {
+    window.clearTimeout(dwell.current);
     if (engine.current) engine.current.hover = -1;
     setHover(null);
   };
