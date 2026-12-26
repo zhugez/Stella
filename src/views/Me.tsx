@@ -10,10 +10,10 @@ import { weakWords } from "../lib/drills";
 import { go, openWord } from "../lib/router";
 import { buildSession, masteredCount, MISSED_MIN, missedStats, rememberedCount, retentionStats, streakOf } from "../store/session";
 import { formatInterval } from "../store/srs";
-import { dayKey, deleteNote, exportBackup, importBackup, resetProgress, store, useStore, type Settings } from "../store/store";
+import { dayKey, exportBackup, importBackup, resetProgress, store, useStore, type Settings } from "../store/store";
 import { Account } from "../ui/Account";
 import { Illustration } from "../ui/Illustration";
-import { openNoteSheet } from "../ui/NoteSheet";
+import { editNote, openNoteSheet, removeNote } from "../ui/NoteSheet";
 import { toast } from "../ui/Toast";
 import { viText } from "../lib/text";
 
@@ -55,7 +55,6 @@ export function Me() {
       start.setHours(0, 0, 0, 0);
       return cards.filter((x) => (i === 0 ? x.due <= end.getTime() : x.due >= start.getTime() && x.due <= end.getTime())).length;
     });
-    void now;
     const remembered = rememberedCount(progress, now, settings.retention);
     const retention = retentionStats(progress.log, now, 30);
     return {
@@ -417,9 +416,6 @@ function NotesPanel() {
   const t = useT();
   const notes = useStore((s) => s.progress.notes);
   const cards = useStore((s) => s.progress.cards);
-  const remove = (id: string) => {
-    if (confirm(t("note_delete_confirm")) && !deleteNote(id)) toast(t("drill_finish_first"), "warn");
-  };
   return (
     <section className="panel notes-panel">
       <div className="panel-head">
@@ -439,10 +435,10 @@ function NotesPanel() {
                     <small lang={n.vi ? "vi" : "en"}>{`${n.pos ?? ""} ${n.vi || n.en || ""}`.trim()}</small>
                   </button>
                   <em>{card ? formatInterval(Math.max(0, card.due - Date.now()), t) : t("note_not_learned")}</em>
-                  <button className="icon-btn" onClick={() => openNoteSheet({ word: n.w, vi: n.vi, en: n.en, example: n.example, pos: n.pos, ctx: n.ctx, src: n.src, from: n.id })} aria-label={`${t("note_edit")}: ${n.w}`} title={t("note_edit")}>
+                  <button className="icon-btn" onClick={() => editNote(n)} aria-label={`${t("note_edit")}: ${n.w}`} title={t("note_edit")}>
                     <Pencil size={17} />
                   </button>
-                  <button className="icon-btn" onClick={() => remove(n.id)} aria-label={`${t("note_delete")}: ${n.w}`} title={t("note_delete")}>
+                  <button className="icon-btn" onClick={() => removeNote(n.id)} aria-label={`${t("note_delete")}: ${n.w}`} title={t("note_delete")}>
                     <Trash2 size={17} />
                   </button>
                 </li>

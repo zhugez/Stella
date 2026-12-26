@@ -529,10 +529,6 @@ export class GalaxyEngine {
     return { x: (cx * 0.5 + 0.5) * this.w, y: (1 - (cy * 0.5 + 0.5)) * this.h, depth: cw };
   }
 
-  starScreen(i: number) {
-    return { x: this.screen[i * 3], y: this.screen[i * 3 + 1], depth: this.screen[i * 3 + 2] };
-  }
-
   /** Nearest star to a pointer, favouring lit stars; null if nothing is close. */
   pick(px: number, py: number, radius = 16) {
     this.project();

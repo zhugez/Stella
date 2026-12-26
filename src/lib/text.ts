@@ -86,3 +86,6 @@ export const hasCjk = (s: string) => ZH_RE.test(s);
 export const viText = (x: { vi?: string; zh?: string }) => x.vi || (x.zh && !hasCjk(x.zh) ? x.zh : "");
 /** How a word sounds in an accent, or in the other one if only that is known. */
 export const ipaOf = (e: { uk: string; us: string }, accent: "uk" | "us") => (accent === "us" ? e.us || e.uk : e.uk || e.us);
+/** The language a pair is about besides Vietnamese. */
+export type Side = "en" | "fr" | "zh";
+export const sideOf = (pair: string): Side => (pair.includes("zh") ? "zh" : pair.includes("fr") ? "fr" : "en");

@@ -7,7 +7,7 @@ import type { WordRef } from "../atlas/types";
 import { topicLabel, useT, type TranslationKey } from "../i18n";
 import { morphFrom } from "../lib/motion";
 import { go, openWord, useLocation, type Route } from "../lib/router";
-import { isMastered } from "../store/srs";
+import { isMastered, type CardState } from "../store/srs";
 import { useStore } from "../store/store";
 import { Illustration } from "../ui/Illustration";
 import { searchAtlas } from "../ui/Palette";
@@ -23,6 +23,11 @@ const STATUS: [Status, TranslationKey][] = [
 ];
 
 type View = "grid" | "list" | "galaxy";
+const VIEWS: [View, TranslationKey, typeof List][] = [
+  ["grid", "view_grid", Grid3x3],
+  ["list", "view_list", List],
+  ["galaxy", "view_galaxy", Sparkles],
+];
 function readView(): View {
   try {
     const v = localStorage.getItem("word-atlas:view");
@@ -136,44 +141,8 @@ function LiveAtlas() {
       <div className="filters">
         {view !== "galaxy" && (
           <>
-            <div className="chips chips-scroll" role="group" aria-label={t("level_group")}>
-              <button
-                className={`chip-btn ${!level ? "is-on" : ""}`}
-                onClick={() => setFilter({ level: undefined })}
-              >
-                {t("all_levels")}
-              </button>
-              {atlas.cefr.map((l) => (
-                <button
-                  key={l}
-                  className={`chip-btn lv lv-${l} ${level === l ? "is-on" : ""}`}
-                  onClick={() =>
-                    setFilter({ level: level === l ? undefined : l })
-                  }
-                >
-                  {l}
-                </button>
-              ))}
-            </div>
-            <div className="chips chips-scroll" role="group" aria-label={t("topic_group")}>
-              <button
-                className={`chip-btn ${!topic ? "is-on" : ""}`}
-                onClick={() => setFilter({ topic: undefined })}
-              >
-                {t("all_topics")}
-              </button>
-              {atlas.topics.map(([k, name]) => (
-                <button
-                  key={k}
-                  className={`chip-btn ${topic === k ? "is-on" : ""}`}
-                  onClick={() =>
-                    setFilter({ topic: topic === k ? undefined : k })
-                  }
-                >
-                  {topicLabel(t, name)}
-                </button>
-              ))}
-            </div>
+            <Chips label={t("level_group")} all={t("all_levels")} items={atlas.cefr.map((l) => ({ key: l, text: l, look: `lv lv-${l} ` }))} on={level} onPick={(l) => setFilter({ level: l })} />
+            <Chips label={t("topic_group")} all={t("all_topics")} items={atlas.topics.map(([key, name]) => ({ key, text: topicLabel(t, name) }))} on={topic} onPick={(k) => setFilter({ topic: k })} />
           </>
         )}
         <div className="filters-row">
@@ -201,30 +170,11 @@ function LiveAtlas() {
             role="group"
             aria-label={t("view_group")}
           >
-            <button
-              className={view === "grid" ? "is-on" : ""}
-              onClick={() => setView("grid")}
-              aria-label={t("view_grid")}
-              aria-pressed={view === "grid"}
-            >
-              <Grid3x3 size={17} />
-            </button>
-            <button
-              className={view === "list" ? "is-on" : ""}
-              onClick={() => setView("list")}
-              aria-label={t("view_list")}
-              aria-pressed={view === "list"}
-            >
-              <List size={17} />
-            </button>
-            <button
-              className={view === "galaxy" ? "is-on" : ""}
-              onClick={() => setView("galaxy")}
-              aria-label={t("view_galaxy")}
-              aria-pressed={view === "galaxy"}
-            >
-              <Sparkles size={17} />
-            </button>
+            {VIEWS.map(([v, label, Icon]) => (
+              <button key={v} className={view === v ? "is-on" : ""} onClick={() => setView(v)} aria-label={t(label)} aria-pressed={view === v}>
+                <Icon size={17} />
+              </button>
+            ))}
           </div>
         </div>
       </div>
@@ -244,6 +194,24 @@ function LiveAtlas() {
     </div>
   );
 }
+
+/** One filter as a row of chips; a second click takes it back. */
+function Chips({ label, all, items, on, onPick }: { label: string; all: string; items: { key: string; text: string; look?: string }[]; on?: string; onPick: (key?: string) => void }) {
+  return (
+    <div className="chips chips-scroll" role="group" aria-label={label}>
+      <button className={`chip-btn ${on ? "" : "is-on"}`} onClick={() => onPick()}>
+        {all}
+      </button>
+      {items.map(({ key, text, look = "" }) => (
+        <button key={key} className={`chip-btn ${look}${on === key ? "is-on" : ""}`} onClick={() => onPick(on === key ? undefined : key)}>
+          {text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const starClass = (card?: CardState) => (card ? (isMastered(card) ? "is-mastered" : "is-learning") : "");
 
 function useWindowRange(
   container: React.RefObject<HTMLDivElement | null>,
@@ -306,7 +274,7 @@ function VirtualGrid({
   cards,
 }: {
   items: WordRef[];
-  cards: Record<string, { s: number; st: number }>;
+  cards: Record<string, CardState>;
 }) {
   const atlas = useAtlas();
   const box = useRef<HTMLDivElement>(null);
@@ -326,16 +294,10 @@ function VirtualGrid({
       for (let c = 0; c < cols; c++) {
         const w = items[r * cols + c];
         if (!w) break;
-        const card = cards[w.id];
-        const st = card
-          ? card.st === 2 && card.s >= 21
-            ? "is-mastered"
-            : "is-learning"
-          : "";
         visible.push(
           <button
             key={w.id}
-            className={`tile ${st}`}
+            className={`tile ${starClass(cards[w.id])}`}
             style={{
               // Not a transform: the scroll timeline that stands the stamp up ignores those.
               left: c * (cell + gap),
@@ -382,7 +344,7 @@ function VirtualList({
   cards,
 }: {
   items: WordRef[];
-  cards: Record<string, { s: number; st: number }>;
+  cards: Record<string, CardState>;
 }) {
   const atlas = useAtlas();
   const accent = useStore((s) => s.settings.accent);
@@ -392,7 +354,6 @@ function VirtualList({
   return (
     <div ref={box} className="vlist" style={{ height: items.length * rowH }}>
       {items.slice(a, b).map((w, i) => {
-        const card = cards[w.id];
         return (
           <div
             key={w.id}
@@ -415,7 +376,7 @@ function VirtualList({
             <span className="row-ipa ipa">{w.ipa}</span>
             <span className="row-zh">{w.zh}</span>
             <span
-              className={`row-dot ${card ? (card.st === 2 && card.s >= 21 ? "is-mastered" : "is-learning") : ""}`}
+              className={`row-dot ${starClass(cards[w.id])}`}
             />
             <Speak
               url={atlas.audio(w, accent)}

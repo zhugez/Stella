@@ -3,17 +3,9 @@ import { sessionStats } from "../store/session";
 import { LOCALE, tr, uiLang } from "../i18n";
 import { Rating } from "../store/srs";
 import type { ActiveSession } from "../store/store";
-import { SANS, SERIF, sharePng } from "./share";
+import { loadImage, SANS, SERIF, sharePng } from "./share";
 import { toast } from "./Toast";
 
-
-const load = (src: string) =>
-  new Promise<HTMLImageElement | null>((r) => {
-    const i = new Image();
-    i.onload = () => r(i);
-    i.onerror = () => r(null);
-    i.src = src;
-  });
 
 /** A 4:5 "today I learned" card: a mosaic of the session's illustrations plus first-try accuracy. */
 export async function shareSession(atlas: Atlas, s: ActiveSession) {
@@ -32,7 +24,7 @@ export async function shareSession(atlas: Atlas, s: ActiveSession) {
     const pad = 64;
     const gapPx = 16;
     const cell = (W - pad * 2 - gapPx * 2) / 3;
-    const imgs = await Promise.all(refs.map((r) => (atlas.img(r, "thumb") ? load(atlas.img(r, "thumb")!) : Promise.resolve(null))));
+    const imgs = await Promise.all(refs.map((r) => loadImage(atlas.img(r, "thumb") ?? "data:,").catch(() => null)));
     refs.forEach((r, i) => {
       const x = pad + (i % 3) * (cell + gapPx);
       const y = pad + Math.floor(i / 3) * (cell + gapPx);

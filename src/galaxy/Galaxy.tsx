@@ -1,5 +1,5 @@
 import { Crosshair, Minus, Plus, RotateCcw, Share2 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useAtlas } from "../atlas/context";
 import type { WordRef } from "../atlas/types";
 import { topicLabel, useT } from "../i18n";
@@ -61,6 +61,213 @@ function constellations(layout: GalaxyLayout, states: Float32Array) {
   return pairs;
 }
 
+const zoom = (eng: GalaxyEngine, by: number) => void (eng.cam.dist = Math.max(0.35, Math.min(4.2, eng.cam.dist * by)));
+const KEYS: Record<string, (eng: GalaxyEngine) => void> = {
+  ArrowLeft: (eng) => void (eng.cam.yaw -= 0.12),
+  ArrowRight: (eng) => void (eng.cam.yaw += 0.12),
+  ArrowUp: (eng) => void (eng.cam.pitch = Math.min(1.45, eng.cam.pitch + 0.08)),
+  ArrowDown: (eng) => void (eng.cam.pitch = Math.max(0.12, eng.cam.pitch - 0.08)),
+  "+": (eng) => zoom(eng, 0.85),
+  "=": (eng) => zoom(eng, 0.85),
+  "-": (eng) => zoom(eng, 1.18),
+};
+
+/** Puts the topic names in the sky, nearest first; one that would cover another stays hidden. */
+function placeLabels(eng: GalaxyEngine, layout: GalaxyLayout, cv: HTMLCanvasElement, box: HTMLElement, widths: Record<string, number>) {
+  const kids = box.children as HTMLCollectionOf<HTMLElement>;
+  const placed: { x: number; y: number; w: number }[] = [];
+  const [W, H] = [cv.clientWidth, cv.clientHeight];
+  // Labels keep clear of the counter, the buttons and, on phones, the notebook badge.
+  const taken = [...box.parentElement!.querySelectorAll<HTMLElement>(".galaxy-hud > *, .galaxy-controls")].map((e) => e.getBoundingClientRect());
+  const at = box.getBoundingClientRect();
+  const clear = (x: number, y: number, w: number) =>
+    y < H - (W < 600 ? 92 : 56) &&
+    taken.every((r) => x + w / 2 < r.left - at.left - 6 || x - w / 2 > r.right - at.left + 6 || y + 13 < r.top - at.top - 6 || y - 13 > r.bottom - at.top + 6);
+  layout.topicCenters
+    .map(([x, y, z], t) => ({ el: kids[t], p: eng.toScreen(x, y, z) }))
+    .sort((a, b) => (a.p?.depth ?? 99) - (b.p?.depth ?? 99))
+    .forEach(({ el, p }) => {
+      if (!el) return;
+      const w = (widths[el.textContent ?? ""] ??= el.offsetWidth);
+      // Slide a label in from the edge, unless its topic is off screen.
+      const x = p ? Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, p.x)) : 0;
+      const free = p && p.x > 0 && p.x < W && clear(x, p.y, w) && placed.every((q) => Math.abs(q.x - x) > (q.w + w) / 2 + 10 || Math.abs(q.y - p.y) > 26);
+      el.style.opacity = free ? "1" : "0";
+      el.style.visibility = free ? "visible" : "hidden";
+      if (!p) return;
+      el.style.transform = `translate(${x}px, ${p.y}px) translate(-50%, -50%)`;
+      if (free) placed.push({ x, y: p.y, w });
+    });
+}
+
+type Hover = { ref: WordRef; x: number; y: number };
+
+/** Dragging, pinching and pointing in the full galaxy. */
+function usePointer(canvas: RefObject<HTMLCanvasElement | null>, engine: RefObject<GalaxyEngine | null>, hovered: string | undefined, setHover: (hover: Hover | null) => void) {
+  const atlas = useAtlas();
+  const drag = useRef<{ x: number; y: number; moved: number; pinch?: number } | null>(null);
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const lastTwinkle = useRef(0);
+  const dwell = useRef(0);
+  useEffect(() => () => window.clearTimeout(dwell.current), []);
+
+  const local = (e: { clientX: number; clientY: number }) => {
+    const r = canvas.current!.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+
+  const onMove = (e: React.PointerEvent) => {
+    const eng = engine.current;
+    if (!eng) return;
+    const p = local(e);
+    const ps = pointers.current;
+    if (ps.has(e.pointerId)) {
+      const prev = ps.get(e.pointerId)!;
+      ps.set(e.pointerId, p);
+      if (ps.size === 2) {
+        const [a, b] = [...ps.values()];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (drag.current?.pinch) zoom(eng, drag.current.pinch / dist);
+        if (drag.current) drag.current.pinch = dist;
+        return;
+      }
+      if (drag.current) {
+        const dx = p.x - prev.x;
+        const dy = p.y - prev.y;
+        drag.current.moved += Math.abs(dx) + Math.abs(dy);
+        eng.cam.yaw -= dx * 0.006;
+        eng.cam.pitch = Math.max(0.12, Math.min(1.45, eng.cam.pitch + dy * 0.005));
+      }
+      return;
+    }
+    if (e.pointerType !== "mouse") return;
+    // Only reveal a star once the cursor rests on it, so sweeping across the
+    // galaxy doesn't flicker through dozens of cards (and sounds).
+    const i = eng.pick(p.x, p.y);
+    eng.hover = i;
+    window.clearTimeout(dwell.current);
+    if (i < 0) {
+      dwell.current = window.setTimeout(() => setHover(null), 260);
+      return;
+    }
+    const ref = atlas.words[i];
+    if (hovered === ref.id) return;
+    dwell.current = window.setTimeout(() => {
+      setHover({ ref, x: p.x, y: p.y });
+      const now = performance.now();
+      if (now - lastTwinkle.current > 400) {
+        lastTwinkle.current = now;
+        void cue("twinkle");
+      }
+    }, 120);
+  };
+
+  const onDown = (e: React.PointerEvent) => {
+    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+    pointers.current.set(e.pointerId, local(e));
+    drag.current = { ...local(e), moved: 0 };
+  };
+
+  const onUp = (e: React.PointerEvent) => {
+    const eng = engine.current;
+    const d = drag.current;
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size) return;
+    drag.current = null;
+    if (!eng || !d || d.moved > 8) return;
+    const p = local(e);
+    const i = eng.pick(p.x, p.y, e.pointerType === "mouse" ? 16 : 26);
+    if (i < 0) return;
+    const ref = atlas.words[i];
+    if (e.pointerType !== "mouse" && hovered !== ref.id) {
+      // First tap previews, second tap opens.
+      eng.hover = i;
+      setHover({ ref, x: p.x, y: p.y });
+      void cue("twinkle");
+      return;
+    }
+    eng.flyTo(i);
+    void cue("fly");
+    window.setTimeout(() => openWord(ref.id), 350);
+  };
+
+  const onWheel = (e: React.WheelEvent) => {
+    const eng = engine.current;
+    if (!eng) return;
+    zoom(eng, Math.exp(e.deltaY * 0.0012));
+  };
+
+  const onLeave = () => {
+    if (engine.current) engine.current.hover = -1;
+    setHover(null);
+  };
+  return { onPointerMove: onMove, onPointerDown: onDown, onPointerUp: onUp, onPointerCancel: onUp, onPointerLeave: onLeave, onWheel };
+}
+
+/** Session summary: stars light up one after another, then a soft voice line. */
+function useIgnition(engine: RefObject<GalaxyEngine | null>, layout: GalaxyLayout, highlightSet: Set<string>, ignite?: boolean) {
+  useEffect(() => {
+    const eng = engine.current;
+    if (!eng || !ignite || !highlightSet.size) return;
+    const ids = [...highlightSet].filter((id) => layout.index.has(id));
+    eng.frameStars(ids.map((id) => layout.index.get(id)!));
+    eng.autoRotate = 0.02;
+    const sfx = store.get().settings.sfx;
+    const timers = ids.map((id, k) =>
+      window.setTimeout(() => {
+        eng.setState(layout.index.get(id)!, 3);
+        if (sfx && k < 12) void cue("ignite");
+      }, 1400 + k * 180),
+    );
+    const voice = window.setTimeout(() => sfx && void playFile("voice-galaxy-lit.mp3", 0.9), 1600 + ids.length * 180);
+    return () => {
+      timers.forEach(clearTimeout);
+      clearTimeout(voice);
+    };
+  }, [engine, ignite, highlightSet, layout]);
+}
+
+/** First visit to the full galaxy: one quiet sentence explaining what it is. */
+function useHello(on: boolean) {
+  useEffect(() => {
+    if (!on) return;
+    try {
+      if (localStorage.getItem("word-atlas:galaxy-hello")) return;
+      localStorage.setItem("word-atlas:galaxy-hello", "1");
+    } catch {
+      return;
+    }
+    const t = window.setTimeout(() => store.get().settings.sfx && void playFile("voice-galaxy-hello.mp3", 0.9), 900);
+    return () => clearTimeout(t);
+  }, [on]);
+}
+
+function Hud({ lit, total, topic }: { lit: number; total: number; topic?: string }) {
+  const t = useT();
+  return (
+  <div className="galaxy-hud">
+    <p>
+      <b>{lit.toLocaleString()}</b> / {total.toLocaleString()} {t("galaxy_stars_lit")}
+      {topic && <> · {topicLabel(t, topic)}</>}
+    </p>
+    <ul className="galaxy-legend" aria-hidden="true">
+      <li>
+        <i className="lg-dust" />
+        {t("status_unlearned")}
+      </li>
+      <li>
+        <i className="lg-learning" />
+        {t("status_learning")}
+      </li>
+      <li>
+        <i className="lg-mastered" />
+        {t("status_mastered")}
+      </li>
+    </ul>
+  </div>
+  );
+}
+
 export function Galaxy({
   mode = "full",
   highlight,
@@ -85,14 +292,14 @@ export function Galaxy({
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<GalaxyEngine | null>(null);
   const labels = useRef<HTMLDivElement>(null);
-  const [hover, setHover] = useState<{ ref: WordRef; x: number; y: number } | null>(null);
+  const [hover, setHover] = useState<Hover | null>(null);
   const [fallback, setFallback] = useState(false);
   const [topic, setTopic] = useState(-1);
   const visit = (ti: number) => {
     setTopic(ti);
     if (ti < 0) engine.current?.reset();
     else engine.current?.visit(ti);
-    if (store.get().settings.sfx) void cue("fly");
+    void cue("fly");
   };
   const highlightSet = useMemo(() => new Set(highlight ?? []), [highlight]);
 
@@ -125,35 +332,7 @@ export function Galaxy({
     document.addEventListener("visibilitychange", sync);
     const widths: Record<string, number> = {};
     if (mode === "full") {
-      eng.onFrame = () => {
-        const box = labels.current;
-        if (!box) return;
-        const kids = box.children as HTMLCollectionOf<HTMLElement>;
-        // Nearest first; a label that would cover one already placed stays hidden.
-        const placed: { x: number; y: number; w: number }[] = [];
-        const [W, H] = [cv.clientWidth, cv.clientHeight];
-        // Labels keep clear of the counter, the buttons and, on phones, the notebook badge.
-        const taken = [...box.parentElement!.querySelectorAll<HTMLElement>(".galaxy-hud > *, .galaxy-controls")].map((e) => e.getBoundingClientRect());
-        const at = box.getBoundingClientRect();
-        const clear = (x: number, y: number, w: number) =>
-          y < H - (W < 600 ? 92 : 56) &&
-          taken.every((r) => x + w / 2 < r.left - at.left - 6 || x - w / 2 > r.right - at.left + 6 || y + 13 < r.top - at.top - 6 || y - 13 > r.bottom - at.top + 6);
-        layout.topicCenters
-          .map(([x, y, z], t) => ({ el: kids[t], p: eng.toScreen(x, y, z) }))
-          .sort((a, b) => (a.p?.depth ?? 99) - (b.p?.depth ?? 99))
-          .forEach(({ el, p }) => {
-            if (!el) return;
-            const w = (widths[el.textContent ?? ""] ??= el.offsetWidth);
-            // Slide a label in from the edge, unless its topic is off screen.
-            const x = p ? Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, p.x)) : 0;
-            const free = p && p.x > 0 && p.x < W && clear(x, p.y, w) && placed.every((q) => Math.abs(q.x - x) > (q.w + w) / 2 + 10 || Math.abs(q.y - p.y) > 26);
-            el.style.opacity = free ? "1" : "0";
-            el.style.visibility = free ? "visible" : "hidden";
-            if (!p) return;
-            el.style.transform = `translate(${x}px, ${p.y}px) translate(-50%, -50%)`;
-            if (free) placed.push({ x, y: p.y, w });
-          });
-      };
+      eng.onFrame = () => labels.current && placeLabels(eng, layout, cv, labels.current, widths);
     }
     return () => {
       ro.disconnect();
@@ -188,142 +367,19 @@ export function Galaxy({
     eng.setLinks(ignite ? [] : constellations(layout, states));
   }, [layout, cards, highlightSet, ignite]);
 
-  // Session summary: stars light up one after another, then a soft voice line.
-  useEffect(() => {
-    const eng = engine.current;
-    if (!eng || !ignite || !highlightSet.size) return;
-    const ids = [...highlightSet].filter((id) => layout.index.has(id));
-    eng.frameStars(ids.map((id) => layout.index.get(id)!));
-    eng.autoRotate = 0.02;
-    const sfx = store.get().settings.sfx;
-    const timers = ids.map((id, k) =>
-      window.setTimeout(() => {
-        eng.setState(layout.index.get(id)!, 3);
-        if (sfx && k < 12) void cue("ignite");
-      }, 1400 + k * 180),
-    );
-    const voice = window.setTimeout(() => sfx && void playFile("voice-galaxy-lit.mp3", 0.9), 1600 + ids.length * 180);
-    return () => {
-      timers.forEach(clearTimeout);
-      clearTimeout(voice);
-    };
-  }, [ignite, highlightSet, layout]);
+  useIgnition(engine, layout, highlightSet, ignite);
+  useHello(mode === "full");
 
   useEffect(() => {
     if (!focus) return;
     const i = layout.index.get(focus);
     if (i !== undefined) {
       engine.current?.flyTo(i);
-      if (store.get().settings.sfx) void cue("fly");
+      void cue("fly");
     }
   }, [focus, layout]);
 
-  // First visit to the full galaxy: one quiet sentence explaining what it is.
-  useEffect(() => {
-    if (mode !== "full") return;
-    try {
-      if (localStorage.getItem("word-atlas:galaxy-hello")) return;
-      localStorage.setItem("word-atlas:galaxy-hello", "1");
-    } catch {
-      return;
-    }
-    const t = window.setTimeout(() => store.get().settings.sfx && void playFile("voice-galaxy-hello.mp3", 0.9), 900);
-    return () => clearTimeout(t);
-  }, [mode]);
-
-  /* ---------- interaction (full mode) ---------- */
-  const drag = useRef<{ x: number; y: number; moved: number; pinch?: number } | null>(null);
-  const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const lastTwinkle = useRef(0);
-  const dwell = useRef(0);
-  useEffect(() => () => window.clearTimeout(dwell.current), []);
-
-  const local = (e: { clientX: number; clientY: number }) => {
-    const r = canvas.current!.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
-  };
-
-  const onMove = (e: React.PointerEvent) => {
-    const eng = engine.current;
-    if (!eng) return;
-    const p = local(e);
-    const ps = pointers.current;
-    if (ps.has(e.pointerId)) {
-      const prev = ps.get(e.pointerId)!;
-      ps.set(e.pointerId, p);
-      if (ps.size === 2) {
-        const [a, b] = [...ps.values()];
-        const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (drag.current?.pinch) eng.cam.dist = clampDist(eng.cam.dist * (drag.current.pinch / dist));
-        if (drag.current) drag.current.pinch = dist;
-        return;
-      }
-      if (drag.current) {
-        const dx = p.x - prev.x;
-        const dy = p.y - prev.y;
-        drag.current.moved += Math.abs(dx) + Math.abs(dy);
-        eng.cam.yaw -= dx * 0.006;
-        eng.cam.pitch = Math.max(0.12, Math.min(1.45, eng.cam.pitch + dy * 0.005));
-      }
-      return;
-    }
-    if (e.pointerType !== "mouse") return;
-    // Only reveal a star once the cursor rests on it, so sweeping across the
-    // galaxy doesn't flicker through dozens of cards (and sounds).
-    const i = eng.pick(p.x, p.y);
-    eng.hover = i;
-    window.clearTimeout(dwell.current);
-    if (i < 0) {
-      dwell.current = window.setTimeout(() => setHover(null), 260);
-      return;
-    }
-    const ref = atlas.words[i];
-    if (hover?.ref.id === ref.id) return;
-    dwell.current = window.setTimeout(() => {
-      setHover({ ref, x: p.x, y: p.y });
-      const now = performance.now();
-      if (store.get().settings.sfx && now - lastTwinkle.current > 400) {
-        lastTwinkle.current = now;
-        void cue("twinkle");
-      }
-    }, 120);
-  };
-
-  const onDown = (e: React.PointerEvent) => {
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
-    pointers.current.set(e.pointerId, local(e));
-    drag.current = { ...local(e), moved: 0 };
-  };
-
-  const onUp = (e: React.PointerEvent) => {
-    const eng = engine.current;
-    const d = drag.current;
-    pointers.current.delete(e.pointerId);
-    if (pointers.current.size) return;
-    drag.current = null;
-    if (!eng || !d || d.moved > 8) return;
-    const p = local(e);
-    const i = eng.pick(p.x, p.y, e.pointerType === "mouse" ? 16 : 26);
-    if (i < 0) return;
-    const ref = atlas.words[i];
-    if (e.pointerType !== "mouse" && hover?.ref.id !== ref.id) {
-      // First tap previews, second tap opens.
-      eng.hover = i;
-      setHover({ ref, x: p.x, y: p.y });
-      if (store.get().settings.sfx) void cue("twinkle");
-      return;
-    }
-    eng.flyTo(i);
-    if (store.get().settings.sfx) void cue("fly");
-    window.setTimeout(() => openWord(ref.id), 350);
-  };
-
-  const onWheel = (e: React.WheelEvent) => {
-    const eng = engine.current;
-    if (!eng) return;
-    eng.cam.dist = clampDist(eng.cam.dist * Math.exp(e.deltaY * 0.0012));
-  };
-
+  const pointer = usePointer(canvas, engine, hover?.ref.id, setHover);
   useEffect(() => {
     // Wheel zoom must not scroll the page while over the galaxy.
     const cv = canvas.current;
@@ -352,28 +408,11 @@ export function Galaxy({
     <div className={`galaxy galaxy-full ${className}`}>
       <canvas
         ref={canvas}
-        onPointerMove={onMove}
-        onPointerDown={onDown}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-        onPointerLeave={() => {
-          if (engine.current) engine.current.hover = -1;
-          setHover(null);
-        }}
-        onWheel={onWheel}
+        {...pointer}
         role="img"
         aria-label={t("galaxy_aria").replace("{n}", String(layout.n)).replace("{lit}", String(lit))}
         tabIndex={0}
-        onKeyDown={(e) => {
-          const eng = engine.current;
-          if (!eng) return;
-          if (e.key === "ArrowLeft") eng.cam.yaw -= 0.12;
-          if (e.key === "ArrowRight") eng.cam.yaw += 0.12;
-          if (e.key === "ArrowUp") eng.cam.pitch = Math.min(1.45, eng.cam.pitch + 0.08);
-          if (e.key === "ArrowDown") eng.cam.pitch = Math.max(0.12, eng.cam.pitch - 0.08);
-          if (e.key === "+" || e.key === "=") eng.cam.dist = clampDist(eng.cam.dist * 0.85);
-          if (e.key === "-") eng.cam.dist = clampDist(eng.cam.dist * 1.18);
-        }}
+        onKeyDown={(e) => engine.current && KEYS[e.key]?.(engine.current)}
       />
       <div className="galaxy-labels" ref={labels} role="group" aria-label={t("topic_group")}>
         {atlas.topics.map(([key, name], ti) => (
@@ -395,31 +434,12 @@ export function Galaxy({
           </span>
         </button>
       )}
-      <div className="galaxy-hud">
-        <p>
-          <b>{own.lit.toLocaleString()}</b> / {own.n.toLocaleString()} {t("galaxy_stars_lit")}
-          {topic >= 0 && <> · {topicLabel(t, atlas.topics[topic][1])}</>}
-        </p>
-        <ul className="galaxy-legend" aria-hidden="true">
-          <li>
-            <i className="lg-dust" />
-            {t("status_unlearned")}
-          </li>
-          <li>
-            <i className="lg-learning" />
-            {t("status_learning")}
-          </li>
-          <li>
-            <i className="lg-mastered" />
-            {t("status_mastered")}
-          </li>
-        </ul>
-      </div>
+      <Hud lit={own.lit} total={own.n} topic={topic < 0 ? undefined : atlas.topics[topic][1]} />
       <div className="galaxy-controls">
-        <button className="icon-btn" onClick={() => engine.current && (engine.current.cam.dist = clampDist(engine.current.cam.dist * 0.8))} aria-label={t("zoom_in")}>
+        <button className="icon-btn" onClick={() => engine.current && zoom(engine.current, 0.8)} aria-label={t("zoom_in")}>
           <Plus size={18} />
         </button>
-        <button className="icon-btn" onClick={() => engine.current && (engine.current.cam.dist = clampDist(engine.current.cam.dist * 1.25))} aria-label={t("zoom_out")}>
+        <button className="icon-btn" onClick={() => engine.current && zoom(engine.current, 1.25)} aria-label={t("zoom_out")}>
           <Minus size={18} />
         </button>
         <button
@@ -428,7 +448,7 @@ export function Galaxy({
             setTopic(-1);
             engine.current?.reset();
             engine.current?.replayIntro();
-            if (store.get().settings.sfx) void cue("fly");
+            void cue("fly");
           }}
           aria-label={t("reset_view")}
         >
@@ -442,7 +462,7 @@ export function Galaxy({
             const i = layout.index.get(pick);
             if (i !== undefined) {
               engine.current?.flyTo(i);
-              if (store.get().settings.sfx) void cue("fly");
+              void cue("fly");
             }
           }}
           aria-label={t("fly_to_lit_star")}
@@ -457,5 +477,3 @@ export function Galaxy({
     </div>
   );
 }
-
-const clampDist = (d: number) => Math.max(0.35, Math.min(4.2, d));

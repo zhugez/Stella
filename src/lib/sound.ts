@@ -1,3 +1,5 @@
+import { store } from "../store/store";
+
 /**
  * Sound design: short UI cues and looping ambience, played through Web Audio so
  * loops are gapless and the ambience can duck under pronunciations.
@@ -86,7 +88,9 @@ export async function playFile(file: string, gain = 0.6, delay = 0) {
   src.start(c.currentTime + delay);
 }
 
+/** Plays a short sound, if the learner wants sounds. */
 export async function cue(name: Cue) {
+  if (!store.get().settings.sfx) return;
   const c = audio();
   if (!c || !master) return;
   const buf = await load(`${name}.mp3`);

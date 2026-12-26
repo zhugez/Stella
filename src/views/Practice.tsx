@@ -8,7 +8,7 @@ import { clozeTarget, collocationQuestion, familyQuestion, gapCorrect, listening
 import { hasDeviceVoice, play, stopAudio } from "../lib/audio";
 import { useT, type TranslationKey } from "../i18n";
 import { cue } from "../lib/sound";
-import { gap, hashSeed, ipaOf, shuffle, splitPair, viText } from "../lib/text";
+import { gap, hashSeed, ipaOf, shuffle, type Side, sideOf, splitPair, viText } from "../lib/text";
 import { correctCharacterCount, hidesAnswer, isComplete, maskChar, same, typingDelta, typingMetrics } from "../lib/typing";
 import { store, useStore } from "../store/store";
 import { AmbiencePicker } from "../ui/Ambience";
@@ -203,6 +203,31 @@ function RoundEnd({ label, score, lede, onExit, onAgain }: { label: string; scor
   );
 }
 
+/** Ctrl+Space plays the sentence again without leaving the keyboard. */
+function useReplayKey(replay: () => void, on = true) {
+  const latest = useRef(replay);
+  latest.current = replay;
+  useEffect(() => {
+    if (!on) return;
+    const onKey = (ev: KeyboardEvent) => {
+      if (!ev.ctrlKey || ev.key !== " " || ev.repeat) return;
+      ev.preventDefault();
+      latest.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [on]);
+}
+
+/** What the text to type means, in the languages of the pair. */
+function meaningOf(e: Entry, mode: TypeMode, side: Side) {
+  const text = mode === "word" ? e.senses[0] : e.ex[0];
+  const vi = text.vi || "";
+  if (side === "zh") return `${(mode === "word" && e.zh_word) || text.zh} · ${vi}`;
+  if (mode !== "word") return viText(text);
+  return side === "fr" ? `${e.fr_word || ""} · ${vi}` : e.vi_word || viText(text);
+}
+
 function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: TypeMode }) {
   const t = useT();
   const atlas = useAtlas();
@@ -219,32 +244,26 @@ function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ty
   const e = entries[i];
   const target = mode === "cloze" ? (clozeTarget(e) ?? e.w) : mode === "word" ? e.w : e.ex[0].en;
 
+  const heard = mode === "dictation" || mode === "cloze";
+  const listen = () => play(atlas.audio(e, "ex"), e.ex[0].en, settings.accent);
+  const masked = hidesAnswer(mode) && !revealed;
+
   useEffect(() => {
     setValue("");
     setRevealed(false);
     started.current = null;
     input.current?.focus();
-    if (mode === "dictation" || mode === "cloze") void play(atlas.audio(e, "ex"), e.ex[0].en, settings.accent);
+    if (heard) void listen();
   }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => stopAudio(), []);
 
-  // Ctrl+Space replays the sentence audio without leaving the keyboard.
-  useEffect(() => {
-    if (mode !== "dictation" && mode !== "cloze") return;
-    const onKey = (ev: KeyboardEvent) => {
-      if (!ev.ctrlKey || ev.key !== " " || ev.repeat) return;
-      ev.preventDefault();
-      void play(atlas.audio(entries[i], "ex"), entries[i].ex[0].en, settings.accent);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [mode, i, atlas, entries, settings.accent]);
+  useReplayKey(listen, heard);
 
   const onChange = (next: string) => {
     if (done) return;
     if (started.current === null && next) started.current = performance.now();
     const d = typingDelta(value, next, target);
-    if (settings.sfx && d.total > 0) void cue("key");
+    if (d.total > 0) void cue("key");
     const cur = totalsRef.current;
     totalsRef.current = { ...cur, typed: cur.typed + d.total, correct: cur.correct + d.correct };
     setTotals(totalsRef.current);
@@ -256,7 +275,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ty
     const ms = started.current ? performance.now() - started.current : 0;
     const accepted = correctCharacterCount(final, target);
     cheer();
-    if (settings.sfx) void cue("correct");
+    void cue("correct");
     const cur = totalsRef.current;
     const nt = { ...cur, accepted: cur.accepted + accepted, ms: cur.ms + ms };
     totalsRef.current = nt;
@@ -268,10 +287,6 @@ function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ty
     } else window.setTimeout(() => setI(i + 1), 260);
   };
 
-  const langPair = settings.langPair || "en-vi";
-  const isZh = langPair.startsWith("zh-") || langPair.endsWith("-zh");
-  const isFr = langPair.startsWith("fr-") || langPair.endsWith("-fr");
-
   const m = typingMetrics(totals.correct, totals.typed, totals.accepted, totals.ms);
   const chars = Array.from(target);
   const typed = Array.from(value);
@@ -281,15 +296,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ty
       <RoundEnd label={t("round_complete")} score={<>{m.wpm} <small>WPM</small></>} lede={t("round_accuracy").replace("{acc}", String(m.accuracy)).replace("{n}", String(entries.length))} onExit={onExit} onAgain={onAgain} />
     );
 
-  const cueSense = isZh
-    ? `${e.zh_word || e.senses[0].zh} · ${e.senses[0].vi || ""}`
-    : isFr
-    ? `${e.fr_word || ""} · ${e.senses[0].vi || ""}`
-    : (e.vi_word || viText(e.senses[0]));
-
-  const cueSentence = isZh
-    ? `${e.ex[0].zh} · ${e.ex[0].vi || ""}`
-    : (viText(e.ex[0]));
+  const meaning = meaningOf(e, mode, sideOf(settings.langPair || "en-vi"));
 
   return (
     <div className="page practice typing">
@@ -301,25 +308,25 @@ function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ty
           <div className="typing-cue">
             <Illustration src={atlas.img(e)} word={e.w} topic={0} eager />
             <p>
-              <span className="pos">{e.senses[0].pos}</span> {cueSense}
+              <span className="pos">{e.senses[0].pos}</span> {meaning}
             </p>
           </div>
         )}
         {mode !== "word" && (
           <p className="typing-zh">
-            {(mode === "dictation" || mode === "cloze") && (
-              <button className="link" onClick={() => play(atlas.audio(e, "ex"), e.ex[0].en, settings.accent)}>
+            {heard && (
+              <button className="link" onClick={listen}>
                 {t("listen_again")}
               </button>
             )}
-            {mode === "cloze" ? <ClozeSentence entry={e} /> : cueSentence}
+            {mode === "cloze" ? <ClozeSentence entry={e} /> : meaning}
           </p>
         )}
         <p className={`typing-text ${mode === "word" || mode === "cloze" ? "is-word" : ""}`} lang="en" aria-hidden="true">
           {chars.map((ch, k) => {
             const tc = typed[k];
             const cls = tc === undefined ? (k === typed.length ? "is-caret" : "") : same(tc, ch) ? "is-ok" : "is-bad";
-            const show = tc === undefined && hidesAnswer(mode) && !revealed ? maskChar(ch) : ch;
+            const show = tc === undefined && masked ? maskChar(ch) : ch;
             return (
               <span key={k} className={cls}>
                 {show}
@@ -341,9 +348,9 @@ function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ty
         />
         <div className="typing-bottom">
           <p className="muted typing-help">
-            {mode === "dictation" ? t("typing_help_dictation") : mode === "cloze" ? t("typing_help_cloze") : t("typing_help_default")} {t("typing_item").replace("{i}", String(i + 1)).replace("{n}", String(entries.length))}
+            {t(heard ? `typing_help_${mode}` : "typing_help_default")} {t("typing_item").replace("{i}", String(i + 1)).replace("{n}", String(entries.length))}
           </p>
-          {hidesAnswer(mode) && !revealed && (
+          {masked && (
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => setRevealed(true)}>
               {t("show_answer")}
             </button>
@@ -395,9 +402,37 @@ function buildQuestions(mode: ChoiceMode, entries: Entry[]): Question[] {
   });
 }
 
+function ChoicePrompt({ q, gloss }: { q: Question; gloss?: string }) {
+  const t = useT();
+  const { w } = q.entry;
+  if (q.mode === "paraphrase")
+    return (
+      <p className="paraphrase-sentence" lang="en">
+        {q.sentence[0]}
+        <mark>{q.sentence[1]}</mark>
+        {q.sentence[2]}
+      </p>
+    );
+  if (q.mode === "family") return <p className="paraphrase-sentence">{t("family_question").replace("{pos}", t(POS_KEY[q.pos])).split("{word}").flatMap((part, k) => (k ? [<b key={k} lang="en">{w}</b>, part] : [part]))}</p>;
+  return (
+    <>
+      <h2 className="headword" lang="en">
+        {w}
+      </h2>
+      {gloss && <p className="muted">{gloss}</p>}
+    </>
+  );
+}
+
+/** The whole answer: the full phrase, every synonym, or the family. */
+function answerOf(q: Question) {
+  if (q.mode === "collocation") return q.full;
+  if (q.mode === "paraphrase") return q.all.join(", ");
+  return [`${q.entry.w} (${q.entry.senses[0]?.pos ?? ""})`, ...q.family.map((m) => `${m.word} (${m.pos}.)`)].join(" · ");
+}
+
 function ChoiceRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: ChoiceMode }) {
   const t = useT();
-  const settings = useStore((s) => s.settings);
   const questions = useMemo(() => buildQuestions(mode, entries), [mode, entries]);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
@@ -408,7 +443,7 @@ function ChoiceRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ch
   const pick = (option: string) => {
     if (picked || !q) return;
     setPicked(option);
-    if (settings.sfx) void cue(option === q.answer ? "correct" : "wrong");
+    void cue(option === q.answer ? "correct" : "wrong");
     if (option !== q.answer) return;
     cheer();
     setScore((n) => n + 1);
@@ -452,6 +487,7 @@ function ChoiceRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ch
     );
 
   const entryGloss = q.entry.vi_word || viText(q.entry.senses[0] ?? {});
+  const gloss = q.mode === "collocation" ? q.gloss : entryGloss;
 
   return (
     <div className="page practice typing">
@@ -464,44 +500,12 @@ function ChoiceRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ch
           {t(q.mode === "collocation" ? "collocation_question" : q.mode === "paraphrase" ? (q.kind === "syn" ? "paraphrase_question_syn" : "paraphrase_question_ant") : "mode_family")}
         </p>
         <div className="collocation-prompt">
-          {q.mode === "collocation" && (
-            <h2 className="headword" lang="en">
-              {q.entry.w}
-            </h2>
-          )}
-          {q.mode === "paraphrase" && (
-            <p className="paraphrase-sentence" lang="en">
-              {q.sentence[0]}
-              <mark>{q.sentence[1]}</mark>
-              {q.sentence[2]}
-            </p>
-          )}
-          {q.mode === "family" && (
-            <p className="paraphrase-sentence">
-              {t("family_question").replace("{pos}", t(POS_KEY[q.pos])).split("{word}").flatMap((part, k) => (k ? [<b key={k} lang="en">{q.entry.w}</b>, part] : [part]))}
-            </p>
-          )}
-          {entryGloss && q.mode === "collocation" && <p className="muted">{entryGloss}</p>}
+          <ChoicePrompt q={q} gloss={entryGloss} />
         </div>
         <Options items={q.options.map((o) => ({ id: o, label: o }))} answer={q.answer} picked={picked} lang="en" className="options-en" onPick={pick} />
         {picked && (
           <p className="collocation-reveal" lang="en">
-            {q.mode === "collocation" && (
-              <>
-                <b>{q.full}</b> {q.gloss && <span>— {q.gloss}</span>}
-              </>
-            )}
-            {q.mode === "paraphrase" && (
-              <>
-                <b>{q.all.join(", ")}</b> {entryGloss && <span>— {entryGloss}</span>}
-              </>
-            )}
-            {q.mode === "family" && (
-              <>
-                <b>{[`${q.entry.w} (${q.entry.senses[0]?.pos ?? ""})`, ...q.family.map((m) => `${m.word} (${m.pos}.)`)].join(" · ")}</b>
-                {entryGloss && <span> — {entryGloss}</span>}
-              </>
-            )}
+            <b>{answerOf(q)}</b> {gloss && <span>— {gloss}</span>}
           </p>
         )}
         {picked && (
@@ -675,6 +679,82 @@ function ListeningRound({ entries, onExit, onAgain }: RoundProps) {
   );
 }
 
+function ListeningForm({ gaps, values, onChange, onSubmit }: { gaps: ListeningGaps; values: string[]; onChange: (values: string[]) => void; onSubmit: () => void }) {
+  const t = useT();
+  return (
+    <form
+      className="listening-form"
+      onSubmit={(ev) => {
+        ev.preventDefault();
+        onSubmit();
+      }}
+    >
+      <p className="paraphrase-sentence listening-sentence">
+        {gaps.text.map((part, k) => (
+          <Fragment key={k}>
+            <span lang="en">{part}</span>
+            {k < values.length && (
+              <input
+                className="listening-blank"
+                value={values[k]}
+                onChange={(ev) => onChange(values.map((v, n) => (n === k ? ev.target.value : v)))}
+                onKeyDown={(ev) => {
+                  if (ev.key !== "Enter" || ev.nativeEvent.isComposing) return;
+                  // Enter goes to the next empty blank; with none left it submits the form.
+                  const next = values.findIndex((v, n) => n > k && !v.trim());
+                  if (next < 0) return;
+                  ev.preventDefault();
+                  ev.currentTarget.form?.querySelectorAll("input")[next].focus();
+                }}
+                placeholder={String(k + 1)}
+                aria-label={t("listening_blank").replace("{i}", String(k + 1)).replace("{n}", String(values.length))}
+                autoFocus={k === 0}
+                autoCapitalize="off"
+                autoCorrect="off"
+                autoComplete="off"
+                spellCheck={false}
+              />
+            )}
+          </Fragment>
+        ))}
+      </p>
+      <button className="btn btn-primary btn-xl">{t("write_check")}</button>
+    </form>
+  );
+}
+
+function ListeningResult({ entry, gaps, values, results }: { entry: Entry; gaps: ListeningGaps; values: string[]; results: boolean[] }) {
+  const t = useT();
+  return (
+    <>
+      <p className="write-ok" role="alert">
+        {t("listening_score").replace("{n}", String(results.filter(Boolean).length)).replace("{m}", String(results.length))}
+      </p>
+      <p className="paraphrase-sentence listening-sentence" lang="en">
+        {gaps.text.map((part, k) => (
+          <Fragment key={k}>
+            {part}
+            {k < results.length && (
+              <>
+                {!results[k] && values[k].trim() && <><del>{values[k].trim()}</del> </>}
+                <mark className={results[k] ? "is-right" : "is-wrong"}>
+                  {results[k] ? <Check size={18} role="img" aria-label={t("listening_right")} /> : <X size={18} role="img" aria-label={t("listening_wrong")} />}
+                  {gaps.answers[k]}
+                </mark>
+              </>
+            )}
+          </Fragment>
+        ))}
+      </p>
+      {entry.ex[1].vi && (
+        <p className="muted" lang="vi">
+          {entry.ex[1].vi}
+        </p>
+      )}
+    </>
+  );
+}
+
 /** One sentence. Until it is checked, nothing rendered here may contain or hint at an answer, labels and attributes included. */
 function ListeningItem({ entry, gaps, rate, onRate, onCheck, onNext, last, place }: { entry: Entry; gaps: ListeningGaps; rate: number; onRate: (rate: number) => void; onCheck: (right: number) => void; onNext: () => void; last: boolean; place: string }) {
   const t = useT();
@@ -719,23 +799,14 @@ function ListeningItem({ entry, gaps, rate, onRate, onCheck, onNext, last, place
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Ctrl+Space replays the sentence without leaving the keyboard, as in dictation.
-  useEffect(() => {
-    const onKey = (ev: KeyboardEvent) => {
-      if (!ev.ctrlKey || ev.key !== " " || ev.repeat) return;
-      ev.preventDefault();
-      void listen(rate);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
+  useReplayKey(() => void listen(rate));
 
   const results = gaps.answers.map((answer, k) => gapCorrect(values[k], answer));
   const right = results.filter(Boolean).length;
   const check = () => {
     setChecked(true);
     onCheck(right);
-    if (settings.sfx) void cue(right === results.length ? "correct" : "wrong");
+    void cue(right === results.length ? "correct" : "wrong");
   };
 
   return (
@@ -771,72 +842,10 @@ function ListeningItem({ entry, gaps, rate, onRate, onCheck, onNext, last, place
         </p>
       )}
       {!checked && sound !== "silent" && (
-        <form
-          className="listening-form"
-          onSubmit={(ev) => {
-            ev.preventDefault();
-            check();
-          }}
-        >
-          <p className="paraphrase-sentence listening-sentence">
-            {gaps.text.map((part, k) => (
-              <Fragment key={k}>
-                <span lang="en">{part}</span>
-                {k < values.length && (
-                  <input
-                    className="listening-blank"
-                    value={values[k]}
-                    onChange={(ev) => setValues(values.map((v, n) => (n === k ? ev.target.value : v)))}
-                    onKeyDown={(ev) => {
-                      if (ev.key !== "Enter" || ev.nativeEvent.isComposing) return;
-                      // Enter goes to the next empty blank; with none left it submits the form.
-                      const next = values.findIndex((v, n) => n > k && !v.trim());
-                      if (next < 0) return;
-                      ev.preventDefault();
-                      ev.currentTarget.form?.querySelectorAll("input")[next].focus();
-                    }}
-                    placeholder={String(k + 1)}
-                    aria-label={t("listening_blank").replace("{i}", String(k + 1)).replace("{n}", String(values.length))}
-                    autoFocus={k === 0}
-                    autoCapitalize="off"
-                    autoCorrect="off"
-                    autoComplete="off"
-                    spellCheck={false}
-                  />
-                )}
-              </Fragment>
-            ))}
-          </p>
-          <button className="btn btn-primary btn-xl">{t("write_check")}</button>
-        </form>
+        <ListeningForm gaps={gaps} values={values} onChange={setValues} onSubmit={check} />
       )}
       {checked && (
-        <>
-          <p className="write-ok" role="alert">
-            {t("listening_score").replace("{n}", String(right)).replace("{m}", String(results.length))}
-          </p>
-          <p className="paraphrase-sentence listening-sentence" lang="en">
-            {gaps.text.map((part, k) => (
-              <Fragment key={k}>
-                {part}
-                {k < results.length && (
-                  <>
-                    {!results[k] && values[k].trim() && <><del>{values[k].trim()}</del> </>}
-                    <mark className={results[k] ? "is-right" : "is-wrong"}>
-                      {results[k] ? <Check size={18} role="img" aria-label={t("listening_right")} /> : <X size={18} role="img" aria-label={t("listening_wrong")} />}
-                      {gaps.answers[k]}
-                    </mark>
-                  </>
-                )}
-              </Fragment>
-            ))}
-          </p>
-          {entry.ex[1].vi && (
-            <p className="muted" lang="vi">
-              {entry.ex[1].vi}
-            </p>
-          )}
-        </>
+        <ListeningResult entry={entry} gaps={gaps} values={values} results={results} />
       )}
       {(checked || sound === "silent") && (
         <button className="btn btn-primary btn-xl" onClick={onNext} autoFocus>

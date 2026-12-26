@@ -7,7 +7,7 @@ import { cue } from "../lib/sound";
 import { hashSeed, viText } from "../lib/text";
 import { buildSession, isDayActive, masteredCount, rememberedCount, streakOf, todayPlan } from "../store/session";
 import { formatInterval, isMastered } from "../store/srs";
-import { dayKey, store, useStore } from "../store/store";
+import { dayKey, store, useStore, type ActiveSession } from "../store/store";
 import { saysNoel } from "../lib/noel";
 import { useBookFailed, useBookStamps } from "../book/BookWorld";
 import { Galaxy } from "../galaxy/Galaxy";
@@ -72,7 +72,7 @@ export function Today() {
       if (!s.steps.length) return;
       store.progress((p) => ({ ...p, session: s }));
     }
-    if (settings.sfx) void cue("start");
+    void cue("start");
     go({ page: "learn" });
   };
 
@@ -111,39 +111,7 @@ export function Today() {
             </p>
             <h1>{t(greeting(new Date(now).getHours()))}</h1>
           </header>
-          {active ? (
-            <>
-              <p className="eyebrow eyebrow-light">{t("session_in_progress")}</p>
-              <h2>
-                <b>{active.steps.length - active.index}</b> {t("steps_remaining")}
-              </h2>
-              <p className="journey-lede">{t("progress_saved")}</p>
-            </>
-          ) : total > 0 ? (
-            <>
-              <h2>
-                {plan.due.length > 0 && <span>{t("plan_due").replace("{n}", String(plan.due.length))}</span>}
-                {plan.fresh.length > 0 && <span>{t("plan_new").replace("{n}", String(plan.fresh.length))}</span>}
-              </h2>
-              <p className="journey-lede">{t("journey_plan").replace("{n}", String(plan.minutes))}</p>
-            </>
-          ) : waiting.length > 0 ? (
-            <>
-              <p className="eyebrow eyebrow-light">{t("completed_today")}</p>
-              <h2>{t("all_stars_lit")}</h2>
-              <p className="journey-lede">
-                {t("waiting_note")
-                  .replace("{n}", String(waiting.length))
-                  .replace("{time}", formatInterval(Math.max(0, waiting[0].due - now), t))}
-              </p>
-            </>
-          ) : (
-            <>
-              <p className="eyebrow eyebrow-light">{t("completed_today")}</p>
-              <h2>{t("all_stars_lit")}</h2>
-              <p className="journey-lede">{t("rest_note")}</p>
-            </>
-          )}
+          <JourneyCopy active={active} plan={plan} waiting={waiting} now={now} />
           {flat && teaser.length > 0 && (
             <div className="teaser" aria-label={t("upcoming_words_aria")}>
               {teaser.map((w, i) => (
@@ -224,9 +192,41 @@ export function Today() {
   );
 }
 
+/** The state of today's journey: under way, planned, or done. */
+function JourneyCopy({ active, plan, waiting, now }: { active: ActiveSession | null; plan: ReturnType<typeof todayPlan>; waiting: { due: number }[]; now: number }) {
+  const t = useT();
+  const { due, fresh } = plan;
+  if (active)
+    return (
+      <>
+        <p className="eyebrow eyebrow-light">{t("session_in_progress")}</p>
+        <h2>
+          <b>{active.steps.length - active.index}</b> {t("steps_remaining")}
+        </h2>
+        <p className="journey-lede">{t("progress_saved")}</p>
+      </>
+    );
+  if (due.length + fresh.length)
+    return (
+      <>
+        <h2>
+          {due.length > 0 && <span>{t("plan_due").replace("{n}", String(due.length))}</span>}
+          {fresh.length > 0 && <span>{t("plan_new").replace("{n}", String(fresh.length))}</span>}
+        </h2>
+        <p className="journey-lede">{t("journey_plan").replace("{n}", String(plan.minutes))}</p>
+      </>
+    );
+  return (
+    <>
+      <p className="eyebrow eyebrow-light">{t("completed_today")}</p>
+      <h2>{t("all_stars_lit")}</h2>
+      <p className="journey-lede">{waiting.length ? t("waiting_note").replace("{n}", String(waiting.length)).replace("{time}", formatInterval(Math.max(0, waiting[0].due - now), t)) : t("rest_note")}</p>
+    </>
+  );
+}
+
 function GalaxyPanel({ learned, total }: { learned: number; total: number }) {
   const t = useT();
-  const today = useStore((s) => s.progress.days[dayKey()]);
   const ids = useStore((s) => s.progress.cards);
   const todayIds = useMemo(() => {
     const start = new Date();
@@ -235,7 +235,6 @@ function GalaxyPanel({ learned, total }: { learned: number; total: number }) {
       .filter(([, c]) => c.seen >= start.getTime())
       .map(([id]) => id);
   }, [ids]);
-  void today;
   return (
     <div className="galaxy-panel" onClick={() => go({ page: "atlas", view: "galaxy" })} role="link" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && go({ page: "atlas", view: "galaxy" })}>
       <Galaxy mode="mini" highlight={todayIds} />

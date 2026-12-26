@@ -266,7 +266,7 @@ function WordSheet({ id }: { id: string | null }) {
   const atlas = useAtlas();
   const opened = id !== null;
   useEffect(() => {
-    if (opened && store.get().settings.sfx) void cue("page");
+    if (opened) void cue("page");
   }, [opened]);
   const { entry, error } = useEntry(id);
   const { route } = useLocation();

@@ -6,7 +6,7 @@ import { toast } from "./Toast";
 export const SERIF = '"Fraunces Variable", "Songti SC", "Noto Serif SC", Georgia, serif';
 export const SANS = '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
 
-function loadImage(src: string) {
+export function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
@@ -30,16 +30,6 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
   return lines;
 }
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-}
-
 export async function renderWordCard(atlas: Atlas, e: Entry) {
   const W = 1080;
   const H = 1440;
@@ -55,7 +45,8 @@ export async function renderWordCard(atlas: Atlas, e: Entry) {
   const art = W - pad * 2;
   const src = atlas.img(e);
   ctx.save();
-  roundRect(ctx, pad, pad, art, art * 0.78, 36);
+  ctx.beginPath();
+  ctx.roundRect(pad, pad, art, art * 0.78, 36);
   ctx.clip();
   ctx.fillStyle = "#EAE1D0";
   ctx.fillRect(pad, pad, art, art * 0.78);

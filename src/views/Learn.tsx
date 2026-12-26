@@ -117,7 +117,7 @@ function Intro({ step }: { step: Step }) {
   useAutoplay(entry);
   const next = useCallback(() => {
     stopAudio();
-    if (store.get().settings.sfx) void cue("flip");
+    void cue("flip");
     advance(elapsed(), step);
   }, [elapsed, step]);
   useKeys({ Enter: next, " ": next });
@@ -186,6 +186,40 @@ function StageLabel({ step, session }: { step: QuizStep; session: ActiveSession 
   );
 }
 
+/** A sentence with the word left out until it is `shown`. */
+function Cloze({ sentence, shown, className = "cloze" }: { sentence: NonNullable<ReturnType<typeof gap>>; shown: boolean; className?: string }) {
+  return (
+    <p className={className} lang="en">
+      {sentence.before}
+      <span className="blank">{shown ? sentence.hidden : "　　　"}</span>
+      {sentence.after}
+    </p>
+  );
+}
+
+/** What is asked about: a picture, a word, a sound or a sentence. */
+function Prompt({ step, entry, refw, answered, pictured, second, cloze, gapped }: { step: QuizStep; entry: Entry; refw: WordRef; answered: boolean; pictured: boolean; second: boolean; cloze: React.ReactNode; gapped: boolean }) {
+  const atlas = useAtlas();
+  const accent = useStore((s) => s.settings.accent);
+  if (pictured) return <Illustration src={atlas.img(entry)} word={answered ? entry.w : ""} topic={refw.topic} eager />;
+  switch (step.kind) {
+    case "meaning":
+      return <PromptWord entry={entry} label={<span className="ipa">{ipaOf(entry, accent)}</span>} />;
+    case "listen":
+      return <ListenOrb play={(rate) => play(atlas.audio(entry, accent), entry.w, accent, rate)} />;
+    case "dictation":
+      return (
+        <DictationPrompt url={atlas.audio(entry, second ? "ex2" : "ex")} text={entry.ex[second ? 1 : 0]?.en ?? entry.w} accent={accent}>
+          {gapped && cloze}
+        </DictationPrompt>
+      );
+    case "spell":
+      return <SpellMeaning entry={entry} refw={refw} />;
+    default:
+      return cloze;
+  }
+}
+
 function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
   const atlas = useAtlas();
   const ref = atlas.byId.get(step.id)!;
@@ -215,7 +249,7 @@ function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
         if (r) burst(r.left + r.width / 2, r.top + r.height / 2);
         cheer();
       }
-      if (settings.sfx) void cue(ok ? "correct" : "wrong");
+      void cue(ok ? "correct" : "wrong");
       answer(atlas, step, ok, gradeFor(step.kind, ok, ms, hints), value, ms);
       void play(atlas.audio(entry, settings.accent), entry.w, settings.accent);
     },
@@ -245,40 +279,12 @@ function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
   const pictured = !step.plain && ((step.kind === "picture" && idx === 0) || step.kind === "spell");
   // The answer turns the card over to its picture, unless the prompt is a sentence that is now complete.
   const turned = !!pending && !pictured && (meanings || typed);
-  const cloze = (
-    <div className="cloze-block">
-      <p className="cloze" lang="en">
-        {sentence ? (
-          <>
-            {sentence.before}
-            <span className="blank">{pending ? sentence.hidden : "　　　"}</span>
-            {sentence.after}
-          </>
-        ) : (
-          senseText(entry, entry.senses[0])
-        )}
-      </p>
-    </div>
-  );
+  const cloze = <div className="cloze-block">{sentence ? <Cloze sentence={sentence} shown={!!pending} /> : <p className="cloze" lang="en">{senseText(entry, entry.senses[0])}</p>}</div>;
 
   return (
     <div className={`quiz quiz-${step.kind} ${pending ? (pending.correct ? "is-right" : "is-wrong") : ""}`}>
       <section className={`prompt ${turned ? "is-flipped" : ""}`}>
-        {pictured || turned ? (
-          <Illustration src={atlas.img(entry)} word={pending ? entry.w : ""} topic={ref.topic} eager />
-        ) : step.kind === "meaning" ? (
-          <PromptWord entry={entry} label={<span className="ipa">{ipaOf(entry, settings.accent)}</span>} />
-        ) : step.kind === "listen" ? (
-          <ListenOrb play={(rate) => play(atlas.audio(entry, settings.accent), entry.w, settings.accent, rate)} />
-        ) : step.kind === "dictation" ? (
-          <DictationPrompt url={atlas.audio(entry, idx === 1 ? "ex2" : "ex")} text={example?.en ?? entry.w} accent={settings.accent}>
-            {sentence && cloze}
-          </DictationPrompt>
-        ) : step.kind === "spell" ? (
-          <SpellMeaning entry={entry} refw={ref} />
-        ) : (
-          cloze
-        )}
+        <Prompt step={step} entry={entry} refw={ref} answered={!!pending} pictured={pictured || turned} second={idx === 1} cloze={cloze} gapped={!!sentence} />
       </section>
 
       <div className="quiz-side">
@@ -287,13 +293,7 @@ function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
         {step.kind === "spell" && (
           <div className="cloze-block">
             {pictured && <SpellMeaning entry={entry} refw={ref} />}
-            {sentence && (
-              <p className="cloze cloze-sm" lang="en">
-                {sentence.before}
-                <span className="blank">{pending ? sentence.hidden : "　　　"}</span>
-                {sentence.after}
-              </p>
-            )}
+            {sentence && <Cloze sentence={sentence} shown={!!pending} className="cloze cloze-sm" />}
           </div>
         )}
         {typed ? (
@@ -459,7 +459,7 @@ function Recall({ step, session }: { step: QuizStep; session: ActiveSession }) {
     done.current = true;
     const seconds = elapsed();
     if (remembered) cheer();
-    if (settings.sfx) void cue(remembered ? "correct" : "wrong");
+    void cue(remembered ? "correct" : "wrong");
     answer(atlas, step, remembered, remembered ? Rating.Good : Rating.Again, remembered ? "remembered" : "forgot", seconds * 1000);
     stopAudio();
     advance(seconds, step);
@@ -558,7 +558,7 @@ function Summary({ session }: { session: ActiveSession }) {
   const t = useT();
   const atlas = useAtlas();
   useEffect(() => {
-    if (store.get().settings.sfx) void cue("complete");
+    void cue("complete");
     cheer();
   }, []);
   const stats = sessionStats(session);

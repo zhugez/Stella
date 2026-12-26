@@ -1,10 +1,10 @@
 import { ChevronRight, NotebookPen, Plus, Search } from "lucide-react";
-import { useId, useRef, useState, useSyncExternalStore } from "react";
+import { useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useAtlas } from "../atlas/context";
-import { useT } from "../i18n";
+import { tr, useT, type TranslationKey } from "../i18n";
 import { findHeadword, makeNote, NOTE_LIMITS } from "../lib/notes";
 import { openWord } from "../lib/router";
-import { saveNote, useStore } from "../store/store";
+import { deleteNote, saveNote, useStore, type Note } from "../store/store";
 import { Highlight } from "./EntryView";
 import { Sheet } from "./Sheet";
 import { Speak } from "./Speak";
@@ -31,6 +31,14 @@ const listeners = new Set<() => void>();
 export function openNoteSheet(next: NoteView) {
   view = next;
   listeners.forEach((l) => l());
+}
+export const editNote = (n: Note) => openNoteSheet({ ...n, word: n.w, from: n.id });
+/** Asks first. False if the note stays. */
+export function removeNote(id: string) {
+  if (!confirm(tr("note_delete_confirm"))) return false;
+  const gone = deleteNote(id);
+  if (!gone) toast(tr("drill_finish_first"), "warn");
+  return gone;
 }
 const closeNoteSheet = () => openNoteSheet(null);
 const useNoteView = () =>
@@ -134,51 +142,69 @@ function OxfordPreview({ result }: { result: LookupResult }) {
   );
 }
 
+type Fields = Record<"en" | "vi" | "example" | "pos", string>;
+
+/** Asks the local Oxford service about a word and fills in what the learner has left empty. */
+function useLookup(word: string, fields: Fields, fill: (change: (now: Fields) => Fields) => void) {
+  const [lookup, setLookup] = useState<Lookup | null>(null);
+  // A new object for every change of the word, so an answer that comes too late is recognised even if the word is back.
+  const revision = useRef({ word });
+  if (revision.current.word !== word) revision.current = { word };
+  const run = async () => {
+    if (!word || lookup?.status === "loading") return;
+    const pending = { word, status: "loading" } as const;
+    const asked = revision.current;
+    setLookup(pending);
+    const finish = (next: Lookup) => {
+      const answer = revision.current === asked ? next : null;
+      setLookup((current) => (current === pending ? answer : current));
+    };
+    try {
+      const response = await fetch(`/local/oxford?${new URLSearchParams({ word })}`, { method: "POST" });
+      if (!response.ok) return finish({ word, status: response.status === 404 ? "missing" : "failed" });
+      const result: LookupResult = await response.json();
+      const found = { en: result.oxford.definition_en, vi: result.meaning_vi, example: result.sentence, pos: result.oxford.part_of_speech };
+      if (revision.current === asked)
+        fill((now) => {
+          const next = { ...now };
+          for (const k of Object.keys(now) as (keyof Fields)[]) if (!fields[k].trim() && !now[k].trim()) next[k] = found[k]?.trim().slice(0, NOTE_LIMITS[k]) ?? "";
+          return next;
+        });
+      finish({ word, status: "ready", result });
+    } catch {
+      finish({ word, status: "failed" });
+    }
+  };
+  return { shown: lookup?.word === word ? lookup : null, loading: lookup?.status === "loading", run };
+}
+
 function NoteForm({ draft: d }: { draft: NoteDraft }) {
   const t = useT();
   const atlas = useAtlas();
   const accent = useStore((s) => s.settings.accent);
   const [word, setWord] = useState(d.word);
+  const [fields, setFields] = useState<Fields>({ en: d.en ?? "", vi: d.vi ?? "", example: d.example ?? "", pos: d.pos ?? "" });
   const fieldsId = useId();
-  const wordRevision = useRef({ word: d.word.trim() });
-  const [en, setEn] = useState(d.en ?? "");
-  const [vi, setVi] = useState(d.vi ?? "");
-  const [example, setExample] = useState(d.example ?? "");
-  const [pos, setPos] = useState(d.pos ?? "");
-  const [lookup, setLookup] = useState<Lookup | null>(null);
   const localOxford = import.meta.env.DEV && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   const lookupWord = word.trim();
-  const shown = lookup?.word === lookupWord ? lookup : null;
-  const runLookup = async () => {
-    if (!lookupWord || lookup?.status === "loading") return;
-    const pending = { word: lookupWord, status: "loading" } as const;
-    const revision = wordRevision.current;
-    setLookup(pending);
-    const finish = (next: Lookup | null) => setLookup((current) => current === pending ? next : current);
-    try {
-      const response = await fetch(`/local/oxford?${new URLSearchParams({ word: lookupWord })}`, { method: "POST" });
-      if (wordRevision.current !== revision) return finish(null);
-      if (!response.ok) return finish({ word: lookupWord, status: response.status === 404 ? "missing" : "failed" });
-      const result: LookupResult = await response.json();
-      if (wordRevision.current !== revision) return finish(null);
-      const { definition_en, part_of_speech } = result.oxford;
-      if (!en.trim()) setEn((value) => value.trim() ? value : definition_en?.trim().slice(0, NOTE_LIMITS.en) ?? "");
-      if (!vi.trim()) setVi((value) => value.trim() ? value : result.meaning_vi?.trim().slice(0, NOTE_LIMITS.vi) ?? "");
-      if (!example.trim()) setExample((value) => value.trim() ? value : result.sentence?.trim().slice(0, NOTE_LIMITS.example) ?? "");
-      if (!pos.trim()) setPos((value) => value.trim() ? value : part_of_speech?.trim().slice(0, NOTE_LIMITS.pos) ?? "");
-      finish({ word: lookupWord, status: "ready", result });
-    } catch {
-      finish(wordRevision.current === revision ? { word: lookupWord, status: "failed" } : null);
-    }
-  };
-  const ready = !!lookupWord && !!(en.trim() || vi.trim());
+  const { shown, loading, run } = useLookup(lookupWord, fields, setFields);
+  const state = loading ? "loading" : shown?.status;
+  const ready = !!lookupWord && !!(fields.en.trim() || fields.vi.trim());
   const hit = findHeadword(atlas, word);
   const hasOxfordAudio = shown?.status === "ready" && Object.values(shown.result.oxford.audio_urls).some(Boolean);
+  const input = (key: keyof Fields) => ({ value: fields[key], maxLength: NOTE_LIMITS[key], onChange: (e: { target: { value: string } }) => setFields((now) => ({ ...now, [key]: e.target.value })) });
+  const area = (key: keyof Fields, name: string, label: TranslationKey, lang: string, props: object = {}, hint?: ReactNode) => (
+    <div className="note-field">
+      <label htmlFor={`${fieldsId}-${key}`}>{t(label)}</label>
+      <textarea id={`${fieldsId}-${key}`} name={name} {...props} {...input(key)} rows={2} lang={lang} />
+      {hint}
+    </div>
+  );
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!ready) return;
-    if (saveNote(makeNote(word, vi, d.ctx, d.src, pos, { en, example }), d.from)) {
+    if (saveNote(makeNote(word, fields.vi, d.ctx, d.src, fields.pos, fields), d.from)) {
       closeNoteSheet();
       toast(t("note_saved"), "ok");
     } else toast(t("drill_finish_first"), "warn");
@@ -194,21 +220,17 @@ function NoteForm({ draft: d }: { draft: NoteDraft }) {
         <div className="note-word-row">
           <label className="note-field">
             <span>{t("note_word")}</span>
-            <input data-autofocus={!d.word ? "" : undefined} name="word" value={word} onChange={(e) => {
-              const next = e.target.value.trim();
-              if (next !== wordRevision.current.word) wordRevision.current = { word: next };
-              setWord(e.target.value);
-            }} maxLength={NOTE_LIMITS.w} lang="en" autoCapitalize="off" autoCorrect="off" spellCheck={false} required />
+            <input data-autofocus={!d.word ? "" : undefined} name="word" value={word} onChange={(e) => setWord(e.target.value)} maxLength={NOTE_LIMITS.w} lang="en" autoCapitalize="off" autoCorrect="off" spellCheck={false} required />
           </label>
           {localOxford && (
-            <button type="button" className="btn btn-ghost" onClick={runLookup} disabled={!lookupWord || lookup?.status === "loading"}>
+            <button type="button" className="btn btn-ghost" onClick={run} disabled={!lookupWord || loading}>
               <Search size={17} aria-hidden="true" /> Lookup
             </button>
           )}
         </div>
         {localOxford && (
           <p className={`note-lookup-status${shown?.status === "ready" ? " is-quiet" : ""}`} role="status">
-            {lookup?.status === "loading" ? t("note_lookup_loading") : shown?.status === "missing" ? t("note_lookup_missing") : shown?.status === "failed" ? t("note_lookup_failed") : shown?.status === "ready" ? t("note_lookup_ready") : ""}
+            {state && t(`note_lookup_${state}`)}
           </p>
         )}
         {shown?.status === "ready" && <OxfordPreview result={shown.result} />}
@@ -217,22 +239,12 @@ function NoteForm({ draft: d }: { draft: NoteDraft }) {
             {t("note_in_atlas")} <button type="button" className="link" onClick={() => openNoteCard(hit)}>{t("note_open_card")}</button>
           </p>
         )}
-        <div className="note-field">
-          <label htmlFor={`${fieldsId}-en`}>{t("note_definition")}</label>
-          <textarea id={`${fieldsId}-en`} name="definition_en" aria-describedby={`${fieldsId}-hint`} data-autofocus={d.word ? "" : undefined} value={en} onChange={(e) => setEn(e.target.value)} maxLength={NOTE_LIMITS.en} rows={2} lang="en" />
-        </div>
-        <div className="note-field">
-          <label htmlFor={`${fieldsId}-vi`}>{t("note_meaning")}</label>
-          <textarea id={`${fieldsId}-vi`} name="meaning_vi" aria-describedby={`${fieldsId}-hint`} value={vi} onChange={(e) => setVi(e.target.value)} maxLength={NOTE_LIMITS.vi} rows={2} lang="vi" />
-          <small id={`${fieldsId}-hint`}>{t("note_definition_required")}</small>
-        </div>
-        <div className="note-field">
-          <label htmlFor={`${fieldsId}-example`}>{t("note_example")}</label>
-          <textarea id={`${fieldsId}-example`} name="example" value={example} onChange={(e) => setExample(e.target.value)} maxLength={NOTE_LIMITS.example} rows={2} lang="en" />
-        </div>
+        {area("en", "definition_en", "note_definition", "en", { "aria-describedby": `${fieldsId}-hint`, "data-autofocus": d.word ? "" : undefined })}
+        {area("vi", "meaning_vi", "note_meaning", "vi", { "aria-describedby": `${fieldsId}-hint` }, <small id={`${fieldsId}-hint`}>{t("note_definition_required")}</small>)}
+        {area("example", "example", "note_example", "en")}
         <label className="note-field note-editor-pos">
           <span>{t("note_pos")}</span>
-          <input name="part_of_speech" list={`${fieldsId}-pos`} value={pos} maxLength={NOTE_LIMITS.pos} onChange={(e) => setPos(e.target.value)} />
+          <input name="part_of_speech" list={`${fieldsId}-pos`} {...input("pos")} />
           <datalist id={`${fieldsId}-pos`}>
             {POS.map((p) => <option key={p} value={p} />)}
           </datalist>
