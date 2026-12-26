@@ -132,14 +132,15 @@ async function signIn(request: Request, db: Db) {
 }
 
 const inTeam = (user: string, db: Db) => db.prepare("SELECT team FROM members WHERE user = ?").bind(user).first<{ team: string }>();
-/** Takes someone out of their team, points and all. A team with only people waiting left goes too. */
-const leave = (user: string, db: Db) => [
-  db.prepare("DELETE FROM points WHERE user = ?").bind(user),
-  db.prepare("DELETE FROM members WHERE user = ?").bind(user),
+/** Takes someone out of their team, or only out of the one given, points and all. A team with only people waiting left goes too. */
+const leave = (user: string, db: Db, team = "") => [
+  db.prepare("DELETE FROM members WHERE user = ?1 AND ?2 IN (team, '')").bind(user, team),
+  db.prepare("DELETE FROM points WHERE user = ? AND user NOT IN (SELECT user FROM members)").bind(user),
   db.prepare("DELETE FROM teams WHERE NOT EXISTS (SELECT 1 FROM members WHERE team = code AND joined > 0)"),
 ];
+/** Counts the places as it takes one, so two people cannot both get the last. */
 const enter = (user: string, code: string, nick: string, animal: unknown, joined: number, db: Db) =>
-  db.prepare("INSERT INTO members (user, team, nick, animal, joined) VALUES (?, ?, ?, ?, ?)").bind(user, code, nick, isAnimal(animal) ? animal : -1, joined);
+  db.prepare("INSERT INTO members (user, team, nick, animal, joined) SELECT ?1, ?2, ?3, ?4, ?5 WHERE (SELECT count(*) FROM members WHERE team = ?2) < ?6 RETURNING user").bind(user, code, nick, isAnimal(animal) ? animal : -1, joined, TEAM_SIZE);
 /** Whether someone in the team has already chosen an animal; `members` is the one who would like it. */
 const chosen = "EXISTS (SELECT 1 FROM members AS other WHERE other.team = members.team AND other.user <> members.user AND other.joined > 0 AND other.animal = ?1)";
 
@@ -154,7 +155,7 @@ async function createTeam(request: Request, user: string, db: Db) {
 }
 
 const invited = (code: unknown, db: Db) =>
-  db.prepare("SELECT name, (SELECT count(*) FROM members WHERE team = code) AS size FROM teams WHERE code = ?").bind(typeof code === "string" ? code : "").first<{ name: string; size: number }>();
+  db.prepare("SELECT name FROM teams WHERE code = ?").bind(typeof code === "string" ? code : "").first<{ name: string }>();
 
 /** Asks to join; the leader decides. */
 async function joinTeam(request: Request, user: string, db: Db) {
@@ -162,10 +163,8 @@ async function joinTeam(request: Request, user: string, db: Db) {
   const nick = cleanName(body.nick, NICK_MAX);
   if (!nick) return refuse(400, "name");
   if (await inTeam(user, db)) return refuse(409, "in_team");
-  const team = await invited(body.code, db);
-  if (!team) return refuse(404, "no_team");
-  if (team.size >= TEAM_SIZE) return refuse(409, "full");
-  await enter(user, body.code as string, nick, body.animal, 0, db).run();
+  if (!(await invited(body.code, db))) return refuse(404, "no_team");
+  if (!(await enter(user, body.code as string, nick, body.animal, 0, db).first())) return refuse(409, "full");
   return answer(200, await stateOf(user, db));
 }
 
@@ -183,11 +182,11 @@ async function manage(action: string, id: string | null, user: string, db: Db) {
   if (!team) return refuse(403, "not_leader");
   if (action === "POST code") await db.prepare("UPDATE teams SET code = ? WHERE code = ?").bind(random(8), team).run();
   else {
-    const member = await db.prepare("SELECT joined, animal FROM members WHERE user = ? AND team = ?").bind(id ?? "", team).first<{ joined: number; animal: number }>();
+    const member = await db.prepare("SELECT animal FROM members WHERE user = ? AND team = ?").bind(id ?? "", team).first<{ animal: number }>();
     if (!member) return refuse(404, "no_member");
-    if (action === "DELETE member") await db.batch(leave(id!, db));
+    if (action === "DELETE member") await db.batch(leave(id!, db, team));
     // The animal they asked for may be gone by now; then the app finds them another.
-    else if (!member.joined) await db.prepare(`UPDATE members SET joined = ?2, animal = CASE WHEN ${chosen} THEN -1 ELSE animal END WHERE user = ?3`).bind(member.animal, Date.now(), id!).run();
+    else await db.prepare(`UPDATE members SET joined = ?2, animal = CASE WHEN ${chosen} THEN -1 ELSE animal END WHERE user = ?3 AND team = ?4 AND joined = 0`).bind(member.animal, Date.now(), id!, team).run();
   }
   return answer(200, await stateOf(user, db));
 }
@@ -223,7 +222,7 @@ async function addPoints(request: Request, user: string, db: Db) {
     await db.batch([
       db.prepare("DELETE FROM points WHERE week < ?").bind(week - 1),
       db
-        .prepare("INSERT OR IGNORE INTO points (week, user, word, day) SELECT ?1, ?2, value, ?3 FROM json_each(?4) WHERE value NOT IN (SELECT word FROM points WHERE week = ?1 AND user = ?2) LIMIT max(0, ?5 - (SELECT count(*) FROM points WHERE user = ?2 AND week >= ?1 - 1 AND day = ?3))")
+        .prepare("INSERT OR IGNORE INTO points (week, user, word, day) SELECT ?1, ?2, value, ?3 FROM json_each(?4) WHERE value NOT IN (SELECT word FROM points WHERE week = ?1 AND user = ?2) AND EXISTS (SELECT 1 FROM members WHERE user = ?2 AND joined > 0) LIMIT max(0, ?5 - (SELECT count(*) FROM points WHERE user = ?2 AND week >= ?1 - 1 AND day = ?3))")
         .bind(week, user, day, JSON.stringify(words), DAY_MAX),
       db.prepare("UPDATE members SET synced = ? WHERE user = ?").bind(now, user),
     ]);

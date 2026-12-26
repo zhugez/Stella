@@ -238,6 +238,34 @@ test("one team at a time, and nothing stays behind", async () => {
   assert.deepEqual([count("members"), count("teams"), count("users")], [0, 0, TEAM_SIZE]);
 });
 
+test("requests that cross each other cannot overfill a team, reach into another one or leave points behind", async () => {
+  const { db, count, raw } = database();
+  /** The database, with something else happening just before a statement is made. */
+  const crossed = (statement: string, change: string): Db => ({ ...db, prepare: (sql) => (sql.startsWith(statement) && raw.exec(change), db.prepare(sql)) });
+  const [an, binh] = [await signIn(db, { sub: "an" }), await signIn(db, { sub: "binh" })];
+  const a = (await team(await reply(db, an, "POST", "/api/team", { name: "A", nick: "An" })))!;
+  const b = (await team(await reply(db, binh, "POST", "/api/team", { name: "B", nick: "Binh" })))!;
+  const chi = await signIn(db, { sub: "chi" });
+  const row = () => ({ ...raw.prepare("SELECT team, joined > 0 AS joined FROM members WHERE nick = 'Chi'").get() });
+  await reply(db, chi, "POST", "/api/member", { code: a.code, nick: "Chi" });
+  const { id } = (await team(await reply(db, an, "GET", "/api/session")))!.waiting[0];
+  await reply(crossed("UPDATE members SET joined", `UPDATE members SET team = '${b.code}' WHERE nick = 'Chi'`), an, "PATCH", `/api/member?id=${id}`);
+  assert.deepEqual(row(), { team: b.code, joined: 0 }, "the other leader still decides");
+
+  await team(await reply(db, binh, "PATCH", `/api/member?id=${id}`));
+  await reply(db, chi, "POST", "/api/points", { now: Date.now(), answers: [right("library", Date.now())] });
+  raw.exec(`UPDATE members SET team = '${a.code}' WHERE nick = 'Chi'`);
+  await reply(crossed("DELETE FROM points", `UPDATE members SET team = '${b.code}' WHERE nick = 'Chi'`), an, "DELETE", `/api/member?id=${id}`);
+  assert.deepEqual([row(), count("points")], [{ team: b.code, joined: 1 }, 1], "gone from here, so not thrown out there");
+
+  await reply(crossed("DELETE FROM points WHERE week", "DELETE FROM points; DELETE FROM members WHERE nick = 'Chi'"), chi, "POST", "/api/points", { now: Date.now(), answers: [right("library", Date.now())] });
+  assert.equal(count("points"), 0, "no points without a team");
+
+  const others = await Promise.all(Array.from({ length: TEAM_SIZE + 4 }, (_, i) => signIn(db, { sub: `o${i}` })));
+  const asked = await Promise.all(others.map((c, i) => reply(db, c, "POST", "/api/member", { code: a.code, nick: `O${i}` })));
+  assert.deepEqual([asked.filter((r) => r.status === 200).length, asked.filter((r) => r.status === 409).length], [TEAM_SIZE - 1, 5]);
+});
+
 test("a point takes a rest, a question the app marks, and the time to answer it", () => {
   const now = Date.UTC(2026, 11, 25, 3);
   const h = 3600_000;
