@@ -125,8 +125,7 @@ function usePointer(canvas: RefObject<HTMLCanvasElement | null>, engine: RefObje
         const [a, b] = [...ps.values()];
         const dist = Math.hypot(a.x - b.x, a.y - b.y);
         if (drag.current?.pinch) zoom(eng, drag.current.pinch / dist);
-        // Never a tap, however little the last finger moves.
-        if (drag.current) Object.assign(drag.current, { pinch: dist, moved: Infinity });
+        if (drag.current) drag.current.pinch = dist;
         return;
       }
       if (drag.current) {
@@ -163,7 +162,8 @@ function usePointer(canvas: RefObject<HTMLCanvasElement | null>, engine: RefObje
   const onDown = (e: React.PointerEvent) => {
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, local(e));
-    drag.current = { ...local(e), moved: 0 };
+    // Two fingers are never a tap, however little they move.
+    drag.current = { ...local(e), moved: pointers.current.size > 1 ? Infinity : 0 };
   };
 
   const onUp = (e: React.PointerEvent) => {
@@ -172,10 +172,10 @@ function usePointer(canvas: RefObject<HTMLCanvasElement | null>, engine: RefObje
     pointers.current.delete(e.pointerId);
     if (pointers.current.size) return;
     drag.current = null;
-    if (!eng || !d || d.moved > 8) return;
+    if (!eng || !d) return;
     const p = local(e);
-    const i = eng.pick(p.x, p.y, e.pointerType === "mouse" ? 16 : 26);
-    if (i < 0) return;
+    const i = d.moved > 8 ? -1 : eng.pick(p.x, p.y, e.pointerType === "mouse" ? 16 : 26);
+    if (i < 0) return setHover(null);
     const ref = atlas.words[i];
     if (e.pointerType !== "mouse" && hovered !== ref.id) {
       // First tap previews, second tap opens.
@@ -195,7 +195,9 @@ function usePointer(canvas: RefObject<HTMLCanvasElement | null>, engine: RefObje
     zoom(eng, Math.exp(e.deltaY * 0.0012));
   };
 
-  const onLeave = () => {
+  const onLeave = (e: React.PointerEvent) => {
+    // A finger leaves as soon as it is lifted, and the card it has just opened has to stay.
+    if (e.pointerType !== "mouse") return;
     window.clearTimeout(dwell.current);
     if (engine.current) engine.current.hover = -1;
     setHover(null);
