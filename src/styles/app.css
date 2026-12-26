@@ -7167,7 +7167,8 @@ html.is-locked .snow i {
     animation-range: 40px 200px;
   }
   .topbar.is-noel::after {
-    animation-name: twinkle, lights-out;
+    /* Not the opacity twice: two animations of one property run on the page's own thread, on every frame. */
+    animation-name: twinkle, lights-dim;
     animation-duration: 3.2s, auto;
     animation-timing-function: steps(12), linear;
     animation-iteration-count: infinite, 1;
@@ -7179,6 +7180,11 @@ html.is-locked .snow i {
   @keyframes lights-out {
     to {
       opacity: 0;
+    }
+  }
+  @keyframes lights-dim {
+    to {
+      filter: opacity(0);
     }
   }
 }
