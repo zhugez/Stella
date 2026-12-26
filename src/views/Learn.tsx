@@ -1,6 +1,6 @@
 "use client";
 import { ArrowRight, Lightbulb, RotateCcw, Share2, Volume2, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { prefetch, useAtlas, useEntry } from "../atlas/context";
 import type { Atlas, Entry, Example, WordRef } from "../atlas/types";
 import { useT, type TranslationKey } from "../i18n";
@@ -20,13 +20,13 @@ import { EntryView, Highlight } from "../ui/EntryView";
 import { Illustration } from "../ui/Illustration";
 import { NoteBadge } from "../ui/NoteBadge";
 import { Postmark } from "../ui/Postmark";
-import { sheetOpen } from "../ui/Sheet";
 import { Galaxy } from "../galaxy/Galaxy";
 import { AmbiencePicker } from "../ui/Ambience";
 import { Ring } from "../ui/Ring";
 import { Options } from "../ui/Options";
 import { Speak } from "../ui/Speak";
 import { shareSession } from "../ui/shareSession";
+import { useKeys } from "../ui/useKeys";
 
 export function Learn() {
   const atlas = useAtlas();
@@ -115,11 +115,11 @@ function Intro({ step }: { step: Step }) {
   const { entry } = useEntry(step.id);
   const elapsed = useStepTimer();
   useAutoplay(entry);
-  const next = useCallback(() => {
+  const next = () => {
     stopAudio();
     void cue("flip");
     advance(elapsed(), step);
-  }, [elapsed, step]);
+  };
   useKeys({ Enter: next, " ": next });
   if (!entry) return <span className="spinner" />;
   return (
@@ -271,29 +271,26 @@ function Question({ step, session, entry, elapsed }: { step: QuizStep; session: 
   const layout = layOut(step, entry, atlas, !!pending);
   const { second, example, sentence, typed, meanings, pictured, turned, target } = layout;
 
-  const submit = useCallback(
-    (value: string, correct: boolean) => {
-      if (pending) return;
-      const ms = elapsed() * 1000;
-      // Two or more hints mean the word was not remembered, even when the typed answer is right.
-      const ok = correct && hints < 2;
-      if (ok) {
-        const el = document.querySelector<HTMLElement>(typed ? ".slots" : `[data-option="${value}"]`);
-        const r = el?.getBoundingClientRect();
-        if (r) burst(r.left + r.width / 2, r.top + r.height / 2);
-        cheer();
-      }
-      void cue(ok ? "correct" : "wrong");
-      answer(atlas, step, ok, gradeFor(step.kind, ok, ms, hints), value, ms);
-      void play(atlas.audio(entry, settings.accent), entry.w, settings.accent);
-    },
-    [pending, elapsed, settings, atlas, step, hints, entry, typed],
-  );
+  const submit = (value: string, correct: boolean) => {
+    if (pending) return;
+    const ms = elapsed() * 1000;
+    // Two or more hints mean the word was not remembered, even when the typed answer is right.
+    const ok = correct && hints < 2;
+    if (ok) {
+      const el = document.querySelector<HTMLElement>(typed ? ".slots" : `[data-option="${value}"]`);
+      const r = el?.getBoundingClientRect();
+      if (r) burst(r.left + r.width / 2, r.top + r.height / 2);
+      cheer();
+    }
+    void cue(ok ? "correct" : "wrong");
+    answer(atlas, step, ok, gradeFor(step.kind, ok, ms, hints), value, ms);
+    void play(atlas.audio(entry, settings.accent), entry.w, settings.accent);
+  };
 
-  const next = useCallback(() => {
+  const next = () => {
     stopAudio();
     advance(elapsed(), step);
-  }, [elapsed, step]);
+  };
 
   useEffect(() => {
     if (step.kind === "listen" && !pending) void play(atlas.audio(entry, settings.accent), entry.w, settings.accent);
@@ -585,7 +582,9 @@ function Summary({ session }: { session: ActiveSession }) {
     cheer();
   }, []);
   const stats = sessionStats(session);
-  const words = [...new Set(session.steps.map((s) => s.id))].map((id) => atlas.byId.get(id)!).filter(Boolean);
+  // The same list for as long as the summary stands: a new one would light the stars, sounds and all, once more.
+  const ids = useMemo(() => [...new Set(session.steps.map((s) => s.id))], [session]);
+  const words = ids.map((id) => atlas.byId.get(id)!).filter(Boolean);
   const wrong = words.filter((w) => session.graded[w.id] === Rating.Again);
   const minutes = session.secs === undefined ? null : Math.max(1, Math.round(session.secs / 60));
   const done = () => {
@@ -604,7 +603,7 @@ function Summary({ session }: { session: ActiveSession }) {
             <p className="eyebrow">{t("session_complete")}</p>
             <h1 className="display">{stats.accuracy >= 90 ? t("summary_excellent") : stats.accuracy >= 60 ? t("summary_steady") : t("summary_missed")}</h1>
             <div className="summary-sky">
-              <Galaxy mode="mini" highlight={words.map((w) => w.id)} ignite />
+              <Galaxy mode="mini" highlight={ids} ignite />
               <p>{t("lit_up_today").replace("{n}", String(words.length))}</p>
             </div>
             <div className="summary-stats">
@@ -672,26 +671,4 @@ function Summary({ session }: { session: ActiveSession }) {
       </main>
     </div>
   );
-}
-
-/** Page-level shortcuts that ignore typing in inputs (except Enter, which forms handle) and everything while a sheet is open. */
-export function useKeys(map: Record<string, () => void>) {
-  const ref = useRef(map);
-  ref.current = map;
-  useEffect(() => {
-    const on = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || sheetOpen()) return;
-      const t = e.target as HTMLElement;
-      const typing = t.tagName === "INPUT" || t.tagName === "TEXTAREA";
-      if (typing && !(e.key === "Enter" && (t as HTMLInputElement).readOnly)) return;
-      if (t.tagName === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;
-      const fn = ref.current[e.key];
-      if (fn) {
-        e.preventDefault();
-        fn();
-      }
-    };
-    window.addEventListener("keydown", on);
-    return () => window.removeEventListener("keydown", on);
-  }, []);
 }

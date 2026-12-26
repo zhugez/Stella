@@ -16,6 +16,7 @@ import { Highlight } from "../ui/EntryView";
 import { Illustration } from "../ui/Illustration";
 import { Options } from "../ui/Options";
 import { Speak } from "../ui/Speak";
+import { useKeys } from "../ui/useKeys";
 
 type ChoiceMode = "collocation" | "paraphrase" | "family";
 type Mode = "word" | "sentence" | "dictation" | "cloze" | "listening" | "write" | ChoiceMode;
@@ -287,7 +288,8 @@ function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ty
   useReplayKey(listen, heard);
 
   const onChange = (next: string) => {
-    if (done) return;
+    // A key pressed while the next word is on its way must not finish this one again.
+    if (done || isComplete(value, target)) return;
     if (started.current === null && next) started.current = performance.now();
     const d = typingDelta(value, next, target);
     if (d.total > 0) void cue("key");
@@ -470,25 +472,7 @@ function ChoiceRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ch
     }
   };
 
-  useEffect(() => {
-    const on = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || !q) return;
-      if (picked) {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          next();
-        }
-        return;
-      }
-      const n = Number(e.key);
-      if (n >= 1 && n <= q.options.length) {
-        e.preventDefault();
-        pick(q.options[n - 1]);
-      }
-    };
-    window.addEventListener("keydown", on);
-    return () => window.removeEventListener("keydown", on);
-  });
+  useKeys(picked ? { Enter: next } : Object.fromEntries((q?.options ?? []).map((o, n) => [String(n + 1), () => pick(o)])));
 
   if (done)
     return (
