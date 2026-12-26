@@ -1,5 +1,8 @@
 import { hashSeed } from "../lib/text";
 
+/** Where the depth map of an atlas picture lives; null for any other picture. */
+export const depthOf = (src: string | null) => (src && /\/atlas\/(img|thumb)\//.test(src) ? src.replace(/\/atlas\/(img|thumb)\//, "/atlas/depth/") : null);
+
 /** Depth maps ship several to a file: one file each would pass the limit of a free Worker. */
 export const depthBundleName = (file: string) => `v1/${(hashSeed(file) & 4095).toString(16)}.bin`;
 

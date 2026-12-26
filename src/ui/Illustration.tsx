@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { depthOf, relief } from "./relief";
+import { depthOf } from "../atlas/depth";
 
 const HUES = ["#C4573A", "#7F9B77", "#D9A03A", "#5F7FA3", "#A86B8C", "#4E7C76"];
 
@@ -35,7 +35,14 @@ function Picture({
   const deep = depthOf(src);
   useEffect(() => {
     const img = fig.current?.querySelector("img");
-    if (state === "ok" && img && deep) return relief(fig.current!, img, deep);
+    if (state !== "ok" || !img || !deep) return;
+    let flat: (() => void) | null = () => {};
+    // On its own, with the drawing engine behind it: a picture is complete without.
+    void import("./relief").then(({ relief }) => flat && (flat = relief(fig.current!, img, deep)), () => null);
+    return () => {
+      flat?.();
+      flat = null;
+    };
   }, [state, deep]);
   return (
     <figure ref={fig} className={`illo ${showImg && state === "ok" ? "is-loaded" : ""} ${className}`}>

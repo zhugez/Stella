@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useAtlas } from "../atlas/context";
 import type { WordRef } from "../atlas/types";
-import { detectQuality } from "../galaxy/engine";
-import { useGalaxyLayout } from "../galaxy/Galaxy";
 import type { GalaxyLayout } from "../galaxy/layout";
 import { useT } from "../i18n";
 import { setTheme } from "../lib/motion";
@@ -71,7 +69,6 @@ function sky(g: GalaxyLayout, met: number) {
 export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; word: string | null }) {
   const t = useT();
   const atlas = useAtlas();
-  const stars = useGalaxyLayout();
   const words = useSyncExternalStore(subscribe, () => printed, () => printed);
   const off = useBookFailed();
   const inLesson = useSyncExternalStore(subscribe, () => lesson, () => false);
@@ -82,8 +79,8 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
   const compass = useRef<HTMLButtonElement>(null);
   const measure = useRef(() => {});
   const print = (list: WordRef[]) => list.map((w) => ({ id: w.id, word: w.word, level: atlas.cefr[w.cefr], img: atlas.img(w) }));
-  const latest = useRef({ dark, page: shown, print });
-  latest.current = { dark, page: shown, print };
+  const latest = useRef({ atlas, dark, page: shown, print });
+  latest.current = { atlas, dark, page: shown, print };
 
   useEffect(() => {
     const host = box.current;
@@ -116,12 +113,13 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
     const ro = new ResizeObserver(look);
     const size = new ResizeObserver(() => scene.current?.resize());
     void (async () => {
-      const { BookScene } = await import("./scene");
+      // Fetched and worked out only now, so that the page itself does not wait for them.
+      const [{ BookScene }, { layoutOf }, { detectQuality }] = await Promise.all([import("./scene"), import("../galaxy/layout"), import("../galaxy/engine")]);
       if (gone) return;
       const s = new BookScene(cv, {
         art: `${import.meta.env.BASE_URL}brand/book`,
         stamps: latest.current.print(printed),
-        stars: sky(stars, Object.keys(store.get().progress.cards).length),
+        stars: sky(layoutOf(latest.current.atlas), Object.keys(store.get().progress.cards).length),
         low: detectQuality() === "low",
         reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
         noel: isNoel(),
@@ -163,7 +161,7 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
       scene.current = live = null;
       cv.remove();
     };
-  }, [stars, off]);
+  }, [atlas.words, off]);
 
   const from = useRef(shown);
   useEffect(() => {

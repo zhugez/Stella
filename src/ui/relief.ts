@@ -1,9 +1,6 @@
 import { depthBundle, unpackDepth } from "../atlas/depth";
 import { isSoftware, program } from "../galaxy/engine";
 
-/** Where the depth map of an atlas picture lives; null for any other picture. */
-export const depthOf = (src: string | null) => (src && /\/atlas\/(img|thumb)\//.test(src) ? src.replace(/\/atlas\/(img|thumb)\//, "/atlas/depth/") : null);
-
 const inFlight = new Map<string, Promise<ReturnType<typeof unpackDepth> | null>>();
 
 /** The depth map at `src` (see depthOf), taken out of its bundle; null if there is none. */

@@ -44,7 +44,7 @@ const gather = (a: number) => a + 0.17 * Math.sin(4 * a);
  * slices gather into four arms. Easy words sit near the core and the hardest at the
  * rim, so learning visibly travels outward.
  */
-export function layoutGalaxy(atlas: Atlas): GalaxyLayout {
+function layoutGalaxy(atlas: Atlas): GalaxyLayout {
   const words = atlas.words;
   const n = words.length;
   const positions = new Float32Array(n * 3);
@@ -88,4 +88,12 @@ export function layoutGalaxy(atlas: Atlas): GalaxyLayout {
       return [Math.cos(a) * mid, 0, Math.sin(a) * mid] as [number, number, number];
     }),
   };
+}
+
+// Keyed by the word list: adding a note makes a new atlas object but the same words.
+const layouts = new WeakMap<object, GalaxyLayout>();
+export function layoutOf(atlas: Atlas) {
+  let l = layouts.get(atlas.words);
+  if (!l) layouts.set(atlas.words, (l = layoutGalaxy(atlas)));
+  return l;
 }

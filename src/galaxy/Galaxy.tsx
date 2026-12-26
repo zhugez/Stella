@@ -9,22 +9,8 @@ import { isMastered } from "../store/srs";
 import { store, useStore } from "../store/store";
 import { Illustration } from "../ui/Illustration";
 import { detectQuality, GalaxyEngine } from "./engine";
-import { layoutGalaxy, TOPIC_COLORS, type GalaxyLayout } from "./layout";
+import { layoutOf, TOPIC_COLORS, type GalaxyLayout } from "./layout";
 import { shareGalaxy } from "./share";
-
-// Keyed by the word list: adding a note makes a new atlas object but the same words.
-const layouts = new WeakMap<object, GalaxyLayout>();
-export function useGalaxyLayout() {
-  const atlas = useAtlas();
-  return useMemo(() => {
-    let l = layouts.get(atlas.words);
-    if (!l) {
-      l = layoutGalaxy(atlas);
-      layouts.set(atlas.words, l);
-    }
-    return l;
-  }, [atlas]);
-}
 
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -297,7 +283,7 @@ export function Galaxy({
 }) {
   const t = useT();
   const atlas = useAtlas();
-  const layout = useGalaxyLayout();
+  const layout = layoutOf(atlas);
   const cards = useStore((s) => s.progress.cards);
   const theme = useStore((s) => s.settings.theme);
   const canvas = useRef<HTMLCanvasElement>(null);
