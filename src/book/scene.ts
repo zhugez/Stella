@@ -1,4 +1,4 @@
-import { isSoftware, lookAt, multiply, perspective, program } from "../galaxy/engine";
+import { isSoftware, linked, lookAt, multiply, perspective, type Linked, type Uniforms } from "../galaxy/engine";
 import { depthOf } from "../atlas/depth";
 import { drawRelief, loadDepth } from "../ui/relief";
 import * as geo from "./geometry";
@@ -247,11 +247,10 @@ interface Gpu {
   vao: WebGLVertexArrayObject;
   count: number;
 }
-type Uniforms = Record<string, WebGLUniformLocation | null>;
 
 export class BookScene {
   private gl: WebGL2RenderingContext;
-  private prog: Record<"lit" | "depth" | "sky" | "star" | "beam", { p: WebGLProgram; u: Uniforms }>;
+  private prog: Record<"lit" | "depth" | "sky" | "star" | "beam", Linked>;
   private mesh: Record<string, Gpu> = {};
   private tex: Record<string, WebGLTexture> = {};
   private shadow: { fb: WebGLFramebuffer; tex: WebGLTexture; size: number };
@@ -307,17 +306,7 @@ export class BookScene {
     this.maxDpr = o.low ? 1.5 : 2;
     this.still = o.reducedMotion;
     if (o.noel) this.spreads = Object.fromEntries((Object.keys(SPREADS) as Chapter[]).map((c) => [c, dress(c)])) as typeof SPREADS;
-    const make = (vs: string, fs: string) => {
-      const p = program(gl, vs, fs);
-      const u: Uniforms = {};
-      const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) as number;
-      for (let i = 0; i < n; i++) {
-        const name = gl.getActiveUniform(p, i)!.name.replace("[0]", "");
-        u[name] = gl.getUniformLocation(p, name);
-      }
-      return { p, u };
-    };
-    this.prog = { lit: make(LIT_VS, LIT_FS), depth: make(DEPTH_VS, DEPTH_FS), sky: make(SKY_VS, SKY_FS), star: make(STAR_VS, STAR_FS), beam: make(BEAM_VS, BEAM_FS) };
+    this.prog = { lit: linked(gl, LIT_VS, LIT_FS), depth: linked(gl, DEPTH_VS, DEPTH_FS), sky: linked(gl, SKY_VS, SKY_FS), star: linked(gl, STAR_VS, STAR_FS), beam: linked(gl, BEAM_VS, BEAM_FS) };
     const r = COMPASS.r;
     const parts: Record<string, geo.Mesh> = {
       pageL: geo.page(-1), pageR: geo.page(1), blockL: geo.block(-1), blockR: geo.block(1), coverL: geo.cover(-1), coverR: geo.cover(1), card: geo.card(), ground: geo.ground(5),
@@ -691,7 +680,7 @@ export class BookScene {
     const comp = chain(translate(this.compassX(), 0, COMPASS.z), scale(...this.compassSize()));
     const cards = this.standing();
 
-    const use = (p: { p: WebGLProgram; u: Uniforms }) => (gl.useProgram(p.p), p.u);
+    const use = (p: Linked) => (gl.useProgram(p.p), p.u);
     const put = (m: Gpu, n = 1) => {
       gl.bindVertexArray(m.vao);
       gl.drawArraysInstanced(gl.TRIANGLES, 0, m.count, n);

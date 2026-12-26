@@ -236,6 +236,19 @@ export function program(gl: WebGL2RenderingContext, vs: string, fs: string) {
   return p;
 }
 
+export type Uniforms = Record<string, WebGLUniformLocation | null>;
+export type Linked = { p: WebGLProgram; u: Uniforms };
+/** A program with the places of its uniforms, looked up once instead of on every frame. */
+export function linked(gl: WebGL2RenderingContext, vs: string, fs: string): Linked {
+  const p = program(gl, vs, fs);
+  const u: Uniforms = {};
+  for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) {
+    const name = gl.getActiveUniform(p, i)!.name.replace("[0]", "");
+    u[name] = gl.getUniformLocation(p, name);
+  }
+  return { p, u };
+}
+
 export interface EngineOptions {
   quality: "high" | "low";
   reducedMotion: boolean;
@@ -269,15 +282,15 @@ export class GalaxyEngine {
   private goal: Partial<Camera> | null = null;
   private gl: WebGL2RenderingContext | null = null;
   private ctx2d: CanvasRenderingContext2D | null = null;
-  private star?: WebGLProgram;
-  private neb?: WebGLProgram;
+  private star?: Linked;
+  private neb?: Linked;
   private nebFrame?: WebGLFramebuffer;
   private nebW = 1;
   private nebH = 1;
   private vao?: WebGLVertexArrayObject;
   private stateBuf?: WebGLBuffer;
-  private dust?: { p: WebGLProgram; vao: WebGLVertexArrayObject; n: number; gas: number; dark: number };
-  private link?: { p: WebGLProgram; vao: WebGLVertexArrayObject; buf: WebGLBuffer; n: number };
+  private dust?: Linked & { vao: WebGLVertexArrayObject; n: number; gas: number; dark: number };
+  private link?: Linked & { vao: WebGLVertexArrayObject; buf: WebGLBuffer; n: number };
   private states: Float32Array;
   private vp = new Float32Array(16);
   private screen: Float32Array;
@@ -324,8 +337,8 @@ export class GalaxyEngine {
 
   private initGL(gl: WebGL2RenderingContext) {
     const L = this.layout;
-    this.star = program(gl, STAR_VS, STAR_FS);
-    this.neb = program(gl, NEBULA_VS, NEBULA_FS);
+    this.star = linked(gl, STAR_VS, STAR_FS);
+    this.neb = linked(gl, NEBULA_VS, NEBULA_FS);
     this.nebFrame = gl.createFramebuffer()!;
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.nebFrame);
     // The renderbuffer stays bound for resize(), its only other user.
@@ -339,7 +352,7 @@ export class GalaxyEngine {
       const buf = gl.createBuffer()!;
       gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       gl.bufferData(gl.ARRAY_BUFFER, data, usage);
-      const loc = gl.getAttribLocation(this.star!, name);
+      const loc = gl.getAttribLocation(this.star!.p, name);
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
       return buf;
@@ -350,7 +363,7 @@ export class GalaxyEngine {
     attr("aTopic", L.topics, 1);
     this.stateBuf = attr("aState", this.states, 1, gl.DYNAMIC_DRAW);
     const { data, gas, dark } = dust(L, this.opts.quality === "high");
-    const p = program(gl, DUST_VS, DUST_FS);
+    const { p, u } = linked(gl, DUST_VS, DUST_FS);
     const vao = gl.createVertexArray()!;
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -361,17 +374,17 @@ export class GalaxyEngine {
       gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 28, at);
     });
     gl.bindVertexArray(null);
-    this.dust = { p, vao, n: data.length / 7, gas, dark };
-    const lp = program(gl, LINK_VS, LINK_FS);
+    this.dust = { p, u, vao, n: data.length / 7, gas, dark };
+    const line = linked(gl, LINK_VS, LINK_FS);
     const lines = gl.createVertexArray()!;
     const buf = gl.createBuffer()!;
     gl.bindVertexArray(lines);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    const at = gl.getAttribLocation(lp, "aPos");
+    const at = gl.getAttribLocation(line.p, "aPos");
     gl.enableVertexAttribArray(at);
     gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 0, 0);
     gl.bindVertexArray(null);
-    this.link = { p: lp, vao: lines, buf, n: 0 };
+    this.link = { ...line, vao: lines, buf, n: 0 };
   }
 
   setStates(states: Float32Array) {
@@ -579,17 +592,18 @@ export class GalaxyEngine {
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.nebFrame!);
     gl.viewport(0, 0, this.nebW, this.nebH);
     gl.disable(gl.BLEND);
-    gl.useProgram(this.neb!);
+    const use = (x: Linked) => (gl.useProgram(x.p), x.u);
+    let u = use(this.neb!);
     const core = this.toScreen(0, 0, 0);
-    gl.uniform1i(gl.getUniformLocation(this.neb!, "uPaper"), Number(this.paper));
-    gl.uniform1f(gl.getUniformLocation(this.neb!, "uTime"), this.opts.reducedMotion ? 0 : t);
-    gl.uniform1f(gl.getUniformLocation(this.neb!, "uYaw"), this.cam.yaw);
-    gl.uniform1f(gl.getUniformLocation(this.neb!, "uAspect"), this.w / this.h);
-    gl.uniform1f(gl.getUniformLocation(this.neb!, "uIntro"), intro);
-    gl.uniform2f(gl.getUniformLocation(this.neb!, "uCore"), core ? core.x / this.w : 0.5, core ? 1 - core.y / this.h : 0.5);
-    gl.uniform1i(gl.getUniformLocation(this.neb!, "uOct"), this.opts.quality === "low" ? 3 : 5);
-    gl.uniform1f(gl.getUniformLocation(this.neb!, "uNear"), Math.min(3, 2 / (core?.depth ?? 2)));
-    gl.uniform1f(gl.getUniformLocation(this.neb!, "uDim"), this.dim * (core ? 1 : 0));
+    gl.uniform1i(u.uPaper, Number(this.paper));
+    gl.uniform1f(u.uTime, this.opts.reducedMotion ? 0 : t);
+    gl.uniform1f(u.uYaw, this.cam.yaw);
+    gl.uniform1f(u.uAspect, this.w / this.h);
+    gl.uniform1f(u.uIntro, intro);
+    gl.uniform2f(u.uCore, core ? core.x / this.w : 0.5, core ? 1 - core.y / this.h : 0.5);
+    gl.uniform1i(u.uOct, this.opts.quality === "low" ? 3 : 5);
+    gl.uniform1f(u.uNear, Math.min(3, 2 / (core?.depth ?? 2)));
+    gl.uniform1f(u.uDim, this.dim * (core ? 1 : 0));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
     gl.blitFramebuffer(0, 0, this.nebW, this.nebH, 0, 0, width, height, gl.COLOR_BUFFER_BIT, gl.LINEAR);
@@ -600,13 +614,13 @@ export class GalaxyEngine {
     gl.blendFunc(gl.ONE, this.paper ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
     const scale = (this.dpr * Math.min(this.w, this.h)) / 520;
     const d = this.dust!;
-    gl.useProgram(d.p);
-    gl.uniformMatrix4fv(gl.getUniformLocation(d.p, "uVP"), false, this.vp);
-    gl.uniform1f(gl.getUniformLocation(d.p, "uScale"), scale);
-    gl.uniform1f(gl.getUniformLocation(d.p, "uIntro"), intro);
+    u = use(d);
+    gl.uniformMatrix4fv(u.uVP, false, this.vp);
+    gl.uniform1f(u.uScale, scale);
+    gl.uniform1f(u.uIntro, intro);
     gl.bindVertexArray(d.vao);
-    gl.uniform1f(gl.getUniformLocation(d.p, "uDim"), this.dim);
-    gl.uniform1i(gl.getUniformLocation(d.p, "uPaper"), Number(this.paper));
+    gl.uniform1f(u.uDim, this.dim);
+    gl.uniform1i(u.uPaper, Number(this.paper));
     gl.drawArrays(gl.POINTS, 0, d.gas);
     if (!this.paper) {
       gl.blendFuncSeparate(gl.ZERO, gl.ONE_MINUS_SRC_COLOR, gl.ZERO, gl.ONE);
@@ -616,22 +630,22 @@ export class GalaxyEngine {
     gl.drawArrays(gl.POINTS, d.gas + d.dark, d.n - d.gas - d.dark);
     const l = this.link!;
     if (l.n) {
-      gl.useProgram(l.p);
-      gl.uniformMatrix4fv(gl.getUniformLocation(l.p, "uVP"), false, this.vp);
-      gl.uniform1i(gl.getUniformLocation(l.p, "uPaper"), Number(this.paper));
-      gl.uniform1f(gl.getUniformLocation(l.p, "uAlpha"), (this.paper ? 0.56 : 0.3) * this.dim * Math.max(0, intro * 3 - 2));
+      u = use(l);
+      gl.uniformMatrix4fv(u.uVP, false, this.vp);
+      gl.uniform1i(u.uPaper, Number(this.paper));
+      gl.uniform1f(u.uAlpha, (this.paper ? 0.56 : 0.3) * this.dim * Math.max(0, intro * 3 - 2));
       gl.bindVertexArray(l.vao);
       gl.drawArrays(gl.LINES, 0, l.n);
     }
-    gl.useProgram(this.star!);
-    gl.uniformMatrix4fv(gl.getUniformLocation(this.star!, "uVP"), false, this.vp);
-    gl.uniform1i(gl.getUniformLocation(this.star!, "uPaper"), Number(this.paper));
-    gl.uniform1f(gl.getUniformLocation(this.star!, "uTime"), t);
-    gl.uniform1f(gl.getUniformLocation(this.star!, "uIntro"), intro);
-    gl.uniform1f(gl.getUniformLocation(this.star!, "uScale"), scale);
-    gl.uniform1f(gl.getUniformLocation(this.star!, "uHover"), this.hover);
-    gl.uniform1f(gl.getUniformLocation(this.star!, "uFocus"), this.topic);
-    gl.uniform1f(gl.getUniformLocation(this.star!, "uMotion"), this.opts.reducedMotion ? 0 : 1);
+    u = use(this.star!);
+    gl.uniformMatrix4fv(u.uVP, false, this.vp);
+    gl.uniform1i(u.uPaper, Number(this.paper));
+    gl.uniform1f(u.uTime, t);
+    gl.uniform1f(u.uIntro, intro);
+    gl.uniform1f(u.uScale, scale);
+    gl.uniform1f(u.uHover, this.hover);
+    gl.uniform1f(u.uFocus, this.topic);
+    gl.uniform1f(u.uMotion, this.opts.reducedMotion ? 0 : 1);
     gl.bindVertexArray(this.vao!);
     gl.drawArrays(gl.POINTS, 0, this.layout.n);
     gl.bindVertexArray(null);

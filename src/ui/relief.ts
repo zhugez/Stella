@@ -220,7 +220,8 @@ let raf = 0;
 let scrolled = 0;
 function drain() {
   raf = 0;
-  if (performance.now() - scrolled > 120) {
+  // The page may have gone since this frame was asked for, and its pictures with it.
+  if (queue.size && performance.now() - scrolled > 120) {
     const away = (el: HTMLElement) => Math.abs(el.getBoundingClientRect().top + el.clientHeight / 2 - innerHeight / 2);
     if (!current || !queue.has(current)) current = [...queue.keys()].reduce((a, b) => (away(b) < away(a) ? b : a));
     if (queue.get(current)!.next().done) queue.delete(current);
