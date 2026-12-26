@@ -12,7 +12,7 @@ import { isNoel } from "../lib/noel";
 import { isNoteId, noteAllowedInSession } from "../lib/notes";
 import { go } from "../lib/router";
 import { accepts } from "../lib/spelling";
-import { gap, hasCjk, ipaOf, normalize, viText } from "../lib/text";
+import { gap, ipaOf, normalize, viText } from "../lib/text";
 import { answer, advance, buildSession, glossParts, gradeFor, sessionStats } from "../store/session";
 import { Rating } from "../store/srs";
 import { store, useStore, type ActiveSession, type QuizKind, type Step } from "../store/store";
@@ -157,13 +157,11 @@ const KIND_LABEL: Record<QuizKind, TranslationKey> = {
 type QuizStep = Step & { kind: QuizKind };
 
 const senseText = (entry: Entry, sense: Entry["senses"][number]) => viText(sense) || (isNoteId(entry.id) ? sense.en : "");
-/** Index gloss for datasets that store a Vietnamese one; empty otherwise. */
-const shortGloss = (ref: WordRef) => (hasCjk(ref.zh) ? "" : ref.zh);
 /** What a word means, as an answer to choose, in the language being learned from. */
-const meaningLabel = (o: WordRef, pair: string) => (pair === "vi-zh" ? o.zh_word || o.word : pair === "vi-fr" ? o.fr_word || o.word : o.vi || (!hasCjk(o.zh) ? o.zh : o.word));
+const meaningLabel = (o: WordRef, pair: string) => (pair === "vi-zh" ? o.zh_word || o.word : pair === "vi-fr" ? o.fr_word || o.word : viText(o) || o.word);
 /** Sense lines under the short gloss, without one that only repeats it ("n. thứ Năm" twice). */
 const senseLine = (entry: Entry, ref: WordRef) => {
-  const gloss = normalize(glossParts(shortGloss(ref)).text);
+  const gloss = normalize(glossParts(viText(ref)).text);
   return entry.senses
     .slice(0, 2)
     .filter((s) => normalize(senseText(entry, s)) !== gloss)
@@ -367,7 +365,7 @@ function PromptWord({ entry, label }: { entry: Entry; label?: ReactNode }) {
 }
 
 function SpellMeaning({ entry, refw }: { entry: Entry; refw: WordRef }) {
-  const { pos, text } = glossParts(shortGloss(refw));
+  const { pos, text } = glossParts(viText(refw));
   const definition = senseText(entry, entry.senses[0]);
   return (
     <div>
@@ -536,7 +534,7 @@ function Answer({ entry, refw, example, translated = false }: { entry: Entry; re
   const atlas = useAtlas();
   const accent = useStore((s) => s.settings.accent);
   // A note's gloss is its meaning, but a Chinese one is not shown as a gloss.
-  const senses = !isNoteId(entry.id) ? senseLine(entry, refw) : shortGloss(refw) ? "" : senseText(entry, entry.senses[0]);
+  const senses = !isNoteId(entry.id) ? senseLine(entry, refw) : viText(refw) ? "" : senseText(entry, entry.senses[0]);
   return (
     <div className="answer">
       <p className="answer-word">
@@ -545,7 +543,7 @@ function Answer({ entry, refw, example, translated = false }: { entry: Entry; re
         <Speak url={atlas.audio(entry, accent)} text={entry.w} accent={accent} size="sm" />
       </p>
       <div>
-        <p className="answer-gloss">{shortGloss(refw)}</p>
+        <p className="answer-gloss">{viText(refw)}</p>
         {senses && <p className="answer-senses">{senses}</p>}
         {example && translated && viText(example) && <p className="answer-senses">{viText(example)}</p>}
         {example && !translated && (

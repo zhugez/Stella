@@ -96,7 +96,7 @@ function targets(w: number, h: number, count: number) {
     const [x, y] = all[Math.floor(Math.random() * all.length)];
     pts.push([x + Math.random() * 2, y + Math.random() * 2]);
   }
-  return { pts, cy: cy + R, wordTop: cy + R + zh * 1.3 };
+  return { pts, wordTop: cy + R + zh * 1.3 };
 }
 
 const pickColor = () => {

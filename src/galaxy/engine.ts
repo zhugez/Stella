@@ -2,15 +2,6 @@ import { WIND, type GalaxyLayout } from "./layout";
 
 /** 0 unseen dust · 1 learning · 2 mastered · 3 highlighted (today / this session). */
 
-export interface Camera {
-  yaw: number;
-  pitch: number;
-  dist: number;
-  tx: number;
-  ty: number;
-  tz: number;
-}
-
 /* ---------- tiny matrix helpers (column-major, like WebGL) ---------- */
 
 export function perspective(fovy: number, aspect: number, near: number, far: number) {
@@ -20,29 +11,17 @@ export function perspective(fovy: number, aspect: number, near: number, far: num
 }
 
 export function lookAt(ex: number, ey: number, ez: number, cx: number, cy: number, cz: number) {
-  let zx = ex - cx;
-  let zy = ey - cy;
-  let zz = ez - cz;
-  let l = Math.hypot(zx, zy, zz) || 1;
-  zx /= l;
-  zy /= l;
-  zz /= l;
-  // up = (0,1,0)
-  let xx = zz;
-  let xy = 0;
-  let xz = -zx;
-  l = Math.hypot(xx, xy, xz) || 1;
-  xx /= l;
-  xy /= l;
-  xz /= l;
-  const yx = zy * xz - zz * xy;
-  const yy = zz * xx - zx * xz;
-  const yz = zx * xy - zy * xx;
+  const zl = Math.hypot(ex - cx, ey - cy, ez - cz) || 1;
+  const [zx, zy, zz] = [(ex - cx) / zl, (ey - cy) / zl, (ez - cz) / zl];
+  // up = (0,1,0), so the x axis stays level
+  const xl = Math.hypot(zz, zx) || 1;
+  const [xx, xz] = [zz / xl, -zx / xl];
+  const [yx, yy, yz] = [zy * xz, zz * xx - zx * xz, -zy * xx];
   return new Float32Array([
     xx, yx, zx, 0,
-    xy, yy, zy, 0,
+    0, yy, zy, 0,
     xz, yz, zz, 0,
-    -(xx * ex + xy * ey + xz * ez), -(yx * ex + yy * ey + yz * ez), -(zx * ex + zy * ey + zz * ez), 1,
+    -(xx * ex + xz * ez), -(yx * ex + yy * ey + yz * ez), -(zx * ex + zy * ey + zz * ez), 1,
   ]);
 }
 
@@ -277,8 +256,8 @@ export function detectQuality(): "high" | "low" {
 }
 
 export class GalaxyEngine {
-  readonly cam: Camera = { yaw: 0.6, pitch: 0.8, dist: 2, tx: 0, ty: 0, tz: 0 };
-  private goal: Partial<Camera> | null = null;
+  readonly cam = { yaw: 0.6, pitch: 0.8, dist: 2, tx: 0, ty: 0, tz: 0 };
+  private goal: Partial<GalaxyEngine["cam"]> | null = null;
   private gl: WebGL2RenderingContext | null = null;
   private ctx2d: CanvasRenderingContext2D | null = null;
   private star?: Linked;
@@ -292,7 +271,6 @@ export class GalaxyEngine {
   private link?: Linked & { vao: WebGLVertexArrayObject; buf: WebGLBuffer; n: number };
   private states: Float32Array;
   private vp = new Float32Array(16);
-  private screen: Float32Array;
   private raf = 0;
   private t0 = performance.now();
   private last = performance.now();
@@ -315,7 +293,6 @@ export class GalaxyEngine {
     private opts: EngineOptions,
   ) {
     this.states = new Float32Array(layout.n);
-    this.screen = new Float32Array(layout.n * 3);
     this.autoRotate = opts.autoRotate;
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: opts.preserve, powerPreference: "high-performance" });
     if (gl) {
@@ -397,11 +374,7 @@ export class GalaxyEngine {
 
   setState(i: number, s: number) {
     this.states[i] = s;
-    const gl = this.gl;
-    if (gl && this.stateBuf) {
-      gl.bindBuffer(gl.ARRAY_BUFFER, this.stateBuf);
-      gl.bufferSubData(gl.ARRAY_BUFFER, i * 4, this.states.subarray(i, i + 1));
-    }
+    this.setStates(this.states);
   }
 
   /** Join stars with thin lines; \`pairs\` lists them two by two. */
@@ -509,28 +482,6 @@ export class GalaxyEngine {
     this.vp = multiply(proj, lookAt(ex, ey, ez, c.tx, c.ty, c.tz));
   }
 
-  /** Project every star to CSS pixels (x, y, depth); depth <= 0 means behind the camera. */
-  private project() {
-    const m = this.vp;
-    const p = this.layout.positions;
-    const s = this.screen;
-    for (let i = 0; i < this.layout.n; i++) {
-      const x = p[i * 3];
-      const y = p[i * 3 + 1];
-      const z = p[i * 3 + 2];
-      const cw = m[3] * x + m[7] * y + m[11] * z + m[15];
-      if (cw <= 0.01) {
-        s[i * 3 + 2] = -1;
-        continue;
-      }
-      const cx = (m[0] * x + m[4] * y + m[8] * z + m[12]) / cw;
-      const cy = (m[1] * x + m[5] * y + m[9] * z + m[13]) / cw;
-      s[i * 3] = (cx * 0.5 + 0.5) * this.w;
-      s[i * 3 + 1] = (1 - (cy * 0.5 + 0.5)) * this.h;
-      s[i * 3 + 2] = cw;
-    }
-  }
-
   /** CSS-pixel position of a world point, or null when behind the camera. */
   toScreen(x: number, y: number, z: number) {
     const m = this.vp;
@@ -541,17 +492,18 @@ export class GalaxyEngine {
     return { x: (cx * 0.5 + 0.5) * this.w, y: (1 - (cy * 0.5 + 0.5)) * this.h, depth: cw };
   }
 
+  private starAt(i: number) {
+    const p = this.layout.positions;
+    return this.toScreen(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]);
+  }
+
   /** Nearest star to a pointer, favouring lit stars; null if nothing is close. */
   pick(px: number, py: number, radius = 16) {
-    this.project();
     let best = -1;
     let bestScore = Infinity;
     for (let i = 0; i < this.layout.n; i++) {
-      const d = this.screen[i * 3 + 2];
-      if (d <= 0) continue;
-      const dx = this.screen[i * 3] - px;
-      const dy = this.screen[i * 3 + 1] - py;
-      const dist = Math.hypot(dx, dy);
+      const p = this.starAt(i);
+      const dist = p ? Math.hypot(p.x - px, p.y - py) : Infinity;
       if (dist > radius) continue;
       const score = dist - this.states[i] * 4;
       if (score < bestScore) {
@@ -570,7 +522,7 @@ export class GalaxyEngine {
     if (!this.opts.reducedMotion) this.cam.yaw += this.autoRotate * dt;
     if (this.goal) {
       const g = this.goal as Record<string, number>;
-      const c = this.cam as unknown as Record<string, number>;
+      const c = this.cam as Record<string, number>;
       let done = true;
       for (const k of Object.keys(g)) {
         c[k] += (g[k] - c[k]) * Math.min(1, dt * 3.2);
@@ -664,13 +616,12 @@ export class GalaxyEngine {
       g.fillRect(0, 0, this.w, this.h);
       g.globalCompositeOperation = "lighter";
     }
-    this.project();
     const c = this.layout.colors;
     for (let i = 0; i < this.layout.n; i++) {
-      const d = this.screen[i * 3 + 2];
-      if (d <= 0) continue;
+      const p = this.starAt(i);
+      if (!p) continue;
       const st = this.states[i];
-      const size = (st > 2.5 ? 7 : st > 1.5 ? 5 : st > 0.5 ? 3.5 : 1.3) * (i === this.hover ? 2 : 1) * Math.min(this.w, this.h) / 520 / d;
+      const size = (st > 2.5 ? 7 : st > 1.5 ? 5 : st > 0.5 ? 3.5 : 1.3) * (i === this.hover ? 2 : 1) * Math.min(this.w, this.h) / 520 / p.depth;
       const twinkle = this.opts.reducedMotion ? 1 : 0.7 + 0.3 * Math.sin(t + i);
       const a = (st > 0.5 ? 0.9 : 0.3 * twinkle) * intro;
       const shade = this.paper
@@ -678,7 +629,7 @@ export class GalaxyEngine {
         : `${c[i * 3] * 255} ${c[i * 3 + 1] * 255} ${c[i * 3 + 2] * 255}`;
       const dim = this.topic < 0 || this.topic === this.layout.topics[i] ? 1 : 0.16;
       g.fillStyle = `rgb(${shade} / ${a * dim})`;
-      g.fillRect(this.screen[i * 3] - size / 2, this.screen[i * 3 + 1] - size / 2, Math.max(1, size), Math.max(1, size));
+      g.fillRect(p.x - size / 2, p.y - size / 2, Math.max(1, size), Math.max(1, size));
     }
     g.globalCompositeOperation = "source-over";
   }

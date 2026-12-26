@@ -120,7 +120,7 @@ export function BookWorld({ page, dark, word }: { page: Page; dark: boolean; wor
   const stamps = useRef<(HTMLButtonElement | null)[]>([]);
   const compass = useRef<HTMLButtonElement>(null);
   const measure = useRef(() => {});
-  const print = (list: WordRef[]) => list.map((w) => ({ id: w.id, word: w.word, level: atlas.cefr[w.cefr], img: atlas.img(w) }));
+  const print = (list: WordRef[]) => list.map((w) => ({ word: w.word, level: atlas.cefr[w.cefr], img: atlas.img(w) }));
   const latest = useRef<Latest>({ atlas, dark, page: shown, print });
   latest.current = { atlas, dark, page: shown, print };
 

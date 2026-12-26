@@ -1,4 +1,5 @@
 import { tr } from "../i18n";
+import { en } from "../i18n/en";
 import type { Atlas, Entry, IndexRow, WordRef } from "./types";
 import { MEDIA } from "./types";
 
@@ -7,37 +8,13 @@ const url = (p: string) => `${BASE}/atlas/${p}`;
 
 interface IndexFile {
   id: string;
-  name: string;
   count: number;
   examples: number;
-  illustrated: number;
   chunk: number;
   topics: [string, string][];
   cefr: string[];
   words: IndexRow[];
 }
-
-const TOPIC_NAMES_EN: Record<string, string> = {
-  education: "Education",
-  work: "Work & Career",
-  technology: "Technology",
-  science: "Science",
-  environment: "Environment",
-  health: "Health",
-  society: "Society",
-  government: "Law & Politics",
-  economy: "Economy",
-  media: "Media",
-  arts: "Arts",
-  travel: "Travel",
-  city: "City Life",
-  nature: "Nature",
-  daily: "Daily Life",
-  emotion: "Emotions",
-  thinking: "Mind & Logic",
-  sport: "Sports",
-  history: "History",
-};
 
 const mediaOf = (ref: WordRef | Entry) => ("m" in ref ? ref.m : ref.media);
 
@@ -81,12 +58,10 @@ export async function loadOpenAtlas(): Promise<Atlas> {
 
   return {
     id: idx.id,
-    name: idx.name,
     kind: "open",
     count: idx.count,
     examples: idx.examples,
-    illustrated: idx.illustrated,
-    topics: idx.topics.map(([slug, name]) => [slug, TOPIC_NAMES_EN[slug] || name]),
+    topics: idx.topics.map(([slug, name]) => [slug, en[`topic_${slug}` as keyof typeof en] ?? name]),
     cefr: idx.cefr,
     words,
     byId,
@@ -153,7 +128,7 @@ function privateWord(w: PrivateWord, order: number, twin: WordRef | undefined, o
 export async function loadPrivateAtlas(open: Atlas | null): Promise<Atlas | null> {
   const res = await fetch("/local/catalog.json", { cache: "no-store" }).catch(() => null);
   if (!res?.ok || !res.headers.get("content-type")?.includes("json")) return null;
-  const cat = (await res.json()) as { id: string; name: string; words: PrivateWord[] };
+  const cat = (await res.json()) as { id: string; words: PrivateWord[] };
   const entries = new Map<string, Entry>();
   const twins = new Map(open?.words.map((o) => [o.word.toLowerCase(), o]) ?? []);
   const words: WordRef[] = cat.words.map((w, order) => {
@@ -165,11 +140,9 @@ export async function loadPrivateAtlas(open: Atlas | null): Promise<Atlas | null
   const pick = (ref: WordRef | Entry) => entries.get(ref.id)?.media;
   return {
     id: cat.id,
-    name: cat.name,
     kind: "private",
     count: words.length,
     examples: [...entries.values()].reduce((n, e) => n + e.ex.length, 0),
-    illustrated: words.filter((w) => w.media & MEDIA.img).length,
     topics: open?.topics ?? [["thinking", tr("topic_general")]],
     cefr: open?.cefr ?? ["A1", "A2", "B1", "B2", "C1", "C2"],
     words,

@@ -1,12 +1,12 @@
 import { isSoftware, linked, lookAt, multiply, perspective, type Linked, type Uniforms } from "../galaxy/engine";
 import { depthOf } from "../atlas/depth";
+import { loadImage } from "../ui/share";
 import { drawRelief, loadDepth } from "../ui/relief";
 import * as geo from "./geometry";
 import { lightAt } from "./light";
 import { BEAM_FS, BEAM_VS, DEPTH_FS, DEPTH_VS, LIT_FS, LIT_VS, SKY_FS, SKY_VS, STAR_FS, STAR_VS } from "./shaders";
 
 export interface Stamp {
-  id: string;
   word: string;
   level: string;
   img: string | null;
@@ -158,14 +158,6 @@ const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 /** Paper springs a little past upright, then settles. */
 const settle = (t: number) => (t >= 1 ? 1 : 1 - Math.exp(-6.5 * t) * Math.cos(t * 9));
 
-const load = (src: string) =>
-  new Promise<HTMLImageElement>((ok, no) => {
-    const i = new Image();
-    i.onload = () => ok(i);
-    i.onerror = () => no(new Error(src));
-    i.src = src;
-  });
-
 /** A perforated stamp with the word's picture. */
 async function stampArt(s: Stamp, i: number) {
   const W = 512;
@@ -175,7 +167,7 @@ async function stampArt(s: Stamp, i: number) {
   g.fillStyle = "#fffaf0";
   g.fillRect(0, 0, W, H);
   const m = 40;
-  const pic = s.img && (await load(s.img).catch(() => null));
+  const pic = s.img && (await loadImage(s.img).catch(() => null));
   g.fillStyle = "#24507a";
   const side = W - 2 * m;
   const far = depthOf(s.img);
@@ -368,7 +360,7 @@ export class BookScene {
   async loadArt() {
     await document.fonts.load('600 40px "Fraunces Variable"').catch(() => undefined);
     const jobs: [string, Promise<TexImageSource>][] = [
-      ...["map", ...CUTS, ...(this.o.noel ? NOEL_CUTS : [])].map((n): [string, Promise<TexImageSource>] => [n, load(`${this.o.art}/${n}.webp`)]),
+      ...["map", ...CUTS, ...(this.o.noel ? NOEL_CUTS : [])].map((n): [string, Promise<TexImageSource>] => [n, loadImage(`${this.o.art}/${n}.webp`)]),
       ...this.o.stamps.slice(0, STAMP_SPOTS.length).map((s, i): [string, Promise<TexImageSource>] => [`stamp${i}`, stampArt(s, i)]),
       ["dial", Promise.resolve(dialArt())],
     ];
@@ -439,9 +431,9 @@ export class BookScene {
     this.wake();
   }
 
-  open(instant = false) {
+  open() {
     this.opening = true;
-    if (instant || this.still) this.openT = 1;
+    if (this.still) this.openT = 1;
     this.wake();
   }
 

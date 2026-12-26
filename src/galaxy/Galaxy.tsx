@@ -189,12 +189,6 @@ function usePointer(canvas: RefObject<HTMLCanvasElement | null>, engine: RefObje
     window.setTimeout(() => openWord(ref.id), 350);
   };
 
-  const onWheel = (e: React.WheelEvent) => {
-    const eng = engine.current;
-    if (!eng) return;
-    zoom(eng, Math.exp(e.deltaY * 0.0012));
-  };
-
   const onLeave = (e: React.PointerEvent) => {
     // A finger leaves as soon as it is lifted, and the card it has just opened has to stay.
     if (e.pointerType !== "mouse") return;
@@ -202,7 +196,7 @@ function usePointer(canvas: RefObject<HTMLCanvasElement | null>, engine: RefObje
     if (engine.current) engine.current.hover = -1;
     setHover(null);
   };
-  return { onPointerMove: onMove, onPointerDown: onDown, onPointerUp: onUp, onPointerCancel: onUp, onPointerLeave: onLeave, onWheel };
+  return { onPointerMove: onMove, onPointerDown: onDown, onPointerUp: onUp, onPointerCancel: onUp, onPointerLeave: onLeave };
 }
 
 /** Session summary: stars light up one after another, then a soft voice line. */
@@ -389,18 +383,16 @@ function Controls({ engine, canvas, layout, lit, onReset }: { engine: RefObject<
 }
 
 export function Galaxy({
-  mode = "full",
+  mode,
   highlight,
   ignite,
-  className = "",
   focus,
 }: {
-  mode?: Mode;
+  mode: Mode;
   /** Words to show as today's gold stars. */
   highlight?: string[];
   /** Light the highlighted stars one by one (session summary). */
   ignite?: boolean;
-  className?: string;
   /** Fly to this word once ready. */
   focus?: string | null;
 }) {
@@ -451,10 +443,13 @@ export function Galaxy({
     // Wheel zoom must not scroll the page while over the galaxy.
     const cv = canvas.current;
     if (!cv || mode !== "full") return;
-    const stop = (e: WheelEvent) => e.preventDefault();
-    cv.addEventListener("wheel", stop, { passive: false });
-    return () => cv.removeEventListener("wheel", stop);
-  }, [mode]);
+    const wheel = (e: WheelEvent) => {
+      e.preventDefault();
+      if (engine.current) zoom(engine.current, Math.exp(e.deltaY * 0.0012));
+    };
+    cv.addEventListener("wheel", wheel, { passive: false });
+    return () => cv.removeEventListener("wheel", wheel);
+  }, [engine, mode]);
 
   const lit = useMemo(() => countLit(layout.ids, cards), [layout, cards]);
   // The counter follows the chosen topic.
@@ -466,14 +461,14 @@ export function Galaxy({
 
   if (mode === "mini")
     return (
-      <div className={`galaxy galaxy-mini ${className}`}>
+      <div className="galaxy galaxy-mini">
         <canvas ref={canvas} aria-hidden="true" />
         {fallback && <span className="galaxy-fallback" />}
       </div>
     );
 
   return (
-    <div className={`galaxy galaxy-full ${className}`}>
+    <div className="galaxy galaxy-full">
       <canvas
         ref={canvas}
         {...pointer}

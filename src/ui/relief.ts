@@ -122,7 +122,6 @@ function studio(): Kit | null {
   }
   return kit;
 }
-export const canRelief = () => !!studio();
 
 /** Prepares a picture piece by piece, so the work can be spread over several frames. */
 function* prepare({ gl, prog }: Kit, img: HTMLImageElement, depth: HTMLImageElement): Generator<undefined, Ready> {
@@ -232,7 +231,7 @@ function drain() {
 /** Give a loaded picture depth. Returns a function that takes it away again. */
 export function relief(fig: HTMLElement, img: HTMLImageElement, src: string) {
   const size = fig.clientWidth;
-  if (size < 96 || !canRelief()) return () => {};
+  if (size < 96 || !studio()) return () => {};
   if (!scrolled) {
     scrolled = 1;
     addEventListener("scroll", () => (scrolled = performance.now()), { passive: true, capture: true });

@@ -10,7 +10,7 @@ import json
 import sys
 import urllib.request
 
-from common import FORGE, load_env, with_retry
+from common import FORGE, eleven_keys, load_env, with_retry
 
 STYLE = "Warm, soft, organic and calm, recorded close and clean, for a beautiful vintage-paper study app. No music bed, no voices."
 UI = {
@@ -33,16 +33,6 @@ AMBIENT = {
     "voyage": "Inside a wooden sailing ship cabin at sea: gentle creaking timbers, soft waves against the hull, calm.",
     "cafe": "A quiet morning cafe without voices: soft clinking cups, espresso machine far away, gentle rain outside.",
 }
-
-
-def keys(env):
-    out = [env["ELEVENLABS_API_KEY"]]
-    from common import SECRETS
-    for p in sorted(SECRETS.glob("elevenlabs-*.key")):
-        k = p.read_text().strip()
-        if k and k not in out:
-            out.append(k)
-    return out
 
 
 def gen(key, name, text, seconds, loop):
@@ -73,7 +63,7 @@ def main():
     ap.add_argument("--variants", type=int, default=3)
     a = ap.parse_args()
     env = load_env()
-    ks = keys(env)
+    ks = eleven_keys(env)
     (FORGE / "sfx").mkdir(parents=True, exist_ok=True)
     only = set(filter(None, a.only.split(",")))
     jobs = []

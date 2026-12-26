@@ -1,6 +1,6 @@
 import type { Atlas, WordRef } from "../atlas/types";
 import { MEDIA } from "../atlas/types";
-import { isNoteId } from "../lib/notes";
+import { findHeadword, isNoteId } from "../lib/notes";
 import { twinOf } from "../lib/spelling";
 import { gap, hashSeed, normalize, shuffle } from "../lib/text";
 import { isMastered, retrievability, review, Rating, type Grade } from "./srs";
@@ -17,14 +17,6 @@ export function newToday(p: Progress) {
   return p.days[dayKey()]?.n ?? 0;
 }
 
-const wordIds = new WeakMap<WordRef[], Map<string, string>>();
-/** Id of the headword spelled `word`; the index is built once per word list. */
-function idOfWord(atlas: Atlas, word: string) {
-  let ids = wordIds.get(atlas.words);
-  if (!ids) wordIds.set(atlas.words, (ids = new Map(atlas.words.map((w) => [normalize(w.word), w.id]))));
-  return ids.get(normalize(word));
-}
-
 /** The learner's unlearned notes first (oldest first), then bookmarked words (oldest bookmark first), then unseen words along the learning path from the learner's level. */
 export function nextNew(atlas: Atlas, p: Progress, settings: Settings, count: number) {
   const out: string[] = [];
@@ -32,7 +24,7 @@ export function nextNew(atlas: Atlas, p: Progress, settings: Settings, count: nu
   // A UK/US twin that was already learned or is already queued would be the same word twice.
   const twinTaken = (w: WordRef) => {
     const twin = twinOf(w.word);
-    const id = twin && idOfWord(atlas, twin);
+    const id = twin && findHeadword(atlas, twin);
     return !!id && taken(id);
   };
   const add = (w: WordRef | undefined) => {

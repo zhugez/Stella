@@ -54,7 +54,6 @@ export interface WordRef {
   id: string;
   word: string;
   zh: string;
-  vi?: string;
   zh_word?: string;
   fr_word?: string;
   ipa: string;
@@ -67,11 +66,9 @@ export interface WordRef {
 
 export interface Atlas {
   id: string;
-  name: string;
   kind: "open" | "private";
   count: number;
   examples: number;
-  illustrated: number;
   topics: [string, string][];
   cefr: string[];
   words: WordRef[];

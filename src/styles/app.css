@@ -4105,9 +4105,6 @@ code {
 .heatmap .h4 {
   background: var(--sage-ink);
 }
-.heatmap .hx {
-  background: transparent;
-}
 .forecast {
   list-style: none;
   margin: 0;
