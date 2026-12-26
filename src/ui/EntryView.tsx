@@ -11,7 +11,7 @@ import { Illustration } from "./Illustration";
 import { editNote, removeNote } from "./NoteSheet";
 import { Speak } from "./Speak";
 import { shareWord } from "./share";
-import { closeWord, openWord } from "../lib/router";
+import { openWord, uncover } from "../lib/router";
 
 export function Highlight({ text, word }: { text: string; word: string }) {
   const parts = splitHighlight(text, word);
@@ -118,10 +118,10 @@ function NotePage({ note, badge, memory }: { note: Note; badge: ReactNode; memor
       <footer className="note-page-foot">
         {memory}
         <div className="entry-actions">
-          <button type="button" className="icon-btn" onClick={() => (closeWord(), editNote(note))} aria-label={t("note_edit")} title={t("note_edit")}>
+          <button type="button" className="icon-btn" onClick={() => editNote(note)} aria-label={t("note_edit")} title={t("note_edit")}>
             <Pencil size={19} />
           </button>
-          <button type="button" className="icon-btn" onClick={() => removeNote(note.id) && closeWord()} aria-label={t("note_delete")} title={t("note_delete")}>
+          <button type="button" className="icon-btn" onClick={() => removeNote(note.id) && uncover()} aria-label={t("note_delete")} title={t("note_delete")}>
             <Trash2 size={19} />
           </button>
         </div>

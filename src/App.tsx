@@ -15,7 +15,7 @@ import { isNoteId, withNotes } from "./lib/notes";
 import { isNoel } from "./lib/noel";
 import { setTheme } from "./lib/motion";
 import { TITLE, wordTitle } from "./lib/route";
-import { closeWord, currentLocation, go, useLocation, useRouterBridge, type Route } from "./lib/router";
+import { currentLocation, go, uncover, useLocation, useRouterBridge, type Route } from "./lib/router";
 
 import { Onboarding } from "./views/Onboarding";
 import { cue } from "./lib/sound";
@@ -316,7 +316,7 @@ function WordSheet({ id }: { id: string | null }) {
     return () => window.removeEventListener("keydown", on);
   }, [id, neighbor]);
   return (
-    <Sheet open={!!id} onClose={closeWord} label={ref ? t("word_entry").replace("{word}", ref.word) : t("entry")} className={id && isNoteId(id) ? "note-paper note-detail-sheet" : undefined} wide>
+    <Sheet open={!!id} onClose={uncover} label={ref ? t("word_entry").replace("{word}", ref.word) : t("entry")} className={id && isNoteId(id) ? "note-paper note-detail-sheet" : undefined} wide>
       {entry ? (
         <EntryView key={entry.id} entry={entry} />
       ) : error ? (

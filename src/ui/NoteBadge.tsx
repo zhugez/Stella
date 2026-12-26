@@ -2,7 +2,7 @@ import { NotebookPen } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useT } from "../i18n";
 import { selectionSentence, selectionWord, unlearnedCount } from "../lib/notes";
-import { closeWord, useLocation } from "../lib/router";
+import { useLocation } from "../lib/router";
 import { useStore } from "../store/store";
 import { noteWord, openNoteSheet } from "./NoteSheet";
 import { sheetOpen } from "./Sheet";
@@ -87,8 +87,6 @@ export function NoteBadge({ page, compact = false, disabled = false }: { page: s
 
   const open = (picked: Picked | null) => {
     remembered.current = null;
-    // A word card and the note sheet never stack, as when a note is edited from its card.
-    if (loc.word) closeWord();
     if (!picked) {
       if (button.current) openNoteSheet({ opener: button.current });
       return;

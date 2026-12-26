@@ -1,9 +1,9 @@
 import { ChevronRight, NotebookPen, Plus, Search } from "lucide-react";
-import { useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useAtlas } from "../atlas/context";
 import { tr, useT, type TranslationKey } from "../i18n";
 import { findHeadword, makeNote, NOTE_LIMITS, NOTE_MAX, noteId } from "../lib/notes";
-import { openWord } from "../lib/router";
+import { coverWithNote, currentLocation, go, uncover } from "../lib/router";
 import { deleteNote, saveNote, store, useStore, type Note } from "../store/store";
 import { Highlight } from "./EntryView";
 import { Sheet } from "./Sheet";
@@ -27,10 +27,14 @@ const POS = ["n.", "v.", "adj.", "adv.", "phr."];
 type NoteView = NoteDraft | { opener: HTMLButtonElement } | null;
 let view: NoteView = null;
 const listeners = new Set<() => void>();
-/** One sheet for the whole app; pass null to close it. */
-export function openNoteSheet(next: NoteView) {
+const show = (next: NoteView) => {
   view = next;
   listeners.forEach((l) => l());
+};
+/** One sheet for the whole app. It never lies over a word card, but Back returns to the card. */
+export function openNoteSheet(next: NonNullable<NoteView>) {
+  if (!view) coverWithNote();
+  show(next);
 }
 export const editNote = (n: Note) => openNoteSheet({ ...n, word: n.w, from: n.id });
 /** Opens the form for a word met in a text, with what the learner has already written about it. */
@@ -45,7 +49,10 @@ export function removeNote(id: string) {
   if (!gone) toast(tr("drill_finish_first"), "warn");
   return gone;
 }
-const closeNoteSheet = () => openNoteSheet(null);
+function closeNoteSheet() {
+  show(null);
+  if (history.state?.note) uncover();
+}
 const useNoteView = () =>
   useSyncExternalStore(
     (l) => {
@@ -55,14 +62,20 @@ const useNoteView = () =>
     () => view,
   );
 
+/** The card takes the place of the sheet. */
 function openNoteCard(id: string) {
-  closeNoteSheet();
-  openWord(id);
+  show(null);
+  go(currentLocation().route, id, true);
 }
 
 export function NoteSheet() {
   const t = useT();
   const active = useNoteView();
+  useEffect(() => {
+    const back = () => show(null);
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, []);
   const notebook = active && "opener" in active;
   return (
     <Sheet key={notebook ? "notebook" : "form"} open={!!active} onClose={closeNoteSheet} label={t(notebook ? "notebook" : "note_title")} className={notebook ? "note-paper notebook-sheet" : "note-paper note-editor-sheet"} returnFocus={notebook ? active.opener : undefined}>
