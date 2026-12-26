@@ -1,5 +1,5 @@
 import { Check, ChevronDown, Link2, LogOut, RefreshCw, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type RefObject } from "react";
 import { api, disown, foreign, sendPoints, sync, useSyncStatus, vacate } from "../account/client";
 import { animalsOf, DAY_MAX, daysLeft, GOAL_EACH, NICK_MAX, standing, TEAM_NAME_MAX, type AccountState, type Member, type Team } from "../account/team";
 import { GOOGLE_CLIENT_ID } from "../config";
@@ -52,18 +52,9 @@ async function catchUp(s: AccountState): Promise<AccountState> {
   return s.team ? sendPoints().catch(() => s) : s;
 }
 
-/** The account, which carries progress from device to device, and the team. */
-export function Account() {
-  const t = useT();
-  const panel = useRef<HTMLElement>(null);
+/** The account, kept up to date; the setter takes the answer to a change. */
+function useAccountState() {
   const [state, setState] = useState<AccountState | "loading" | "offline">("loading");
-  const [code, setCode] = useState(() => new URLSearchParams(location.search).get("join"));
-  const [invite, setInvite] = useState<string | null>(null);
-  /** The animal chosen before there is a team. */
-  const [animal, setAnimal] = useState(-1);
-  /** Runs a change; the answer is the new state. */
-  const run = useCallback((change: Promise<AccountState>) => change.then(setState, explain), []);
-
   useEffect(() => {
     let live = true;
     // Again whenever the page comes back into view: someone may have been let in, or be waiting to be.
@@ -83,20 +74,46 @@ export function Account() {
       document.removeEventListener("visibilitychange", load);
     };
   }, []);
+  return [state, setState] as const;
+}
+
+/** The name of the team someone was invited to by link. */
+function useInvite(code: string | null, panel: RefObject<HTMLElement | null>, onGone: () => void) {
+  const [invite, setInvite] = useState<string | null>(null);
+  const gone = useRef(onGone);
+  gone.current = onGone;
   useEffect(() => {
     if (!code) return;
     let live = true;
     panel.current?.scrollIntoView({ block: "center" });
     api<{ name: string }>("GET", `team?code=${encodeURIComponent(code)}`).then((x) => live && setInvite(x.name), (e: Error) => {
       if (!live) return;
-      setCode(null);
+      gone.current();
       explain(e);
     });
     return () => {
       live = false;
     };
-  }, [code]);
+  }, [code, panel]);
+  return invite;
+}
 
+type Run = (change: Promise<AccountState>) => Promise<void>;
+
+/** The account, which carries progress from device to device, and the team. */
+export function Account() {
+  const t = useT();
+  const panel = useRef<HTMLElement>(null);
+  const [state, setState] = useAccountState();
+  const [code, setCode] = useState(() => new URLSearchParams(location.search).get("join"));
+  const invite = useInvite(code, panel, () => setCode(null));
+  /** The animal chosen before there is a team. */
+  const [animal, setAnimal] = useState(-1);
+  /** Runs a change; the answer is the new state. */
+  const run = useCallback((change: Promise<AccountState>) => change.then(setState, explain), [setState]);
+
+
+  const left = daysLeft(Date.now());
   const known = typeof state === "object" ? state : null;
   const team = known?.signedIn ? known.team : null;
   // Before there is a team, your own animal waits at the foot of the mountain.
@@ -110,12 +127,7 @@ export function Account() {
 
   return (
     <section className="panel team" ref={panel} aria-busy={state === "loading"}>
-      <Race
-        members={crew}
-        title={team?.admitted ? team.name : t("team_title")}
-        lead={team?.admitted ? standingText(team.members) : undefined}
-        note={team?.admitted ? t(daysLeft(Date.now()) === 1 ? "team_last_day" : "team_days_left").replace("{n}", String(daysLeft(Date.now()))) : undefined}
-      />
+      <Race members={crew} {...(team?.admitted ? { title: team.name, lead: standingText(team.members), note: t(left === 1 ? "team_last_day" : "team_days_left").replace("{n}", String(left)) } : { title: t("team_title") })} />
       {state === "offline" && <p className="muted">{t("account_offline")}</p>}
       {pending && <p className="team-invite">{t(team ? "team_invite_leave" : "team_invite").replace("{team}", pending)}</p>}
       {known && !known.signedIn && (
@@ -125,29 +137,38 @@ export function Account() {
         </>
       )}
       {known?.signedIn && !team && <Enter key={pending ?? ""} code={pending && code} animal={animal} shown={animalsOf(crew).get(crew[0].id)!} onAnimal={setAnimal} run={run} />}
-      {team && !team.admitted && (
-        <>
-          <p>{t("team_waiting").replace("{team}", team.name)}</p>
-          <div className="data-actions">
-            <button className="btn btn-ghost" onClick={() => run(api("DELETE", "member"))}>
-              <X size={18} /> {t("team_withdraw")}
-            </button>
-          </div>
-        </>
-      )}
-      {team?.admitted && <Board team={team} run={run} />}
-      {known?.signedIn && (
-        <p className="muted team-account">
-          <SyncLine />{" "}
-          <button className="link" onClick={() => run(sync().catch(() => null).then(() => api("DELETE", "session")))}>
-            {t("account_sign_out")}
-          </button>{" "}
-          <button className="link" onClick={() => confirm(t("account_delete_confirm")) && run(api("DELETE", "account").then((s) => (disown(), s)))}>
-            {t("account_delete")}
-          </button>
-        </p>
-      )}
+      {team && (team.admitted ? <Board team={team} run={run} /> : <Waiting team={team} run={run} />)}
+      {known?.signedIn && <AccountLinks run={run} />}
     </section>
+  );
+}
+
+function Waiting({ team, run }: { team: Team; run: Run }) {
+  const t = useT();
+  return (
+    <>
+    <p>{t("team_waiting").replace("{team}", team.name)}</p>
+    <div className="data-actions">
+      <button className="btn btn-ghost" onClick={() => run(api("DELETE", "member"))}>
+        <X size={18} /> {t("team_withdraw")}
+      </button>
+    </div>
+    </>
+  );
+}
+
+function AccountLinks({ run }: { run: Run }) {
+  const t = useT();
+  return (
+    <p className="muted team-account">
+      <SyncLine />{" "}
+      <button className="link" onClick={() => run(sync().catch(() => null).then(() => api("DELETE", "session")))}>
+        {t("account_sign_out")}
+      </button>{" "}
+      <button className="link" onClick={() => confirm(t("account_delete_confirm")) && run(api("DELETE", "account").then((s) => (disown(), s)))}>
+        {t("account_delete")}
+      </button>
+    </p>
   );
 }
 
@@ -201,9 +222,8 @@ function SignIn({ onCredential }: { onCredential: (credential: string) => void }
   );
 }
 
-/** Join the team of an invitation, or make one. */
-/** `shown` is the animal on the mountain, also while none is chosen. */
-function Enter({ code, animal, shown, onAnimal, run }: { code: string | null; animal: number; shown: number; onAnimal: (n: number) => void; run: (change: Promise<AccountState>) => Promise<void> }) {
+/** Join the team of an invitation, or make one. `shown` is the animal on the mountain, also while none is chosen. */
+function Enter({ code, animal, shown, onAnimal, run }: { code: string | null; animal: number; shown: number; onAnimal: (n: number) => void; run: Run }) {
   const t = useT();
   const [name, setName] = useState("");
   const [nick, setNick] = useState(() => [...store.get().settings.name].slice(0, NICK_MAX).join(""));
@@ -248,7 +268,7 @@ function standingText(members: Member[]) {
   return tr(`team_${s.at}`).replace("{name}", "nick" in s ? s.nick : "").replace("{n}", "n" in s ? s.n.toLocaleString() : "");
 }
 
-function Board({ team, run }: { team: Team; run: (change: Promise<AccountState>) => Promise<void> }) {
+function Board({ team, run }: { team: Team; run: Run }) {
   const t = useT();
   const { members } = team;
   const goal = members.length * GOAL_EACH;

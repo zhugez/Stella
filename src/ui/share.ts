@@ -15,6 +15,14 @@ export function loadImage(src: string) {
   });
 }
 
+export function saveFile(blob: Blob, name: string) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
 function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
   const tokens = /[一-鿿]/.test(text) ? Array.from(text) : text.split(/(\s+)/);
   const lines: string[] = [];
@@ -118,11 +126,7 @@ export async function sharePng(canvas: HTMLCanvasElement, name: string, saved: T
   if (!blob) throw new Error("no blob");
   const file = new File([blob], name, { type: "image/png" });
   if (navigator.canShare?.({ files: [file] })) return void (await navigator.share({ files: [file], title }).catch(() => null));
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  saveFile(blob, name);
   toast(tr(saved), "ok");
 }
 

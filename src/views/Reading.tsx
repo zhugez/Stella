@@ -11,6 +11,7 @@ import { go, openWord } from "../lib/router";
 import { shuffle, splitHighlight } from "../lib/text";
 import { readingKey, readingStore, useReadingProgress, type ReadingAttempt } from "../store/reading";
 import { noteWord } from "../ui/NoteSheet";
+import { saveFile } from "../ui/share";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -221,10 +222,7 @@ function Reader({ passage: p, voice }: { passage: ReadingPassage; voice: Voice }
     if (new URLSearchParams(location.search).has("w")) assist();
     return () => window.removeEventListener("stella:dictionary", assist);
   }, [p, supported]);
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([readingStore.export()], { type: "application/json" }));
-    const a = document.createElement("a"); a.href = url; a.download = "stella-reading-backup.json"; a.click(); URL.revokeObjectURL(url);
-  };
+  const download = () => saveFile(new Blob([readingStore.export()], { type: "application/json" }), "stella-reading-backup.json");
   if (p.author) return <section className="panel passage"><h2>{p.title}</h2><p role="status">{t("reading_quarantined")}</p></section>;
   return <section className="panel passage">
     <h2>{p.title}</h2>
