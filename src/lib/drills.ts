@@ -213,7 +213,9 @@ export function familyQuestion(
 
   const own = [...family.filter((m) => m.pos !== chosen.pos).map((m) => m.word), ...(targetPos !== chosen.pos ? [target.w] : [])];
   const others = pool.filter((e) => e.id !== target.id).flatMap((e) => parseFamily(e).filter((m) => m.pos !== chosen.pos).map((m) => m.word));
-  const distractors = firstThree([...shuffle(own, seed + 7), ...shuffle(others, seed + 11)], [key(chosen.word)]);
+  // Another member or sense of the word may be the asked part of speech too: "use" is a noun as much as "user".
+  const right = [...family, ...target.senses.map((s) => ({ word: target.w, pos: s.pos.replace(/\.$/, "") }))].filter((m) => m.pos === chosen.pos).map((m) => key(m.word));
+  const distractors = firstThree([...shuffle(own, seed + 7), ...shuffle(others, seed + 11)], right);
   if (distractors.length < 3) return null;
   return { pos: chosen.pos, answer: chosen.word, options: shuffle([chosen.word, ...distractors], seed + 13), family };
 }

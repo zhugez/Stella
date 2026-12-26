@@ -270,7 +270,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ty
   const started = useRef<number | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const e = entries[i];
-  const target = mode === "cloze" ? (clozeTarget(e) ?? e.w) : mode === "word" ? e.w : e.ex[0].en;
+  const target = mode === "cloze" ? (clozeTarget(e) ?? e.w) : mode === "word" ? e.w.split("/")[0] : e.ex[0].en;
 
   const heard = mode === "dictation" || mode === "cloze";
   const listen = () => play(atlas.audio(e, "ex"), e.ex[0].en, settings.accent);
@@ -577,6 +577,7 @@ function WriteRound({ entries, onExit, onAgain }: RoundProps) {
           )}
         </div>
         <textarea
+          key={i}
           className="write-input"
           rows={3}
           value={value}

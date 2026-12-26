@@ -32,7 +32,9 @@ export function headwordPattern(word: string) {
 }
 
 export function splitHighlight(sentence: string, word: string): [string, string, string] | null {
-  const m = headwordPattern(word).exec(sentence);
+  const loose = headwordPattern(word);
+  // The word itself before a longer one: "so", not the "soup" ahead of it.
+  const m = [...sentence.matchAll(new RegExp(loose, "gi"))].find((x) => x[0].toLowerCase() === word.trim().toLowerCase()) ?? loose.exec(sentence);
   if (!m) return null;
   return [sentence.slice(0, m.index), m[0], sentence.slice(m.index + m[0].length)];
 }

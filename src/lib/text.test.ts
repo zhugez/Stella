@@ -32,3 +32,7 @@ test("splits Vietnamese collocations and omits legacy Chinese translations", () 
   assert.deepEqual(splitPair(" in principle｜ về nguyên tắc "), { en: "in principle", zh: "về nguyên tắc", vi: "về nguyên tắc" });
   assert.deepEqual(splitPair("in principle｜原则上"), { en: "in principle", zh: "", vi: "" });
 });
+
+test("the word itself is blanked before a longer one that starts the same", () => {
+  assert.equal(gap("The soup was so hot that I had to wait.", "so")?.before, "The soup was ");
+});

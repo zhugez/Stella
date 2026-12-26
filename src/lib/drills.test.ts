@@ -258,3 +258,17 @@ test("a listening blank ignores case, outer punctuation, typography and UK/US sp
   for (const [input, answer] of [["  Reduce. ", "reduce"], ["“color”", "colour"], ["organise", "organize"], ["o’clock", "o'clock"], ["P.M", "p.m."], ["check‑out", "check-out"]]) assert.ok(gapCorrect(input, answer), input);
   for (const [input, answer] of [["", "reduce"], ["...", "reduce"], ["reduces", "reduce"], ["check", "cheque"]]) assert.ok(!gapCorrect(input, answer), input);
 });
+
+test("no family question in the whole atlas has two right answers", () => {
+  const dir = "public/atlas/entries/";
+  const all = readdirSync(dir).flatMap((f) => JSON.parse(readFileSync(dir + f, "utf8")) as Entry[]);
+  let asked = 0;
+  all.forEach((e, i) => {
+    const q = familyQuestion(e, all.slice(Math.max(0, i - 5), i + 5), hashSeed(e.id));
+    if (!q) return;
+    asked++;
+    const right = [...q.family, ...e.senses.map((s) => ({ word: e.w, pos: s.pos.replace(".", "") }))].filter((m) => m.pos === q.pos).map((m) => m.word.toLowerCase());
+    assert.deepEqual(q.options.filter((o) => right.includes(o.toLowerCase())), [q.answer], e.id);
+  });
+  assert.ok(asked > 4900, String(asked));
+});
