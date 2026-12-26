@@ -2,9 +2,9 @@ import { ChevronRight, NotebookPen, Plus, Search } from "lucide-react";
 import { useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useAtlas } from "../atlas/context";
 import { tr, useT, type TranslationKey } from "../i18n";
-import { findHeadword, makeNote, NOTE_LIMITS } from "../lib/notes";
+import { findHeadword, makeNote, NOTE_LIMITS, noteId } from "../lib/notes";
 import { openWord } from "../lib/router";
-import { deleteNote, saveNote, useStore, type Note } from "../store/store";
+import { deleteNote, saveNote, store, useStore, type Note } from "../store/store";
 import { Highlight } from "./EntryView";
 import { Sheet } from "./Sheet";
 import { Speak } from "./Speak";
@@ -33,6 +33,11 @@ export function openNoteSheet(next: NoteView) {
   listeners.forEach((l) => l());
 }
 export const editNote = (n: Note) => openNoteSheet({ ...n, word: n.w, from: n.id });
+/** Opens the form for a word met in a text, with what the learner has already written about it. */
+export function noteWord(word: string, ctx: string, src?: string) {
+  const old = store.get().progress.notes.find((n) => n.id === noteId(word));
+  openNoteSheet({ word, vi: old?.vi, en: old?.en, example: old?.example, pos: old?.pos, ctx, src, from: old?.id });
+}
 /** Asks first. False if the note stays. */
 export function removeNote(id: string) {
   if (!confirm(tr("note_delete_confirm"))) return false;

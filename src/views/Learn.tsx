@@ -220,26 +220,46 @@ function Prompt({ step, entry, refw, answered, pictured, second, cloze, gapped }
   }
 }
 
+/** What follows from a question and its word: the sentence, the answer to type, and which side of the card shows. */
+function layOut(step: QuizStep, entry: Entry, atlas: Atlas, answered: boolean) {
+  const idx = exIndex(step, entry, atlas);
+  const example: Example | undefined = entry.ex[idx];
+  const sentence = example ? gap(example.en, entry.w) : null;
+  const typed = step.kind === "spell" || step.kind === "dictation";
+  const meanings = step.kind === "meaning" || step.kind === "listen";
+  const pictured = !step.plain && ((step.kind === "picture" && idx === 0) || step.kind === "spell");
+  return {
+    second: idx === 1,
+    example,
+    sentence,
+    typed,
+    meanings,
+    pictured,
+    // The answer turns the card over to its picture, unless the prompt is a sentence that is now complete.
+    turned: answered && !pictured && (meanings || typed),
+    // Dictation types the form heard in the sentence; without a gap it falls back to the headword.
+    target: step.kind === "dictation" && sentence ? sentence.hidden : entry.w,
+  };
+}
+
 function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
+  const { entry } = useEntry(step.id);
+  const elapsed = useStepTimer();
+  return entry ? <Question step={step} session={session} entry={entry} elapsed={elapsed} /> : <span className="spinner" />;
+}
+
+function Question({ step, session, entry, elapsed }: { step: QuizStep; session: ActiveSession; entry: Entry; elapsed: () => number }) {
   const atlas = useAtlas();
   const ref = atlas.byId.get(step.id)!;
-  const { entry } = useEntry(step.id);
   const settings = useStore((s) => s.settings);
   const pending = session.pending;
-  const elapsed = useStepTimer();
   const [hints, setHints] = useState(0);
   const options = useMemo(() => (step.options ?? []).map((id) => atlas.byId.get(id)!).filter(Boolean), [atlas, step.options]);
-  const typed = step.kind === "spell" || step.kind === "dictation";
-
-  const idx = entry ? exIndex(step, entry, atlas) : 0;
-  const example = entry?.ex[idx];
-  const sentence = entry && example ? gap(example.en, entry.w) : null;
-  // Dictation types the form heard in the sentence; without a gap it falls back to the headword.
-  const target = step.kind === "dictation" && sentence ? sentence.hidden : (entry?.w ?? "");
+  const { second, example, sentence, typed, meanings, pictured, turned, target } = layOut(step, entry, atlas, !!pending);
 
   const submit = useCallback(
     (value: string, correct: boolean) => {
-      if (pending || !entry) return;
+      if (pending) return;
       const ms = elapsed() * 1000;
       // Two or more hints mean the word was not remembered, even when the typed answer is right.
       const ok = correct && hints < 2;
@@ -262,7 +282,7 @@ function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
   }, [elapsed, step]);
 
   useEffect(() => {
-    if (step.kind === "listen" && entry && !pending) void play(atlas.audio(entry, settings.accent), entry.w, settings.accent);
+    if (step.kind === "listen" && !pending) void play(atlas.audio(entry, settings.accent), entry.w, settings.accent);
   }, [step.kind, entry, atlas, settings.accent, pending]);
 
   const keys: Record<string, () => void> = {};
@@ -274,17 +294,12 @@ function Quiz({ step, session }: { step: QuizStep; session: ActiveSession }) {
   }
   useKeys(keys);
 
-  if (!entry) return <span className="spinner" />;
-  const meanings = step.kind === "meaning" || step.kind === "listen";
-  const pictured = !step.plain && ((step.kind === "picture" && idx === 0) || step.kind === "spell");
-  // The answer turns the card over to its picture, unless the prompt is a sentence that is now complete.
-  const turned = !!pending && !pictured && (meanings || typed);
   const cloze = <div className="cloze-block">{sentence ? <Cloze sentence={sentence} shown={!!pending} /> : <p className="cloze" lang="en">{senseText(entry, entry.senses[0])}</p>}</div>;
 
   return (
     <div className={`quiz quiz-${step.kind} ${pending ? (pending.correct ? "is-right" : "is-wrong") : ""}`}>
       <section className={`prompt ${turned ? "is-flipped" : ""}`}>
-        <Prompt step={step} entry={entry} refw={ref} answered={!!pending} pictured={pictured || turned} second={idx === 1} cloze={cloze} gapped={!!sentence} />
+        <Prompt step={step} entry={entry} refw={ref} answered={!!pending} pictured={pictured || turned} second={second} cloze={cloze} gapped={!!sentence} />
       </section>
 
       <div className="quiz-side">

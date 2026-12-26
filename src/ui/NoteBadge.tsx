@@ -1,10 +1,10 @@
 import { NotebookPen } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useT } from "../i18n";
-import { noteId, selectionSentence, selectionWord, unlearnedCount } from "../lib/notes";
+import { selectionSentence, selectionWord, unlearnedCount } from "../lib/notes";
 import { closeWord, useLocation } from "../lib/router";
-import { store, useStore } from "../store/store";
-import { openNoteSheet } from "./NoteSheet";
+import { useStore } from "../store/store";
+import { noteWord, openNoteSheet } from "./NoteSheet";
 import { sheetOpen } from "./Sheet";
 
 /** A selection read from the page: pressing the badge can clear it, so it is captured beforehand. */
@@ -75,8 +75,7 @@ export function NoteBadge({ page, compact = false, disabled = false }: { page: s
       if (button.current) openNoteSheet({ opener: button.current });
       return;
     }
-    const old = store.get().progress.notes.find((n) => n.id === noteId(picked.word));
-    openNoteSheet({ word: picked.word, vi: old?.vi, en: old?.en, example: old?.example, pos: old?.pos, ctx: picked.ctx, src: picked.title ?? page, from: old?.id });
+    noteWord(picked.word, picked.ctx, picked.title ?? page);
   };
 
   useEffect(() => {
