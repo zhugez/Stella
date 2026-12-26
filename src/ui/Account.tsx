@@ -305,7 +305,7 @@ function Board({ team, run }: { team: Team; run: Run }) {
         </ul>
       )}
       <div className="team-goal">
-        <p>{t(total >= goal ? "team_goal_met" : "team_goal").replace("{n}", total.toLocaleString()).replace("{goal}", goal.toLocaleString())}</p>
+        <p>{t(total >= goal ? "team_goal_met" : "team_goal").replace("{n}", total.toLocaleString()).replaceAll("{goal}", goal.toLocaleString())}</p>
         <button className="btn btn-primary" onClick={share}>
           <Link2 size={18} /> {t("team_share")}
         </button>

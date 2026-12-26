@@ -5368,7 +5368,6 @@ a:hover .mark-needle,
   display: block;
   width: 100%;
   height: 100%;
-  touch-action: none;
   outline: none;
 }
 .galaxy-full {
@@ -5377,6 +5376,7 @@ a:hover .mark-needle,
   color: var(--ink);
 }
 .galaxy-full canvas {
+  touch-action: none;
   cursor: grab;
 }
 .galaxy-full canvas:active {

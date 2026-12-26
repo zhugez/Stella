@@ -1,5 +1,5 @@
 import { CornerDownLeft, Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Atlas, WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
 import { useT } from "../i18n";
@@ -37,6 +37,8 @@ export function Palette({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const results = useMemo(() => searchAtlas(atlas, q, 30), [atlas, q]);
+  const [before] = useState(() => document.activeElement as HTMLElement | null);
+  useEffect(() => () => before?.focus({ preventScroll: true }), [before]);
   const pick = (w: WordRef) => {
     onClose();
     openWord(w.id);
@@ -55,14 +57,14 @@ export function Palette({ onClose }: { onClose: () => void }) {
               setSel(0);
             }}
             onKeyDown={(e) => {
-              if (e.key === "Escape") onClose();
-              if (e.key === "ArrowDown") {
+              if (e.key === "Escape" && !e.nativeEvent.isComposing) onClose();
+              // The field is the only stop in here; the page behind is not one.
+              if (e.key === "Tab") e.preventDefault();
+              if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                 e.preventDefault();
-                setSel((s) => Math.min(results.length - 1, s + 1));
-              }
-              if (e.key === "ArrowUp") {
-                e.preventDefault();
-                setSel((s) => Math.max(0, s - 1));
+                const next = Math.max(0, Math.min(results.length - 1, sel + (e.key === "ArrowDown" ? 1 : -1)));
+                setSel(next);
+                document.getElementById(`pal-${results[next]?.id}`)?.scrollIntoView({ block: "nearest" });
               }
               if (e.key === "Enter" && results[sel]) pick(results[sel]);
             }}
