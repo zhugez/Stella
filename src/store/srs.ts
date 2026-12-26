@@ -58,9 +58,10 @@ const fromCard = (c: Card, seen: number): CardState => ({
 });
 
 export function review(prev: CardState | undefined, grade: Grade, now: number, retention = 0.9): CardState {
-  const card = prev ? toCard(prev) : createEmptyCard(new Date(now));
-  const next = scheduler(retention).next(card, new Date(now), grade).card;
-  return fromCard(next, prev?.seen ?? now);
+  // After the last review even if this clock is behind the one that wrote it: ts-fsrs throws at a review from an earlier day, and of two copies of a card the later one is kept.
+  const at = new Date(Math.max(now, (prev?.last ?? 0) + 1));
+  const card = prev ? toCard(prev) : createEmptyCard(at);
+  return fromCard(scheduler(retention).next(card, at, grade).card, prev?.seen ?? now);
 }
 
 /** Next interval for each grade, for button labels. */

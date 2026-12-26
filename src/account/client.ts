@@ -68,7 +68,12 @@ const serverFor = (user: string): Server => ({
 });
 
 const meta = (): Meta | null => JSON.parse(localStorage.getItem(META) ?? "null");
-const read = (): Local => ({ progress: store.get().progress, settings: shared(store.get().settings), reading: readingStore.status().progress });
+/** Refuses while readings cannot be read or kept: what is here would replace the account's copy. */
+function read(): Local {
+  const { progress: reading, error } = readingStore.status();
+  if (error) throw new Error("storage");
+  return { progress: store.get().progress, settings: shared(store.get().settings), reading };
+}
 /** While a merge is written, so that it does not count as something new to send. */
 let applying = false;
 function apply(next: Local) {
@@ -77,16 +82,28 @@ function apply(next: Local) {
     store.progress(() => next.progress);
     store.settings(next.settings);
     flush();
-    readingStore.adopt(next.reading);
   } finally {
     applying = false;
   }
   // The merge has to be on disk before the note that it was made.
   if (store.get().saveError) throw new Error("storage");
 }
+function adopt(reading: Local["reading"]) {
+  applying = true;
+  try {
+    readingStore.adopt(reading);
+  } finally {
+    applying = false;
+  }
+}
 const device = {
   read,
-  apply,
+  apply(next: Local) {
+    // Readings first: were they to fail after the rest, the next merge would count the same days twice.
+    adopt(next.reading);
+    read();
+    apply(next);
+  },
   meta,
   // A reset may have come in while a request was under way.
   keep: (m: Meta) => localStorage.setItem(META, JSON.stringify({ ...m, reset: Math.max(m.reset, meta()?.reset ?? 0) })),
@@ -131,7 +148,9 @@ export const foreign = (id: string) => (meta()?.user ?? id) !== id;
 /** Empties this device, for someone else to take over. Until that has worked it stays with its old account, which refuses to sync with the new one. */
 export const vacate = () =>
   alone(async () => {
-    apply({ progress: emptyProgress(DATASET), settings: shared(store.get().settings), reading: { version: 1, attempts: {} } });
+    const reading: Local["reading"] = { version: 1, attempts: {} };
+    apply({ progress: emptyProgress(DATASET), settings: shared(store.get().settings), reading });
+    adopt(reading);
     if (Object.keys(readingStore.status().progress.attempts).length) throw new Error("storage");
     localStorage.removeItem(META);
   });

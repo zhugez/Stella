@@ -329,6 +329,12 @@ export function flush() {
 if (typeof window !== "undefined") {
   window.addEventListener("pagehide", flush);
   document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && flush());
+  // A page brought back by Back heard nothing from the pages after it, and would write its old copy over theirs.
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted || !loadedId || state.saveError) return;
+    state = { ...state, settings: sanitizeSettings(read(SETTINGS_KEY)) };
+    store.useDataset(loadedId);
+  });
   // Another tab saved: adopt its data instead of keeping a stale copy.
   window.addEventListener("storage", (e) => {
     if (!e.newValue) return;
