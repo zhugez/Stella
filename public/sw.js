@@ -62,7 +62,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (req.headers.has("range")) return;
-  const isShell = req.mode === "navigate" || url.pathname.endsWith("/index.json") || /\/atlas\/(entries|reading)\//.test(url.pathname);
+  const isShell = req.mode === "navigate" || url.searchParams.has("_rsc") || url.pathname.endsWith("/index.json") || /\/atlas\/(entries|reading)\//.test(url.pathname);
   if (isShell) {
     event.respondWith(
       fetch(req)
