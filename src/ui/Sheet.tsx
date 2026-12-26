@@ -30,16 +30,17 @@ export function Sheet({
     const prev = returnFocus ?? (document.activeElement as HTMLElement | null);
     const onKey = (e: KeyboardEvent) => {
       // The search can lie over a sheet; Escape closes only what is on top.
-      if (e.key === "Escape" && !(e.target as Element).closest(".palette")) {
+      // While characters are being composed, Escape only drops them.
+      if (e.key === "Escape" && !e.isComposing && !(e.target as Element).closest(".palette")) {
         e.preventDefault();
         onClose();
       }
       if (e.key === "Tab" && panel.current) {
-        const f = panel.current.querySelectorAll<HTMLElement>('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+        const f = [...panel.current.querySelectorAll<HTMLElement>('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter((x) => !x.matches(":disabled"));
         if (!f.length) return;
         const first = f[0];
         const last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === panel.current)) {
           e.preventDefault();
           last.focus();
         } else if (!e.shiftKey && document.activeElement === last) {

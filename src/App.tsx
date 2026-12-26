@@ -219,10 +219,12 @@ function Shell({ children }: { children: ReactNode }) {
     const on = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       const typing = t.tagName === "INPUT" || t.tagName === "TEXTAREA";
+      // The word it finds would open under a note in use, and Escape would then drop both.
+      const noting = !!document.querySelector(".note-editor-sheet, .notebook-sheet");
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setPalette((p) => !p);
-      } else if (e.key === "/" && !typing && !focus) {
+        setPalette((p) => !p && !noting);
+      } else if (e.key === "/" && !typing && !focus && !noting) {
         e.preventDefault();
         setPalette(true);
       }

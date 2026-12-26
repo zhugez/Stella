@@ -2,7 +2,7 @@ import { ChevronRight, NotebookPen, Plus, Search } from "lucide-react";
 import { useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useAtlas } from "../atlas/context";
 import { tr, useT, type TranslationKey } from "../i18n";
-import { findHeadword, makeNote, NOTE_LIMITS, noteId } from "../lib/notes";
+import { findHeadword, makeNote, NOTE_LIMITS, NOTE_MAX, noteId } from "../lib/notes";
 import { openWord } from "../lib/router";
 import { deleteNote, saveNote, store, useStore, type Note } from "../store/store";
 import { Highlight } from "./EntryView";
@@ -209,7 +209,12 @@ function NoteForm({ draft: d }: { draft: NoteDraft }) {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!ready) return;
-    if (saveNote(makeNote(word, fields.vi, d.ctx, d.src, fields.pos, fields), d.from)) {
+    const note = makeNote(word, fields.vi, d.ctx, d.src, fields.pos, fields);
+    const { notes } = store.get().progress;
+    const taken = note.id !== d.from && notes.some((n) => n.id === note.id);
+    if (taken && !confirm(t("note_replace_confirm"))) return;
+    if (!d.from && !taken && notes.length >= NOTE_MAX) return toast(t("note_limit").replace("{n}", NOTE_MAX.toLocaleString()), "warn");
+    if (saveNote(note, d.from)) {
       closeNoteSheet();
       toast(t("note_saved"), "ok");
     } else toast(t("drill_finish_first"), "warn");

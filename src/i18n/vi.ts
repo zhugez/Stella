@@ -641,6 +641,8 @@ export const vi: Record<keyof typeof en, string> = {
   note_chip: "Từ ghi chú",
   note_edit: "Sửa",
   note_delete: "Xóa",
+  note_replace_confirm: "Bạn đã có ghi chú cho từ này. Thay bằng ghi chú mới?",
+  note_limit: "Bạn đã có {n} ghi chú, mức tối đa Stella giữ được. Hãy xóa bớt trước.",
   note_delete_confirm: "Xóa từ này và lịch sử ôn của nó?",
   notes_title: "Từ ghi chú",
   notes_empty: "Khi đọc, bấm vào từ bạn chưa biết để ghi chú.",

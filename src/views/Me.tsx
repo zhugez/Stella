@@ -88,7 +88,7 @@ function Name() {
         aria-label={t("your_name")}
         onBlur={(e) => commitName(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key !== "Escape") return;
+          if (e.key !== "Escape" || e.nativeEvent.isComposing) return;
           e.currentTarget.value = name; // Losing the focus saves what the field holds.
           commitName(name, true);
         }}

@@ -640,6 +640,8 @@ export const en = {
   note_chip: "Your note",
   note_edit: "Edit",
   note_delete: "Delete",
+  note_replace_confirm: "You already have a note for this word. Replace it?",
+  note_limit: "You have {n} notes, which is the most Stella can keep. Delete one first.",
   note_delete_confirm: "Delete this word and its review history?",
   notes_title: "Your words",
   notes_empty: "Tap an unknown word while reading to note it.",
