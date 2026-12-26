@@ -14,11 +14,8 @@ JOBS = {
     "hero": (WIDE, "A whimsical vintage explorer's atlas spread open on a desk; out of its pages rise tiny landmarks that are everyday objects - a teacup lighthouse, a pencil tower, a book bridge, an apple hill, a paper-boat harbour - connected by a dotted travel route, with a small compass and a hot-air balloon drifting above. Wide panoramic composition with calm sky space on the left half."),
     "og": (WIDE, "A grand illustrated fantasy map of an island continent shaped like an open book, with tiny regions of mountains, forests, a city, a harbour, a university and a lighthouse, a dotted route winding across it, a compass rose in a corner, sea with gentle waves around it. Leave a large calm area of empty cream sky at the top left."),
     "empty": ("1024x1024", "A small friendly fox explorer sitting on a suitcase, studying a folded map under a lantern, cozy and quiet."),
-    "done": ("1024x1024", "A tiny explorer planting a terracotta flag on top of a small round hill at sunset, birds flying, sense of accomplishment."),
-    "night": ("1024x1024", "A small cabin window at night with a desk lamp glowing over an open notebook, a cup of tea and stars outside."),
     "typing": ("1024x1024", "A charming vintage typewriter on a desk with a sheet of blank paper rolling out and tiny paper birds flying from it."),
     "listen": ("1024x1024", "A large old gramophone horn with gentle sound waves flowing out like ribbons and small birds following them."),
-    "data": ("1024x1024", "An open wooden card-catalogue drawer filled with neat index cards, with a magnifying glass resting beside it."),
 }
 TOPIC_SCENES = {
     "education": "a stack of books with a graduation cap and an apple on top",

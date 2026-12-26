@@ -13,9 +13,7 @@ UI = {
     "flip": "flip-1",
     "page": "page-2",
     "complete": "complete-1",
-    "streak": "streak-2",
     "start": "start-0",
-    "tap": "tap-0",
     "key": "key-0",
 }
 AMBIENT = {

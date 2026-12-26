@@ -6,7 +6,7 @@ import { store } from "../store/store";
  */
 const BASE = `${import.meta.env.BASE_URL}sfx/`;
 
-export type Cue = "correct" | "wrong" | "flip" | "page" | "complete" | "streak" | "start" | "tap" | "key" | "twinkle" | "fly" | "ignite";
+export type Cue = "correct" | "wrong" | "flip" | "page" | "complete" | "start" | "key" | "twinkle" | "fly" | "ignite";
 export const AMBIENCE = ["stars", "rain", "sea", "forest", "fire", "voyage", "cafe"] as const;
 export type AmbienceId = (typeof AMBIENCE)[number];
 
@@ -16,9 +16,7 @@ const CUE_GAIN: Record<Cue, number> = {
   flip: 0.45,
   page: 0.4,
   complete: 0.6,
-  streak: 0.5,
   start: 0.5,
-  tap: 0.3,
   key: 0.18,
   twinkle: 0.22,
   fly: 0.4,

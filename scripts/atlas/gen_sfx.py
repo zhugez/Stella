@@ -20,9 +20,7 @@ UI = {
     "flip": (0.6, "A single crisp but soft paper card being flipped over on a desk, quick."),
     "page": (0.9, "One gentle turn of a thick old book page, soft paper swish."),
     "complete": (2.2, "A short warm celebratory flourish: four ascending celesta and marimba notes ending on a soft shimmering chord, like finishing a journey."),
-    "streak": (1.4, "A tiny sparkle of small glass bells, a cheerful milestone cue, light and short."),
     "start": (1.2, "A soft whoosh of a map unrolling followed by one warm low chime, the beginning of a journey."),
-    "tap": (0.5, "A single very soft pencil tap on a wooden desk, extremely short."),
     "key": (0.5, "One soft vintage typewriter key press, muted and pleasant, single click."),
 }
 AMBIENT = {
