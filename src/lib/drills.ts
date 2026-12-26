@@ -226,7 +226,9 @@ export type SentenceCheck = { ok: boolean; reason: "short" | "missing" | "copied
 export function sentenceCheck(input: string, target: Entry): SentenceCheck {
   const reason = (r: SentenceCheck["reason"]): SentenceCheck => ({ ok: r === "ok", reason: r });
   if (input.trim().split(/\s+/).filter(Boolean).length < 5) return reason("short");
-  if (!headwordPattern(target.w).test(input)) return reason("missing");
+  const words = input.toLowerCase().match(/[a-z]+/g) ?? [];
+  // The pattern misses "making" for "make", and reads "cheque/check" as one word.
+  if (!target.w.split("/").some((w) => headwordPattern(w).test(input) || words.some((x) => baseForms(x).includes(w.toLowerCase())))) return reason("missing");
   const n = normalize(input);
   if (target.ex.slice(0, 2).some((x) => normalize(x.en) === n)) return reason("copied");
   return reason("ok");

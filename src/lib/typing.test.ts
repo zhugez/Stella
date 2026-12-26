@@ -44,6 +44,13 @@ test("case and equivalent smart punctuation are accepted, punctuation is still r
   assert.equal(clean("Ａ—Ｂ"), "A-B");
 });
 
+test("accents may be left out, as on a plain English keyboard", () => {
+  assert.ok(isComplete("The cafe is open.", "The café is open."));
+  assert.ok(isComplete("The café is open.", "The cafe\u0301 is open."));
+  assert.deepEqual(typingDelta("caf", "cafe", "café"), { total: 1, correct: 1 });
+  assert.equal(clean("café").length, 4);
+});
+
 test("IME commits or multi-character replacements are assessed as one insertion", () => {
   assert.deepEqual(typingDelta("", "hello", "hello"), { total: 5, correct: 5 });
   assert.deepEqual(typingDelta("hel", "hello", "hello"), {

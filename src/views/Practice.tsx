@@ -8,6 +8,7 @@ import { clozeTarget, collocationQuestion, familyQuestion, gapCorrect, listening
 import { hasDeviceVoice, play, stopAudio } from "../lib/audio";
 import { useT, type TranslationKey } from "../i18n";
 import { cue } from "../lib/sound";
+import { isNoteId } from "../lib/notes";
 import { gap, hashSeed, ipaOf, shuffle, type Side, sideOf, splitPair, viText } from "../lib/text";
 import { correctCharacterCount, hidesAnswer, isComplete, maskChar, same, typingDelta, typingMetrics } from "../lib/typing";
 import { store, useStore } from "../store/store";
@@ -16,6 +17,7 @@ import { Highlight } from "../ui/EntryView";
 import { Illustration } from "../ui/Illustration";
 import { Options } from "../ui/Options";
 import { Speak } from "../ui/Speak";
+import { toast } from "../ui/Toast";
 import { useKeys } from "../ui/useKeys";
 
 type ChoiceMode = "collocation" | "paraphrase" | "family";
@@ -82,9 +84,10 @@ export function Practice() {
   }, [atlas, progress.cards, progress.mistakes, progress.bookmarks, source, startLevel]);
 
   const start = async () => {
-    const ids = shuffle(pool.slice(0, 60), hashSeed(String(Date.now()))).slice(0, 10);
+    const ids = shuffle(source === "recent" ? pool.slice(0, 60) : pool, hashSeed(String(Date.now()))).slice(0, 10);
     const entries = (await prefetch(atlas, ids)).filter((e): e is Entry => !!e && (USABLE[mode] ?? hasExample)(e));
     if (entries.length) setRound({ entries, key: Date.now() });
+    else toast(t("no_questions_note"), "warn");
   };
 
   if (round) {
@@ -160,10 +163,12 @@ function PracticeSide({ mode, words }: { mode: Mode; words: number }) {
             {!note && <small>WPM</small>}
           </dd>
         </div>
-        <div>
-          <dt>{t("completed_rounds")}</dt>
-          <dd>{typing.length}</dd>
-        </div>
+        {!note && (
+          <div>
+            <dt>{t("completed_rounds")}</dt>
+            <dd>{typing.length}</dd>
+          </div>
+        )}
       </dl>
       <p className="muted">{note ? t(note) : t("wpm_note")}</p>
     </section>
@@ -231,6 +236,7 @@ function useReplayKey(replay: () => void, on = true) {
 /** What the text to type means, in the languages of the pair. */
 function meaningOf(e: Entry, mode: TypeMode, side: Side) {
   const text = mode === "word" ? e.senses[0] : e.ex[0];
+  if (mode === "word" && isNoteId(e.id)) return viText(text) || text.en;
   const vi = text.vi || "";
   if (side === "zh") return `${(mode === "word" && e.zh_word) || text.zh} · ${vi}`;
   if (mode !== "word") return viText(text);
@@ -333,7 +339,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: RoundProps & { mode: Ty
       <section className="typing-stage" onClick={() => input.current?.focus()}>
         {mode === "word" && (
           <div className="typing-cue">
-            <Illustration src={atlas.img(e)} word={e.w} topic={0} eager />
+            <Illustration src={atlas.img(e)} word={masked ? "" : e.w} topic={0} eager />
             <p>
               <span className="pos">{e.senses[0].pos}</span> {meaning}
             </p>

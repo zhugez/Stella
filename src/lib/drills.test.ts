@@ -186,6 +186,12 @@ test("family question needs another POS and three distractors", () => {
   assert.equal(familyQuestion(word("strong", { fam: ["strength (n.)"] }), pool, 1), null);
 });
 
+test("sentence check accepts every regular form of the word", () => {
+  for (const [w, s] of [["make", "My mother is making a cake"], ["use", "She was using my old phone"], ["die", "The plants are dying without water"], ["shelf", "Put the books on those shelves"], ["cheque/check", "He paid me with a cheque"], ["cheque/check", "He paid me with a check"]])
+    assert.deepEqual(sentenceCheck(s, word(w, {})), { ok: true, reason: "ok" }, s);
+  assert.equal(sentenceCheck("My mother is baking a cake", word("make", {})).reason, "missing");
+});
+
 test("sentence check rejects short, missing and copied sentences", () => {
   const target = word("strong", { ex: ex("He is strong.", "A strong economy attracts investment.") });
   assert.deepEqual(sentenceCheck("  A strong team  ", target), { ok: false, reason: "short" });

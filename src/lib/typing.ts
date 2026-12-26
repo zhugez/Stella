@@ -1,6 +1,8 @@
-/** Normalize the typography mobile keyboards commonly substitute. */
+/** Normalize the typography mobile keyboards commonly substitute, and drop accents: "cafe" is fine for "café". */
 export const clean = (text: string) =>
   text
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
     .normalize("NFKC")
     .replace(/[’‘]/g, "'")
     .replace(/[“”]/g, '"')
